@@ -1,0 +1,53 @@
+ANARCHISTS
+
+Malcontent -Recruit-Flintlock-Butterfly Knife-Briefcase-Stones-Coffee,Devilsweed
+
+Punk -Melee-Flintlock-Broken Bottle-Empty Bottles-Spool-Devil's Weed,Shish
+Harrier -Ranged-Revolver-Magnums-Icepick-Spool-Devil's Weed,Brass 
+Horsethief -Mounted-Shotgun-Birdshot-Aluminum Bat-Spade Shovel-Lid-Devil's Weed,Tar,Horse Meat
+
+Rioter -Melee-Revolver-Two By Four-Steel Pipe-Lid-Unmarked Canned Food,Sterno
+Gangster -Ranged-Shotgun-Buckshot-Brokenbottle-Lid-Everclear,Absinthe
+Terrorist -Mounted-Submachine Gun-Birdshot-Stop Sign-Lid-Charcoal,Sulphur,Saltpetre
+
+Suicide Bomber -Melee-Grenade-Trench Knife-Combat Carapace-Junk,Water,Iron
+Assassin -Ranged-Assault Rifle-Hollowpoints-Trench Knife-Combat Carapace-Junk,Water,Steel
+Renegade -Mounted-Submachine Gun-Magnums-Crowbar-Military Shovel-Combat Carapace-Junk,Water,Lead
+
+Maniac -Elite-Throwing Axes-Bloody Chainsaw-Spool-Gasoline,Junk,Water
+
+
+GUARDIANS
+
+Lawyer -Recruit-Flintlock-Straightrazor-Briefcase-Stones-Tea,Tobacco
+
+Deputy -Melee-Flintlock-Bowie Knife-Empty Bottles-Wooden Shield-Tobacco,Beer
+Gunslinger -Ranged-Revolver-Magnums-Bowie Knife-Wooden Shield-Tobacco,Lead
+Sheriff -Mounted-Coachgun-Birdshot-Bowie Knife-Hay fork-Heater shield-Tobacco,Whiskey,Gunslinger Burritos
+
+Police -Melee-Revolver-Nightstick-Baton-Nightstick (Dual)-Sugar,Honey
+Crowd Control -Ranged-Riot Shotgun-Bandolier-Nightstick-Nightstick (Dual)-Junk,Tar
+SWAT Team -Mounted-Submachine Gun-Rubber Bullets-Baton-Riot Shield-Styrofoam,Wood,Oil
+
+Bomb Squad -Melee-Rocket Launcher-Trench Knife-Combat Carapace-Meds,MRE,Steel
+Soldier -Ranged-Military Rifle-Hollowpoints-Trench Knife-Combat Carapace-Meds,MRE,Copper
+Machinegunner -Mounted-Submachine Gun-Magnums-Crowbar-Military Shovel-Combat Carapace-Meds,MRE,Brass
+
+Swat -Elite-Sniper Rifle-Armorpiercing Bullets-Baton-Briefcase-Gunpowder,Meds,MRE
+
+
+UPGRADE TREES
+
+recruit
+|
+v
+infantry1->ranged1->mounted1
+|          |        |
+v          v        v
+infantry2->ranged2->mounted2
+|          |        |
+v          v        v
+infantry3->ranged3->mounted3
+|          |        |
+v          |        |
+elite<-----'--------'

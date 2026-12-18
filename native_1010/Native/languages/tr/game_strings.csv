@@ -1,0 +1,1289 @@
+﻿"﻿str_no_string|NO STRING!{***}
+"str_empty_string| 
+"str_yes|Evet.
+"str_no|Hayır.
+"str_blank_string| 
+"str_error_string|HATA!!!HATA!!!!HATA!!!HATA!!!HATA!!!HATA!!!HATA!!!!HATA!!!HATA!!!HATA!!!HATA!!!HATA!!!!HATA!!!HATA!!!HATA!!!HATA!!!
+"str_noone|hiçkimse
+"str_s0|{s0}
+"str_blank_s1| {s1}
+"str_reg1|{reg1}
+"str_s50_comma_s51|{s50}, {s51}
+"str_s50_and_s51|{s50} and {s51}
+"str_s5_s_party|{s5} ve askerleri
+"str_given_by_s1_at_s2|{s2}nde {s1} tarafından verildi
+"str_given_by_s1_in_wilderness|Kırda {s1} tarafından verildi
+"str_s7_raiders|{s7} Yağmacıları
+"str_bandits_eliminated_by_another|Belalı eşkıyalar başka bir grup tarafından yokedildi.
+"str_msg_battle_won|Muharebe kazanıldı! Çıkmak için TAB tuşuna basın...
+"str_tutorial_map1|Şu anda harita modundasın. Seyahat etmek, kasabalara girmek ve başka gruplarla karşılaşmak için harita üzerinde bir yere farenin sol tuşuyla bas. Normalde, grubun hareket etmedikçe zaman ilerlemez. Bir noktada beklemek istiyorsanız, boşluk tuşuna basılı tutun.
+"str_change_color_1|Change Color 1{***}
+"str_change_color_2|Change Color 2{***}
+"str_change_background|Change Background Pattern{***}
+"str_change_flag_type|Change Flag Type{***}
+"str_change_map_flag_type|Change Map Flag Type{***}
+"str_randomize|Rastgele
+"str_sample_banner|Örnek Sancak
+"str_sample_map_banner|Sample map banner:{***}
+"str_number_of_charges|Number of charges:{***}
+"str_change_charge_1|Change Charge 1{***}
+"str_change_charge_1_color|Change Charge 1 Color{***}
+"str_change_charge_2|Change Charge 2{***}
+"str_change_charge_2_color|Change Charge 2 Color{***}
+"str_change_charge_3|Change Charge 3{***}
+"str_change_charge_3_color|Change Charge 3 Color{***}
+"str_change_charge_4|Change Charge 4{***}
+"str_change_charge_4_color|Change Charge 4 Color{***}
+"str_change_charge_position|Change Charge Position{***}
+"str_choose_position|Choose position:{***}
+"str_choose_charge|Choose a charge:{***}
+"str_choose_background|Choose background pattern:{***}
+"str_choose_flag_type|Choose flag type:{***}
+"str_choose_map_flag_type|Choose map flag type:{***}
+"str_choose_color|Renk seç:
+"str_accept|Kabul et
+"str_charge_no_1|Charge #1:{***}
+"str_charge_no_2|Charge #2:{***}
+"str_charge_no_3|Charge #3:{***}
+"str_charge_no_4|Charge #4:{***}
+"str_change|Change{***}
+"str_plus|+
+"str_minus|-
+"str_color_no_1|Color #1:{***}
+"str_color_no_2|Color #2:{***}
+"str_charge|Charge{***}
+"str_color|Renk
+"str_flip_horizontal|Yatay tersyüz et
+"str_flip_vertical|Dikey tersyüz et
+"str_hold_fire|Ateşi Kes
+"str_blunt_hold_fire|Ateşi Kes!
+"str_tutorial_ammo_refilled|Cephane dolduruldu.
+"str_tutorial_failed|Yenildin. Ama endişelenme. Talimatları dikkatle uygularsan bir dahaki sefere daha başarılı olursun. Şimdi menüye dönmek için Tab tuşuna bas ve bu eğitimi tekrarla.
+"str_tutorial_1_msg_1|Eğitimin bu kısmında hareket ve saldırının esaslarını öğreneceksin. At ve Kılıç'ta, etrafa bakmak için fare ve hareket etmek için de klavyenin WASD tuşları kullanılır. Eğitimdeki ilk görevin odadaki sarı bayrağı bulmak ve üzerine gitmek. Tab tuşuna basarak istediğin zaman bu eğitimden çıkabilir veya istediğin herhangi bir yeri terkedebilirsin. Şimdi sarı bayrağa git.
+"str_tutorial_1_msg_2|Çok iyi. Şimdi silahlı saldırıya geçebiliriz. Bu eğitim için bir kılıç, bir kalkan, bir yay ve okların var. Silahları çekmek ve kalkanları kullanmak için , farenin kaydırma (scroll) tekerleğini kullanırsın. Tekerleği yukarı doğru hareket ettirmek bir sonraki silahı çekmeni sağlar. Tekerleği aşağı doğru hareket ettirmek kalkanı çıkarmanı, veya -zaten kullanıyorsan- geri koymanı sağlar. Şimdi, silahlarını değiştirmek için tekerleği yukarı ve aşağı hareket ettir. Hazır olduğunda, bir sonraki göreve geçmek için sarı bayrağa git.
+"str_tutorial_1_msg_3|Mükemmel. Şimdi saldırı kısmına geçebiliriz. Saldırı için farenin sol tuşu kullanılır. Sol fare tuşuna basmak ve basılı tutmak saldırıyı hazırlar; tuşu bırakmak saldırıyı başlatır. Tuşu bir süre basılı tutmak, saldırının şiddetini artırır. Şimdi çek kılıcını ve odadaki dört kuklaya saldırarak devir onları .
+"str_tutorial_1_msg_4|Harika! Dört kuklayı da devirdin. Bir sonraki odaya geçebilirsin.
+"str_tutorial_1_msg_5|Gördüğün gibi, odanın öbür ucunda bir hedef var. Şimdiki görevin hedefi üç okla vurmak. Oku hazır etmek için sol fare tuşuna bas ve basılı tut. Sonra, sol fare tuşundan parmağını kaldırarak oku bırakabilirsin. Hedef göstergesi atışının hassasiyetini gösterir. En hatasız atış için, oku atış göstergesinin en küçük olduğu anda bırakmalısın. Haydi şimdi hedefi vurmaya çalış.
+"str_tutorial_1_msg_6|Çok iyi! Saldırının temellerini artık öğrendin . İdman yaptıkça daha da iyi olacaksın. Eğitimin ikinci kısmında, daha ileri savaş becerileri kazanacak ve silahlı rakiplerle karşılaşacaksın. Şimdi, eğitim menüsüne dönmek için Tab tuşuna basabilirsin.
+"str_tutorial_2_msg_1|Eğitimin bu ikinci kısmında, kendini kalkanla savunmayı ve silahlı hasımlara saldırmayı öğreneceksin. Şimdilik sadece bir kalkanın olacak. Görevin saldırmak değil, kendini başarıyla savunmak. Yan odada seni bekleyen silahlı bir rakip var. Sana saldırıp yere sermeye çalışacak. Sen de sağ fare tuşuna basıp basılı tutarak kendini kalkanla savunmaya çalışacaksın. Şimdi rakibinle karşılaşmak için yan odaya git. Eğitimden veya herhangi bir yerden çıkmak istediğinde Tab tuşuna basman yeterli.
+"str_tutorial_2_msg_2|Kendini kalkanla savunmak için sağ fare tuşuna basılı tut. Kendini otuz saniye savunmaya çalış. Başlamak için {reg3} saniyen var.
+"str_tutorial_2_msg_3|Çok iyi. Silahlı bir rakip karşısında savunmayı başardın. Yeni görevin kendini kalkanla okçulardan korumak. Okçularla karşılaşmaya hazır olduğunda yan odaya geç.
+"str_tutorial_2_msg_4|Kendini otuz saniye savunmaya çalış. Başlamak için {reg3} saniyen var.
+"str_tutorial_2_msg_5|Mükemmel. Kendini okçulara karşı da savundun. Yan odada seni bekleyen bir ödül var.
+"str_tutorial_2_msg_6|Klavyenin F tuşu nesnelerle ve insanlarla etkileşimde bulunmak için kullanılır. Mihraptaki kılıcı almak için ona bak ve """"Kuşan"""" kelimesini gördüğünde F tuşuna bas.
+"str_tutorial_2_msg_7|Güzel. Şimdi ödeşme zamanı. Kapıdan gir ve saldır şu okçulara.
+"str_tutorial_2_msg_8|Çok iyi. Bu eğitimi bitirmeden önce son görevin kılıç ustasıyla karşılaşmak. Şimdi kapıdan gir ve neler yapabildiğini göster.
+"str_tutorial_2_msg_9|Çok güzel! Bu eğitimde, kendini kalkanla savunmayı ve silahlı hasımlara saldırmayı öğrendin. Biraz idmanla daha da iyi olacaksın. Bir sonraki eğitimde, At ve Kılıç'taki dövüş sisteminin en önemli parçalarından biri olan yönlere göre savunmayı öğreneceksin. Tab tuşuna basarak eğitim menüsüne dönebilirsin.
+"str_tutorial_3_msg_1|Eğitimin üçüncü bölümüne hoşgeldin. Bu eğitimin konusu, kendini silahınla savunmak. Kendini silahla savunmak, kalkanla savunmaktan hayli zordur. Silahla engelleme yaparken, sadece bloke ettiğin yönden gelen saldırıya karşı korunursun. Yani, yukarıyı bloke edersen, hasmının yukarıdan gelecek saldırılarını engellemiş olursun. Fakat o sağdan veya soldan saldırırsa, sana vurmayı başarır. Bu yüzden, kalkansız hayatta kalabilmek için yönlere göre savunmayı öğrenmen gerekir. Şimdi git ve  yönlere göre savunmaya çalışmak için dövüş asasını al.
+"str_tutorial_3_msg_2|Savunma yaptığın yön en yakındaki hasmının saldırı yönüne göre belirlenir. Yani, rakibin sana göre sağdan saldırıyorsa, ve sen de sağ fare tuşuna basıp basılı tutarsan, sağ tarafı bloke edeceksin demektir. Bu yüzden rakibini dikkatle izlemeli ve bloke etmeye ancak o saldırısını başlattıktan SONRA başlamalısın. Böylece o andaki saldırı yönünü bloke etmiş olursun. Eğer bloke etmeye rakibin saldırısını yapmadan ÖNCE başlarsan, senin bloke ettiğinden farklı bir yönden saldırabilir ve sana darbe vurabilir. Şimdi yan odaya geç ve kendini silahlı rakibine karşı savunmaya çalış. Görevin kendini otuz saniye boyunca başarıyla savunmak. Dövüş asanla yapacağın saldırılar bu eğitim için kısa süreliğine engellenmiş bulunuyor, o yüzden şimdilik saldırmaya değil savunmaya odaklan. Hazır olduğunda yan odaya geç.
+"str_tutorial_3_msg_3|Rakibin saldırısını başlattıktan sonra, kendini savunmak için sağ fare tuşuna basılı tut. Otuz saniye dayanmaya çalış. Başlamak için {reg3} saniyen var.
+"str_tutorial_3_msg_4|Çok iyi. Kendini silahlı bir rakibe karşı savunmayı başardın. Bir sonraki görevin kendini daha zorlu bir rakibe karşı savunmak olacak. Onunla karşılaşmaya hazır olduğunda yan odaya geç.
+"str_tutorial_3_msg_5|Rakibin saldırısını başlattıktan sonra, kendini asayla savunmak için sağ fare tuşuna basılı tut. Otuz saniye dayanmaya çalış. Başlamak için {reg3} saniyen var.
+"str_tutorial_3_msg_6|Mükemmel. Kendini zorlu rakibe karşı da savundun. Sonraki görev hem savunma yapmak hem saldırmak. Şimdi kapıya yaklaş ve """"Git"""" kelimesini görünce F tuşuna bas.
+"str_tutorial_3_2_msg_1|Çok iyi. Dövüş asanla saldırı yapabilirsin . Rakibin yan odada bekliyor. Onu bul ve saldırı yeteneğinle savunma becerilerini birleştirerek yen.
+"str_tutorial_3_2_msg_2|Dövüş asasındaki becerilerini rakibine göster.
+"str_tutorial_3_2_msg_3|Mükemmel. Şimdi ikinci rakibinle karşılaşmak kalıyor. Yan odada. İçeri koş ve yen onu.
+"str_tutorial_3_2_msg_4|Rakibine dövüş asasındaki becerilerini göster.
+"str_tutorial_3_2_msg_5|Çok güzel! Eğitimin bu kısmında, silahlı rakiplerle kalkanın olmadan dövüşmeyi öğrendin. Deneyim kazandıkça çok daha iyi olacaksın. Bir sonraki eğitimde, at binmeyi ve at üzerinde dövüşmeyi öğreneceksin. Eğitim menüsüne dönmek için Tab tuşuna basabilirsin.
+"str_tutorial_4_msg_1|Dördüncü eğitime hoşgeldin. Bu eğitimde, at binmeyi ve at üzerinde çeşitli dövüş egzersizleri yapmayı öğreneceksin. Seni atın üzerine çıkarmakla başlayalım. Ata yaklaş, """"Bin"""" kelimesini görünce 'F' tuşuna bas.
+"str_tutorial_4_msg_2|Güzel. Atın üzerindeyken WASD tuşları atın hareketlerini yönlendirir. Şimdi atını sür ve ilerlerken sarı bayrağı takip etmeye çalış. Bayrağa ulaştığında, bayrak bir sonraki pozisyonuna doğru ilerleyecektir.
+"str_tutorial_4_msg_3|Çok iyi. Şimdi at üzerinde saldırı konusuna geçelim. Sarı bayrağın yanına git.
+"str_tutorial_4_msg_4|Kılıcını çek (farenin tekerleğini kullanarak) ve dört hedefi devir. Zorluk derecesini artırmak için dört nala giderken vurmayı deneyebilirsin. Bunu yapmanın kolay bir yolu, sol fare tuşunu basılı tutarak doğru zamanı kollamak ve tam doğru anda tuşu bırakmak.
+"str_tutorial_4_msg_5|Mükemmel. Şimdi, at üzerindeyken hedef vurmayı deneyelim. Sarı bayrağın yanına git.
+"str_tutorial_4_msg_6|Parkurun kenarındaki okçuluk hedefinin yerini tespit et. Hedefe üç kez ok at. Daha da zorlaştırmak istersen, hedefi dörtnala giderken vurmayı dene.
+"str_tutorial_4_msg_7|Çok iyi. Eğitimin dördüncü kısmını bitirdin. Tab tuşuna basarak istediğin zaman eğitim menüsüne ulaşabilirsin.
+"str_tutorial_5_msg_1|TODO: Bayrağa kadar emri takip et.
+"str_tutorial_5_msg_2|TODO: Bayrağa git ve birliklerini orada yerleştir.
+"str_tutorial_5_msg_3|TODO: Okçuları almak için bayrağa hareket et.
+"str_tutorial_5_msg_4|TODO: Okçuları Bayrak1, piyadeyi Bayrak2'ye kaydır.
+"str_tutorial_5_msg_5|Düşman saldırıyor. Dövüşün!
+"str_tutorial_5_msg_6|Savaşın sonu.
+"str_trainer_help_1|Burası oyunun temellerini öğrenebileceğin bir talim alanı. Yürümek için A, S, D, W tuşlarını, etrafa bakmak için fareyi kullanabilirsin.
+"str_trainer_help_2|Talimciyle konuşmak için yanına git, ona dön ve isminin altında “Konuş” sözünü görünce 'F' tuşuna bas. Buradan ya da herhangi bir alandan ya da savaştan ayrılmak istediğinde TAB tuşunu kullanabilirsin.
+"str_custom_battle_1|Svadyalı Lord Haringoth, emrindeki şövalyeleriyle gezerken küçük bir köye saldırmaya hazırlanan bir grup yağmacı görür. Savaş çığlığını atar, atını ileri mahmuzlar ve sadık askerlerini çetin bir çarpışmaya sürer.
+"str_custom_battle_2|Lord Mleza bir kervanı yağmalayıp tepelere kaçan haydutları avlamak üzere atlı ve okçulardan oluşan bir grubu yönetiyor. Ne var ki haydutlar yağmalarından pay isteyen iki daha büyük grupla karşılaşmışlar ve yeni tehditi görünce güçlerini birleştirmeye karar veriyorlar.
+"str_custom_battle_3|Lady Brina kalesinin savunmasını Svadya ordusuna karşı yönlendiriyor. Saldırganlar duvarlara son saldırılarına hazırlanırken, saldırının başarıya ulaşamayacağından emin olmalı.
+"str_custom_battle_4|İzcileri Lord Grainwad'ı bir düşman savaş bölüğüne karşı uyardığında, hızlı davranmaya ve yüksek sayılara karşı sürpriz elementini kullanmaya karar verir.
+"str_custom_battle_5|Lord Haeda azılı Nord Kahramanlarını güney illerine yağma sözleriyle getirir. Eğer bu kale bugün düşerse, bu topraklara yerleşecek ve bu vadinin efendisi olacak.
+"str_finished|(Bitti)
+"str_delivered_damage|{reg60} hasar verdin.
+"str_archery_target_hit|Mesafe: {reg61} yarda. Skor: {reg60}
+"str_use_baggage_for_inventory|Savaş sırasında envanterinize erişmek için sandığınızı kullanın. (başlangıç noktanızda bulunuyor)
+"str_cant_use_inventory_now|Şu anda envantere erişilemez.
+"str_cant_use_inventory_arena|Arenadayken envantere erişilemez.
+"str_cant_use_inventory_disguised|Gizlenmişken envantere erişilemez.
+"str_cant_use_inventory_tutorial|Talim alanındayken envantere erişilemez.
+"str_1_denar|1 dinar
+"str_reg1_denars|{reg1} dinar
+"str_january_reg1_reg2|{reg1} Ocak, {reg2}
+"str_february_reg1_reg2|{reg1} Şubat, {reg2}
+"str_march_reg1_reg2|{reg1} Mart, {reg2}
+"str_april_reg1_reg2|{reg1} Nisan, {reg2}
+"str_may_reg1_reg2|{reg1} Mayıs, {reg2}
+"str_june_reg1_reg2|{reg1} Haziran, {reg2}
+"str_july_reg1_reg2|{reg1} Temmuz, {reg2}
+"str_august_reg1_reg2|{reg1} Ağustos, {reg2}
+"str_september_reg1_reg2|{reg1} Eylül, {reg2}
+"str_october_reg1_reg2|{reg1} Ekim, {reg2}
+"str_november_reg1_reg2|{reg1} Kasım, {reg2}
+"str_december_reg1_reg2|{reg1} Aralık, {reg2}
+"str_town_nighttime|Şu anda gece ve halk sokakları boşaltmış durumda.
+"str_door_locked|Kapı kilitli.
+"str_castle_is_abondened|Kale boş görünüyor.
+"str_town_is_abondened|Şehri koruyan herhangi bir birlik yok.
+"str_place_is_occupied_by_player|Burası sizin birliklerinizin hakimiyeti altında.
+"str_place_is_occupied_by_enemy|Burası düşman birliklerin hakimiyeti altında.
+"str_place_is_occupied_by_friendly|Burası dost birliklerin hakimiyeti altında.
+"str_do_you_want_to_retreat|Geri çekilmek istediğine emin misin?
+"str_give_up_fight|Savaştan çekiliyor musun?
+"str_do_you_wish_to_leave_tutorial|Başlangıç yardımından çıkmak mı istiyorsun?
+"str_do_you_wish_to_surrender|Teslim olmak istiyor musun?
+"str_can_not_retreat|Geri çekilemezsin. Yakında düşmanlar var!
+"str_s1_joined_battle_enemy|{s1} düşman tarafında savaşa katıldı.
+"str_s1_joined_battle_friend|{s1} sizin tarafınızda savaşa katıldı.
+"str_entrance_to_town_forbidden|Şehir muhafızları davetsiz misafirleri kolluyor ve görünüşe bakılırsa bir sorun çıkmadan kasabaya girmen kolay olmayacak.
+"str_sneaking_to_town_impossible|Şehir muhafızları alarmda. Ne kadar kendini gizlesen de, bu kapıdan girmen mümkün değil.
+"str_battle_won|Savaşı kazandınız!
+"str_battle_lost|Savaşı kaybettiniz!
+"str_attack_walls_success|Kanlı bir muharebeden sonra, cesur askerleriniz duvarları ele geçirdi.
+"str_attack_walls_failure|Dalga dalga duvarlara saldıran askerleriniz son adamına kadar katledildi.
+"str_attack_walls_continue|Muharebe çok kanlı oldu; her iki taraf da büyük cesaret sergiledi. Savaşçılarınızın tüm çabalarına rağmen şehir hala düşmanın elinde.
+"str_order_attack_success|Askerlerin cesaretle savaşarak düşmanı yendi.
+"str_order_attack_failure|Düşman, birliğinizi son askerine kadar kılıçtan geçirirken ümitsizce muharebeyi izledin.
+"str_order_attack_continue|Askerlerin düşmanla çarpıştı, fakat onları yenemedi.
+"str_join_order_attack_success|Askerlerin ve müttefiklerin birlikte cesaretle şavaşıp düşmanı yendi.
+"str_join_order_attack_failure|Düşman, birliğinizi son askerine kadar kılıçtan geçirirken ümitsizce muharebeyi izledin.
+"str_join_order_attack_continue|Askerlerin müttefiklerinle beraber düşmana karşı mücadele verdi; fakat düşmanı yenemedi.
+"str_siege_defender_order_attack_success|Müdafaadakiler kahramanca dövüştü ve düşmanı bozguna uğrattılar.
+"str_siege_defender_order_attack_failure|Düşman müdafaadakileri katlederken ümitsizce kuşatmayı izledin.
+"str_siege_defender_order_attack_continue|Müdafaadakiler düşmanla çarpıştı, fakat onları yenemedi.
+"str_hero_taken_prisoner|{s3}ndan {s1} {s2} tarafından esir alındı.
+"str_hero_freed|{s3}ndan {s1} {s2} tarafından esaretten kurtarıldı.
+"str_center_captured|{s2} {s1}ndan {s3}ni aldı.
+"str_troop_relation_increased|{s1} ile ilişkin iyileşerek {reg1} durumundan {reg2} durumuna geçti.
+"str_troop_relation_detoriated|{s1} ile ilişkin kötüleşerek {reg1} durumundan {reg2} durumuna geçti.
+"str_faction_relation_increased|{s1} ile ilişkin iyileşerek {reg1} durumundan {reg2} durumuna geçti.
+"str_faction_relation_detoriated|{s1} ile ilişkin kötüleşerek {reg1} durumundan {reg2} durumuna geçti.
+"str_party_gained_morale|Grubun {reg1} moral kazanıyor.
+"str_party_lost_morale|Grubun {reg1} moral kaybediyor.
+"str_qst_follow_spy_noticed_you|Casus seni farketti! Kaçıp kurtulmaya çalışıyor!
+"str_father|babası
+"str_husband|kocası
+"str_wife|karısı
+"str_daughter|kızı
+"str_mother|annesi
+"str_son|oğlu
+"str_brother|erkek kardeşi
+"str_sister|kız kardeşi
+"str_he|O
+"str_she|O
+"str_s3s_s2|{s3}'in {s2}
+"str_s5_is_s51|{s5} {s51}.
+"str_s5_is_the_ruler_of_s51|{s5} {s51}nın hükümdarıdır. 
+"str_s5_is_a_nobleman_of_s6|{s5} {s6}ndan bir soyludur. 
+"str_relation_mnus_100|Hınçlı
+"str_relation_mnus_90|Hınçlı
+"str_relation_mnus_80|Hınçlı
+"str_relation_mnus_70|Nefret dolu
+"str_relation_mnus_60|Nefret dolu
+"str_relation_mnus_50| Saldırgan
+"str_relation_mnus_40|  Kızgın
+"str_relation_mnus_30|    Muhalif
+"str_relation_mnus_20|      Hoşnutsuz
+"str_relation_mnus_10|        Şüpheci
+"str_relation_plus_0|         Kayıtsız
+"str_relation_plus_10|          Uzlaşımcı
+"str_relation_plus_20|           Samimi
+"str_relation_plus_30|            Olumlu
+"str_relation_plus_40|             Destekleyici
+"str_relation_plus_50|              Arkadaşça 
+"str_relation_plus_60|               Minnettar
+"str_relation_plus_70|                Dostça
+"str_relation_plus_80|                 Sadık
+"str_relation_plus_90|                  Adanmış
+"str_relation_mnus_100_ns|{s60} sana karşı hınçlı.
+"str_relation_mnus_90_ns|{s60} sana karşı hınçlı.
+"str_relation_mnus_80_ns|{s60} sana karşı hınçlı.
+"str_relation_mnus_70_ns|{s60} sana karşı öfke dolu.
+"str_relation_mnus_60_ns|{s60} sana karşı öfke dolu.
+"str_relation_mnus_50_ns|{s60} sana saldırgan.
+"str_relation_mnus_40_ns|{s60} sana kızgın.
+"str_relation_mnus_30_ns|{s60} sana muhalif.
+"str_relation_mnus_20_ns|{s60} senden hoşnutsuz.
+"str_relation_mnus_10_ns|{s60} sana karşı şüpheci.
+"str_relation_plus_0_ns|{s60} sana karşı kayıtsız.
+"str_relation_plus_10_ns|{s60} sana doğru uzlaşımcı.
+"str_relation_plus_20_ns|{s60} seninle samimi.
+"str_relation_plus_30_ns|{s60} sana doğru olumlu.
+"str_relation_plus_40_ns|{s60} seni destekleyici.
+"str_relation_plus_50_ns|{s60} sana doğru arkadaşça.
+"str_relation_plus_60_ns|{s60} sana minetter.
+"str_relation_plus_70_ns|{s60} sana doğru dostça.
+"str_relation_plus_80_ns|{s60} sana sadık.
+"str_relation_plus_90_ns|{s60} sana adanmış.
+"str_relation_reg1| Relation: {reg1}
+"str_center_relation_mnus_100|Buranın halkı senden çok güçlü bir şekilde nefret ediyor
+"str_center_relation_mnus_90|Buranın halkı senden çok güçlü bir şekilde nefret ediyor
+"str_center_relation_mnus_80|Buranın halkı senden çok güçlü bir şekilde nefret ediyor
+"str_center_relation_mnus_70|Buranın halkı senden nefret ediyor
+"str_center_relation_mnus_60|Buranın halkı sana karşı hınç dolu
+"str_center_relation_mnus_50|Buranın halkı sana karşı son derece büyük düşmanlık besliyor
+"str_center_relation_mnus_40|Buranın halkı sana karşı büyük düşmanlık besliyor
+"str_center_relation_mnus_30|Buranın halkı sana karşı düşmanlık besliyor
+"str_center_relation_mnus_20|Buranın halkı senin aleyhinizde
+"str_center_relation_mnus_10|Buranın halkı sana muhalif
+"str_center_relation_plus_0|Buranın halkı sana karşı kayıtsız
+"str_center_relation_plus_10|Buranın halkı seni onaylıyor
+"str_center_relation_plus_20|Buranın halkı sana yardımcı oluyor
+"str_center_relation_plus_30|Buranın halkı seni destekliyor
+"str_center_relation_plus_40|Buranın halkı seni çokça destekliyor
+"str_center_relation_plus_50|Buranın halkı seni tamamen destekliyor
+"str_center_relation_plus_60|Buranın halkı sana sadık
+"str_center_relation_plus_70|Buranın halkı sana çok sadık
+"str_center_relation_plus_80|Buranın halkı sana derin bir sadakatle bağlı
+"str_center_relation_plus_90|Buranın halkı sana hararetli bir şekilde bağlı
+"str_town_prosperity_0|{s60}nin yoksulluğu dayanılamaz seviyede.
+"str_town_prosperity_10|Sefalet içindeki {s60} tamamiyle terkedilmiş.
+"str_town_prosperity_20|{s60} rezil, ıssız bir yere benziyor.
+"str_town_prosperity_30|{s60} fakir ve gözardı edilmişe benziyor.
+"str_town_prosperity_40|{s60} varolmak için çabalıyor gibi duruyor
+"str_town_prosperity_50|{s60} önemsiz görünüyor
+"str_town_prosperity_60|{s60} gelişiyora benziyor.
+"str_town_prosperity_70|İşleri yolunda giden {s60} etkinlikle dolup taşıyor.
+"str_town_prosperity_80|{s60} zengin ve iyi bakımlı görünüyor.
+"str_town_prosperity_90|{s60} varlıklı, ve hali-vakti yerinde insanlarla dolu.
+"str_town_prosperity_100|Parıldayan {s60} muazzam servetiyle gösteriş yapıyor.
+"str_village_prosperity_0|{s60}nün yoksulluğu dayanılamaz seviyede.
+"str_village_prosperity_10|{s60} rezalet fakir ve zavallı görünüyor.
+"str_village_prosperity_20|{s60} çok fakir ve ıssız bir yere benziyor.
+"str_village_prosperity_30|{s60} fakir ve gözardı edilmişe benziyor.
+"str_village_prosperity_40|{s60} biraz fakir ve çabalıyor gibi görünüyor.
+"str_village_prosperity_50|{s60} önemsiz görünüyor
+"str_village_prosperity_60|{s60} gelişiyora benziyor.
+"str_village_prosperity_70|{s60} iyiye gidiyora benziyor.
+"str_village_prosperity_80|{s60} zengin ve iyi bakımlı görünüyor.
+"str_village_prosperity_90|{s60} zengin ve refah içinde görünüyor.
+"str_village_prosperity_100|Geniş, verimli tarlalarla çevrili {s60} çok zengin görünüyor.
+"str_war_report_minus_4|savaşı kaybetmek üzereyiz
+"str_war_report_minus_3|durum içaçıcı görünmüyor
+"str_war_report_minus_2|işler pek iyi gitmiyor
+"str_war_report_minus_1|birleşirsek savaşı hala kazanabiliriz
+"str_war_report_0|düşmanla başabaş durumdayız
+"str_war_report_plus_1|kazanma şansımız vasatın üstünde
+"str_war_report_plus_2|işler oldukça iyi gidiyor
+"str_war_report_plus_3|onları yenmekte zorlanmamızı gerektirecek bir durum yok
+"str_war_report_plus_4|savaşı kazanmak üzereyiz
+"str_persuasion_summary_very_bad|{s50} karşına geçiyor ve onu ikna etmek için elinden geleni yapıyorsun, ama hiç bir savın birşeye benzemiyor. Ne zaman bir mantık kurmaya çalışsan, lafı çok saçma yollara çıkaran şeyler söylüyor gibi duruyorsun. Konuşmanı bitirdiğinde, görüş açını sağlamlaştıracak hiçbir yol bulamadığın gibi, kendini daha da batırdığını farkettin. Bekleneceği üzere, {s50} etkilenmiş görünmüyor.
+"str_persuasion_summary_bad|Argümanlarını sıralamaya yeni başlamış olmana rağmen {s50} seni daha en başından alaşağı ediyor. En iyi savların bile kendine boş görünüyor. {s50}, benzer şekilde, söyleyeceklerine dair iyi düşünceler içinde görünmüyor.
+"str_persuasion_summary_average|{s50} keskin bir zekaya ve konuşma konusunda yeteneğe sahip biri olduğu ortaya çıkıyor ve mantıklı bir şekilde karşılık vereyemeceği katı bir fikir öne süremiyorsun. Nihayetinde, ne sen ne de o tartışmada bir üstünlük sağlayamıyorsunuz.
+"str_persuasion_summary_good|Hızlı düşünüp akıcı konuşarak, davanı iyi bir şekilde belirtiyor ve {s50} daha karşılık veremeden çeşitli noktalarda kabule zorluyorsun. Ne var ki, {s50} yine de isteğin hakkında çekincelere sahip olduğunu öne sürüyor.
+"str_persuasion_summary_very_good|Dinleyen herkesin kulağında yankılanan, ateşli bir konuşma sergiliyorsun. Öyle ki, dünyanın kendisi seni daha iyi duymak için sesini kısmış gibi duruyor. {s50} ilham verici bu sözlerden  derinden etkiliyor ve sana karşı yardıma çok daha hazır ve istekli görünüyor.
+"str_secret_sign_1|Gardrop geceyarısında danseder...
+"str_secret_sign_2|Bu güzel Kergit goblenlerini satıyorum. Almak ister misiniz?
+"str_secret_sign_3|Beni bir arkadaşın arkadaşı yolladı...
+"str_secret_sign_4|Rüzgar doğudan sert eser ve ırmak kızıla bulanır...
+"str_countersign_1|Ama şifoniyer için mi yoksa şamdan için mi danseder?
+"str_countersign_2|Evet, elinizde mavi var mı?
+"str_countersign_3|Ama dostum, dostunun dostunun benim gibi bir dostu asla olmayacak.
+"str_countersign_4|Hasta mıydın?
+"str_name_1|Albard
+"str_name_2|Euscarl
+"str_name_3|Sigmar
+"str_name_4|Talesqe
+"str_name_5|Ritmand
+"str_name_6|Aels
+"str_name_7|Raurqe
+"str_name_8|Bragamus
+"str_name_9|Taarl
+"str_name_10|Ramin
+"str_name_11|Shulk
+"str_name_12|Putar
+"str_name_13|Tamus
+"str_name_14|Reichad
+"str_name_15|Walcheas
+"str_name_16|Rulkh
+"str_name_17|Marlund
+"str_name_18|Auguryn
+"str_name_19|Daynad
+"str_name_20|Joayah
+"str_name_21|Ramar
+"str_name_22|Caldaran
+"str_name_23|Brabas
+"str_name_24|Kundrin
+"str_name_25|Pechnak
+"str_surname_1|Uxkhallı {s50}
+"str_surname_2|Werchegli {s50}
+"str_surname_3|Reyvadinli {s50}
+"str_surname_4|Sunolu {s50}
+"str_surname_5|Jelkalalı {s50}
+"str_surname_6|Velucalı {s50}
+"str_surname_7|Halmarlı {s50}
+"str_surname_8|Curawlı {s50}
+"str_surname_9|Sargothlu {s50}
+"str_surname_10|Tihrli {s50}
+"str_surname_11|Zendarlı {s50}
+"str_surname_12|Rivachegli {s50}
+"str_surname_13|Werchegli {s50}
+"str_surname_14|Ehlerdaglı {s50}
+"str_surname_15|Yaragarlı {s50}
+"str_surname_16|Burglenli {s50}
+"str_surname_17|Shapeshteli {s50}
+"str_surname_18|Hanunlu {s50}
+"str_surname_19|Sarenli {s50}
+"str_surname_20|Toshdarlı {s50}
+"str_surname_21|Uzun {s50}
+"str_surname_22|Sıska {s50}
+"str_surname_23|İpeksakallı {s50}
+"str_surname_24|Serçe {s50}
+"str_surname_25|Yoksul {s50}
+"str_surname_26|Çizik {s50}
+"str_surname_27|Adil {s50}
+"str_surname_28|Amansız {s50}
+"str_surname_29|Kızıl {s50}
+"str_surname_30|Kara {s50}
+"str_surname_31|Sırık {s50}
+"str_surname_32|Aygözlü {s50}
+"str_surname_33|Korkusuz {s50}
+"str_surname_34|Cesur {s50}
+"str_surname_35|Kurnaz {s50}
+"str_surname_36|Korkak {s50}
+"str_surname_37|Parlak {s50}
+"str_surname_38|Hızlı {s50}
+"str_surname_39|Âşık {s50}
+"str_surname_40|Gözüpek {s50}
+"str_surname_41|Asabi {s50}
+"str_surnames_end|surnames end
+"str_number_of_troops_killed_reg1|Öldürülen asker sayısı: {reg1}
+"str_number_of_troops_wounded_reg1|Yaralı asker sayısı: {reg1}
+"str_number_of_own_troops_killed_reg1|Öldürülen müttefik asker sayısı: {reg1}
+"str_number_of_own_troops_wounded_reg1|Yaralanan müttefik asker sayısı: {reg1}
+"str_retreat|Geri çekil!
+"str_siege_continues|Savaş devam ediyor...
+"str_casualty_display|Kayıpların: {s1}. Düşmanın kayıpları: {s2}. {s3}
+"str_casualty_display_hp|{reg1} puanlık yara aldın.
+"str_quest_log_updated|Görev kayıtları güncellendi...
+"str_banner_selection_text|Artık sancak taşıma hakkına sahipsin. Sancağın statünün göstergesi olacak ve sana şeref verecek. Hangi sancağı seçmek istersin?
+"str_retirement_text_1|Çok geç olana kadar paranın dayanmayacağını farketmiyorsun. Biriktirmeye tenezzül ettiğin azıcık parayı çarçur etmen de uzun sürmüyor ve maceracılığa geri dönmek üzere yaptığın bir kaç çaresiz denemede de başarılı olamıyorsun. {s9}nde kilisenin yardımı ve sadakalarla yaşayan bir dilenci olup çıkıyorsun.
+"str_retirement_text_2|Çok geç olana kadar paranın dayanmayacağını farketmiyorsun. Biriktirmeye tenezzül ettiğin azıcık parayı çarçur etmen de uzun sürmüyor. Elinde kalan son dinar da buhar olup uçtuktan sonra {s9}nin arka sokaklarında suç dolu bir hayata başlıyor, yeteneklerini kullanarak kadınlardan ve zavallı şehir sakinlerinden bakır çalarak hayatını sürdürmeye çalışıyorsun.
+"str_retirement_text_3|Çok geç olana kadar paranın dayanmayacağını farketmiyorsun. Biriktirmeye tenezzül ettiğin azıcık parayı çarçur etmen de uzun sürmüyor, ve handan hana dolaşıp hoşgörülü müşterilere kimsenin inanmadığı savaş hikayeleri anlatarak içki çarpan parasız bir gezgine dönüyorsun.
+"str_retirement_text_4|Biriktirdiğin gümüş uzun süre dayanmıyor ama {s7} yakınlarında biraz toprak alacak kadarını bulmayı başarıyorsun. Orada özgür bir çiftçi oluyorsun ve potansiyel eş adaylarını çekmeye başlıyorsun. Kısa zamanda köylüler sana yerel kahramanları gibi davranıyorlar. Ziyafetlerde her zaman onursal bir yerin oluyor ve yaptıklarına dair hikayeler, çocuklar anılarını sonsuza dek yaşatsın diye hanlarda ve meyhanelerde defalarca anlatılıyor.
+"str_retirement_text_5|Biriktirdiğin gümüş uzun süre dayanmıyor, ama {s9}nde küçük bir han almana yetiyor. Yerel halk başta uzak dursa da, kısa zamanda seni aralarına kabul ediyorlar. Zamanla büyüyen hanın bilinen bir ziyafet ve buluşma noktası haline geliyor. İnsanlar büyük ünün ve maceracılık zamanlarına dair anlattığın epik hikayelerini dinlemek için uzak mesafelerden yemeye ya da kalmaya geliyorlar.
+"str_retirement_text_6|Kariyerin boyunca akıllıca biriktirdin. Şimdi zekan ve gümüşün, geleceğini sağlama almak için kusursuz yatırımlar yapmana olanak sağlıyor. {s9}nde çeşitli dükkanlar ve depolar aldıktan sonra kurnazlığın seni şehrin önde gelen tüccarlarından biri haline getiriyor ve kısa zamanda savaştaki başarıları kadar ticaret imparatorluğuyla da bilinen biri haline geliyorsun.
+"str_retirement_text_7|Biriktirdiğin gümüş uzun süre dayanmıyor, ama {s9}nde küçük bir han almana yetiyor. Yerel halk başta uzak dursa da, kısa zamanda seni aralarına kabul ediyorlar. Zamanla büyüyen hanın bilinen bir ziyafet ve buluşma noktası haline geliyor. İnsanlar büyük ünün ve maceracılık zamanlarına dair anlattığın destansı hikayelerini dinlemek için uzak mesafelerden yemeye ya da kalmaya geliyorlar.
+"str_retirement_text_8|Kendini çok iyi idare ettiğin su götürmez bir gerçek. Geniş toprakların ve maceracılıktan gelen servetin, hayatının sonuna kadar zengin ve rahat bir yaşamı garantilemen için yeterli. {s8}ndeki soylu makamına emekli olmanla, macera yerine politika geçiyor ve kısa zamanda hükümdaının krallığında dikkate alınıyor ve  güce sahip oluyorsun. Kendini oyalayacak entrikalar, avlanacak ormanların, ziyafet verecek salonların ve anlatacak onlarca güzel savaş hikayenle, sonraki yılların tadını çıkarman hiç de zor olmuyor.
+"str_retirement_text_9|Lordun, etkin ve sadık hizmetlerine ödül olarak sana bir soyluluk ünvanı verilmesinde karar kıldı. Bundan sonra eylemlerine {s7} Baronu olarak devam edeceksin ve efendinin en yakın danışmanlarından biri olacaksın. Şimdi günlerini güç oyunlarıyla, mülklerini yöneterek ve eski günlerdeki ihtişamı yad ederek geçireceksin.
+"str_retirement_text_10|Mütevazi bir noktadan başladıysan da, lordunun gözünde büyük itibara sahipsin ve sana {s9} {kontu/kontesi} olarak soysal bir ünvan verdiğinde ülkede bir şok dalgası oluşuyor. Geniş topraklar ve servet artık senin ellerinde. Hızlıca lordunun en güvenilir müşaviri oluyorsun, neredeyse dengi ve toprak yönetimi adına çoğu işi yapıyorsun ve Kalradya'nın en güçlü figürlerinden birisi olarak ihtişamlı sarayındaki tahtına oturuyorsun."Mütevazi bir noktadan başladıysan da, lordunun gözünde büyük itibare sahipsin ve sana {s9} {kontu/kontesi} olarak soysal bir ünvan verdiğinde ülkede bir şok dalgası oluşuyor. Geniş topraklar ve servet artık senin ellerinde. Hızlıca amirinin en güvenilir müşaviri oluyorsun, neredeyse dengi ve toprak yönetimi adına çoğu işi yapıyorsun ve Kalradya'nın en güçlü figürlerinden birisi olarak ihtişamlı sarayındaki tahtına oturuyorsun."
+"str_loot_village|masum köylülere saldırmamız|Mütevazi bir noktadan başladıysan da, lordunun gözünde büyük itibara sahipsin ve sana {s9} {kontu/kontesi} olarak soysal bir ünvan verdiğinde ülkede bir şok dalgası oluşuyor. Geniş topraklar ve servet artık senin ellerinde. Hızlıca amirinin en güvenilir müşaviri oluyorsun, neredeyse dengi ve toprak yönetimi adına çoğu işi yapıyorsun ve Kalradya'nın en güçlü figürlerinden birisi olarak ihtişamlı sarayındaki tahtına oturuyorsun."|
+"str_steal_from_villagers|fakir köylülerden çalmamız
+"str_rob_caravan|bir tüccar kervanını soymamiz
+"str_sell_slavery|insanları kölecilere satmamız
+"str_men_hungry|yiyeceksiz kalmamız
+"str_men_unpaid|adamlarına ücretlerini ödeyememen
+"str_excessive_casualties|her savaşı kendi tarafında bir kan banyosuna çevirmemiz
+"str_surrender|düşmana teslim olmamız
+"str_flee_battle|savaştan kaçmamız
+"str_pay_bandits|sıradan haydutlara para akıtmamız
+"str_fail_quest|Şeref sözüyle kabul ettiğimiz bir görevde başarısız olmamız
+"str_squander_money|Bize güvenilip verilen parayı saçıp savurmamız
+"str_murder_merchant|Soğukkanlı bir cinayet işlememiz
+"str_round_up_serfs|Bir soylu namına köle toplamamız
+"str_battle_fate_1|Savaş hengamesi içinde birbirimizi kaybetmemiz
+"str_battle_fate_2|Yaralandım ve ölüme terkedildim.
+"str_battle_fate_3|Düşmanlar tarafından baygın şekilde devrildim
+"str_battle_fate_4|Yakalandım ve fidye için tutuldum.
+"str_battle_fate_5|Yakalandım, ama kaçmayı başardım.
+"str_npc_morale_report|Yandaş seçimin konusunda {s6}, liderlik tarzın konusunda {s7} ve genel olarak bakarsak {s8} haldeyim.
+"str_happy|mutlu
+"str_content|idare eder
+"str_concerned|kaygılı
+"str_not_happy|memnuniyetsiz
+"str_miserable|dehşete düşmüş
+"str_morale_reg1| Moral: {reg1}
+"str_bar_enthusiastic|                   Hevesli
+"str_bar_content|              İdare eder
+"str_bar_weary|          Argın
+"str_bar_disgruntled|     Sıkkın
+"str_bar_miserable|  Bedbaht
+"str_here_plus_space|burada 
+"str_npc1_intro|Selam sana, yolcu. Çarşıya bir izci için çıkmış olamazsın, değil mi?
+"str_npc2_intro|Merhaba. Benimle bir tur  içme nezaketini gösterebilir misin? Son beş dinarım ve onu da yalnız içmek istemiyorum.
+"str_npc3_intro|İyi günler!
+"str_npc4_intro|Merhabalar, ben kadim ve muazzam Rolf Evi'nden, Rolf'un oğlu Rolf.
+"str_npc5_intro|Merhabalar seyyah. Bir içki içerken bana katılır mısın?
+"str_npc6_intro|Kayboldum.. kayboldum...
+"str_npc7_intro|Evet? Bu arada, mesafeni koru.
+"str_npc8_intro|Ne istiyorsun?
+"str_npc9_intro|Sen, oradaki, iyi {bay/bayan}, bana bir içki daha getirebilir misin acaba?
+"str_npc10_intro|Selamlar olsun, Kardeşim! Haydi tüm asil-doğumlu lord ve hanımların düşüşüne ve akıbetine!
+"str_npc11_intro|Merhabalar, çocuk. Bu içkin benden olsun.
+"str_npc12_intro|Merhabalar, yolcu dostum. Belki bana yardım edebilirsin.
+"str_npc13_intro|Selamlar, yolcu. Ben Nizar. Şüphe yok ki beni duymuş olacaksın.
+"str_npc14_intro|Evet, ne vardı?
+"str_npc15_intro|Oh! Söylesene, dostum, yakın zamanda şehir dışına çıkmayı düşünüyor olabilir misin?
+"str_npc16_intro|Merhabalar sana. Şehre bir grup askerin başında geldiğini farkettim. Yeni birilerini arıyor olabilir misin?
+"str_npc1_intro_response_1|Belki, acele niye?
+"str_npc2_intro_response_1|Son beş dinarın mı? Ne oldu da böyle oldun?
+"str_npc3_intro_response_1|Merhaba. Sizin gibi iyi yetiştirildiği belli genç bir bayan böyle bir yerde ne arıyor?
+"str_npc4_intro_response_1|Hmm, Bu Rolf evini hiç duymamıştım.
+"str_npc5_intro_response_1|Pek tabi. Kiminle içme şerefine erişiyorum?
+"str_npc6_intro_response_1|Nedir bu kasvet dostum?
+"str_npc7_intro_response_1|Afedersiniz. Sadece şansınızın pek yaver gitmemiş gibi göründüğünü söyleyecektim.
+"str_npc8_intro_response_1|Zaman öldürmekten fazlası değil, han'fendi, eğer başka işiniz yoksa.
+"str_npc9_intro_response_1|Beni hancıyla karıştırmış olmasılınız, efendim.
+"str_npc10_intro_response_1|Niçin böyle diyorsunuz, efendim?
+"str_npc11_intro_response_1|Neye içiyoruz?
+"str_npc12_intro_response_1|Nasıl olacakmış?
+"str_npc13_intro_response_1|Hmm.. Sanmıyorum.
+"str_npc14_intro_response_1|İzin verirseniz, dost bir yolcuyla vakit geçirmek, hepsi bu.
+"str_npc15_intro_response_1|Olabilir, niçin merak ettiğini sorabilir miyim?
+"str_npc16_intro_response_1|Olabilir, senin hikayen nedir?
+"str_npc1_intro_response_2|Uzak durun, efendim, ve elinizi cüzdanımdan uzak tutun.
+"str_npc2_intro_response_2|Yapacak daha iyi şeylerim var.
+"str_npc3_intro_response_2|Haydi kızım, yapacak işlerim var.
+"str_npc4_intro_response_2|Ha? Hayır, teşekkürler, istemiyoruz.
+"str_npc5_intro_response_2|Bunun için vaktim yok.
+"str_npc6_intro_response_2|Şüphesiz. Eh, bulunmakta iyi şanslar.
+"str_npc7_intro_response_2|Peki, daha fazla rahatsız etmeyeyim.
+"str_npc8_intro_response_2|Nezaket kurallarından bu kadar uzak birinden.. hiçbirşey istemiyorum. İyi günler.
+"str_npc9_intro_response_2|Git kendin al!
+"str_npc10_intro_response_2|Asi muhabbetine giriyorsun, hiç işim olmaz. İyi günler.
+"str_npc11_intro_response_2|Sanmıyorum, madam.
+"str_npc12_intro_response_2|Üzgünüm, ama korkarım ki şimdilik meşgulum.
+"str_npc13_intro_response_2|Hayır, ve üzgünüm ama tanışmayı istediğimi de sanmıyorum.
+"str_npc14_intro_response_2|Hiç, afedersiniz.
+"str_npc15_intro_response_2|Kendi işinize bakma lütfunu gösterirseniz sevinirim, efendim.
+"str_npc16_intro_response_2|Kendi işine bak, kızım.
+"str_npc1_backstory_a|Yani, {efendim/hanımefendi}, bu uzun bir hikaye...
+"str_npc2_backstory_a|Bu trajik bir hikaye, efendim.
+"str_npc3_backstory_a|İyi bir soru ve cevabını vereceğim!
+"str_npc4_backstory_a|Gerçekten mi, belki cehaletin affedilebilir. Atalarımızın toprakları, çok, çok uzakta, dağların ardındadır.
+"str_npc5_backstory_a|Ben Badzan'dan olma Azabei'nin oğlu Bahestur. Eğer barbarın teki olmasaydın, atalarımın isimlerinden; dağlıklardan gelme, Shamir kabilesinden, Dulam klanından, Ubayn ailesinden, Pantash vadisinden bir Roan At Kergiti olduğumu anlayabilir ve vatanımdan neden bu kadar uzak olduğumu tahmin edebilirdin.
+"str_npc6_backstory_a|Günahların en büyüğünü işledim {bayım/bayan}, ve utanarak sizle günah çıkartmalıyım, eğer dinlemek isterseniz.
+"str_npc7_backstory_a|Şansım? Öyle de denebilir.
+"str_npc8_backstory_a|Ah. Eh, bilmen gerekiyorsa, anlatayım.
+"str_npc9_backstory_a|Naçizane özürlerimi kabul edin. Bazen buradaki kasvet ve dumandan insanları tanımak zor olabiliyor. Hala böyle bir yerde yaşamam gerekeceğine inanamıyorum.
+"str_npc10_backstory_a|Uzun bir hikaye, ama kendine bir içki alırsan seve seve anlatırım.
+"str_npc11_backstory_a|Arabamı ve kap kacağı satabildim sonunda, {delikanlı/genç hanım}.İlk defa harcayacak param var ve bunu en akıllı şekilde yapmak istiyorum.
+"str_npc12_backstory_a|Anlatayım – ama dikkat et, bu hikaye korkunç bir haksızlığın hikayesi.Ancak seni uyarmalıyım, asabi bir mizacın varsa bu hikayeyi dinleyerek kendine bir kötülük yapıyor da olabilirsin.
+"str_npc13_backstory_a|Duymadın mı? Belki aygırımın namını işitmişsindir, Kalradya ovalarını bir ay ışığı gibi kesen? Yada kılıcımı, diyarın en yüce prenslerinin kana doyurduğu, işinin erbabı kılıcımı.
+"str_npc14_backstory_a|Neyse, çok da önemli değil. Adım Lazalet.
+"str_npc15_backstory_a|Ben tahkimat inşaası üzerine uzmanlaşmış bir mühendisim. Bir duvarın yıkılması gerekiyorsa, yeterli zaman olduğu takdirde bunu yapabilirim. Eğer bir duvar tekrar inşa edilecekse bunu da yapabililrim ama tabi bu daha uzun zaman alır ve daha maliyetli olur. Maliyetten de kaçamazsın, yoksa buralarda birinin yakın zamanda tecrübe ettiği gibi yapı altından yıkılıverir.
+"str_npc16_backstory_a|Evet, {beyim/hanımım}, kendimi bildim bileli hoş ve güzel şeylere yönelik bir zaafım vardı, ve bu zayıflık beni pekçok belaya soktu görebileceğiniz üzere.
+"str_npc1_backstory_b|{s19} {s20}de hanın dışında bağlı bulduğum bir atla ilgili bir yanlış anlaşılma yaşadım. Geçen gün hanın hemen önünde bağlı şekilde duran, beni fırlatıp kaçan atın tıpatıp aynı olan bir at gördüm. Tabi ben de onu daha yakından inceleyebilmek için çözdüm. Sonradan ortaya çıktı ki bu at oradaki bir tüccarın atıymış. O tüccar da sonradan öyle bir inatçı keçi çıktı ki, ne kadar yanlış anlaşma oldu diye ısrat ettiysem de dinlemedi ve beni oracıkta askerlere şikayet ediverdi.
+"str_npc2_backstory_b|Bir süre önce bir kervan yükü malla Geroia'dan ayrıldım. Sargoth'a gidip orada satıp büyük bir kazanç sağlamayı düşünmüştüm. Ama öyle olmadı işte... yolda Khergit talancıları tarafından saldırıya uğradık ve mallarımızı ve atlarımızın çoğunu kaybettik. İki gün sonra da kervanı korumakla görevli adamlarım elde kalan ne varsa çalarak kaçtılar.
+"str_npc3_backstory_b|Babam, {s20}ndaki {s19}nde çok tanınan bir tüccar olarak, iş ortaklarından 30 yaşını çoktan geçmiş olan biriyle evlenmemin uygun olacağına kanaat getirdi. Hayatım boyunca söylenenlere uyan ve yerine getiren bir kız oldum ama bu korkunç öneri artık çok fazla olmuştu. Ben de böylece kaçtım...
+"str_npc4_backstory_b|Ailemdeki pekçok erkek gibi ben de eve dönüp toprakların kontrolünü almadan önce kılıç ustalığım sayesinde geldiğim bu ırak diyarda ismimi duyurmak istiyordum. Ne yazık ki bu topraklardaki yöneticiler savaşçının yolunu anlayamamışlar ki beni bir haydut veya çapulcu adledip kellem için ödül bile koydular. Şüphesiz sen de katılıyorsundur ki bu iftira bir centilmene yapılabilecek en ağır hakaretlerden biridir!
+"str_npc5_backstory_b|Kendimizi bildik bileli komşu vadide yerleşmiş olan Humyan ile bir kavga içerisindeyiz. Bu kan davasında benim iki öz kardeşim de dahil iki taraf da pek çok zaiyat verdi. Kaanımız Kalradya'daki diğer savaşlar için insan gücünü azaltmamamız adına bizlere ateşkes ilan etmemizi buyurdu. Ancak ben hakkımı arayacağım, kardeşlerimin kanı yerde kalmayacak. Dağlarda bir Humyan takip ettim ve onu öldürdüm, Gecenin karanlığında babama veda bile edemeden köyümden ayrıldım. Bir iki sene Kalradya'da zaman geçirip kaanın adamları bu olayı unuttuklarında köyüme geri döneceğim. Ancak Humyanlar unutmayacak, ama şerefin bedeli de böyle birşey işte.
+"str_npc6_backstory_b|{s20} lordu {s19} hizmeti altında seyislik yapıyordum,  kardeşim de benim yanımda hizmet ediyordu. Ancak ikimiz de aynı kadına abayı yakmıştık, bir fahişe – bir baştan çıkarıcı, bizim kıskançlıklarımızı kaşımıştı! Kardeşim ve ben bir kavganın içine girdik. Çok içmiştim. O bana eldiveniyle bir tokat aşketti, ben de onu kılıcımla deştim... Kendi kardeşimi! Kılıcım kendi kanımdan olan birinin kanıyla lekelenmişti.
+"str_npc7_backstory_b|Babamın beni sürekli döven bir adamla evlendirmesi, benim kara bahtımdı. Kocamdan kaçıp bir grup çapulcunun eline düşmem, şanssızlıktı. Aralarından bana karşı iyi olan ve bana dövüşmeyi ve avlanmayı öğreteni de kıskandıkları için bıçaklamaları kör talihtendi. Onun için ben de kaçtım, tekrar tekrar...
+"str_npc8_backstory_b|Kuzey illerinin meşhur bir soyundan geliyorum, bir derebeyine kız, bir diğerine de eşim.Kocamın yanında çarpışarak savaşta ve barışta onun eşi oldum. Ancak ben daha anne olamamışken, kocam vebadan öldü. Kocam bir varisin yokluğunda topraklarının yönetiminin bana geçeceğini açıklamıştı. Ancak kayınbiraderim, adı batasıca, bir derebeyliğinin başına bir kadının geçmesinin imkansız olduğunu iddia ediyordu. Bu saçmalıktı, ama altınları kocamın nankör hizmetkarlarının bağlılığını satın almaya ve kendisini de tahtın üzerine kurmaya yetti. Böylece ben kaçtım, bana ömrüm boyunca öğretilenin tersine ve bir daha asla yapmamak üzere, kaçtım.
+"str_npc9_backstory_b|Ben babamın oğlu ve varisiyim. Ama annem ölünce babam tekrar evlendi. Yeni karısı oğlununda yanında gelmesini istedi. She could not move against me openly, but the other day I fed a pot of suet that had been left out for me to one of my hounds, and it keeled over.Ben üvey annemi suçluyordum, ancak babam  o cadının etkisinde kaldığından bana inanmadı ve hemen oradan ayrılmamı emretti.
+"str_npc10_backstory_b|{s19}ndeki {s20} garnizonunda çavuştum. Yirmi yıl boyunca şehri korudum. Bir sürü çetin cevize araba yüküyle dayak attım. Ta ki asık, ağlamış suratlı ana kuzusu bir herif komutan diye tepeme dikilene kadar. O gün kulede nöbet tutarken yine üzerime geldi. Kundaklı yayımı gergin tutmuyormuşum. Tabiki tutmuyordum, yağmur yüzünden. Yoksa ipin gevşer! Ama bu sümüklü prens takmıştı bir kere. Beni kırbaçlatacağını söyledi. İşte o anda kafam attı. Nöbet yerimi terkettim.
+"str_npc11_backstory_b|30 yıl boyunca diyarın ordularının peşinde koştum, içkiler sattım, barbut oyunları organize ettim, onlara güzel hanımlar buldum ve en sonunda cebimde kuruş kalmadı.
+"str_npc12_backstory_b|Ben aslında bir filozofum, üniversitemdeki doktorların kalınkafalığı yüzünden gezici cerrah olarak hayatımı kazanıyorum. Bu şehirden bir tüccar beni balkondan düşüp komaya girenoğluna şifa verebilmem için tutmuştu.Şişliği rahatlatması adına başarılı bir şekilde çocuğun kafatasında bir delik açtım, ancak aile sonrasında ateşin düşürülmesi için gerekli olduğunu söylediğim şeyleri yapmadı ve çocuk öldü. Baba, çabalarımı ödüllendirmek yerine beni büyücülükle suçladı. Beni! Bir filozofu! İşte insanın cehaleti ve nankörlüğü böyle birşey!
+"str_npc13_backstory_b|Benim asıl mesleğim tabiki savaşçılık. Ama belki benim en donuk bir bakirenin bile başını döndürecek şairlik kabiliyetlerimi de duymuşsundur. Yada yatakodası sanatlarındaki gücümü. İtiraf etmeliyim ki Kalradya'ya karşı açık bir zaafım var. Son birkaç yıldır köylerini kasabalarını kalelerini ve şehirlerini gezerek bu saydığım güçlerimi uygulama fırsatı buluyorum.
+"str_npc14_backstory_b|Ben Kont Geroia'nın şüphesiz ki hakkında çok şey duymuş olduğun ikinci oğluyum. Bana kalan hiç bir miras olmadığından, Kalradya'ya erkekleri savaş sanatı üzerine eğitmeye ve kılıcımla hayatımı kazanmaya geldim. Maalesef ki {s20} Lordu, ayaktakımını gerçek askerlere dönüştürecek olan bu uzmanlık eğitimini tam olarak kavrayamadı. Eğer şimdi köteği basmazsak sonra cenazelerini kaldırırz. Ama sözüm daha fazla dinlenmedi ve gitmem söylendi.
+"str_npc15_backstory_b|{s20}ndeki  kale beyi surlara yeni bir kule eklenmesini istedi. Sorun şu ki ben daha destekleri tamamlayamadan işin ortasında para bitti. Kulenin çökeceğini ona söylemiştim, öyle de oldu. Asıl kötü olan ise kule çöktüğü sırada kale beyinin de üzerinde duruyor olmasıydı. Yeni kale beyi öncekinin borçlarını ödemeyi düşünmedi ve eğer ısrarcı olursam cinayetle suçlanabileceğimi ima etti.
+"str_npc16_backstory_b|Malayurg kalesinde mutfakta çalışan annemin yanında genel hizmetli olarak büyüdüm. Aralıklarda dolap altlarında fare avlayarak kendimi eğlendirirdim. O kadar iyiydim ki kalenin kedilerini işsiz bıraktım ve nihayet Lordum beni farkederek daha büyük işlere koşulabileceğime kanaat getirdi. Pek kurcalanmasa daha iyi olacak işlere. Tabi bu işim sırasında Lordun da kendi düşmanlarından aldığı birkaç biblo ıvır zıvır elime geçti. Bunları satıp kendi özgürlüğümü satın aldım ve şimdi artık hür bir ajanım. Son işim {s19} {s20}da idi.
+"str_npc1_backstory_c|Ama beni destekleyecek bir arkam olursa bu seferlik görmezden gelebilirler, ben de sana çok minnettar olurum.
+"str_npc2_backstory_c|İşte şimdi buradayım, parasız ve eve dönüş yolu olmadan.
+"str_npc3_backstory_c|Kiminle istersem, ne zaman istersem öyle evlenmeliyim! Daha da önemlisi, babam ne düşünürse düşünsün ben kendime gayet güzel bakabilirim. Bir çingene grubu yada bir paralı asker birşiğine katılabilim mesela.
+"str_npc4_backstory_c|Ancak daha fazla belaya bulaşmak istemiyorum, yani katılabileceğim böyle bir savaşçı birliğinden haberdar isen lütfen söyle bana.
+"str_npc5_backstory_c|Aynı zamanda, kılıcımla hayatımı kazanabileceğim fırsatlar da çok güzel olur.
+"str_npc6_backstory_c|Benim gibi bir adam için hala umut olduğuna inanıyor musun? Doğru yolu bulabilecek miyim yoksa içimdeki şeytana yenilecek miyim?
+"str_npc7_backstory_c|Ama kendimi şanssız görmüyorum yabancı, Kalradya'daki herhangi bir kadından daha şanssız değilim.
+"str_npc8_backstory_c|Kendi ordumu kuracak kadar param olduğunda geri dönüp benim olanı geri alacağım!
+"str_npc9_backstory_c|Kılıcım, ona layık olan bir kaptanın emrinde olacak. Çünkü bu, toprak sahipliğinden sonra bir adamın sahip olabileceği en değerli uzmanlıktır. Ancak öte yandan bu iş yüzünden yollarda her türlü serseri, hırsız, suçlu ve muhtelif ayaktakımıyla vakit geçirmek zorunda kalıyorum.
+"str_npc10_backstory_c|Şimdi burada sürekli içip kafayı buluyorum. Haydi sabahlar olmasın!
+"str_npc11_backstory_c|Pek iyi bir hayat değil aslında; orduları doyurmak. Askerler orada burada para harcadıkça para kazanabiliyorsun, sonra bir yenilgi geliyor, herşeye baştan başlamak zorunda kalıyorsun. Ben de o işi bırakmaya karar vermiştim ama ordu, tek bildiğim iş.
+"str_npc12_backstory_c|Bu kalenin lordu beni tutuklayıp tutklamamak arasında kararsız. Ama ben en çabuk şekilde buradan ayrılmayı istiyorum.
+"str_npc13_backstory_c|...deyince hatırladım. Şehirde bir yerlerde çok kızgın bir koca var! Şehirden kaçmama yardımcı olmak istemezsin herhalde, değil mi?
+"str_npc14_backstory_c|Eğer kendi askerlerini şımartmaktan ziyade, zafer kazanması gerektiğinin bilincinde olan bir kumandan tanıyorsan, beni ona yönlendirmen beni çok mutlu eder.
+"str_npc15_backstory_c|Önden bir avans almadan anlaşmayı kabul etmek benim hatam olabilir, ama nihayetinde bu tehlikeli yollarda kendime bir koruma kiralayabilecek param olmadan çok zor bir durumdayım. Yani iyi donanımlı bir birlik önümüzdeki birkaç gün için refakatcim olabilirse çok mutlu olurum.
+"str_npc16_backstory_c|Malesef son işverenimin eşinin çok hoş bir madalyonu vardı. Benim pek karşı koyamayacağım türden bir madalyon. Henüz kaybolduğunu bilmiyor, ama yakında öğrenir. Söylesene, işine gücüne yardım edecek birilerine ihtiyacın var mı?
+"str_npc1_backstory_later|Ortalarda dolanıp duruyorum işte. Bilirsin, beladan uzak durmaya çalışarak. Yine de acilen bir işe ihtiyacım var.
+"str_npc2_backstory_later|Ayakkabıları sattım ve orada burada işportacılık yaparak birkaç dinar kazanıyorum. Ama bu zor bir hayat.
+"str_npc3_backstory_later|Bir kervanda aşcı olarak iş buldum, en azından karnımı doyururum diye. Ama yollarda insanlar hep zor, özellikle korumalar ve diğerleriyle aşırmaları önlemek için dövüşmekten bıktım. Düşünüyorum da bir savaşçı olarak iş bulabilseydim, o zaman insanlar benimle uğraşmamaları gerektiğini bilirlerdi.
+"str_npc4_backstory_later|Vaziyeti incelemek için aileden kalan topraklarımızı ziyaret ettim. Gördüm ki çekirge sürüleri kuraklık ve daha bir sürü şey ters gitmiş. Şimdi tekrar buradayım ve iş arıyorum.
+"str_npc5_backstory_later|Savaştan tarumar olmuş bu diyarda yürürüz, layıkıyla bizleri yönetecek adil bir lider ararız.
+"str_npc6_backstory_later|Kalradya'da dolanıp duruyorum ama hala kendimi kurtaramadım!
+"str_npc7_backstory_later|Bir izsürücü olarak uzun zamandır iş arıyorum. Ama hiç de kolay olmuyor. Kalradya'lılar çoğunlukla soysuz cahil ve kabalar ve bu tip insanlarla beraber çalışmak kolay birşey değil.
+"str_npc8_backstory_later|Hala kalkanı altında savaşabileceğim bir lider arıyorum. Ama altına da ihtiyacım var, olabildiğince çabuk. Bu diyarın lordları da surları arkasında kalmak yerine şan ve şeref adına ordularıyla zenginliklere doğru at sürüyorlar!
+"str_npc9_backstory_later|Kılıcımı buralardaki lordlara sundum. Ama gördüm ki benden çoğunlukla mektup taşımamı, köylüleri eğitmemi veya benim gibi bir centilmene yakışmayacak daha başka getir götür işleri yerine getirmemi istiyorlar.
+"str_npc10_backstory_later|Sana söyledim mi bilmiyorum, genç bir soylu sebepsiz yere kırbaçlanmamı emrettiğinde birliğimden kaçtım. O zamandan beri sağda solda görünmüyorum. Neyse ki kaçışımdan önce komutanın para kesesini biraz hafifletmeyi başarmıştım. Ama o para da erimeye başladı.
+"str_npc11_backstory_later|Orada burada işte. Ama bir komutanın benim gibi yaşlı bir kemik torbası gibi görünen bir adamı birliğine katması çok görülmüş birşey değildir.
+"str_npc12_backstory_later|Orada burada, tedavi edebildiğim kadar hasta tedavi edip ödülleri topluyorum. Ama buraların insanı çok cahil, bu yüzden yaptığım işe olan saygıları da aynı ölçüde az. Kazandığım üç beş dinar da tıbbi malzemelerimi ancak karşılıyor. Bu meziyetlerimi kullanabileceğim başka bir iş bulmayı umuyorum. 
+"str_npc13_backstory_later|Uzun zaman boyunca Kalradya dolaşıp arkamda aşk acısı çeken kadınlar ve boynuzlanmış erkekler bıraktım. Artık böyle aşk, meşk işlerinden sıkıldım ve biraz daha savaş sanatlarıyla ilgili uğraşmaya karar verdim.
+"str_npc14_backstory_later|Meclis meclis dolaştım ama hala daha bana uyan bir lordla karşılaşamadım.
+"str_npc15_backstory_later|Kale kale dolaşıp desteklenmeye ihtiyacı olan bir sur veya tamir edilmesi gereken bir kule olup olmadığını inceledim. Ya lord kale dışında seferde oluyor yada başka fikirleri oluyor. Kimizaman da sokaklarda dolup taşan dilencilere denk gelip, orada hiçbir şekilde iş imkanı olmadığını anlıyorum. Yani demek istediğim, eğer birşeyler duyarsan, bana da söyle.
+"str_npc16_backstory_later|Arada ufak tefek iş olursa yapıyorum. Ama sürekli iş gibisi yok ve tabi ganimet toplayacak cesetler gibisi de yok.
+"str_npc1_backstory_response_1|Belki, ama benim atlarımla da bir “yanlış anlaşılma” olmayacağını nereden bileceğim?
+"str_npc2_backstory_response_1|Belki ben sana iş imkanı sunabilirim. Savaşabilir misin?
+"str_npc3_backstory_response_1|Aslında bir grup kiralık askerin kumandanıyım.
+"str_npc4_backstory_response_1|Ben böyle bir birliğin şefiyim ve senin gibi birine ihtiyacım olabilir.
+"str_npc5_backstory_response_1|İşte ruh bu! Sanırım sana iyi bir teklifte bulunabilirim.
+"str_npc6_backstory_response_1|Hmm... Bize katılmayı düşünebilirsin. Yanlışları düzelt, baskıcılarla savaş, kendini arındır falan fişman...
+"str_npc7_backstory_response_1|Hmm... Acaba iş arıyor olabilir misin?
+"str_npc8_backstory_response_1|Sana iyi çarpışma ve yağmadan kazanılmış iyi para önerebilirim!
+"str_npc9_backstory_response_1|Belki bir süreliğine birliklerime katılmak istersin?
+"str_npc10_backstory_response_1|Eğer iş arıyorsan deneyimli savaşçılara her zaman ihtiyacım var.
+"str_npc11_backstory_response_1|Şimdi ne yapacaksın?
+"str_npc12_backstory_response_1|Bizimle seyahat edebilirsin ama yeri geldiğinde de düşmanla savaşabilmen gerek.
+"str_npc13_backstory_response_1|Birliklerimde faydalı olabilirsin.
+"str_npc14_backstory_response_1|Birliğime faydalı olabilirsin.
+"str_npc15_backstory_response_1|Nereye gitmek istersin?
+"str_npc16_backstory_response_1|Belki. Ne yapabilirsin?
+"str_npc1_backstory_response_2|Böyle birşey yapmam! Hırsızların kanundan kaçmalarına yardım etmekten daha mühim işlerim var!
+"str_npc2_backstory_response_2|Talihsizlik oldu dostum. Sana iyi günler...
+"str_npc3_backstory_response_2|Ailene dön küçükhanım, babanın sözünü dinlemelisin.
+"str_npc4_backstory_response_2|Hayır, üzgünüm, hiç duymadım.
+"str_npc5_backstory_response_2|Aah... bütün kabileler bu şekilde birbirini yedikçe zayıf ve aptal bir millet olarak kalacaksınız!
+"str_npc6_backstory_response_2|Uzak dur! Lanetli kardeş katili!
+"str_npc7_backstory_response_2|Aslında burası hoşuma gidiyor. Size iyi günler!
+"str_npc8_backstory_response_2|Kayınbiraderin haklıymış. Bir kadın hükmetmemeli. Gidip ocağınla ilgilen.
+"str_npc9_backstory_response_2|Bazı arkadaşlarım değersiz süpürünütlerdir. Size iyi günler efendim!
+"str_npc10_backstory_response_2|Bir gün uyanacaksın ki ilmiği boynuna geçirmiş olacaklar ve sen bunu haketmiş olacaksın! İyi günler!
+"str_npc11_backstory_response_2|Enteresan. Ama yapacak işlerim var kadın!
+"str_npc12_backstory_response_2|Üzgünüm, yeni adam alamam.
+"str_npc13_backstory_response_2|Hayır, üzgünüm. Senin için yapabileceğim hiçbirşey yok.
+"str_npc14_backstory_response_2|Birşeyler duyarsam haber veririm. İyi günler.
+"str_npc15_backstory_response_2|İhtiyacım olan bütün askerlere sahibim, üzgünüm.
+"str_npc16_backstory_response_2|Üzgünüm, ama bana tehlikeli göründün.
+"str_npc1_signup|{Efendim/Hanımım} – Böyle birşey düşünebilmeniz bile beni üzdü. Oysaki size çok müteşekkir olurum ve minnettarlığımı da gösterdiğimi göreceksiniz.
+"str_npc2_signup|Aslında kabul etmeliyim, doğuştan savaşçı olduğum pek söylenemez.
+"str_npc3_signup|Öyle mi? Çok seçici olacak bir pozisyonda değilim şu anda, size katılmaktan memnun olacağım.
+"str_npc4_signup|Güzel! Düşmanlarını yoketmeyi dört gözle bekliyorum.
+"str_npc5_signup|Bu çok cömert bir teklif.
+"str_npc6_signup|Evet! Sizi bana gökler göndermiş olmalı! Önderlik edin bana! Karanlıktan çıkarın beni!
+"str_npc7_signup|Olabilir. Paraya çok ihtiyacım var.
+"str_npc8_signup|Öyle mi? Öyleyse teklifini kabul ediyorum.
+"str_npc9_signup|Bunu çok isterim efendim.
+"str_npc10_signup|Öyledir ya! Eh tabi bu darağacında sallandırılmaktan çok daha iyi bir fikir.
+"str_npc11_signup|Ben kendim bir asker olacağım! Bu yaşlı elleri emekliliğimde beni rahat ettirecek kadar ganimete ulaştır. İki oğlan doğurdum, ikisi de asker veletleriydi, sonradan ikisi de asker oldu. Birisinin kafası bir Khergit gürzüyle ikiye açıldı, diğeri de suçiçeğinden öldü. Ancak! İkisi de aç ölmedi.
+"str_npc12_signup|Sana söyledim, ben bir cerrahım! İpek önlüklü, mektepli hekim falan değilim. Ben ellerimi kirletebilirim...
+"str_npc13_signup|Öyle mi? O zaman adımı yazdırmakla iyi bir iş yaparsın.
+"str_npc14_signup|Seninle at sürmeyi isterim, en azından bir süre... Ücret ve ganimetten pay karşılığında tabi.
+"str_npc15_signup|Geroia, niyahetinde, ama tabi önceden cebime üç beş dinar koyabileceksem o şansı kaçırmam. Eve meteliksiz dönmeyi istemiyorum. Yani bana yiyecek ve ganimetten pay önerebilirsen, senin yanında savaşa katılmaktan çok mutlu olacağım.
+"str_npc16_signup|Bak, {beyim/hanımım}, size şöyle söyleyeyim. Okuma yazmam olmayabilir ama biliyorum ki bir erkeğin kalbine giden en kısa yol dördüncü ve beşindi kaburga kemiğinin arasından geçer, bilmem anladınız mı.
+"str_npc1_signup_2|Payıma düşen arazi tecrübesini fazlasıyla aldım. İyi bir iz sürücüyüm, bu bölgeyi avucumun içi gibi bilirim. Ne diyorsun?
+"str_npc2_signup_2|Hızlı öğrenirim. Ata da binebilirim ve ticaretten de anlarım, fiyatlar falan.
+"str_npc3_signup_2|Birliklerinize çok önemli katkılarda bulunabileceğimi göreceksiniz. Klasik edebiyat alanında birikimliyim ve insanlarımın destanlarını ezbere okuyabilirim. Flüt çalarım ve kahyaları çekip çevirebilirim.
+"str_npc4_signup_2|Unutmayın ki belli bir soyağacı olan bir Baron olarak, sıradan bir asker değil de kendi askerlerime komuta edebileceğim bir kademede yer almak isterim.
+"str_npc5_signup_2|Beni kazanılamayacak bir savaşa sokup postumu deldirmediğin, paramı ödeyip karnımı doyurduğun sürece sana ihanet etmem. Bir avuç tuz verebilirsen şimdi – komutanlarımızdan tuz almak bizde adettendir. Komutanın, adamlarının esenliğini öncelikli tuttuğunun göstergesidir.
+"str_npc6_signup_2|Savaş sanatı üzerine çokça deneyimliyimdir – ama yalvarırım beyim, bu kabiliyetlerimi  bir haydut olarak değil, savunmasız ve günahsız insanları korumak için kullandırın. Yoksa beni şimdi olduğumdan daha da sefil bir hale getirmiş olursunuz!
+"str_npc7_signup_2|Ama adamlarına söyle sarkıntılıkları ve kabalığı asla çekemem! Yanımda kendine hakim olamayan anında böğrüne oku yer!
+"str_npc8_signup_2|Himayen altında savaşacağım. Ama uyarayım – benden yakacak çerçöp getirmemi yada yemek pişirmemi falan istersen sonuçları hoş olmaz.
+"str_npc9_signup_2|Bir centilmen olarak kılıç ve kargıyla savaşmayı tercih ederim. Senin benden daha az soylu olduğunu farkettim, ama benden daha tecrübeli bir liderin emrine girmemde utanç verici birşey olamaz – tabi senin adamlarının bana çok yanaşmayacaklarını varsayarsak. Böyle bir sorun olmayacak değil mi?
+"str_npc10_signup_2|Beni birliğine dahil etmekten pişmanlık duymayacaksın, {kardeşim/kardeşim}. Kundaklı yay ile çok keskin nişan alabilirim – güzel silahtır, bir soylunun kalın zırhında kolayca delik açabilir ve mavi kanını toprağa akıtır. 
+"str_npc11_signup_2|Bİr kılıcı nasıl savurup bir yara açacağımı ve seferdeki orduyu nasıl doyuracağımı bilirim. Benim gibi yüksek sefer deneyimine sahip birini pas geçmek bir kumandan için çok da akılcı bir davranış olmaz! Söyle {delikanlı/genç hanım}, sen de kendine bağlı bir birliğe komuta etmiyor musun?
+"str_npc12_signup_2|İnsan elinden çıkabilecek her türlü yarayı tedavi etmişimdir. Bir cerrah olmadan önce öğrenciydim, yani emin olabilirsin ki iyileştirdiğim kadar yara da açtım.
+"str_npc13_signup_2|Kılıç, kargı, yay -- . Birlikte öyle ziyafetler tertipleyeceğiz ki festivallerde, kamp ateşleri eşliğinde, karanlık han köşelerinde ve hatta kralların huzurunda nesiller boyu dillendirilecekler!
+"str_npc14_signup_2|Ben usta bir silahtarım ve askerlerine savaş eğitimi de verebilirim. Ama önceden uyarmalıyım ki {kendi/kendi} adamlarına karşı disiplinli olmayan bir lider için savaşmam.
+"str_npc15_signup_2|Kuşatma savaşlarına iyiyimdir, ama meydan savaşı gibi açık savaşlarda da dövüşürüm, eğer gerekirse.
+"str_npc16_signup_2|Bıçak fırlatabilirim, aynı şekilde deşebilirim de, ve cıva gibiyimdir. Bir çarpışmada çok işe yararım. Garanti veriyorum!
+"str_npc1_signup_response_1|Güzel, işimize yarayabilirsin.
+"str_npc2_signup_response_1|Bu yeter.
+"str_npc3_signup_response_1|Hmm.. Bu bir başlangıç. Gerisini sana öğretebiliriz.
+"str_npc4_signup_response_1|Pekala, bizlerle birlikte olduğun için mutluyum “Baron”.
+"str_npc5_signup_response_1|Tabiki, alın.. biraz tuz alın.
+"str_npc6_signup_response_1|Faydalı olduğuma sevindim. Git eşylarını topla ki biz de tekrar yola koyulalım.
+"str_npc7_signup_response_1|Seni kiralıyorum. Yalnız, ilk günden herkesi vurmamaya çalış!
+"str_npc8_signup_response_1|Korkmayın hanımefendi. Bir derebeyinin kızı ve bir dulsunuz, sizlere ona göre muamele gösterilecektir.
+"str_npc9_signup_response_1|Böyle olmamalı. Gidip onlarla konuşacağım.
+"str_npc10_signup_response_1|İyi adam! Sana hakettiğin saygınlıkla hitap edeceğiz.
+"str_npc11_signup_response_1|İşe yarayacak gibisin. Seni birliğime alıyorum.
+"str_npc12_signup_response_1|Takımıma hoşgeldin doktor!
+"str_npc13_signup_response_1|Güzel. Hazırlan ki yola koyulabilelim.
+"str_npc14_signup_response_1|Güzel, senin gibi birinin birliğmde olmasından mutluluk duyacağım.
+"str_npc15_signup_response_1|Bana uyar. Seni birliğime katmaktan mutluluk duyacağım.
+"str_npc16_signup_response_1|Bu işi kotarabilirmişsin gibi geliyor. Seni birliğime alıyorum.
+"str_npc1_signup_response_2|Bu riski almamayı tercih ederim. Sana iyi günler.
+"str_npc2_signup_response_2|Korkarım sadece tecrübeli askerleri işe alacağım. Sana iyi günler.
+"str_npc3_signup_response_2|Aslında biz biraz daha farklı kabiliyetlerde birini arıyoruz.
+"str_npc4_signup_response_2|Aslında uydurma şecerelerle karşımıza çıkan haydutları işe almamaya çalışıyoruz...
+"str_npc5_signup_response_2|Aslında, tekrar düşününce, ben yanımdakilerin daha medeni olmalarını gözetiyorum.
+"str_npc6_signup_response_2|Aslında, tekrar düşününce, bir paralı asker birliği pek sana uygun değilmiş gibi görünüyor.
+"str_npc7_signup_response_2|Aslında, tekrar düşününce, başıma bela olacakmışsın gibi geliyor. İyi günler sana...
+"str_npc8_signup_response_2|Eh, eğer sana emrettiğim herşeyi yapmayacaksan gidip başka yerde iş aramalısın.
+"str_npc9_signup_response_2|Varsayımınız yanlış olmuş efendi. Biz burada soyluluktan ziyade şeref ve cesarete göre davranışlarımızı şekillendiririz.
+"str_npc10_signup_response_2|Aslında, tekrar düşününce, disiplin birliğimiz içerisinde çok değerlidir. Size iyi günler.
+"str_npc11_signup_response_2|Üzgünüm hanımefendi. Birliğimde yeni birisi için hiç yer yok.
+"str_npc12_signup_response_2|Savaş han kavgasına benzemez. Belki gidip başka bir yerde iş araman senin için daha iyi olur.
+"str_npc13_signup_response_2|Aslında, şan ve şöhrete böylesine düşkün bir savaşçı birliğim içinde huzursuzluk yaratabilir.
+"str_npc14_signup_response_2|Kendi birliğim içinde bir ayaklanma kışkırtmaya niyetim yok. İyi günler efendim.
+"str_npc15_signup_response_2|Aslında başka bir uzmanlığa ihtiyacım var. Kusura bakma...
+"str_npc16_signup_response_2|Açıkçası, hırsızlığa daha az yatkın birini tercih ederim.
+"str_npc1_payment|Sana çok faydam dokunacak, {beyim/hanımım}, buna emin ol. Yola koyulmadan önce ufak birşey daha var. Acaba bana {reg3} dinar ödünç vermen mümkün olabilir mi? Söylemeye utanıyorum ama buralarda biraz borca girdim, son birkaç haftadır bu handa kalıyorum ve artık hancı da bir sürü altınım olduğu yalanını yemiyor. Beni seninle buradan ayrılırken görürlerse işler karışacaktır.
+"str_npc2_payment|.{***}
+"str_npc3_payment|.{***}
+"str_npc4_payment|Harika, yola çıkmadan önce bana {reg3} dinar borç verebilir misin? Bir aile yadigarını burada {s20}ndeki bir antikacıya satmak zorunda kalmıştım ve ayrılmadan önce onu geri almak istiyorum.
+"str_npc5_payment|Teşekkürler. Şimdi, anlaşmayı tamamlamak adına, {reg3} dinar isteyeceğim. Bu babamın bana verdiği bir öğüttü. Dedi ki, 'Baheshtur, sana hakettiğin kadar altın vermeyen bir barbar için asla savaşma.{ / } 
+"str_npc6_payment|.{***}
+"str_npc7_payment|Pekala öyleyse, seninle geliyorum. Ama önce {reg3} dinar ödeme istiyorum. Bedavaya çalışacağımı düşünmemiştin değil mi?
+"str_npc8_payment|O halde senin için düşmanlarına karşı savaşacağım. Ama önce {reg3} dinar prim istiyorum. Eğer birliğini zengin yağmalara yönlendirecek mert bir {kumandansan/kumandansan}, ödemede sorun yaşamamalısın. Meteliksiz bir adamı takip etmeye girişemem.
+"str_npc9_payment|Çok iyisin. Katılmadan önce, bana {reg3} dinar borç verebilir misin? Böylece üstüme başıma benim gibi bir centilmene layık bir kaç parça kostüm alabilirim. Ceketim son zamanlardaki şanssızlıklar yüzünden epey hırpalandı ve özellikle sıradan askerlerin beni kendilerinden biri sanmalarını kesinlikle kabullenemem.
+"str_npc10_payment|Bunlar iyi haberler. Ancak son birşey isteyeceğim kumandanım. Burada, {s20} içinde bir kadınım var, bir meyhane kızı, karnında da benim çocuğumu taşıyor. Ayrılmadan önce ona biraz para ulaştırmayı isterim. Çocuk için, bilirsin işte. Acaba şu anda bana {reg3} dinar çıkabilir misin?
+"str_npc11_payment|Teşekkürler kumandan. Ama birliğe katılmadan önce, {reg3} dinarlık bir ön ödeme isteyeceğim. Bu tip birliklerde askerlerin haftalarca yevmiye yüzü göremeyebildiklerini biliyorum. Kendimi garantiye almadan hiçbir yere katılmayacak kadar da kafam çalışıyor.
+"str_npc12_payment|.{***}
+"str_npc13_payment|Anlaşma yapmadan önce, burada kaldığım süre boyunca bir kısım harcamalarım oldu ve borca da girdim -- {reg3} dinar kadar. Yeni arkadaşlığımızın simgesi olarak bu ödemeyi benim için yapabilir misin?
+"str_npc14_payment|Son bir şey daha var. İşe başlamadan önce ön ödeme olarak {reg3} dinar isterim. Hakettiğim ücreti almadan kimsenin emrine girmeme gibi bir prensibim var.
+"str_npc15_payment|Güzel. Maharetli bir mühendis olarak hizmetlerimin karşılığında iyi ödeme isterim. Ön ödeme olarak da {reg3} dinar diyelim, uyar mı?
+"str_npc16_payment|İşte bu iyi haber komutanım. Şimdi anlaşmayı tamamlamak için bana biraz fazladan ödeme yapmaya ne dersin? {reg3} dinarcık kafi gelecektir. Lütfen bunu yanlış anlama, yakın zamanda işverenlerimle ilgili olarak şansım hiç yaver gitmedi de...
+"str_npc1_payment_response|Pekala, işte {reg3} dinar. Şimdi, diğerlerinin yanına dön!
+"str_npc2_payment_response|.{***}
+"str_npc3_payment_response|.{***}
+"str_npc4_payment_response|Elbette. Bak, işte {reg3} dinar.
+"str_npc5_payment_response|Pekala...işte  {reg3} dinar, madem. İlk ödemen.
+"str_npc6_payment_response|.{***}
+"str_npc7_payment_response|Tabiki hayır. İşte {reg3} dinar.
+"str_npc8_payment_response|Ben fukara değlim ki, madam. İşte {reg3} dinar.
+"str_npc9_payment_response|Pekala, işte {reg3} dinar.
+"str_npc10_payment_response|Elbette Al, burada {reg3} dinar var.
+"str_npc11_payment_response|Pekala, işte {reg3} dinar. Şimdi hazırlan. Yakında buradan ayrılıyoruz.
+"str_npc12_payment_response|.{***}
+"str_npc13_payment_response|Pekala, işte {reg3} dinar. Şimdi hazırlan. Yakında buradan ayrılıyoruz.
+"str_npc14_payment_response|Pekala, işte {reg3} dinar. Aramıza hoş geldin!
+"str_npc15_payment_response|Pekala, işte {reg3} dinar. Burada olmana sevindik.
+"str_npc16_payment_response|Pekala, işte {reg3} dinar. Hazırlan.
+"str_npc1_morality_speech|Oy -- patron. Lütfen bunu yanlış anlama ama bu zor bi hayat ve {s21} yüzünden şimdi daha da zorlaştı. Gelecekte biraz daha dikkat et komutan.
+"str_npc2_morality_speech|Umarım söylememe kızmıyorsundur, ama {s21}ı görmek beni biraz rahatsız etti . Belki daha sert bir asker olmaya çalışmalıyım, ama arada bir biraz merhamet gösterebilirsek daha rahat uyuyabileceğim.
+"str_npc3_morality_speech|Belki bunu benim söylemem garip gelebilir {efendim/hanımım}, ama itiraf etmeliyim ki {s21} beni biraz sarstı. Elbette ki savaş zalimdir, bunun farkındayım ama gerçekten onu olduğundan daha zalim hale çevirmenin bir mantığını göremiyorum.
+"str_npc4_morality_speech|Bilesin diye söylüyorum, Rolf soyunun erkekleri için {s21} doğru değildir. Bu şekilde devam edersen sıkıntı hissedeceğim.
+"str_npc5_morality_speech|Kusura bakma şef ama {s21} iyi değildir. İlk ve öncelikli sorumluluğun sadakatlarini kendine bağladığın adamlarına karşı olandır. Bekledikleri de zaten sadece yiyecek, ödeme, ganimet toplama fırsatı ve tabi senin hayatlarını boşa harcamaman.
+"str_npc6_morality_speech|Afedersin, {efendim/hanımım}.Bildiğin gibi, birliklerine katılma sebebim yanlışları düzeltmek, masumları korumak ve günahlarımdan arınmaktı. Beklediğim şey {s21} değildi.
+"str_npc7_morality_speech|Kumandan {s21} hiç de hoş değil. Bu hareketler adamlarını hiç düşünmeyen haydut reislerine göredir.
+"str_npc8_morality_speech|Kararının {s21} yönünde olduğunu öğrenince hiç mutlu olmadım. Savaşırken ölmek şereftir, ama bir korkağın idare ettiği birlikte olmak utanç vericidir.
+"str_npc9_morality_speech|{Beyim/Hanımım}...{s21} hiç bana uygun bir davranış değil. Soyumda ölüm kabullenilmiştir, ama onursuzluk asla. Lütfen senin emirlerin altında olmaktan utandırma beni.
+"str_npc10_morality_speech|Affedersiniz kumandan.{s21}dan mutlu olduğumu söyleyemem. Onlar sadece geçinmeye ve hayatta kalmaya çalışan basit insanlar. Eğer bu garibanların üzerine bu kadar gitmezsek kendimi çok daha iyi hissedeceğim.
+"str_npc11_morality_speech|Komutanım, {s21} hiç iyi olmadı. 30 yıldır birlikleri ve savaş gruplarını dolaştım ve biliyorum ki askerlerin temelde istekleri onları doyurman, paralarını ödemen ve hepsini tek parça halinde kalabilecekleri şekilde yönetmen.
+"str_npc12_morality_speech|Komutanım, {s21} hiç hoşuma gitmiyor. Bir savaşçı olmaya hazırım fakat bir haydut olmaya değil.Biraz daha merhamet gösterebilmemiz için dua ediyorum.
+"str_npc13_morality_speech|Komutanım eğer başka bir seçeneğimiz varsa {s21} tercih etmemeyi öneriyorum. Kalradya küçük bir yer ve birinin şöhreti buralarda daha önemli.Düşmanlarımızdan birinin bu durumu olur olmadık alay konusu yapmasını istemem doğrusu
+"str_npc14_morality_speech|{s21} çok takmıyorum açıkçası. Yüreksizliğiyle tanınan adamlar bile bunların karşısında korku hissetmezler.
+"str_npc15_morality_speech|{Efendim/Hanımım} ne düşündüğümü bilin diye söylüyorum. Mantık sahibi hiçbir komutan birliğine {s21} yönünde emir vermez. Bu kadar direk konuştuğum için kızmamışsındır umarım.
+"str_npc16_morality_speech|Komutanım, {s21} hiç hoşuma gitmiyor. Bir sürü gırtlak kesilebilir bir sürü para kesesi boşaltılabilirdi.
+"str_npc1_2ary_morality_speech|Patron, bil ki {s21} ile ilgili hiç bir sıkıntım yok. Başka bir gün savaşmak için yaşamaya devam edebilmek kulağa mantıklı geliyor.
+"str_npc2_2ary_morality_speech|{Efendim/Hanımım}. {s21} için genel olarak mutlu değilim. Ben bir tüccarım ve bizim işte söz bağlayıcıdır.Sahtekarlık üzerine namım yürüsün asla istemem, bu bir tüccar olarak benim sonum olur {beyim/hanımım}.
+"str_npc3_2ary_morality_speech|{Beyim/Hanımım} -- Bence {s21} hakkındaki kararın doğruydu. Kan akmasını önleyecek bir yol bulmakta utanılacak birşey yok.
+"str_npc4_2ary_morality_speech|Kim ne derse desin, senin {s21} kararına diyecek hiçbirşeyim yok. Böyle zor zamanlarda hayatta kalmak için yapacağın herşey anlaşılabilir.
+"str_npc5_2ary_morality_speech|[No secondary moral code]{***}
+"str_npc6_2ary_morality_speech|{Beyim/Hanımım}, {s21} tercih ediyor olabilirsin, ama ben bu durumda hiçbirşeye dokunmamayı tercih ediyorum. Benim azad olmaya giden yolum o değil.
+"str_npc7_2ary_morality_speech|[No secondary moral code]{***}
+"str_npc8_2ary_morality_speech|[No secondary moral code]{***}
+"str_npc9_2ary_morality_speech|Komutanım, {s21} yüzünden dehşete düştüm. Sizin gibi bir {beyefendi/hanımefendi} her daim en yüksek kademe şerefliliği göstermelidir.
+"str_npc10_2ary_morality_speech|{Birader/Kardeşim}, {s21} durumu canımı sıkıyor. Adamlarına iyi bakmalısın ki onlar da bu iyiliği sana faiziyle iade etsinler.
+"str_npc11_2ary_morality_speech|[No secondary moral code]{***}
+"str_npc12_2ary_morality_speech|[No secondary moral code]{***}
+"str_npc13_2ary_morality_speech|[No secondary moral code]{***}
+"str_npc14_2ary_morality_speech|Komutan, {s21} bu kadar rahatsız etmesin. Ordular liderlerinin emirlerini yerine getirmek için kurulurlar ve tabi sıkıntılar ve zorluk bir askerin hayatının parçalarıdır.
+"str_npc15_2ary_morality_speech|Biliyor musun, dostum {playername}, az önce yaptığımız gibi {s21} senin tarafından bana pek güven vermiyor. Eğer onlara verdiğin sözü tutmuyorsan bana verdiğin sözü de tutmazsın demek oluyor.
+"str_npc16_2ary_morality_speech|Şef, söylemiş olayım, {s21} benim için hiç problem değil. Hayatta kalmak için ne yapmamız gerekiyorsa yaparız, onlar da bizim yerimizde olsalar aynısını yaparlardı.
+"str_npc1_personalityclash_speech|Komutanım, alınma ama {s11} artık beni yoruyor, sanki hizmetkarın Borcha'dan daha iyiymiş gibi havalar atıyor.
+"str_npc2_personalityclash_speech|{Beyim/Hanımım}, bildiğin gibi birliklerine katılmadan önce bir tüccardım. Herşeylerini riske atarak mallarını uzak diyarlara taşıyıp huzurlu bir hayat sürmeye çalışan insanlara hep saygı duymuşumdur.
+"str_npc3_personalityclash_speech|Reis, {s11} sert ve zalim bir adam. Askerlerine dayak atmak, kırbaçlamak ve onları asmaktan başka birşey bilmiyor.
+"str_npc4_personalityclash_speech|{Beyim/Hanımım}.Rolf Hanedanı dünyanın bu tarafında en eski ve en çok saygı duyulan ailelerden biridir. Bağları Eski Kalradya İmparatorluğu'na kadar uzanır. Ancak {s11} açıkça bana saygısızlık gösteriyor ve soyumun kadimliğinden şüphe duyuyor.
+"str_npc5_personalityclash_speech|Biraz zamanın var mı şef?. {s11}, ailemin topraklarından geçen karavanlardan bol savaş ganimeti topladığım için beni sıradan bir haydut olarak görüyor.
+"str_npc6_personalityclash_speech|Affet, {beyim/hanımım}, ama artık çenemi kapatıp oturamam. Şu fahişe, {s11} beni her gördüğünde elinin bütün parmaklarını bana doğlu çeviriyor. Bu çiftçilerin “kötülüğü” kovmak için yaptıkları bir hareket.
+"str_npc7_personalityclash_speech|Komutanım, senin bu adamlarının kaba konuşmaları ve iğrenç alışkanlıklarına elimden geldiğince katlandım. Ama şu {s11} denileni her türlü tahammül sınırlarını aştı.
+"str_npc8_personalityclash_speech|Bilesin diye söylüyorum, artık şu saygısız {s11} çığırtkanına tahammülüm kalmadı. Birkaç dakika önce yoldaşlarıma bu bölgenin çiftçilerinin ne kadar yumru suratlı ve çıkık alınlı olduklarından bahsettim ve hatta belki de maymunlarla çiftleşmiş olabileceklerini söyledim
+"str_npc9_personalityclash_speech|Efendim, {s11} kadınların haysiyetlerine asla değer vermeyen tam bir maganda. O yada bu hatunu nasıl kapattığını anlattığı hikayelerinden bıktım artık.
+"str_npc10_personalityclash_speech|Kusura bakma şef. Seni böyle şeylerle rahatsız etmek istemem ama artık bu Rolf denen adama atahammül edemediğimi söylemek için geldim. Hani şu kendine baron diyen.
+"str_npc11_personalityclash_speech|Affedin komutanım, ama sessiz duramam. Bu {s11} denen adam – kendi kardeşini öldürdü!
+"str_npc12_personalityclash_speech|Lordum, {s11} denen barbar kadın, baş ağrılarından şikayet ediyordu. Muhtemelen aşırı sevinçten kaynaklanıyor. Sülüklerimi kullanacağım sanırım.
+"str_npc13_personalityclash_speech|Kumandan, bu {s11} beni yordu artık. Sürekli ihtişamdan ve silahtarlıktan bahsediyor ve susmak bilmiyor.
+"str_npc14_personalityclash_speech|Kumandan. Yanımda {s11} gibi yoldaşlarla savaşa girmek büyük bir şeref!
+"str_npc15_personalityclash_speech|Umarım söylemem rahatsız etmiyordur ama şu kız {s11}, birlik için büyük tehlike. Çok vahşi bir velet, otoriteye ve savaş sanatının en temel prensiplerine değer vermeyecek kadar saygısız.
+"str_npc16_personalityclash_speech|Oy, şef. Bilesin diye söylüyorum, şu {s11} baya uçmuş durumda. Çamura garip garip şekiller çiziyor ve kendi kendine mırıldanıyor.
+"str_npc1_personalityclash_speech_b|O da benim gibi sıradan bir çapulcu ve az önce yaptığı gibi bana ondan uzak durmamı söylemeye hakkı yok!
+"str_npc2_personalityclash_speech_b|{s11} artık sıkıcı olmaya başlayan bir şekilde, sanki dürüst ticarete saygısı yokmuş gibi sürekli yağmaladığı yada yağmalamayı planladığı kervanlardan bahsediyor.
+"str_npc3_personalityclash_speech_b|Askerliğin çocuk yuvası olmadığının ve kuvvetli disiplinin öneminin farkındayım ama bu adam zalimlik adına zalimlik yapmaktan haz alıyor. Umarım söylememe kızmazsın.
+"str_npc4_personalityclash_speech_b|{Beyim/hanımım}, alelade insanlar bu şekilde soylularını taciz ediyorlarsa gerçekten çok zor zamanlarda yaşıyoruz.
+"str_npc5_personalityclash_speech_b|Eğer savaşçının yolunu kendine yakıştıramıyorsa gidip rahip yada dilenci falan olmasını önerdim ki bu işler bir daha dert olmasın. Bunları dile getirmem canını sıkmıyordur umarım.
+"str_npc6_personalityclash_speech_b|İşlediğim suçun ağır olduğunu biliyorum ama tövbeciyim ve bir cadının batıllıklarına malzeme olmaktan daha iyisini hakediyorum. Bilmen gerektiğini düşüündüm.
+"str_npc7_personalityclash_speech_b|Yemekten sonra dişlerini karıştıraraktan kamp ateş üzerinden beni kesmesi hiç hoşuma gitmiyor. Sanırım onu çapulcu olduğum günlerden hatırlıyorum. Kaba ve cahildir. Bu tip insanlarla seyahat etmeyi arzu etmiyorum.
+"str_npc8_personalityclash_speech_b|{s11}, şu küstahlık abidesi, beni duymuş ve bana cahil, vahşi ve şimdi burada dillendiremeyeceğim başka şeyler de diyor. Sadece sana olan saygımdan dolayı kalkıp herifin gırtlağını kesmedim. Şimdi seni bilgilendirmenin daha uygun olacağını düşündüm.
+"str_npc9_personalityclash_speech_b|Eğer ısrar ederse ona bir şövalye ayakçısı olduğunu söyleyeceğim. Arbede çıkarsa da özür dilemeyeceğim. Bu kadar, {beyim/hanımım}.
+"str_npc10_personalityclash_speech_b|Basit bir haydut işte! Rolf Hanedanıymış, hah güleyim bari. Gerçek mavi kanlılar zaten yetiyor şimdi bir de mavi kanlı olduğunu iddia edenler çıktı ki bunlar daha da çekilmezler. Neyse, az önce ona biraz keskin birşeyler söylemiş olabilirim. Biraz alınmış gibi göründü. Neyse, haber vereyim istedim...
+"str_npc11_personalityclash_speech_b|O bir soy kırıcı, gökler tarafından lanetlenmiş ve şüphesiz ki hepimize kara talih ve acı getirecek. Onun etrafında olmaktan rahatsız oluyorum ve bence o da bizim yanımızda olmamalı. Hepsi bu kadar. Başını ağrıttıysam özür dilerim.
+"str_npc12_personalityclash_speech_b|Ama onları tutturmaya çalışınca beni geri çekip yumruğu indirdi ve beni kara büyü yapmakla suçladı. Komutanım, bu şekilde cehalet ürünü şikayetleri olan insanlarla uğraşmaktan artık iyice yoruldum.
+"str_npc13_personalityclash_speech_b|Yiğitlikler iyidir tabiki ama bence hayatta takip edilecek daha önemli hedefler var. Şahsen ben hayatında en az bir defa sarhoş kafayla pislik içinde uyuyakalan yada sevgilisinin terliğiyle dayak yememiş bir adama asla güvenmem!
+"str_npc14_personalityclash_speech_b|O profesyonel bir asker ve her ne kadar diğerleri kadar hızlı olmasa da bir savunma hattında nasıl durması gerektiğini biliyor. Onu bu birliğe dahil etmekle mantıklılığını göstermiş oldun.
+"str_npc15_personalityclash_speech_b|Hatta onun bir hırsız olduğundan şüpheleniyorum. Eşyalarımı karıştırıp planlarımı patilerken yakaladım onu. Uyarmak için hamle yaptığımda ise bana bıçak çekti. Aklı başında bir komutan birliğinde onu asla barındırmaz.
+"str_npc16_personalityclash_speech_b|Cadılıktan korkarak, ne olduğunu sordum, o da benim gibi bir veletin kendi işine bakmasını söyledi. Ben de onun yüküne biraz baktım ve garip planlar ve şekiller buldum. Sanırım o bir büyücü, {beyim/hanımım},ve eğer bana büyü yapmaya çalışırken onu enselersem gırtlağına bıçağı sokuvereceğim!
+"str_npc1_personalityclash2_speech|Oy -- patron, ben öyle çok kırılgan narin falan bir tip değilimdir ama özellikle {s11} gidip orada düşmanın yaralılarının gırtlarklarını kesmeye başlayınca çok rahatsız oldum.
+"str_npc2_personalityclash2_speech|{Efendim/Hanımım}. Eğer kızmazsanız, {s11} yakınında olmayan bir yere gönderilmek isterim. En son savaşta bana söylediklerinden sonra onun yanında durmak istemem.
+"str_npc3_personalityclash2_speech|{Efendim/Hanımım}. Bu birliğe katıldığımdan beri nasıl bir asker hayatı yaşayabileceğimi ve savaşçının destürünü nasıl uygulayacağımı öğrenmeye çalıştım, Eğer arada hata yarpıyor isem, affola.
+"str_npc4_personalityclash2_speech|{Efendim/Hanımım}. Son savaşın ganimetlerini paylaşırken {s11} ile biraz laflama fırsatı buldum. Kendisine söyler misiniz lütfen, benimle konuşurken bana 'Baron' yada 'Baron Rolf' veya 'ekselansları' desin ama bir tek Rolf demesin!
+"str_npc5_personalityclash2_speech|Komutanım! {s11} dilinin sökülüp atılmasını istiyor!
+"str_npc6_personalityclash2_speech|Lordum,  {s11} hiç savaş sırasında gözünüze ilişti mi? Düşman hareketsiz ve savunmasız bir şekilde yerde yatarken onu aşağılayıp hakaret ediyor, soyuna sopuna sövüyor ve bizimle savaşmakla ne kadar aptalca bir iş yaptıklarını söylüyor.
+"str_npc7_personalityclash2_speech|Komutanım, birkaç zamandır bu kendine baron diyen {s11} gözüme nereden tanıdık geliyor diye düşünüyordum. En son onu savaş sırasında gördüğümde hatırladım. O iyi bir savaşçı ama bir o kadar da acımasız.
+"str_npc8_personalityclash2_speech|Komutanım. {s11} çok terbiyesiz bir kız. Kibar olmaya çalıştım, hatta arkadaşça yaklaştım. Samimiyet gösterince ilk yaptığı şey beni terslemek oldu.
+"str_npc9_personalityclash2_speech|{Efendim/Hanımım}, umarım söylememe kızmazsınız, ama bence şu tüccar {s11}, pek düşüncesiz biri. Son savaşta önüme geçip benim gözüme kestirip kendime ayırdığım düşmanla arama girdi.
+"str_npc10_personalityclash2_speech|{Kardeşim/Kardeşim} – sana bir soru. Bu birliği sen mi yönetiyorsun yoksa {s11} mi?
+"str_npc11_personalityclash2_speech|Komutanım, benim şu {s11} ile pek işim olmaz. Son savaştan sonra, bunu bir yandan düşen düşmanların arasında ganimet ararken bir yandan da kafir dilinde büyülü birşeyler mırıldanırken gördüm.
+"str_npc12_personalityclash2_speech|Komutanım. Artık bu {s11} rütbe ve mevki tanımamazlıkta iyice ayarını kaçırdı. Son savaşta ben yaralılar ile ilgilenirken, ameliyat sırasında acıyı hafifletmek için Galenion'unkinin yerine afyon ruhu kullanmamı ve yaralara bal merhemi uygulamamı aşağılamaktan geri durmadı!
+"str_npc13_personalityclash2_speech|Merhaba kumandan! Bu {s11} çok asabi değil mi? Son savaşta, düşmanlarımla kılıç tokuştururken anneleriyle ilgili tatlı bir konu açmıştım, bunu görünce o da küplere bindi.
+"str_npc14_personalityclash2_speech|Efendim. {s11} kurtarılamayacak kadar disiplinsiz! Çok çatışmada ona seslenerek savaş hattımızla aynı çizgide durmasını söyledim. O da geriye “Hadi lan oradan!” diye bağırdı.
+"str_npc15_personalityclash2_speech|Komutan, sana söyleyeyim bu {s11} tıbbi mevzularda çok hatalı işler yapıyor. En son savaştan sonra yaralılarla ilgilenirken, ona yaralara kullandığı merhemin aslında iyimserliğini kaybetmiş olan askerlere yapay yoldan keyif veren bir madde olduğunu hatırlatmam gerekti.
+"str_npc16_personalityclash2_speech|Kusura bakmayın efendim. {s11} çok iyi bir hırsız olabilir ama savaşçı olacak yürek onda yok derim ben size.
+"str_npc1_personalityclash2_speech_b|O kadar neşeli ıslık çalıyor ki – tüylerim ürperiyor. Gerçekten ürperiyorum.
+"str_npc2_personalityclash2_speech_b|Düşman üzerimize çullanmak üzereydi ve o dedi ki, 'Kenara çekil tüccar, bu şovalyelerin halledebileceği bir iş' Bir dahaki sefere kenara çekileceğim ki mızrağı dalağına yesin!
+"str_npc3_personalityclash2_speech_b|Son zaferimizden sonra meydandaki düşman leşlerinden malzeme ayıklıyordum. Bir tanesinden bir para kesesi çıktı. Zaten tam o sırada {s11} arkamdan gelip keseyi kaptı ve o düşmanı asıl öldürenin kendisi olduğunu ve kesenin nihayetinde ona ait olduğunu söyledi. Lordum, savaşın kargaşasında kimi kim indirdi bilemiyorum. Ama eğer {s11} o keseyi benden düzgün bir şekilde istemiş olsaydı, parayı ona seve seve teslim ederdim.
+"str_npc4_personalityclash2_speech_b|Ben soylu kanından geliyorum ancak o en yavan doğumlu kademeden. Yerini asla unutmamalı.
+"str_npc5_personalityclash2_speech_b|Son savaştan sonra ganimet istiflenince düşmanın aletleri arasından çok hoş bir pişirme kabı buldum. Böyle bir kap bulabilmeyi hep ümit etmiştim. Bir pişirme kabım olsun ki soğuk kış geceleri insanların göbeklerini ısıtacakları lezzetli yahniler yapayım. Ancak {s11} kabı elimden kaptı ve onu küffar yemekleriyle kirletmemem gerektiğini kabın ona ait olması gerektiğini söyledi. Sonunda kabı ona vermeyi kabul ettim. Ancak ilerde bu tip hareketleri hoş görmeyeceğim.
+"str_npc6_personalityclash2_speech_b|Lordum, bu kadar aşırı kibir gökler katında hoş karşılanmayacak ve korkarım bunun hesabını vermek zorunda kalacağız.
+"str_npc7_personalityclash2_speech_b|Vadide yaşadığım zamanlarda yakınlarda kendini Ormanın Kardeşliği diye adlandıran bir düşmanla savaşırdık. Komutanım, kendi geçmişini saklayan insanlara güvenmem, kendini lord diye satan alelade bir hayduta ise hiç güvenmem.
+"str_npc8_personalityclash2_speech_b|Son savaştan sonra silahlarımızı temizlediğimiz sırada onun güzelcene bir kız olduğunun farkına vardım ve onu topraklarımı geri kazanır kazanmaz savaşçılarımdan biriyle başgöz etmeye karar verdim. Bunun cömert bir teklif olacağını düşünmüştüm.Kendi babası tarafından reddedilmiş bir kadın olarak büyük olasılıkla kendini oradan oraya sürüklenirken bulacak. Ama o teşekkür etmek yerine tek kelime bile etmeden bana sırtını döndü. Sadece senin liderliğine olan saygımdan dolayı hemen oracıkta ona nasıl davranması gerektiğini ögretmekten vazgeçtim.
+"str_npc9_personalityclash2_speech_b|Savaşta hayatını ortaya koymasına saygı duyuyorum, ancak bu tek başına bir erkeği beyefendi yapmıyor. Soylu biri değil ailesinin varlığı da ticaret ve aşırı faizden geliyor. Yanımızda bir destekçi gibi savaşıyor olabilir ancak bu kazanılan ihtişamı kendinden daha iyi olanlardan çalmaya çalışmasına yol açmamalı!
+"str_npc10_personalityclash2_speech_b|Son savaşta bana bağırıp duruyordu: 'ileri git, geri git, hattı koru.' artık en son ona kendi işine bakmasını söylediğimde o da beni kötekleteceğini söyledi. Kumandan, bu adam göğsüne bir ok istiyor!
+"str_npc11_personalityclash2_speech_b|Zafer için bir şüfra nduası olduğunu söyledi ama bana hiç de öyle gelmedi. Komutanım, ben onun hayaletleri uyandırıp yol boyunca başımıza bela sarmasını istemiyorum. Bence en iyisi ondan kurtulman.
+"str_npc12_personalityclash2_speech_b|Reis,eğer bu adam tıp ile ilgili bişey bildiğini iddia adiyorsa, hastanın doktora olan güvenini darbeleyecek söylemlerden kaçınması gerektiğini de bilmesi gerekirdi, özellikle de öyle ciddi bir operasyondan önce. Eğer onu birliğinizden salıvermeyi düşünürseniz, hepimize çok büyük bir iyilik yapmış olursunuz.
+"str_npc13_personalityclash2_speech_b|Toz bulutu ortadan kalkınca, {s11} bana döndü ve 'kibirinle gök katının sabrını fazla zormama' dedi. Buna ben de en azından kendi öz kardeşimi katletmediğimi söyleyerek yanıt verdim, ki bence bu yukarının sabrını benim savaş alanında yaptığım ayaküstü yorumlardan daha çok zorluyordur. {s11} babun kıçı gibi kıpkırmızı kesildi ve çok kıvrak bir şekilde yana çekilmeseydin suratıma bir tane patlatacaktı. Biraz rahatlamasını söyler misin ona?
+"str_npc14_personalityclash2_speech_b|{Efendim/Hanımım}, otoriteye karşı bu kadar isyan bu birliği zayıflatır. Zaten bir daha bu şekilde davranırsa ona iyi bir kötek attıracağım!
+"str_npc15_personalityclash2_speech_b|{s11} bana Galenian'ın hiçbirşeyden anlamadığını söyledi. Reis, hiçbir doktor eskilerin üstadlarına bu şekilde saygısızca konuşamaz. Böyle üçkağıtçı bir adamı birliğinde tutmamanı öneririm.
+"str_npc16_personalityclash2_speech_b|Son arbededen sonra, her kuruşunun hesabını yapan bir kız olarak içinde altın olup olmadığına bakmak için düşman leşlerinin göbeklerini yarıyordum. Birisi boğuk boğuk benim bir “hayvan” olduğumu söyledi..Eğer benimle düzgün konuşmasını öğrenmezse bağırsaklarını da açıp kaçakçılık yapıp yapmadığına bakacağım!
+"str_npc1_personalitymatch_speech|Patron. {s11} geçen akşam hiç fena değildi. İyi iş çıkardı.
+"str_npc2_personalitymatch_speech|{Efendim/Hanımım}. Sadece söylemek istedim ki {s11} biraz kaba olabilir, ben de biraz kaba bir maceracı sayılabilirim gerçi ama onu yoldaşım olarak görmekten mutluyum.
+"str_npc3_personalitymatch_speech|Merhaba, {efendim/hanımım}! Sadece söylemek istedim ki {s11} gerçekten görkemli bir şövalye. Son çarpışmada onu izlediniz mi?
+"str_npc4_personalitymatch_speech|Pardon, {efendim/hanımım}. Sadece {s11} için birkaç güzel söz söylemek istedim.Son savaşta epey iyi iş çıkardı.
+"str_npc5_personalitymatch_speech|Bu iyi bir savaştı, {playername} Bahadur! {s11} bir kapışmada yanında bulunması iyi olacak bir adam.
+"str_npc6_personalitymatch_speech|Komutanım. Her ne kadar Kalradya'da barışın sağlanabilmesi için Lordların etkilenmesi ve  haydutların hizaya gelmesi gerektiğini bilsem de bazen bu kadar kan dökülmesi beni rahatsız ediyor.
+"str_npc7_personalitymatch_speech|Şef. Az önce {s11} ile konuşuyordum. Biraz vahşi olduğu doğru, ama aynı zamanda iyi bir de dost.
+"str_npc8_personalitymatch_speech|Bu iyi bir savaştı komutanım. Söylemeliyim ki {s11} düşmana sataşırken söylediklerini çok beğendim.
+"str_npc9_personalitymatch_speech|Kumandan. {s11} son savaşta gayet iyi iş çıkardı. Pek hoş, mütevazi bir bakire kendisi.
+"str_npc10_personalitymatch_speech|Hop kardeşim! Zaferin tadını iyi çıkarasın! Söylesene şu yaşlı anne {s11} yaşına göre hiç fena değil, değil mi?
+"str_npc11_personalitymatch_speech|Ah, reis! Bu son çarpışma eklemlerimi epey gıcırdattı! Still, we licked them pretty good, didn't we?
+"str_npc12_personalitymatch_speech|Kanlı bir iş, şef, kanlı bir iş ama aynı zamanda gerekli de tabiki. {s11}, sanırım bu sürekli savaşla ilgili çelişkili hislerimi paylaşıyor.
+"str_npc13_personalitymatch_speech|Bugün şöhreti hakederek aldın! {s11} de öyle! O hoşuma gidiyor. Savaşa girerken insanlarının şarkılarını dillendiriyor ki bu benimki gibi sanatçı bir ruha çok hitap ediyor.
+"str_npc14_personalityclash_speech|Kumandan. Yanımda {s11} gibi yoldaşlarla savaşa girmek büyük bir şeref!
+"str_npc15_personalitymatch_speech|Şef. Az önce {s11} ile son savaşla ilgili konuşuyordum ve o an farkettim ki o gerçekten aklı başında bir insan.
+"str_npc16_personalitymatch_speech|Komutanım! Az önce savaş alanındaki cesetleri ayıklarken {s11} ile ayaküstü sohbet ettik.
+"str_npc1_personalitymatch_speech_b|Kalradya diyarına onun gibi gümüş getirecek temiz kalpli insanlar olmadıkça, bizim gibi hergelelerin hayatı baya zorlaşırdı, emin ol. Ben şahsen bizimle olduğu için mutluyum.
+"str_npc2_personalitymatch_speech_b|En son savaşta yaptıklarına dayanarak söyleyebilirim ki ben her zaman arkamı kollaması için ona güvenebilirim. Ama bir elim yine de cüzdanımın üzerinde olur.
+"str_npc3_personalitymatch_speech_b|Ben de itiraf etmeliyim ki bence o pek keyifli bir yoldaş. Zeki ve adab kurallarına hürmet eden türden. Belki de, olur ya.... Ah, ne çok konuşuyorum ben. İyi günler, {beyim/hanımım}.
+"str_npc4_personalitymatch_speech_b|Onu birliğe almakla doğru bir tercih yaptın. Savaşmakla ilgili tecrübesi var ve şimdi ismini zikretmeyeceğim diğerlerinden farklı olarak silah arkadaşlarına saygı duyması gerektiğinin de bilincinde.
+"str_npc5_personalitymatch_speech_b|Diğer özelliklerine gelince, ben ne kadar baronsam o adam da o kadar baron ancak ne kadar yüzsüzce iddiasında ısrar ettiğini görünce insanın takdir edesi geliyor.
+"str_npc6_personalitymatch_speech_b|Söylemeliyim ki {s11} gerçekten beni rahatlatan bir yoldaş. Ona işlediğim günahın ne olduğunu anlattım ve o da bana eğer gerçekten pişman olur ve affedilmeyi dilersem göklerin bu suçumu affedeceğini söyledi. O bilge bir insan, ve birliğimizde olduğu için mutluluk duyuyorum.
+"str_npc7_personalitymatch_speech_b|Eğer ileride bir gün, hizmetlerimize artık ihtiyaç duymadığında, benimle vadilere gelip aşkımı öldüren çapulcuları yakalamada bana yardım etmeye söz verdi. Bu zarif bir teklifti. Birliğimizde olmasından memnunum.
+"str_npc8_personalitymatch_speech_b|Dört dizelik bir şiire bütün şeceresini, betimlemelerini ve yeme içme alışkanlıklarını sığdırabilmeyi başardı.Ben bir destanı tercih ederdim tabi ama sonuçta biz Nordlar her türlü şiirsel anlatıma hep saygı duymuşuzdur.
+"str_npc9_personalitymatch_speech_b|Eğer soylu kanı taşıyor olsaydı eline bir buse kondururdum. Bir tüccarın kızı olması ne acı. Ama sefer halindeyken onunla sohbet etmek insanın içini aydınlatıyor.
+"str_npc10_personalitymatch_speech_b|Heh.İşte bu gençliğin herşey demek olmadığını gösteriyor, tecrübe de savaş kazandırır. Sanırım bu diyarın tıfıllarına öğretebileceğimiz birkaç şey hala var, öyle değil mi?
+"str_npc11_personalitymatch_speech_b|Bence özellikle ihtiyar {s11} onlara günlerini gösterdi. Çift olarak fena değiliz dedim, aramızda yüze yakın kış görmüşlüğümüzü de hesaba katarsan.
+"str_npc12_personalitymatch_speech_b|Davası ne kadar haklı olursa olsun kendi adamlarının canlarını almak onu çok üzüyor. Kalradya'nın sürekli savaş içinde olan krallıklarını birleştireceğimiz ve bütün sıkıntıları tarihe gömeceğimiz parlak bir gelecekten konuştuk.
+"str_npc13_personalitymatch_speech_b|Her nekadar çekingen Amazon tipini tercih etsem de, dişil tarafını savaşçı karakterinin altına gizlemeye çalıştığını farkettiğimi söylemeliyim.. Seferi iken veya kamp halinde biraz soğuk nevale olduğu doğru ancak belki de zarif sözlerim kaldindeki Nord buzlarını eritebilir.
+"str_npc14_personalityclash_speech_b|O profesyonel bir asker ve her ne kadar diğerleri kadar hızlı olmasa da bir savunma hattında nasıl durması gerektiğini biliyor. Onu bu birliğe dahil etmekle mantıklılığını göstermiş oldun.
+"str_npc15_personalitymatch_speech_b|Savaş, başka pekçok şey gibi çok titiz planlama, stratejik kurulum  ve hazırlık gerektirir. Diğer bütün unsurları eşitse , en iyi şekilde eğitilmiş ordu savaşı kazanır. Son savaşımızın doğrulayacağı bir gözlem sanırım. Adamların şu anda ona küfrediyor olabilirler ama garanti ederim ona teşekkür edecekleri gün de gelecek.
+"str_npc16_personalitymatch_speech_b|Hikayesini duydun mu? Ona yapılmış yanlışları aklın alıyor mu? İnsanın kanını donduran şeyler. Ona o kadar kötü davrananların hepsini doğramak istiyorum – eğer bu seyahatlerde karşılaşırsam doğrayacağım da!
+"str_npc1_retirement_speech|Diyar boyunca oradan oraya koşturmaktan ve başkasının davası adına kan akıtmaktan yoruldum. Ganimet iyi ama sanırım artık yeterince topladım. Köyüme geri döneceğim, bir kadın bulup kendime yeni bir hayat kuracağım. Eğer maddiyat yeterse at yetiştirmek istiyorum.
+"str_npc2_retirement_speech|Bu savaşçı hayatından iyice yorulmaya başladım. Biriktirdiğim parayı kervan mallarına yatıracağım -- kürkler, kumaşlar, ipek, gibi – ve o şekilde yola koyulacağım. Beni birliğine dahil ettiğin için sana çok teşekkür ederim.
+"str_npc3_retirement_speech|Korkarım sana söylemem gereken birşey var. Bir savaşçı hayatı istemediğime karar verdim. Muhtemelen güzel bir ev kurma fikri için artık çok geç. Benim insanlarım arasından kimse askerlerle beraber bir hayat sürmüş bir kadını kendisine eş olarak almaz ama sanırım bir tüccar işine girebilecek kadar param var. Umarım kızmamışsındır, {beyim/hanımım}.
+"str_npc4_retirement_speech|Birliğinde bir Rolf Hanedanı evladına yaraşır şekilde şerefle hizmet verdim ancak liderliğinden memnun değilim. Atalarımın topraklarına, yuvama döneceğim. Hizmetlerime orada çok daha fazla ihtiyaç olacak.
+"str_npc5_retirement_speech|Bahadur – senin tuzunu aldığımdan beri senin için gözü kara bir şekilde savaştım. Ancak verdiğim hizmetleri karşılık hakettiğim liderliği göremedim. Böylece Kağan'ın adamlarının beni unutmuş olduklarını umarak eve dönüyorum,babamı ve kardeşlerimi tekrar görebilme umuduyla
+"str_npc6_retirement_speech|Bu birliğe beni içinde yaşadığım karanlıktan kurturabilme ihtimali sebebiyle katıldım ve gerçekten de burada bir dereceye kadar iç huzur buldum. Ancak liderliğinle ilgili sıkıntılarım oluştu ve arınmama giden yolu başka bir yerde aramamın da mümkün olduğunu düşünmeye başladım.
+"str_npc7_retirement_speech|Hiç bitmeyen savaşların olduğu,  Insanların korku, hırs, şehvet ve daha yüzlerce günay yüzünden kendilerini kaybettikleri bu pis hayattan sıkıldım artık. Kesemde param var. Şimdi gidip denizin diğer tarafında  Kalradya'dan daha yaşanabilir bir diyar arayacağım. Sanıyorum ben olmadan da gayet iyi devam edeceksin.
+"str_npc8_retirement_speech|Senin kalkanının ardında savaşlara girdim ve ondan iyilik gördüm. Ancak liderliğin her zaman hoşuma gitmiyor. Neyse, şu anda başka bir görevim var. Toparladığım ganimetleri alıp ayrılacağım ve kendi birliğimi kuracağım. Ardından Nordland'e yelken açıp kocamın meclisini hain kayınbiraderimden geri alacağım. Kendine iyi bak...
+"str_npc9_retirement_speech|Beraber iyi savaştık ve iyi şan şöhret kazandık. Ancak liderliğinle ilgili bazı çekincelerim var ve her şekilde zaten almam gereken şu miras var. Birliğinden ayrılıyorum, belki ileride tekrar görüşebiliriz.
+"str_npc10_retirement_speech|Kalradya'da oradan oeaya koşturmaktan yoruldum. Biryerlerde kendimie azıcık toprak alacak kadar para biriktirdim,, sanırım bu şekilde şansımı deneyeceğim. Buraya kadarmış, iyi şanslar...
+"str_npc11_retirement_speech|Yaşlı bir kadını birliğine alarak ona çok büyük bir hizmette bulundun. Ama korkarım ki bu hayatı bir at arabası kullanmaktan daha fazla sevmediğimi farkettim. Fazlaca soğuk, açlık ama ardından karşımda gördüğüm koca bir delik. Böylece ayrılıyorum, ama nereye giderim belli değil.
+"str_npc12_retirement_speech|Birliğinde iyi zaman geçirdim. Karnımı doyurdum, cebime biraz para koydum ve yaralanmalar üzerine bilgi dağarcığımı genişlettim – Bunlardan şikayet edemem! Ama şu aşamada birliğinde hizmet veriyor olmak beni alıkoyuyor. Bulgularımı başka cerrahlarla paylaşmak gibi bir görevim var ve bunun için katipler bulmalıyım, ki Kalradya'da katip bulmak çok zor. Yurduma dönmeliyim.
+"str_npc13_retirement_speech|Senin ismin gittikçe daha da çok parıldarken, korkarım benim şöhretim soluklaşıyor. Aynı ay'ın güneşin doğuşunda soluklaşıp sönmesi gibi. Bundan sonra kendi başıma devam etmeye karar verdim. Sana iyi şanslar diliyorum.
+"str_npc14_retirement_speech|Artık bu iş ilişkimizi bitirmeye karar verdiğimi bildirmek isterim. Alternatif olarak meslek dalları takip etmeye karar verdim.
+"str_npc15_retirement_speech|Beni birliğe kattığın için teşekkür ederim, ancak işlerin geldiği noktadan hiç memnun değilim. Buradan gidiyorum – belki eve dönerim, belki başka bir iş bulurum, henüz tam karar vermiş değilim.
+"str_npc16_retirement_speech|Bu ekiple güzel zamanlar geçirdim ve savaş alanında birkaç incik boncuk toparlayabilmişliğim de var, ancak artık bu bana yetmiyor. Bir başkasına hizmetlerimi sunmak için sizi terkediyorum.
+"str_npc1_rehire_speech|Patron, seni tekrar görmek güzel. Geçmişte tartışmalarımız olduğunu biliyorum ama yine de o zamanlar hayatımda geçirdiğim en güzel günlerdi. Gerçeği söylemek gerekirse, son zamanlarda iş bulma konusunda epey zorlandım. Bak, eğer beni tekrar birliğine almak istersen, sana katılmaktan mutluluk duyarım.
+"str_npc2_rehire_speech|{Beyim/Hanımım}! Seni tekrar görmek çok güzel. Hatta itiraf edeyim – ben de seni arıyordum. Sana söylediğim gibi bir yük dolusu mal aldım, yükledim ve stepleri geçmek üzere yola koyuldum – ancak yine Khergitler tarafından saldırıya uğradım ve elimdeki herşeyi kaybettim. Sanırım para kazanmak için savaşmak benim kaderim. İnsanlar kendini epey ihya ettiğini anlatıyorlar. Şimdi söyle, {beyim/hanımım}, beni birliğine geri almak ister misin?
+"str_npc3_rehire_speech|Merhabalar {efendim/hanımım}! Seni tekrar görmek çok güzel. Korkarım en son yollarımızı ayırdığımızdan beri kendimi pek toparlayamadım. Tüccarlığa girişimde bana yardımcı olacaklarını düşündüğüm ailem, bu işi umduğum kadar hoş karşılamadılar. Teyzelerim kiralık askerlerle dolu bir birliğe katılmakla evlilik şansımı nasıl ortadan kaldırdığım hakkında nasihat vermekten başka birşey yapmadılar. Belki gerçekten ticaretten çok savaşa ve Veluca halkıyla ziyafetlere değil de kamp ateşinde sertleşmiş eti paylaşmaya daha yatkınım. {Beyim/Hanımım}, beni birliğine geri alır mısın?
+"str_npc4_rehire_speech|Selam şef! Epey zaman oldu. Duyduğuma göre kendini ihya etmişsin. Bana gelince, topraklarımdan fayda sağlamakla ilgili sorunlarım oldu – çekirge sürüleri, kuraklık, işe yaramayan köleler, vesaire. Tekrar kılıcı ele alabileceğimi düşündüm. Aramızda sıkıntılarımız oldu, farkındayım ancak tekrar sana hizmet ediyor olmaktan gurur duyacağım.
+"str_npc5_rehire_speech|{playername} Bahadur! Şöhretin gittikçe büyüyor – hatta dağların ötesindeki anavatanıma kadar bile genişlemiş. Evet, oraya geri döndüm. Kağanın adamlarının beni hatırlamayacağını düşünerek.Ama unutmamışlar. -- vadiye daha adımımı bile atmadan ailemden Kağan ve Humyan tarafından arandığımın haberini aldım. Bunun üzerine geri döndüm, söylemiş olabileceğim kaba sözleri unutmuş olduğunu umarak, senin yanında tekrar savaşa kataılabilmek için.
+"str_npc6_rehire_speech|Seni görmek çok güzel, {beyim/hanımım}. Nereye gitsem, insanlar yaptıklarından heyecan içinde bahsediyorlar. Senden ayrıldığımdan beri işlerim pek yaver gitmedi. Nereye gidersem gideyim, şeytanlarım geri dönüyor. Ruhum ızdırab içinde. Tam açıklayamadığım sebeplerden dolayı, liderliğine ilgili sıkıntılarım olmuş olsa da birliğinde huzur bulmuştum. Tekrar sana hizmet etmeme izin verir misin?
+"str_npc7_rehire_speech|Şef! Seni görmek ne kadar güzel Ayrılırken sana söylemiş olabileceğim lafları affet. Wercheg'den bir gemiyle ayrıldım, doğuya gidiyordu ama korsanlar tarafından ele geçirildi ve fidyem ödendikten sonra beni tekrar buraya getirip kıyıya bıraktılar. Dünyada Kalradya'dan daha güzel yerler olabilir ama ben daha görmedim. Eh, benim de kaderim burada yaşamaksa, senin birliğinde bulunmak bana uyar. Beni tekrar birliğine alacak mısın?
+"str_npc8_rehire_speech|Selamlar olsun sana, {playername}. Aramızda geçmiş olabilecek kaba konuşmaların unutulup unutulmadığını merak ediyorum. Yeteri kadar adam toplayıp kocamın meclisini geri almaya girişebilmek için burada, Nordlar arasında geziniyordum. Ama bir gemiyi doldurabilecek kadar bile adam bulamadım. Toparlayabildiklerim de çabucak sıkılıp birliği terkettiler – bütün birikimimi zevkleri için çarçur ettikten hemen sonra tabiki. Sonra yanyana giriştiğimiz eski savaş günleri aklıma geldi. Onlar güzel ve tabi kazançlı günlerdi.
+"str_npc9_rehire_speech|Çok değerli {beyim/hanımım}! Seni görmek ne kadar da güzel! Bu diyarın lordlarının hizmetine girmeyi denedim ancak çok acı bir şekilde hayal kırıklığına uğradım. Yarısı, sanki ben bir muhasebecinin ayakçısıymışım gibi gidip başka lordlardan borçlarını tahsil etmemi,  yada ben muhtarmışım gibi topraklarını kontrol etmemi istiyor. Hatta bir tanesi benden alacaklısını öldürmemi bile istedi! Ben de seni aramaya başladım, belki beni birliğine geri almayı kabul edersin diye.
+"str_npc10_rehire_speech|Şef! Seni görmek çok güzel. Anlaşıldı ki ben iyi bir çiftçi değilmişim. İşçilere karşı çok samimi olmuşum. Onlar da soyup soğana çevirmişler beni. Sanırım savaş benim doğal mesleğim. Söylesene, hala adama ihtiyacın var mı?
+"str_npc11_rehire_speech|Kumandan! Seni görmek çok güzel! Söylediklerine göre çuvalla para kazanıyormuşsun. Kabul etmeliyim ben de kurtlu, yerinde duramayan ihtiyarın tekiyim. Birliğinden ayrılmamın nedeni savaşçı hayatını sevmememdi ancak şehirde biraz zaman geçirdikten sonra anladım ki hayatta dolu bir göbek, dürüst yoldaşlar ve düşmanı önünde kaçarken görmekten çok daha sıkıcı şeyler varmış. Yani, beni tekrar birliğine alabilir misin?
+"str_npc12_rehire_speech|Şef! Seninki gibi dürüst bir yüz görmek ne kadar güzel! Dünya yalanlarla dolu! Bulduklarımı yayınlamak için eve döndüm, bir kaç katip ayarladım ve sonra işleri beklemeye başladım. Ama anlaşıldı ki üniversiteler yeni tıbbi bilgiler yerine sürekli ısıtıp ısıtıp ortaya sunulan Galerian bilgilerini tercih ederlermiş. Şu yayıncılar kadar vicdansızını da görmedim. Kitapları sayfa sayfa kopyalasınlar diye öğrencilere kiralıyorlar. O sayfaların yarısı geri dönmüyor bile. Geri gelenler de şaraba banıp çıkmış oluyorlar böylelikle giderek kendi kitabımın hiçbir kopyasını bulamaz olacağım. Ama denemeye devam edeceğim fakat öncelikle biraz paraya ihtiyacım var. Bir cerrah arıyor musun?
+"str_npc13_rehire_speech|Merhabalar yiğit insan! Seninle tekrar karşılaşmayı umuyordum. Nereye gitsem hikayelerini ve yaptıklarının şarkılarını duyuyorum. Yanından ayrılmış olmanın pişmanlığını yaşıyorum onu itiraf edeyim. Tabi bu başarılarından ve kazanımlarından dolayı biraz kıskançlık da yok değil. Düşündüm de, tekrar beraber at sürebiliriz belki, bir süreliğine?
+"str_npc14_rehire_speech|Kumandan, seni tekrar görmek güzel. En son ayrıldığımızda, bir daha sana hizmet edemeyeceğime yemin edebilirdim ama belki de seni tartarken çok katı davranmışım. Kalradya diyarı boyunca insanlar adına methiyeler düzüyorlar. Başka lordların birliklerinde hizmet vermeyi de denedim ve inan bana, orada gördüklerim senin liderliğine olan saygımı daha da arttırdı. Eğer beni tekrar birliğine alırsan, tekrar senin için savaşırım.
+"str_npc15_rehire_speech|Merhabalar, {playername}. Seni görmenin tamamen hoşuma gitmediğini söyleyemeyeceğim. Ayrılmadan önce bir iş daha aldım, ve tabiiki, parayı alma zamanı geldiğinde, lord konuşmaktan bahane uydurmaktan ve yaptığım işe bir şekilde bir kulp bulup leke sürmeye çalışmaktan başka birşey yapmadı. Birliğinde hep mutluydum diyemem, ama en azından her savaştan sonra kesem altın görüyordu. Hala iş imkanı sunuyor musun?
+"str_npc16_rehire_speech|Şef! Söylediklerine göre son görüşmemizden beri kendini epey ihya etmişsin. Yollarımızı ayırdığımız zaman adına lanet okuduğumu itiraf edeceğim ama şimdi düşününce hiç de fena değildin. Bütün diğer lordlar, beni küçük getir götür işlerine koşmaktan keyif alıyorlar ancak savaşa katılan saflarda yer almamı istemiyorlar. Görünüşe göre bu adamları korkutuyorum. Birilerinin  bir cadı olduğumu mırıldandığını duydum, ya da öldürdükten sonra erkeklerin kalplerini yediğimin anlatıldığını. Uyuyan bir adamı bıçaklamakla ilgili bir sıkıntım yok ama ayakta ve kendinde iken çok daha tatmin edici olduğunu söylemeliyim. Neyse, böylece seni tekrar bulmayı düşündüm. Beni birliğine tekrar alır mısın?
+"str_npc1_home_intro|Patron, benim buralarda bu yüksek steplerde doğduğumu biliyor muydun? Atlarla aşina olduğum yer burasıdır işte, çünkü insanlar için zorlu olsa da atlar için güzel bir diyardır. Khergitlerin burayı bu kadar sevmelerinin sebebi de bu sanırım.
+"str_npc2_home_intro|Sargoth'a yaklaşıyoruz. Khergitler tepeme bindiğinde oraya varmaya çalışıyordum.
+"str_npc3_home_intro|Bu kokuyu alıyor musun? Limon ağaçları, elmalar ve çiğdemler. İşte Veluca'nın esansı bu! Genç bir kızken burada annemin ailesinin bahçelerinde oyunlar oynayarak çok mutlu yazlar geçirdim.
+"str_npc4_home_intro|Ehlerdah ormanları! Breh!! Buranın havası kanınsuzlar ve haydutlar yüzünden iyice ağırlaşmıştır.
+"str_npc5_home_intro|Bahadur, Halmar'a yaklaşıyoruz. Aşağı steplerin en büyük şehridir. Teyzem oralı bir adamla evlenmişti, ben de lordun hizmetine girebilmeyi düşünüyordum.. O sırada da seninle karşılaştık zaten.
+"str_npc6_home_intro|Üzüm bağlarından ve asma bahçelerden eve döndüğümü anlayabiliyorum. Ailemi görme isteğim yok, yani şehre gireceksen ben surların dışında bekleyeceğim. Eminim anlıyorsundur.
+"str_npc7_home_intro|Bu kokuyu alıyor musun? Tuzlu balık, çürümüş yosun ve nehir çamuru. Tam da çocukluğum gibi kokuyor. Öğüresim geldi!
+"str_npc8_home_intro|Hmf. Bunu duydun mu? Bu dalgaların yarlara çarpma sesi. Gundig's Point'e yaklaşmış olmalıyız!
+"str_npc9_home_intro|Rivacheg Kaya'sına geldik! Kalradya'daki en güçlü hisar. Babam kıyıdan saldıran Nordlar karşısında ilk savunma hattını tutanlardan biriydi.
+"str_npc10_home_intro|Bu ferah havanın kokusunu duyabiliyor musun, Kardeşim? Burası paranın peşinden gitmeye başlamadan önce benim yuvamdı. Yine bu tepelerde olmak güzel. İşte bu özgürlüğün kokusu. İşte bu Rhodok hürriyetinin doruk noktası. Burada Grunwalder Kalesinin altında.
+"str_npc11_home_intro|Dağları görüyorum, eve yaklaşmış olmalıyız!
+"str_npc12_home_intro|En büyük tıbbi zaferlerden birinin gerçekleştiği yeri geçiyoruz, tabi eğer ilgilenirseniz.
+"str_npc13_home_intro|Ah, Ergellon Kalesi! Derin göl kıyısında, muazzam bir köşe. O kadar güzel günler geçirdim ki orada, sonran bir önceki yaz boyunca.
+"str_npc14_home_intro|Şuradaki kayaların tepesindeki hisarı görüyor musun? Ismirala? Birkaç sene önce orada lordun adamlarını eğiterek bütün bir kışımı geçirdim.
+"str_npc15_home_intro|Tepedeki kaleyi görüyor musun? Culmarr Kalesi derler ona. Yakın zamanda orada çalışmıştım. Diğerleri kadar şatafatlı görünmüyor kuşkusuz, ama diyardaki en iyi taş işçiliğini burada görebilirsin.
+"str_npc16_home_intro|Şefim! Şuradakileri görüyor musun? Şurada karın üzerindekiler tavşan izleri! Doğduğum yerin çok yakınında olmalıyız.
+"str_npc1_home_description|Khergitler hep buralarda yaşadılar, eski çağdan beri. Diğer kavimleri dışarıda tutmak için imparator onlara para ve toprak verdi. Dedemin bir Khergit kabile şefi olduğu söylenmişti bana, ancak ben babamı ne kadar tanıyabildiysem annem de dedemi o kadar tanıyabilmiş. Annem genç bir kızken Khergitler dağların ardından gelmeye başlamışlar. Şimdi ise Tulga'da bir Khergit Kağan'ı var.
+"str_npc2_home_description|İnsanlar Nordların kana susamış barbarlar olduğunu söylerler ama bana sorarsan ticareti de iyi yapıyorlar. Kıyı boyunca insanlara keten yetiştirtip, kendileri daha sonra dokumasını yapıyorlar. Lüks bir kumaş olarak Jelkala ipeğiyle yarışamaz tabiki ama rahat bir yaz kıyafeti oluyor ve gemilerin yelken yapımında bunu kullanabiliyorsun.. Daha da önemlisi, onlardan önce Kalradya'da keten dokumayı yapan başkaları yoktu.
+"str_npc3_home_description|Veluca'da kışlar ıslak ve yazlar da sıcaktır ama insanlar burada tarlalarını sulamak için büyük sarnıçlar inşa ettiler. Üzüm yetiştiriyorlar. Veluca şarabı meşhurdur, {beyim/hanımım} Şarabı alabilecek parası olanlar duvarlı bahçelerde yaşayıp, geceleri ince nameler eşliğinde satranç oynarlar.
+"str_npc4_home_description|Swadia kralı burayı kendi av alanı olarak ilan etti ve biri çıkıp buraya yayını asacak bile olsa idam edilmesini emretti. Sonra ne mi oldu? Açlık çeken bir aile artık dayanamadı ve kendilerini buradan doyurdular, bir bekçi onları gördü ve baba asılıp toprakları da ellerinden alındı. Oğlanlar aç kalmak yerine haydut olmayı tercih ettiler. Tabi artık doğal olarak vadide ne kadar borçlu, alacaklı, aldatılan, aldatan, ne kadar derdi olan insan varsa gelip onlara katılıyor.
+"str_npc5_home_description|Khergits sürekli buraya gelip avlanıp, ticaret yapıp yağmalarlardı ancak imparatorluğun son zamanlarında buraya yerleşmeyi tercih  ettiler. Vaegirler, Swadialılar, Rhodoklar ve Nordlar gibi biz de diğer kavimleri sınırlarda tutmak için  imparator tarafından maaşa bağlanmıştık. Ancak dedemin zamanında Büyük Ordu saldırdığında zor kullanarak bu bölgeye hareket ettik. Vaegirleri geri çekilmeye zorlayarak kalelerini ele geçirdik.
+"str_npc6_home_description|Suno vadisinde bizlerin aksanı ve gelenekleri eski Kalrad İmparatorluğu'na Kalradya'daki diğer toplumlara oranla çok daha yakındır. Zeytin ve üzüm yetiştiriciliği yaparız, ki bu iki ürün de denizaşırı uzak ülkelerden eski imparatorlar tarafından getirilmiştir. Aynız amanda eski Kalrad ahlakını da koruruz. Verdiğimiz sözlerin arkasında durur ve borçlarımızı öderiz.
+"str_npc7_home_description|Evlenmeden önce, ve çapulcular tarafından kaçırılmadan önce, burada yaşardım. Bir barakada dünyaya geldim ve bütün çocukluğum tarlalarda geçti. Toprak beylerimiz Nord idi ancak onları hiç görmedik. Sadece gönderdiği adamlarını ve lanet müfettişlerini görürdük. Korkak babam da karşılarında iki büklüm olurdu.
+"str_npc8_home_description|Hikayeyi duymamış mıydın? Gundig Hairy-Breeks Nordland'dan Kalradya'ya geldiğinde, sancağını kıyıda yere sapladı ve ona kalan 'mirasını' alana kadar o sancağın orada duracağını beyan etti. “Mirasım” demişti. Gundig, imparatorun Kalradya'yı Nordlara devrettiği söylentisine inanmıştı, halbuki imparator sadece küçük bir kıyı şeridini, o da kalyonlarına mürettebat olmaları için Nordlara bırakmıştı.
+"str_npc9_home_description|Nordlar uzun tekneleriyle nehir-yukarı yelken açarlardı. Kıyı şeridindeki şehirler onları durdurabilirlerdi, ancak bugün de olduğu gibi o zamanlar da korkaktılar ve rahatsız edilmemek adına artık Nordgeld olarak anılan yıllık haraçlarını ödediler.. Ama Vaegir kralı ödeme yapmayı reddetti. Babam Vaegirlerle savaşmak için dağlardan harekete geçti. Arka arkaya üç yaz boyunca Kaya'yı ele geçirmeye çalıştılar, her defasında Vaegir lordları onları püskürttü.
+"str_npc10_home_description|Babamın zamanında Swadialılar kuvvet halinde gelip, yerlere kadar eğilerek lordlarını kabul ve buyur edeceğimizi düşünürlerdi. Ama tepelerden gelen eski bir savaş gazisi olan Grunwalder bize mızrak, kargı ve tataryaylarıyla bir Swadia hücumunu kesebilecek kadar güçlü bir hat kurmayı öğretti. Her ne kadar savaşta düşmüş olsa da, adının daima hatırlanması ve süvarilerin akınlarına karşı dimdik ayakta durabilmemiz için öldüğü yerde kurulan kaleye onun adı verildi.
+"str_npc11_home_description|Ben Pravenliyim. Ne derler bilirsin, {beyim/hanımım} – 'Uxkhal'da yetişen arpa Praven'de bira olur ve biz bundan daha iyiyiz.' Ne olduğundan tam olarak emin değilim, {beyim/hanımım}, ama arpa un ve tahılla ilgili olan kısmı doğru. Burada, Uxkhall vadisinde bütün Kalradya'nın kalanından daha fazla arpa yetiştiriyoruz ve biramız da en iyisi tabi. Bunu toprakta da gözlemleyebilirsin – zengin ve kara, aynı iyi bir hasat ve doymuş göbekler gibi kokuyor!
+"str_npc12_home_description|Almerra Kalesinin lordu su toplaması sıkıntısıyla boğuşurmuş. Uxkhal'dan kendisini tedavi etmesi için bir doktor getirtmiş.Tabi her tipik üniversite eğitimli doktor gibi, direk olarak Galerian'dan medet ummuş. Galerian su toplamasına altın suyunun iyi geldiğini söyler. İlk yazıya geçirildiğinde, yani ta eski Kalradya imparatorluğunun zamanında Galerian'ın sözleri geçerliliğini kaybetmeye başlamıştı. Günümüzde iki katı daha işe yaramaz kaldılar fakat nadir de olsa şansına doğru teşhis ve tedavi yöntemini ortaya koyabiliyor: altın suyu gerçekten de düşük dozlarda tatbik edildiği zaman su toplamasına faydalı olabiliyor. Ancak Galerian şakşakçılarının hala daha farkına varamadıkları şekilde, daha yüksek dozlarda altın suyu zehire dönüşüyor,
+"str_npc13_home_description|Buraya ufak bir Swadia birliğiyle gelmem gerekiyordu ancak ormanlık alanda Rhodoklar saldırdı ve süvarileri de ağaçların arasında katlettiler. Ben kaçtım ve göl kenarında, hayatımda gördüğüm en hoş, en alımlı çobanın kollarında sığınak buldum. Beni yükseklerde bir mağaraya götürdü, orada bana peynir ve böğürtlen getirir ve vadiden haberler anlatırdı. Gölün yeraltı dünyasına bir geçiş kapısı olduğunu söylerler ve hatta bazen su altında yüzeye doğru fokurdayarak yükselen bacaları görebilirsin. O kadar kabalar ki!
+"str_npc14_home_description|“Denemek” diyorum çünkü bence Vaegirler disipline girmeyi beceremiyorlar. Gördüğün en iyi okçular onlar, iyi süvariler de aynı zamanda ama düzenli bir mevzide savaşmayı beceremezler. Kabiliyetleri Khergitler ve Nordlara karşı işe yarıyor, özellikle korunaklı bir konuma geçerlerse ancak Swadia şovalyelerinin Vaegir hatlarını jilet gibi kestiğini gördüm. Şimdi, Swawdialııları durdurmak için bir Rhodok mızrak duvarı tasarlandı, ve çoğunlukla işe yarıyor.
+"str_npc15_home_description|Buradaki pekçok kale gibi, bunun da temelleri eski Kalradya İmparatorluğundan kalma. Bu kadar restorasyondan sonra artık onları göremiyorsun, taş blokların büyüklüğü neredeyse bir ev kadar. O günlerde gerçektende sihirbazlar yaşamış olmalı. Çünkü bunları başka türlü nasıl hareket ettirmiş olabileceklerini bilemiyorum. Güzel bir konum aynı zamanda -- Culmarr Kalradya'dan çıkan geçidin tam önünde duruyor.
+"str_npc16_home_description|Bu vadilerde kar bir sonraki mevsimin ortasına kadar kalkmaz ve buradaki toprağı sürmek de meşakkatli bir iştir. Biraz arpa yetiştirebilirsin, başka da birşey yetişmez. Ancak ormanlarda zenginlik vardır: geyik, tavşan ve vaşak, et ve kürk, sonra, dağlarda da demir vardir ve tüccarlar da nehirlerden tuzlu su balıklarını getirerek burada insanları kış boyunca tok tutmaya yardımcı olurlar.
+"str_npc1_home_description_2|Bizim gibi eski Kalradyalılara gevşek davranıyorlar, vergi toplarken de aynı şekilde – öbür türlü olsa zaten ödeyemezdik. Toprak bir çok ürün için verimli değil. Hatta diyebilirim ki bir tek at yetiştirme işine yarıyor, o da zaten yılın yarısı, kışın yağmurların bitmesinden hemen sonra. Yazın sürüler tekrar dağlara çıkıyor. Kervanlar tepeleri aşıp Tulga'ya baharat getiriyorlar, ancak köylerde bu paradan eser görmüyoruz.
+"str_npc2_home_description_2|Safran, tarçın, karanfil, karabiber, diğer baharatlar ve bir sandık dolusu para yüklendim. Hesaplarıma göre keten, kürk, kadife, demir, yün ve bunları taşımak için takviye olarak at alıp geri döndüğümde mallarla iyi bir kazanç sağlayabilecektim. Ama Khergitleri hiç hesaba katmamışım.
+"str_npc3_home_description_2|Şairler Veluca'ya cennet diyorlar ve bence abartmıyorlar.
+"str_npc4_home_description_2|Bunu nasıl bildiğimi mi soruyorsun? Onlar tarafından yakalandım ve fidye için alıkonuldum, ama kaçtım. Anlatılabilecekler de bu kadar.
+"str_npc5_home_description_2|Elbette, işlerin nasıl yürüdüğünü bilirsin. Babamın jenerasyonu dağların ardındanki soğuk diyarlardan gelen çetin savaşçılarmış. Ama şimdiki jenerasyonda herkesin şehirde bir evi ve okçuluk talimlerine ayırdıkları zaman kadar ticarete de zaman ayırıyorlar. Bir sonraki jenerasyon Veluca şarabıyla iyice yumuşayarak dağlardan gelecek ilk cahil, kaba çapulcu dalgasıyla topraklarını kaybedecek.  Görürsün bak. Bu şler hep böyle yürüdü ve böyle yürümeye devam edecek.
+"str_npc6_home_description_2|Biz Suno'lular bir küfrü asla unutmayız ve bize yapılan yanlışın intikamını alırız. Söylemeliyim ki beni bu itik hale getiren eski tip Kalradya onuru oldu. Buna rağmen bu bölgenin yerlisi olmaktan gurur duyuyorum. Lordumuz, Praven'deki Swadia kralının bir vasalı, ama bize sorarsan o da hala barbar bir kabile şefi. Bizler ise imparatorluğun gerçek varisleriyiz.
+"str_npc7_home_description_2|Nehirde balık avlayabiliyor, sazlıkların yakınında domuz yetiştirebiliyor ve arsalarımızda ne istersek onu yetiştirebiliyorduk, ancak açık tarlalarda sadece Sargoth'a götürülüp dokunmak üzere keten tohumu yetiştirebiliyorduk. Yani hep aç, güçsüz ve isyan etmek için çok korkaktık
+"str_npc8_home_description_2|Skaldların hikayeleri en azından Gundig'e bir birlik toplaması için sebep hazırlamış. Gerçi Nordların bu tip durumlarda bir sebebe çok da ihtiyaçları olmuyor. Denizi aşarak Kalradyalı Nordları sancağı altında derledi ve Rivacheg Kayası'na yürüdü. Vaegirler onu öldürüp sancağını da dalgalara attılar. Ancak Nordlar gelmeye devam ediyorlar ve bir gün Kalradya bizlerin olacak.
+"str_npc9_home_description_2|Nordlar denizaşırı soydaşlarını nasıl çağırabiliyorlarsa, Vaegir kralı da dağların ardındaki soydaşlarını aynı şekilde çağırabilir. Babam beni mirasından yoksun bırakmasaydı eğer, Reyvadin lorduna sadakat yeminimi ilan edecektim.Mirasım elinden alındığı gibi, yükümlülüklerim de bana gösterilmiş oldu, ve bu Vaegir kralının kaybı.
+"str_npc10_home_description_2|İpek için dut ağacı ve boya için kırmız böceği yetiştiririz. Bunları Jelkala'ya götürüp orada en kaliteli kadifeyi elde ederiz – kendime kadife alamayacak kadar param olmadığı anlaşılmasın. Ancak Jelkala ustaları aynı zamanda çok iyi tatar yayları yapıyorlar.
+"str_npc11_home_description_2|Swadia kralı sana Praven'in hala imparatorluk kontrolündeyken Kalradya'nın en büyük şehri olduğunu söyleyecektir ve bu da onun bütün diyarı yönetmesi gerektiğinin bir göstergesidir. Yanlış anlaşılmasın, politikayla hiç ilgilenmem {beyim/hanımım} – Kalradya'da yürümüş bütün ordulara kumanya sattım ama söyleyeyim, elimde paranın sıcaklığını hissetmeden önce onlara kuru ekmek bile vermedim! Bu güçlü, kudretli, büyük krallar ve soylular borçlarını neden ödemezler bilemiyorum. Gevezeliğim tuttu değil mi?
+"str_npc12_home_description_2|Zehirle şifa arasındaki fark dozudur. Gördüğün herkese bunu söle ve bunu Büyük Üstad Jeremus'tan öğrendiğini söyle. İnsanlar bilinmeye değecek bütün bilgilerin Eski Kalradya dilinde zaten yazılı olduğunu düşünüyorlar. Ama bak sana söyleyeyim, tabiatı titiz gözlemlerinden ve köylerdeki kadınlardan bile o eski imparatorluk külliyatından iki kat fazla bilgi edinebilirsin. Beni de üniversiteden bu yüzden attılar ki bence iyi bile oldu. Neyse, şu lordu iyileştirdim ve o da bana bir kese altın ve gönlümce inceleyebilmem için taze asılmış bir ceset verdi. Hah! Eskiden ufacık bir örnek edinmek için giriştiğim onca sıkıntıyı düşünüyorum da...
+"str_npc13_home_description_2|En nihayetinde ayrılmak zorunda kaldım ama bazen düşünüyorum acaba sığırları otlaklara çıkardığı sırada sırtında kundaklanmış bir oğlan evlat var mıdır diye. Geri dönüp o kızı bulsam diyorum kendi kendime – ama hayır, hayır. Kimse hayatını geriye dönük yaşamamalı.
+"str_npc14_home_description_2|Eğer bu diyarı birleştirebilecek biri çıksaydı, hiçbir ücret talep etmeden ona hizmet etmek için birliğine yazılırdım. Rhodok okçuları ile Nord piyadesini kanatlara yerleştirip Vaegir okçularını da öne alırdım, Khergit izcileri ile düşmanın yerini tespit ettikten sonra Swadialı kargı kuşanmış askerlerle birliği tamamlardım. Bu orduyla dağları aşıp bütün dünyaya Kalradya karşısında diz çöktürürdüm... Elbette bu imparatorların düşüncesiydi, ama nihayetinde kabileler imparatorluğu ellerinden aldılar.
+"str_npc15_home_description_2|Komik bir şey daha var -- Rhodoklar Swadialılara karşı ilk defa ayaklandıklarında tepelerinde asla lord istemediklerini söylemişlerdi. Ne kadar dayandıklarını tahmin edebilirsin. Bir Rhodok kabile şefi Culmarr'a gidip kendini 'Kont' ilan ediyor sonra da Jelkala ve Veluca'dane kadar şehirli varsa kendi mallarını Kalradya dışına satabilmek adına onun ayaklarına kapanıyor. Tabiki de kontları kontrol altında tutabilmek ve çiftçilerin mallarını özgürce dışarıya satmasını önleyebilmek için bir krala ihtiyaç olacaktır, değil mi? Rhodoklar istedikleri kadar “özgürlük” “bağımsızlık” lafı etsinler, onların da diğerlerinden farkı yok.
+"str_npc16_home_description_2|Yinede, yoksul bir hayattı ve hep ortada besleyecek bir sürü boğaz vardı. Vaegir kralı ve Khergit Kağan'ı da bir yandan kendi köylerinden çok yüksek vergiler toplayıp bir yandan da kendilerinin olmayan köyleri yağmalayarak hayatı bize daha da dar ediyorlardı. Tabi benim de kendime ait bir kalem ve düzenli ordum olsaydı ben de aynını yapardım, yapmazdım diyemem. Güçlüler yapabildiklerini yaparlar, güçsüzler de ne yapmaları gerekiyorsa onu.
+"str_npc1_home_recap|{s21} civarındaki yüksek steplerdenim.
+"str_npc2_home_recap|Dağların tepesindeki geçitlerde doğdum. Ben bir tüccarım, aynı babam gibi, aynı babamın babası gibi.
+"str_npc3_home_recap|{s20}'daki babaevinde yaşardım, ama çocukluğumun büyük kısmı {s21}'da geçti.
+"str_npc4_home_recap|Baronluğumuzun kökleri dağların ardında, Culdarr geçidinin öteki tarafındadır.
+"str_npc5_home_recap|Tulga'nın ötesinde dağlık yerde doğdum ama {s21} içinde yaşayan akrabalarım var.
+"str_npc6_home_recap|{s21} ailemin yaşadığı yer, ama onlarla yüzleşmeyi kaldıramam.
+"str_npc7_home_recap|{s21} civarındaki tarım alanlarından birinde, bir ağılda dünyaya geldim.
+"str_npc8_home_recap|Denizler ötesinde, Nordland'de doğdum. Kocamın meclisi de Nordland'teydi.
+"str_npc9_home_recap|Dağların ardındaki imparator onları Kalradya'ya getirmeden önce Vaegir lordlarının yaşadığı Vaegir anayurdundan geldim.
+"str_npc10_home_recap|Doğma büyüme Jelkala'lıyım, {kardeşim/kardeşim}, ve bir gün oralardan arsa edinebilmeyi umuyorum. Ancak daha önce dünyayı görebilmeyi istediğim için yayımı kapıp savaşlara attım kendimi.
+"str_npc11_home_recap|Bir ordunun içine doğup ordunun içinde büyüdüm. Ebeveynlerim Praven'li, yani memleketim olmaya en yakın yer orası.
+"str_npc12_home_recap|Denizlerin ötesinden geldim. Tıp ilminin inceliklerine ulaşabilmek için dünyayı dolaşıyorum.
+"str_npc13_home_recap|Oo, buraya çok çok uzak yerlerden geldim, {lordum/leydim}, öbür türlü zaten beni tanıyor ve böyle sorulara ihtiyaç duymuyor olurdunuz.
+"str_npc14_home_recap|Geroia kontunun küçük oğluyum.
+"str_npc15_home_recap|Ben tepelerden geliyorum Ama bugünlerde kuşatmalar üzerine bir iş yapıyorsan para kazanılacak tek yer kesinlikle Kalradya'dır.
+"str_npc16_home_recap|Ben Uslum köyünde doğmuştum şef.Ancak annem üçkağıtçı bir akrabasına bütün varlığını ve topraklarını kaptırdığı için yakınındaki bir lorda bağlanmak zorunda kaldı.
+"str_npc1_honorific|Patron
+"str_npc2_honorific|{efendim/hanımım}
+"str_npc3_honorific|{efendim/hanımım}
+"str_npc4_honorific|{efendim/hanımım}
+"str_npc5_honorific|{playername} Bahadur
+"str_npc6_honorific|Komutan
+"str_npc7_honorific|Komutan
+"str_npc8_honorific|{playername}
+"str_npc9_honorific|{değerli beyim/değerli hanımım}
+"str_npc10_honorific|{erkek kardeş/kız kardeş}
+"str_npc11_honorific|{delikanlı/genç hanım} – yani, komutanım!
+"str_npc12_honorific|Komutanım
+"str_npc13_honorific|Cesaret timsali
+"str_npc14_honorific|Kumandan
+"str_npc15_honorific|Komutan
+"str_npc16_honorific|Komutan
+"str_comment_intro_liege_affiliated|Kalradya hükümdarı olma isteğime karşı olan birine sadakatini sunduğunu söylediler. Ama hala konuşabiliriz.
+"str_comment_intro_famous_liege|Şöhretin senden önde gidiyor! Belki kendine cesaretine yaraşır bir lider bulma vakti gelmiştir, ne dersin?
+"str_comment_intro_famous_martial|Şöhretin senden önde gidiyor! Belki bir gün bir turnuvada ya da savaş meydanında birbirimizin mertliğini sınama fırsatı buluruz.
+"str_comment_intro_famous_badtempered|Adını daha önce de duymuştum! Öyle laf kalabalığı yapılmasını sevmem. Diyeceğin birşey varsa hemen söyle!"
+"str_comment_intro_famous_pitiless|Senin adını duymuştum. Askerlerin içine korku salan bir isim. Bu iyi. Belki senle ben konuşmalıyız biraz.
+"str_comment_intro_famous_cunning|Ah, evet. Nihayet karşılaştık. Tanışılması İyi olacak bir {adama/kadına} benziyorsun. Arada bir konuşalım.
+"str_comment_intro_famous_sadistic|Adını biliyorum – ve duyduklarıma göre yas tutan pek çok dul kadın da biliyor. Ama bu benim meselem değil tabiki.
+"str_comment_intro_famous_goodnatured|Seni duymuştum daha önce! Nihayet tanıştığıma çok memnun oldum.
+"str_comment_intro_famous_upstanding|Adını biliyorum. Pek yiğit bir savaşçıymışsın. Umarım şerefin ve merhametin de yiğitliğine yakışır tabiattadır.
+"str_comment_intro_noble_liege|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Aklında olsun, her zaman benim için savaşacak iyi adamlara ihtiyacım var, güvenime layık olduklarını ıspatlamak kaydıyl tabi.
+"str_comment_intro_noble_martial|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Belki de bir gün karşılıklı mertliğimizi bir turnuvada göstermeliyiz. Yada savaş alanında!
+"str_comment_intro_noble_badtempered|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Yine bir yabancı daha topraklarımıza yerleşmiş demekki. Sanki halihazırdakiler yetmiyormuş gibi!
+"str_comment_intro_noble_pitiless|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Savaştan gerikalanların malzemelerin üzerine konan başka bir akbabadır kesin!
+"str_comment_intro_noble_cunning|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Yine de, bir gün kendilerini büyük birar savaşçı olarak kanıtlama ihtimali olan {erkeklerle/kadınlarla} tanışmak bu zahmete değer.
+"str_comment_intro_noble_sadistic|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Belki de sen biraz ün kazanmış bir soyguncunun gayrımeşru {oğlusun/kızısın}? Yada bunu bir yerlerden çalmışsındır.
+"str_comment_intro_noble_goodnatured|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Cehaletimi bağışla, {bey/hanım}! Tanıştığıma memnun oldum.
+"str_comment_intro_noble_upstanding|Soylu birinin sancağını taşıdğını görüyorum, ama sancağın kendisini tanımıyorum. Kuşkusuz Kalradya'ya zenginlik ve şöhret için geldin. Eğer durum buysa ortada kalan masum ve korumasız canlara merhamet göstermeni rica ediyorum.
+"str_comment_intro_common_liege|Alt tabakadan biri olabilirsin, ama unutma her zaman benim için savaşacak iyi adamlara ihtiyacım oluyor.Tabi eğer bana güvenilir olduklarını kanıtlarlarsa.
+"str_comment_intro_common_martial|Soylu doğmamış olabilirsim, ama eğer mertlik sahibi yaman bir {adam/kadın} olarak kendini kanıtlarsan kuvvetimi sana karşı bir turnuva veya savaş alanında sınava sokmayı elbette isterim.
+"str_comment_intro_common_badtempered|Eğer söyleyeceğin birşey varsa çabuk konuş, çünkü alelade askerlerle laf yarıştırarak harcayacak vaktim yok!
+"str_comment_intro_common_pitiless|Paralı asker görüntüsü var sende, bu diyarın acılarıyla beslenip semirecek olan başka bir akbaba daha!
+"str_comment_intro_common_cunning|Adını daha önce hiç duymadım ama birgün kendini ispatlayabilecek bir {adama/kadına} benziyorsun{./.}
+"str_comment_intro_common_sadistic|Normalde huzuruma habersizce çıkıveren ayaktakımının gırtlağını keserim ama bugün iyi bir günümdeyim.
+"str_comment_intro_common_goodnatured|Hmm... Yeterince iyi bir tipe benziyorsun.
+"str_comment_intro_common_upstanding|Barış seninle olsun ve yiğitliğini merhamet, cesaretini de şerefle harmanlamayı unutma!
+"str_comment_you_raided_my_village_enemy_benevolent|{s51} köyünde korumam altında bulunan masum çiftçilerimi soymuşsun! Yaptıkların için seni cezalandıracağım.
+"str_comment_you_raided_my_village_enemy_spiteful|{s51} isimli köyümü talan etmişsin, mülkümü hasara uğratıp çiftçilerimi öldürüyorsun! Tazminatımı kan olarak alacağım!
+"str_comment_you_raided_my_village_enemy_coldblooded|{s51} isimli köyümü talan etmişsin, mülkümü hasara uğratıp çiftçilerimi öldürüyorsun. Bundan sonra artık mülklerimze zarar vermeden önce bir defa daha düşüneceksin!
+"str_comment_you_raided_my_village_enemy|{s51} isimli köyümü talan etmişsin, mülkümü hasara uğratıp çiftçilerimi öldürüyorsun! Bu suçunun cezasını çekeceksin!
+"str_comment_you_raided_my_village_unfriendly_spiteful|{s51} isimli köyümü talan etmişsin. Bunu bir daha yaparsan balık gibi içini dışarı dökerim!
+"str_comment_you_raided_my_village_friendly|{s51} isimli köyümü talan etmişsin. Bu dostluğumuzu ciddi şekilde lekeleyecek!
+"str_comment_you_raided_my_village_default|{s51} isimli köyümü talan etmişsin. Bu şekilde davranmaya devam edersen yakında benimle savaşmak zorunda kalacaksın.
+"str_comment_you_robbed_my_village_enemy_coldblooded|{s51} köyündaki çiftçilerimin mallarını çalmışsın. Bu bana yapılmış bir hakarettir!
+"str_comment_you_robbed_my_village_enemy|{s51} köyünde korumam altında bulunan masum çiftçilerimi soymuşsun! Yaptıkların için seni cezalandıracağım.
+"str_comment_you_robbed_my_village_friendly_spiteful|Duyum ki {s51} köyümdeki çiftçilerimden iyiyecek malzeme araklamışsın. Sana karşı bir garez yaratacağım falan yok, ama unutma sonradan bütün köylülerin ağlayıp sızlanmalarını ben dinliyorum.
+"str_comment_you_robbed_my_village_friendly|{s51} köyümdeki mahsüllerden bir kısmına el koyduğunu söylediler bana. Eminim ki bu mallara gerçekten acil ihtiyacın olmasa bunu yapmazdın.
+"str_comment_you_robbed_my_village_default|{s51} isimli köyümü talan etmişsin. Bu şekilde davranmaya devam edersen yakında benimle savaşmak zorunda kalacaksın.
+"str_comment_you_accosted_my_caravan_enemy|Benim korumam altındaki kervanları rahatsız ediyormuşsun. Ama bu haydutluk serisi yakında sona erecek!
+"str_comment_you_accosted_my_caravan_default|Benim korumam altındaki kervanları rahatsız ediyormuşsun. Bu tip hareketler son bulmalı!
+"str_comment_you_helped_villagers_benevolent|Duyduğuma göre {s51} köyümdeki çiftçilere sadaka vermişsin. Bir lord ve koruyucu olarak onlara karşı vazifelerimi aksattım. Yaptığın şey için teşekkür ederim.
+"str_comment_you_helped_villagers_friendly_cruel|Duyduğuma göre {s51} köyümdeki çiftçilere sadaka vermişsin. İyi niyetli olduğunu biliyorum ama benim altımı bu şekilde oymamanı tercih ederim.
+"str_comment_you_helped_villagers_friendly|Duyduğuma göre {s51} köyümdeki çiftçilere sadaka vermişsin. Bu zor zamanlarda iyi niyetli olduğunu bildiğim için seni önlemeyeceğim. Teşekkürler.
+"str_comment_you_helped_villagers_unfriendly_spiteful|Duyduğuma göre {s51} köyümdeki çiftçilere sadaka vermişsin. Hizmetkarlarım arasında fırsatçılık yaptığını izlemek her ne kadar eğlenceli olsa da, kendi işine bakmanı isteyeceğim senden.
+"str_comment_you_helped_villagers_cruel|Duyduğuma göre {s51} köyümdeki çiftçilere sadaka vermişsin. Çiftçilerin koruyucusu olarak zor zamanlarında onlara yardımcı olmak benim vazifemdir.İyi niyetle yaptığını biliyorum ancak bu tip hareketler otoritemin altını oymaya devam ediyor. Onlara bir daha yaklaşmazsan sana müteşekkişr olacağım.
+"str_comment_you_helped_villagers_default|Duyduğuma göre {s51} köyümdeki çiftçilere sadaka vermişsin. Zor zamanlardayız, ve niyetinin iyi olduğunu biliyorum ancak bunu bir alışkanlık haline getirmemeye çalış. Onların lordu ve koruyucusu benim ve yardımı başkalarında aramaya alışmalarını istemem.
+"str_comment_you_captured_a_castle_allied_friendly|Duydum ki kuşattığın {s51} sana teslim olmuş. Bu büyük bir işti! Sana dostum demekten gurur duyuyorum.
+"str_comment_you_captured_a_castle_allied_spiteful|Duydum ki kuşattığın {s51} sana teslim olmuş. İyi iş!! Yakında bütün kalelerini yağmalayabilecek, bütün zenginliklerini soyabilecek ve yas tutan dullarını kendimize hizmet ettirebileceğiz!
+"str_comment_you_captured_a_castle_allied_unfriendly_spiteful|Duydum ki kuşattığın {s51} sana teslim olmuş. Herkesin şanslı bir günü vardır derler. Üstadların gelip seni ait olduğun çukura göndermeden önce sürebildiğin kadar keyfini sür bakalım.
+"str_comment_you_captured_a_castle_allied_unfriendly|Duydum ki kuşattığın {s51} sana teslim olmuş. Geçmişte aramızda sorunlar olmuş olsa da, seni tebrik ediyorum.
+"str_comment_you_captured_a_castle_allied|Duydum ki kuşattığın {s51} sana teslim olmuş. Bizden kaçıyorlar artık!
+"str_comment_you_captured_my_castle_enemy_spiteful|Duydum ki {s51}nde haneme tecavüz etmişsin. Umarım zindanlar hoşuna gidiyordur çünkü önümüzdeki yıllar boyunca orada çok uzun zaman geçireceksin.
+"str_comment_you_captured_my_castle_enemy_chivalrous|Benim yurtluğum olan {s51} üzerinde mülkiyet ilan etmişsin. Umarım onu geri kazanma şansını verirsin bana.
+"str_comment_you_captured_my_castle_enemy|Bana ait olan birşeyi elinde tutuyorsun – {s51}. Ondan vazgeçmeni sağlayacağım.
+"str_comment_we_defeated_a_lord_unfriendly_spiteful|Sanıyorum {s54} zaferimizin hatırasına kadeh kaldırmak istiyorsun. Şarabını boşuna harcama derim. Şu anda kadar yapmış olduğun utanç verici eylemlerin lekesini silmek için daha büyük şeylere ihtiyacın var.
+"str_comment_we_defeated_a_lord_unfriendly|{s54} karşısında nasıl da omuz omuza savaştığımızı unutmayacağım, ama aramızdaki diğer mevzuları da unutmayacağım.
+"str_comment_we_defeated_a_lord_cruel|{s54} karşısında yaşadığımız büyük bir zaferdi, değil mi? Ordusunu kargalara yem yaptık.
+"str_comment_we_defeated_a_lord_quarrelsome|{s54} kırbaçlanırken nasıl izlediğimizi unutmayacağım? Bu hoşuma gitmişti.
+"str_comment_we_defeated_a_lord_upstanding|{s54} önümüzde mağlup olurken yaşadığımız zaferi asla unutmayacağım. Göklere şükranlarımızı sunalım ve dua edelim ki kibirli insanlara dönüşmeyelim.
+"str_comment_we_defeated_a_lord_default|{s54} karşısında yaşadığımız büyük bir zaferdi, değil mi? Senin yanında savaşmış olmaktan gurur duyuyorum.
+"str_comment_we_fought_in_siege_unfriendly_spiteful|Sanıyorum {s54} zaferimizin hatırasına kadeh kaldırmak istiyorsun. Şarabını boşuna harcama derim. Şu anda kadar yapmış olduğun utanç verici eylemlerin lekesini silmek için daha büyük şeylere ihtiyacın var.
+"str_comment_we_fought_in_siege_unfriendly|{s51} savunmalarını nasıl aştığımızı unutmayacağım ancak aramızdaki sıkıntıları da unutmam mümkün değil.
+"str_comment_we_fought_in_siege_cruel|{s51} duvarlarını aşıp savunan askerlerin hepsini kılıçtan geçirişimizi unutmayacağım. Tatlı bir hatıra olarak kalacak.
+"str_comment_we_fought_in_siege_quarrelsome|{s51} surlarını aştığımızda düşman askerlerinin nasıl inlediğini hatırlıyor musun? Güvende olduklarını düşünüyorlardı! O donuk sırıtmalarını suratlarından söküp attık!
+"str_comment_we_fought_in_siege_upstanding|{s51}'yı nasıl da beraberce ele geçirdiğimizi unutmayacağım. Göklere şükranlarımızı sunalım ve dua edelim ki kibirli insanlara dönüşmeyelim.
+"str_comment_we_fought_in_siege_default|{s51}'yı nasıl da beraberce ele geçirdiğimizi unutmayacağım. Yanında savaşmış olmaktan gurur duyuyorum.
+"str_comment_we_fought_in_major_battle_unfriendly_spiteful|Sanıyorum {s51} zaferimizin hatırasına kadeh kaldırmak istiyorsun. Şarabını boşuna harcama derim. Şu anda kadar yapmış olduğun utanç verici eylemlerin lekesini silmek için daha büyük şeylere ihtiyacın var.
+"str_comment_we_fought_in_major_battle_unfriendly|{s51} önlerinde nasıl da beraberce savaştığımızı unutmayacağım ancak aramızdaki diğer sorunları da unutmayacağım.
+"str_comment_we_fought_in_major_battle_cruel|{s51} yakınındaki o savaşı unutmayacağım, düşman hatlarını yarıp kalanları önümüze kattığımız savaşı. Pek tatlı bir hatıra.
+"str_comment_we_fought_in_major_battle_quarrelsome|{s51} önlerinde yaptığımız savaş büyük bir savaştı. Düşmanlar önümüzden kaçışmışlardı
+"str_comment_we_fought_in_major_battle_upstanding|{s51} önündeki büyük savaşta nasıl omuz omuza savaştığımızı asla unutmayacağım. Haydi bir defa daha göklere teşekkürlerimizi sunalım.
+"str_comment_we_fought_in_major_battle_default|{s51} önündeki büyük savaşta nasıl omuz omuza savaştığımızı asla unutmayacağım. Senin yanında savaşmış olmaktan gurur duyuyorum.
+"str_comment_you_defeated_a_lord_allied_liege|{s54} denen serseriyle kılıç tokuşturup galip olmuşsun. Bunu duyduğume memnun oldum.
+"str_comment_you_defeated_a_lord_allied_unfriendly_spiteful|{s54} ile savaşıp onu yendiğini duydum. Şanslı günündeymişsin demekki.
+"str_comment_you_defeated_a_lord_allied_spiteful|{s54} denen it ile savaşıp onu yendiğini duydum.Ah keşke onu karşında merhamet için zırlarken görebilseydim.
+"str_comment_you_defeated_a_lord_allied_unfriendly_chivalrous|{s54} ile savaşıp onu yendiğini duydum. Umarım bunun için türlü şerefsizlikler yapmamışsındız.
+"str_comment_you_defeated_a_lord_allied|{s54} ile savaşıp onu yendiğini duydum. Zaferinin tadını çıkar.
+"str_comment_you_defeated_me_enemy_chivalrous|En son karşılaşmamızdaki zaferinin hakkını yemeyeceğim, ama rövanş için sabırsızlanıyorum!
+"str_comment_you_defeated_me_enemy_spiteful|Seninle tekrar karşılaşacağım anı bekliyordum. Hilelerin beni bir ikinci defa daha kandıramayacak ve merhametim için yalvarmanı büyük keyifle dinleyeceğim.
+"str_comment_you_defeated_me_enemy|Son karşılaşmamızda, {playername}, benden daha iyi çıktın. Ama emin ol tekrar böyle olmasına izin vermeyeceğim.
+"str_comment_i_defeated_you_enemy_spiteful|Daha mı istiyorsun? Beni yine seninle savaşmaya zorlarsan bağırsaklarını köpeklerime yediririm.
+"str_comment_i_defeated_you_enemy_chivalrous|Tekrar karşıma cesaretini test etmek için mi çıktın, {playername}?
+"str_comment_i_defeated_you_enemy_benevolent|Yine bana yanaşmaya çalışıyorsun. Hiç öğrenmeyecek misin sen?
+"str_comment_i_defeated_you_enemy_coldblooded|Israrcı bir başbelasısın sen.
+"str_comment_i_defeated_you_enemy|Laubali olmamayı öğretmek için kaç defa daha dayak atmam gerekiyor?
+"str_comment_we_were_defeated_unfriendly_spiteful|Seni en son gördüğümde {s54} ve adamları tarafından indirilmiştin. Bu felaketten seni sorumlu tutuyorum. Hayatta kalmış olman ne kadar yazık.
+"str_comment_we_were_defeated_unfriendly|Seni en son gördüğümde {s54} ve adamları tarafından indirilmiştin. Görüyorum ki hayatta kalmışsın.
+"str_comment_we_were_defeated_cruel|Seni en son gördüğümde {s54} ve adamları tarafından indirilmiştin. Merak etme – onu bulacağız ve kazandığı zaferi burnundan getireceğiz.
+"str_comment_we_were_defeated_default|Seni en son gördüğümde {s54} ve adamları tarafından indirilmiştin. Seni tekrar ayakta görmek güzel.
+"str_comment_you_were_defeated_allied_friendly_spiteful|Duydum ki {s54} seni epey hırpalamış. Merak etme dostum, onu bulup kellesini de sana hediye olarak getireceğim.
+"str_comment_you_were_defeated_allied_unfriendly_cruel|Duyduğuma göre {s54} adamlarını koyun gibi biçmiş. Ama sen burada, kanlı canlı duruyorsun. Ne hayak kırıklığı ama!
+"str_comment_you_were_defeated_allied_spiteful|Duydum ki {s54} senin adamlarını karınca gibi ezmiş. Hah! Çocuklar büyüklerin oyununa bulaşmamalı {evlat/kızım}!
+"str_comment_you_were_defeated_allied_pitiless|Duydum ki{s54} seni yenmiş ve birliklerini dağıtmış. Bu hayal kırıklığı yarattı.
+"str_comment_you_were_defeated_allied_unfriendly_upstanding|Duydum ki{s54} seni yenmiş. Belki de göklerin neden yanında olmadığını düşünüp kendini sorgulamalısın.
+"str_comment_you_were_defeated_allied_unfriendly|Duydum ki {s54} savaşta seni yenmiş. Kendi adamlarından çok fazla öldürtmemeye bak, tamam mı?
+"str_comment_you_were_defeated_allied|Duydum ki {s54} savaşta seni yenmiş. Ama kendini bırakma! Yakında dengeler değişir.
+"str_comment_you_helped_my_ally_unfriendly_chivalrous|Duydum ki {s54} sayende muhtemel yenilgiden kurtulmuş. Hakkında ne düşünürsem düşüneyim burada hakkını vermem lazım.
+"str_comment_you_helped_my_ally_unfriendly|[revelance should be zero, and this message should not appear]{***}
+"str_comment_you_helped_my_ally_liege|Duydum ki vasalım {s54} sayende muhtemel yenildiden kurtulmuş.
+"str_comment_you_helped_my_ally_unfriendly_spiteful|Duydum ki {s54} senin sayende kurtulmuş. Onu kurtarılacak bir prenses mi zannettin? Önemi yok – sıkça yapılan bir hata bu.
+"str_comment_you_helped_my_ally_spiteful|Duyduğuma göre {s54} sayende kırbaçlanmaktan kurtulmuş. Bence bıraksaydın da dersini alsaydı.
+"str_comment_you_helped_my_ally_chivalrous|Duyduğuma göre {s54} sayende zor bir durumdan kurtulmuş. Seninkisi gerçekten soylu bir hareket.
+"str_comment_you_helped_my_ally_default|Duyduğuma göre {s54} sayende zor bir durumdan kurtulmuş. İyi iş!
+"str_comment_you_were_defeated_allied_unfriendly|Duydum ki {s54} savaşta seni yenmiş. Kendi adamlarından çok fazla öldürtmemeye bak, tamam mı?
+"str_comment_you_were_defeated_allied|Duydum ki {s54} savaşta seni yenmiş. Ama kendini bırakma! Yakında dengeler değişir.
+"str_comment_you_abandoned_us_unfriendly_spiteful|Seni pis sülük! {s54} önünde bizi bırakıp kaçtın, kaçmadın mı? Suratına tüküreyim senin!
+"str_comment_you_abandoned_us_unfriendly_pitiless|{s54} ile savaşırken meydanda beni öylece bırakıp gitmemiş miydin? Bir kalleşin mezarından başka yatacak yerin olmayacak!
+"str_comment_you_abandoned_us_spiteful|{s54} ile savaşın ortasında kaybolup gittin... Umarım iyi bir açıklaman vardır. Altına mı yapacaktın yoksa? Yada korkudan tir tir titrerken silahını doğru tutamıyor muydun?
+"str_comment_you_abandoned_us_chivalrous|Ne oldu? {s54} ile savaşırken bir anda kayboldun gittin?. Umarım ki ayakta duramayacak kadar kötü yaralanmış olduğun içindir, yoksa korkağın tekiyle yanyana savaşa girişmiş olmak benim için utanç verici olurdu.
+"str_comment_you_abandoned_us_benefitofdoubt|Ne oldu? {s54} ile savaşırken bir anda kayboldun gittin?. Yaralanmış olduğunu varsaydım, ama bana kuşku uyandırıcı göründü.
+"str_comment_you_abandoned_us_default|Ne oldu? Bir an {s54} ile savaşırken bir anda kayboldun gittin?
+"str_comment_you_ran_from_me_enemy_spiteful|Son karşılaşmamızda köteği gören köpek gibi benden kaçtın. Şimdi önüme yine havlamak için mi geldin yoksa merhamet için uluyacak mısın?
+"str_comment_you_ran_from_me_enemy_chivalrous|Son karşılaşmamızda benden kaçmıştın. Bir erkek gibi kalıp savaşmayı öğren!
+"str_comment_you_ran_from_me_enemy_benevolent|Son karşılazmamızdaki kaçışını gördükten sonra bir daha seninle karşılaşmamayı umut ediyordum.
+"str_comment_you_ran_from_me_enemy_coldblooded|Son karşılaşmamızda benden kaçmıştın. Bu akıllı bir hareketti.
+"str_comment_you_ran_from_me_enemy|Geçen sefer yollarımız kesiştiğinde benden kaçmayı becermiş olabilirsin,ama bir daha ki sefere o kadar şanslı olamayacaksın.
+"str_comment_you_ran_from_foe_allied_chivalrous|{s54} ile savaşırken adamlarını arkada bırakıp kaçmışsın. Bunun doğru olmaması için dua ettim. Çünkü böyle bir hareket hepimize utanç verir.
+"str_comment_you_ran_from_foe_allied_upstanding|{s54} ile savaşırken adamlarını arkada bırakıp kaçmışsın. Böyle söylentilere her zaman kanmam. Ayrıca biliyorum ki sıradışı zamanlar sıradışı kararlar gerektirir. Ama namını ve şerefini daha dikkatli korumanı rica ediyorum, yoksa savaş meydanında onları bırakıp kaçtığımız sürece kimse ordularımıza katılmak istemeyecektir.
+"str_comment_you_ran_from_foe_allied_spiteful|Bu arada, diyorlar ki{s54} seni önünde tavşan gibi koşturmuş. Adamlarını da katledilmek üzere arkanda bırakmışsın. Tam da görülmeye değer bir görüntüymüş o işte!
+"str_comment_you_defeated_my_friend_enemy_pragmatic|{s54} sana yenilmiş olabilir, ama sen hepimizi yenemeyeceksin.
+"str_comment_you_defeated_my_friend_enemy_chivalrous|Duydum ki {s54} sana teslim olmuş. O andan beri seninle kılıç çarpıştırmayı bekledim.
+"str_comment_you_defeated_my_friend_enemy_spiteful|Şöhretin senden önce ilerliyor, {playername}. {s54} senin hilelerini yutmuş olabilir ancak benimle savaşırsan çok daha kıvrak bir rakip olduğumu farkedeceksin
+"str_comment_you_defeated_my_friend_enemy|Duydum ki {s54} sana yenilmiş. Ancak ben senin savaşma yeteneklerini gerçek bir testten geçireceğim.
+"str_comment_you_captured_a_lord_allied_friendly_spiteful|Duydum ki {s54} sana teslim olmuş. Umarım her bir dinar için ayrı sıkıştırmışsındır onu.
+"str_comment_you_captured_a_lord_allied_unfriendly_spiteful|Duydum ki {s54} sana teslim olmuş. Şimdiden bavullarını fidyeyle doldurmuşsundur. Paranın soylu olmayan birini bir centilmen yapamaması ne yazık.
+"str_comment_you_captured_a_lord_allied_chivalrous|Duydum ki {s54} sana teslim olmuş. İyi iş. Rütbesine yaraşır bir şekilde itibar edildiğini varsayıyorum tabiki.
+"str_comment_you_captured_a_lord_allied|Duydum ki {s54} sana teslim olmuş. İyi iş. Fidya parası baya işe yarar bir miktar olmalı.
+"str_comment_you_let_go_a_lord_allied_chivalrous|Duydum ki {s54} sana teslim olmuş, ama onun gitmesine izin vermişsin. Böyle bir mertlik davamıza da çok şey kazandırır.
+"str_comment_you_let_go_a_lord_allied_upstanding|Duydum ki {s54} sana teslim olmuş, ama onun gitmesine izin vermişsin. Bu şerefli bir hareket olmuş. Ama aynı zamanda tehlikeli de.
+"str_comment_you_let_go_a_lord_allied_coldblooded|Duydum ki {s54} sana teslim olmuş, ama onun gitmesine izin vermişsin. Bu çok zarif bir hareket olmuş. Ama zerafet savaş kazandırmıyor.
+"str_comment_you_let_go_a_lord_allied_unfriendly_spiteful|Duydum ki {s54} sana teslim olmuş, ama onun gitmesine izin vermişsin. Ne zarif bir hareket olmuş! Eminim arkasında bıraktığı babasız büyümek zorunda olan çocuklar ve kocasına ağıt yakan dul kadınlar da sana saygılarını sunacaklardırş.
+"str_comment_you_let_go_a_lord_allied|Duydum ki {s54} sana teslim olmuş, ama onun gitmesine izin vermişsin. Eh, sana kendi esirlerinle ne yapman gerektiğini ben sana söyleyemem.
+"str_comment_you_let_me_go_spiteful|Son karşılaşmamızda senin merhametine sığınmıştım ve sen gitmeme izin vermiştin. Umarım benimle kedinin fareyle oynadığı gibi oynamak keyifli olmuştur. Çünkü yakında sen benim elime düşeceksin ve ben de o zevki tadacağım.
+"str_comment_you_let_me_go_enemy_chivalrous|Son karşılaşmamızda senin merhametine sığınmıştım ve sen gitmeme izin vermiştin. Bu çok mertceydi ve unutulmayacak. Ama sadakatımı sunduğum merciyi ve krallıklarımızın savaş içinde olduğunu  unutmamalıyım
+"str_comment_you_let_me_go_enemy_coldblooded|Son karşılaşmamızda senin merhametine sığınmıştım ve sen gitmeme izin vermiştin. Ama biz hala düşmanız ve senin merhametini aynı şekilde ödeyeceğimi garanti edemem.
+"str_comment_you_let_me_go_enemy|Son karşılaşmamızda senin merhametine sığınmıştım ve sen gitmeme izin vermiştin. Bu çok zarifti. Ama hala savaştayız...
+"str_comment_you_let_me_go_default|Son karşılaşmamızda senin merhametine sığınmıştım ve sen gitmeme izin vermiştin. Bu çok zarifçeydi ve krallıklarımız artık savaş içinde olmadıkları için mutluyum.
+"str_comment_pledged_allegiance_allied_martial_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum.Korkakça davranarak hepimizi utandırmamak için dua et!
+"str_comment_pledged_allegiance_allied_martial|Lordumuz, {s54}'a sadakatini sunduğını duydum. Seninle omuz omuza düşmana karşı savaşmayı dört gözle bekliyorum.
+"str_comment_pledged_allegiance_allied_quarrelsome_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum. Breh! Sadece yolumda durmamaya bak.
+"str_comment_pledged_allegiance_allied_quarrelsome|Lordumuz, {s54}'a sadakatini sunduğını duydum. Düşmanlarımıza karşı mertçe savaştığın, senden iyilere saygı duyduğun ve bana ters yapmadığın sürece iyi anlaşırız.
+"str_comment_pledged_allegiance_allied_selfrighteous_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum. Onun yerinde olsam sana bulaşıkları bile yıkatmazdım.
+"str_comment_pledged_allegiance_allied_selfrighteous|Lordumuz, {s54}'a sadakatini sunduğını duydum. Cesurca savaş; ödülün büyük olsun. Bize ihanet et; sana vereceğimiz cezalar nesiller boyu herkese ibret olsun
+"str_comment_pledged_allegiance_allied_cunning_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum. Bu karardan çok memnun olduğumu söyleyemeyeceğim ama belki seni bizim çadın içine alıp dışarı işemeni sağlamak faydalı olabilir
+"str_comment_pledged_allegiance_allied_cunning|Lordumuz, {s54}'a sadakatini sunduğını duydum. Bu iyi. Bu zor zamanlarda kendi tarafımıza alabildiğimiz kadar yetenekli savaşçıları almamız gerekiyor. Gelişimini yakından izliyor olacağım.
+"str_comment_pledged_allegiance_allied_debauched_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum. Kuşkusuz ona yakında ihanet edeceksin ve ben de bir hainin ölümünü seyretmekten büyük keyif alacağım.
+"str_comment_pledged_allegiance_allied_debauched|Lordumuz, {s54}'a sadakatini sunduğını duydum. Harika... seninle çok iyi dost olacağımızdan eminim. Ama unutma, eğer bizlere ihanet edersen bu hayatında yaptığın en büyük yanlış olur!
+"str_comment_pledged_allegiance_allied_goodnatured_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum. Sana güvenirdim diyemeyeceğim, ama sanırım bir şansı hak ediyorsun.
+"str_comment_pledged_allegiance_allied_goodnatured|Lordumuz, {s54}'a sadakatini sunduğını duydum. İyi {adam/kadın}! Lordumuz çok soyludur ve sadakati cömertçe ödüllendirir.
+"str_comment_pledged_allegiance_allied_upstanding_unfriendly|Lordumuz, {s54}'a sadakatini sunduğını duydum. Senin hakkında duyduklarım doğruysa bizi büyük ihtimalle utandıracağını düşünüyorum ama elbette ki beni yanıltmandan mutluluk duyarım.
+"str_comment_pledged_allegiance_allied_upstanding|Lordumuz, {s54}'a sadakatini sunduğını duydum. Düşmanlarımıza karşı cesaretle ama aynı zamanda onurlu ve merhametli bir şekilde savaş. Savaş meydanında iyi bir nam keskin bir kılıçtan veya hızlı bir attan daha değerlidir.
+"str_comment_our_king_granted_you_a_fief_allied_friendly_cruel|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Unutma, kırbacı esirge ve köylüyü şımart.
+"str_comment_our_king_granted_you_a_fief_allied_friendly_cynical|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Refaha ulaştığını görmek memnun edici-- ama dikkat et. İnsan komşusunun zenginliklerine haset ve kıskançlıkla bakar. Bana yakın dur ki senin arkanı kollayabileyim.
+"str_comment_our_king_granted_you_a_fief_allied_friendly|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Toprakların zenginleşir umarım.
+"str_comment_our_king_granted_you_a_fief_allied_unfriendly_upstanding|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Ancak unutma ki düşerken ilk kaybolan değer gururdur.
+"str_comment_our_king_granted_you_a_fief_allied_unfriendly_spiteful|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Sanırım talih şimdi yüzüne gülüp seni sersemletiyor ki, tekrar geldiğin pislik yuvasına seni geri çarptığı zaman aklın başına tam gelsin.
+"str_comment_our_king_granted_you_a_fief_allied_spiteful|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Umalım da gerçekten lordumuzun cömertliğini kabul ediyor ol.
+"str_comment_our_king_granted_you_a_fief_allied|Duyduğuma göre {s54} tarafından {s51} sana ödül olarak bağlanmış. Yaptığın işi biliyor gibisin.
+"str_comment_you_renounced_your_alliegance_enemy_friendly|Duydum ki lordumuz {s54} adına ettiğin sadakat yeminini bozmuşsun. Artık savaş alanında görüşecek olmamız üzücü bir düşünce.
+"str_comment_you_renounced_your_alliegance_friendly|Duydum ki lordumuz {s54} adına ettiğin sadakat yeminini bozmuşsun. Dileyelim ki bir çatışma içine girmeyelim.
+"str_comment_you_renounced_your_alliegance_unfriendly_spiteful|Senin {s54}'a bir hainlik yapacağını biliyordum ve öyle görünüyor ki doğru çıktım. Umarım bir hain şeklinde ölmeye hazırsındır!
+"str_comment_you_renounced_your_alliegance_unfriendly_moralizing|Duydum ki lordumuz {s54} adına ettiğin sadakat yeminini bozmuşsun. Seni bir hain olarak kabul etmek zorundayım.
+"str_comment_you_renounced_your_alliegance_enemy|Duydum ki lordumuz {s54} adına ettiğin sadakat yeminini bozmuşsun. Eh, eski yoldaşların düşman olmaları bu dünyanın bir düzeni.
+"str_comment_you_renounced_your_alliegance_default|Duydum ki lordumuz {s54} adına ettiğin sadakat yeminini bozmuşsun. Bu senin kararındır. Ama savaş meydanında karşılaştığımızda sana iyilik yapmamı bekleme!
+"str_personality_archetypes|hükümdar
+"str_martial|Ölümcül
+"str_quarrelsome|Savaşçı
+"str_selfrighteous|Acımasız
+"str_cunning|Kurnaz
+"str_debauched|Sadist
+"str_goodnatured|Iyi huylu
+"str_upstanding|Dürüst
+"str_surrender_demand_default|Itaat et yada öl!
+"str_surrender_demand_martial|Bugün şans senin yanında değil. Bizimle dövüşebilirsin, ama bu durumda teslim olmanda utanılacak birşey de yok.
+"str_surrender_demand_quarrelsome|Köieye sıkıştın! Teslim ol yoksa köpekmişsin gibi üzerinden geçerim!
+"str_surrender_demand_pitiless|Beni alt edemezsin! Eğer denersen sana büyük acılar yaşatırım! Teslim ol!
+"str_surrender_demand_cunning|Bize göre çok zayıfsın. Teslim ol! Eğer kendini düşünmüyorsan bile adamlarının hayatlarını kurtar.
+"str_surrender_demand_sadistic|Teslim ol yoksa seni balık gibi deşerim!
+"str_surrender_demand_goodnatured|Avantaj bizim tarafımızda. Teslim olursan itibar göreceksin.
+"str_surrender_demand_upstanding|Bizimle savaşabilirsin, ama bu durumda büyük ihtimalle adamlarının çoğu ölür ve sen de kaybedersin. Teslim ol da gereksiz yere kan akmasın.
+"str_surrender_offer_default|Dur! Teslim oluyorum!
+"str_surrender_offer_martial|Dur! Teslim oluyorum!
+"str_surrender_offer_quarrelsome|Yeter! Bugün sen kazandın köpek! Şu utanca bak!
+"str_surrender_offer_pitiless|Teslim oluyorum! Sen kazandın. Lanet olsun bu güne!
+"str_surrender_offer_cunning|Dur! Teslim oluyorum!
+"str_surrender_offer_sadistic|Tamam! Tamam bitti! Köpeklerini geri çağır!
+"str_surrender_offer_goodnatured|Teslim oluyorum! Zaferinizi kutlarım, {efendim/hanımım}!
+"str_surrender_offer_upstanding|Teslim oluyorum! Kendinize de bana da savaşın şerefini yaşatın.
+"str_prisoner_released_default|Size minnettarım, {beyim/hanımım}. Bu nezaketi unutmayacağım.
+"str_prisoner_released_martial|Gerçekten de şerefli bir {adamsın/kadınsın}, {efendim/hanımım}. Bunu unutmayacağım.
+"str_prisoner_released_quarrelsome|Ben özgür müyüm? Ee.. pekala, görüşmek üzere o zaman!
+"str_prisoner_released_pitiless|Teşekkürler. Nihayet yenilgiyi tattığında ölümünün ani ve merhametli olmasını talep edeceğim. Tabi bize katılmak istersen durum başka... Hoşçakal, şimdilik.
+"str_prisoner_released_cunning|Öyle mi? Sen iyi bir {adamsın/kadınsın}. Hakkını ödemek için bir yol bulmam gerek.
+"str_prisoner_released_sadistic|Öyle mi? Zalimliğin o kadar keskin ki, beni zincirler içinde görmektense özgür ama aşağılanan biri olarak görmek daha çok hoşuna giderdi. Zaferinin tadını çıkar!
+"str_prisoner_released_goodnatured|Gerçekten de onurlu bir {adamsın/kadınsın}, {beyim/hanımım}. Bunu unutmayacağım.
+"str_prisoner_released_upstanding|Gerçekten de onurlu bir {adamsın/kadınsın}, {beyim/hanımım}. Bunu unutmayacağım.
+"str_enemy_meet_default|Böyle silah kuşanmış karşıma geldin, kimsin sen?
+"str_enemy_meet_martial|İsminiz nedir, {beyim/hanımım}? Eğer savaşa tutuşursak kiminle dövüştüğümü bileyim.
+"str_enemy_meet_quarrelsome|Sen de kimsin be?
+"str_enemy_meet_pitiless|Sen kimsin? Konuş! Konuş da kimi doğrayacağımı bileyim!
+"str_enemy_meet_cunning|Bada adını söyle. Düşmanını tanımak her zaman iyidir.
+"str_enemy_meet_sadistic|Sen kimsin? Dilini kesmeden önce konuş!
+"str_enemy_meet_goodnatured|İsminiz nedir, {beyim/hanımım}? Eğer savaşa tutuşursak kiminle dövüştüğümü bileyim.
+"str_enemy_meet_upstanding|Haklı davamızla aramıza giren densiz kimmiş?
+"str_battle_won_default|Bugün çok faydalı bir müttefik olduğunu kanıtladın.
+"str_battle_won_martial|Savaş meydanında cesaretini göstermekten daha büyük talih yoktur.
+"str_battle_won_quarrelsome|Hah! O heriflere günlerini gösterdik değil mi?
+"str_battle_won_pitiless|Beraber düşmanlarımıza ismimizi duyduklarında korkmaları gerektiğini öğreteceğiz!
+"str_battle_won_cunning|Şimdi bastırmaya devam etmeliyiz. Hareketimizi sürdürmeliyiz ki bugün dökülen kanlar amaçsızca akmış olmasın.
+"str_battle_won_sadistic|Tamam şimdi de ölülerini soyup kargaların parçalaması için açıkta bırakalım, görenler de bize karşı çıkanın başına neler gelirmiş görsünler.
+"str_battle_won_goodnatured|Bu iyi bir parçaydı! Zafer coşkusu kadar keyifli birşey yok değil mi?
+"str_battle_won_upstanding|Bize bu zaferi verdiği için gökler katına şükredelim sonra da bugün burada düşen iyi adamlar için yas tutalım.
+"str_battle_won_grudging_default|Bugün savaş meydanında gidişatı tersine çevirdin. Senin hakkında ne düşünürsem düşüneyim cesaretine söylenebilecek hiçbir şey yok!
+"str_battle_won_grudging_martial|{playername}, geçmişte ne kadar işleri karıştırmış olursan ol, bugün rüstünü ispatladın.
+"str_battle_won_grudging_quarrelsome|Hmf. Normalde o suratın görmek istediğim birşey değil ama sanırım bugün burada yaptıkların için sana teşekkür etmem gerekiyor.
+"str_battle_won_grudging_pitiless|Bugün buradaki yardımın çok değerliydi. Sanırım kibarlığın yüzünden yardıma gelmedin ama yinede sana teşekkür ederim.
+"str_battle_won_grudging_cunning|İhtiyaca düştüğüm anda yardımıma geldiğin için sana teşekkür etmemek benim tarafımdan akılcı olmayan bir davranış olurdu. Yani... Teşekkürler, minnettarım.
+"str_battle_won_grudging_sadistic|Aman! Ne dokunaklı! {playername} yardımıma yetişmiş!
+"str_battle_won_grudging_goodnatured|{playername}! Geçmişte çok iyi geçindiğimizi söyleyemeyeceğim ama bugün iyi iş çıkardın. Teşekkürlerimi sunuyorum!
+"str_battle_won_grudging_upstanding|Sanırım hakkında yanılmışım. Tam zamanında yetiştin. Müteşekkirim.
+"str_battle_won_unfriendly_default|İşte geldin. Eh, geç olsun güç olmasın demekki.
+"str_battle_won_unfriendly_martial|Epey münakaşalarımız oldu geçmişte ancak şimdi sadece zaferimizi kutlayalım.
+"str_battle_won_unfriendly_quarrelsome|Eğer orada durmuş teşekkür bekliyorsan daha çok beklersin. Senin yardımına falan ihtiyacım yoktu ama sanırım senin de yapacak daha önemli bir işin yoktu, doğru mu?
+"str_battle_won_unfriendly_pitiless|Buraya aslanın leşine yaklaşan çakal gibi geldin. Pekala, ganimetlere de davran bakalım. Seni durduracak değilim.
+"str_battle_won_unfriendly_cunning|{playername}... Eh, gelişin faydalı olmadı diyemeyeceğim ama seni görmekten memnun olduğumu da söyleyemeyeceğim.
+"str_battle_won_unfriendly_sadistic|Uzak dur seni leş kargası! Ne kadar kendine yontmaya çalışsan da bu beni zaferim! 
+"str_battle_won_unfriendly_goodnatured|Demek bu sendin. Eh, sanırım şimdi sana teşekkür etmeliyim.
+"str_battle_won_unfriendly_upstanding|Yardımcı olduğun için teşekkür ederim. Şimdi pişman olacağım birşeyler söylemeden önce, gidiyorum.
+"str_troop_train_request_default|Onları forma sokacak senin gibi birine ihtiyacım var.
+"str_troop_train_request_martial|Onlara yiğitliğin anlamını öğretecek birine ihtiyaçları var.
+"str_troop_train_request_quarrelsome|Tembel şişko herifler! Midemi bulandırıyorlar.
+"str_troop_train_request_pitiless|Benden korktuklarından daha fazla düşmandan korkuyorlar. Bu işimi görmez.
+"str_troop_train_request_cunning|Ama adamlar, aynı bir kılıç gibi ateşle ıslah olup ateşle sertleşirler.
+"str_troop_train_request_sadistic|İçlerine cesareti kamçılayacak birine ihtiyaçları var.
+"str_troop_train_request_goodnatured|Yeterince iyi gençler, ama korkarım henüz savaş için hazır hale gelemediler.
+"str_troop_train_request_upstanding|Halihazırdaki durumlarıyla onları savaşa sokmak benim için cinayetle eşdeğer.
+"str_unprovoked_attack_default|Ne? Neden bize saldırıyorsun? Konuş alçak!
+"str_unprovoked_attack_martial|Silahlı bir imtihana karşı durmam ama bize saldırma sebebini öğrenmek isterim.
+"str_unprovoked_attack_quarrelsome|Büyük bir hata yapıyorsun, {evlat/kızım}. Ne yaptığını sanıyorsun ki?
+"str_unprovoked_attack_pitiless|Demek öyle?Gerçekten bugün ölmek istiyorsan bu isteğini seve seve yerine getiririm ama ne başarmayı düşündüğünü de merak etmedim değil.
+"str_unprovoked_attack_cunning|Gerçekten mi? Hiç akıllıca hareket etmiş olmuyorsun. Bu şekilde eline ne geçeceğini umuyorsun ki?
+"str_unprovoked_attack_sadistic|Bu da ne? Gözlerinin oyulması hoşuna mı gidecek?
+"str_unprovoked_attack_goodnatured|Bunu neden yapıyorsun? Aramızda hiç derdimiz yok ki {efendi/hanım}.
+"str_unprovoked_attack_upstanding|Bunu kışkırtılmadan yapılmış bir saldırı kabul ediyorum ve kralına ileteceğim! Bunu nede nyapıyorsun?
+"str_unnecessary_attack_default|Eğer işi oraya sürüklersen seni tereddüt etmeden keserim ama sana şimdi hemen dönüp gitme şansını vereceğim.
+"str_unnecessary_attack_martial|Meydan okumanı severek kabul ederim, {efendi /hanım}, ancak yinede bu işi tekrar düşünmen için sana biraz zaman vereceğim.
+"str_unnecessary_attack_quarrelsome|Breh! Bu saçmalık için hiç vaktim yok. Çekil yolumdan.
+"str_unnecessary_attack_pitiless|Bugün merhametli günümdeyim, söylediklerini duymamazlıktan geleceğim.
+"str_unnecessary_attack_cunning|Beni kendine düşman etmekle ne amaçladığını bilemiyoum. Belki sessizce uzaklaşsan daha iyi olur.
+"str_unnecessary_attack_sadistic|Senin gibi bir solucanla zaman kaybetmeyeceğim. Çekil yolumdan!
+"str_unnecessary_attack_goodnatured|Bu şekilde bir husumet başlatmakla ne amaçladığınızı çıkaramadım, {beyim/hanımım}. Hala daha dönüp gidebilirsiniz.
+"str_unnecessary_attack_upstanding|Eğer arzu ettiğin savaşmaksa, {beyim/hanım}, savaşırız. Ama yinede sana geriye çekilme şansı bırakıyorum.
+"str_lord_challenged_default|Nasıl istersen, ölmeye hazırlan!
+"str_lord_challenged_martial|Öyle olsun. Savun kendini!
+"str_lord_challenged_quarrelsome|Seni yüzsüz enik! Ezip geçeceğim seni!
+"str_lord_challenged_pitiless|Ölmeyi bu kadar çok istiyorsan, bu isteğini yerine getirmekten başka seçeneğim kalmıyor.
+"str_lord_challenged_cunning|Bana başka seçenek bırakmadın...
+"str_lord_challenged_sadistic|Seni pislik! Hiç doğmamış olmayı dileyeceksin!
+"str_lord_challenged_goodnatured|Pekala. Bir çarpışmayı önleyebileceğimi ummuştum ama bana başka bir seçenek bırakmadın.
+"str_lord_challenged_upstanding|Öyle olsun. Mantıklı yola çekilememiş olman beni üzdü.
+"str_lord_mission_failed_default|Hayal kırıklığına uğradım, ama eminim ki bunun bedelini ödeyecek pek çok fırsatın olacak.
+"str_lord_mission_failed_martial|Almak için çaba gösterdiğin bir görevi becerememek onurlu değildir ama senin sözüne güveneceğim.
+"str_lord_mission_failed_quarrelsome|Başaramadın mı? Breh! Senin gibilerden da ancak bu kadarı beklenirdi!
+"str_lord_mission_failed_pitiless|Başaramadın mı? Pekala. Beni hayal kırıklığına uğrattın. Bu hiç akıllıca bir hareket olmadı.
+"str_lord_mission_failed_cunning|Hayal kırıklığına uğradım ama her zaman şansın yaver gitmesini bekleyemeyiz değil mi?
+"str_lord_mission_failed_sadistic|Öyle mi? Beni başarısızlığa uğratanların çoğu pişman olduklarını söyleyebilecek kadar uzun yaşamazlar.
+"str_lord_mission_failed_goodnatured|Ah evet. Zaten uzak bir ihtimaldi. Yine de uğraştığın için teşekkür ederim.
+"str_lord_mission_failed_upstanding|Pekala, eminim elinden geleni yapmışsındır.
+"str_lord_follow_refusal_default|Seni takip mi edeyim? Konumunu unutmuşsun, {efendi/hanım}.
+"str_lord_follow_refusal_martial|Eğer bir gün kendini yiğit ve şerefli bir savaşçı olarak kanıtlarsan, belki o zaman seni izlerim. Ama o gün bugün değil.
+"str_lord_follow_refusal_quarrelsome|Senin gibi birini izlemek mi? Hiç sanmıyorum.
+"str_lord_follow_refusal_pitiless|Benim gibi lordlar, senin gibi insanların izinden gitmez {beyim/hanımım}.
+"str_lord_follow_refusal_cunning|Önce beni felakete sürüklemeyecek bir {adam/kadın} olduğunu kanıtla. Belki o zaman seni izlerim.
+"str_lord_follow_refusal_sadistic|Hiç sanmıyorum! Onun yerine sopayı yiyen bir {itin/itin} sahibini izlemesi gibi, sen beni izlemelisin.
+"str_lord_follow_refusal_goodnatured|Ee, şu sırada işler epey zorluyor, belki başka zaman.
+"str_lord_follow_refusal_upstanding|Önce bana yol gösterebilecek biri olduğunu göster, sonra belki seni izlerim.
+"str_lord_insult_default|şırfıntı
+"str_lord_insult_martial|şerefsiz üçkağıtçı
+"str_lord_insult_quarrelsome|pislik saçan herif
+"str_lord_insult_pitiless|alt-tabaka solucanı
+"str_lord_insult_cunning|düşüncesiz ayı
+"str_lord_insult_sadistic|sümüklü it
+"str_lord_insult_goodnatured|nahoş adam
+"str_lord_insult_upstanding|rezil dürzü
+"str_rebellion_dilemma_default|[hükümdar]
+"str_rebellion_dilemma_martial|{s45} açıkça haksızlığa uğramış. Sadakatimi {s46} namına bağlamış olsam da bu eğer tacını haksız şekilde kaptırdıysa onu desteklememe engel olmaz.
+"str_rebellion_dilemma_quarrelsome|Hmm. {s46} asla hakkımı vermedi, yani ona pek bir borcum yok. Aynı şekilde belki {s45} daha iyi olmaz. {s46} en azından kendini göstermişti.
+"str_rebellion_dilemma_pitiless|Hmm. {s45} {reg3?:} tahtın gerçek varisinin kendisi olduğunu söylüyor. Bu güzel, {s46}'a olan sadakat yeminimi kaldırmış oluyor. Ama yine de çok dikkatli karar vermeliyim.
+"str_rebellion_dilemma_cunning|Hmm, {s46} adına sadakat yemini ettim ama yeminler güçlü insanları sıradan insanları bağladığı şekilde bağlamaz. Bizim vazifemiz kendimizindir. Düzen sağlamak ve herkesin birbiriyle savaşmasını önlemektir.
+"str_rebellion_dilemma_sadistic|Hmm. Bu acımasız dünyada insan herşeyden önce kendini düşünmelidir. Pekala, burada benim kazancım nedir?
+"str_rebellion_dilemma_goodnatured|Ne diyeceğimi bilemiyorum. {s46} adına, onun yasal hükümdar olduğu üzerine yeminim var. Ancak gerçek hak sahibi o değilse, bu beni hala bağlar mı bilemiyorum.
+"str_rebellion_dilemma_upstanding|Bu epey can sıkıcı. {s46} adına ettiğim bağlılık yemininin geçersiz olması ve ülkemizi bir arada tutan bağların bu şekilde çözüleceği fikri gerçekten çok can sıkıcı. Öte yandan verasetin meşruluğunu gözetmek de benim en birincil görevim ve {s45} yaptığı iddialarda meşruluğunu kanıtlamış görünüyor.
+"str_rebellion_dilemma_2_default|[liege]{***}
+"str_rebellion_dilemma_2_martial|Öte yandan, {s46} savaşta ve barışta önderimiz olmuştur. Yani yeminimi bozmaya gönülsüzüm.
+"str_rebellion_dilemma_2_quarrelsome|Peki söylesene, neden tanımadığım bir {reg3?kadın:adi herif} için tanıdığım ve bildiğim adi herife sırtımı döneyim?
+"str_rebellion_dilemma_2_pitiless|Kimi bu diyarın {reg3?yöneticisi:kralı} yapacağıma karar verme durumunda olmak bile çok ağır. Ancak aynı zamanda hakettiğim kazanımlara beni ulaştıracak fırsatları da yaratan bir zaman.
+"str_rebellion_dilemma_2_cunning|{s46} artık meydan okunmuş bir lider ve sırf bu yüzden bile kendisine meydan okuyan ama kendisi meydan okunmamış talip kadar kuvvetli bir hükümdarlığı olamayacak. Ancak eğer {s45} tahtı zor kullanarak ele geçirirse, bu sefer {reg3?onun:onun} hükümdarlığı bu işi barışçıl yolla halleden birine göre zayıf kalacak.
+"str_rebellion_dilemma_2_sadistic|Belki de {reg3?o:o} hala zayıfken {s45} yanına katılırsam{reg3?:} beni zengin edebilir, belki de {s46} ona kelleni getirdiğimi görürse bana daha da büyük bir ödül verir?
+"str_rebellion_dilemma_2_goodnatured|{s46} her zaman bana makul davrandı. Ancak {s45} konusunda haksız olduğu da doğru. {s46} namına bağladığım sadakatimi feshetmekte tereddütlerim var ancak bir yandan da adil olmayanı desteklemenin yanlış olduğu aşikar.
+"str_rebellion_dilemma_2_upstanding|Diyar için en iyisi neyse onu yapmam gerekiyor. İç savaşla harabeye dönmesi ve düşmanları tarafından talan edilmesinin önünde durmalıyım.
+"str_rebellion_prior_argument_very_favorable|Senin taht adayını destekleyen argümanları duydum ve aynı fikirde olmaya meyilliyim.
+"str_rebellion_prior_argument_favorable|Senin taht adayını destekleyen argümanları duydum ve aynı fikirde olmaya meyilliyim.
+"str_rebellion_prior_argument_unfavorable|Senin taht adayını destekleyen argümanları duydum ama açıkcası ikna edici bulmadım.
+"str_rebellion_prior_argument_very_unfavorable|Senin taht adayını destekleyen argümanları duydum ancak çoğuna katılmıyorum.
+"str_rebellion_rival_default|[liege]
+"str_rebellion_rival_martial|{s49} müttefikin {s44} daha önce benim şerefimi ve cesaretimi sorgulamıştı. Savaşta onunla yüzleşip söylediklerini geri sağlama şansını her zaman bulamam.
+"str_rebellion_rival_quarrelsome|{s49} {s44} ile beraber çalışıyorsun. Pek marifetli bir sansarcık, ama ona asla güvenmiyorum.
+"str_rebellion_rival_pitiless|{s49} anladığım kadarıyla {s44} sana destek veriyor. Ancak o zayıf, yumuşak ve hükmetmeye layık biri değildir.
+"str_rebellion_rival_cunning|{s49} halihazırda yanına kattığın şu {s44}, agresif, delifişek kavgacı bir tiptir. Bu yüzden çok da güvenilir olamaz.
+"str_rebellion_rival_sadistic|{s49} yanar döner bir duruşu olan müttefikin {s44} yanında savaşa girmeyi arzulamıyorum.
+"str_rebellion_rival_goodnatured|{s49} zalimliği ile nam salmış {s44} ile aynı tarafta olmaya pek sıcak bakmıyorum.
+"str_rebellion_rival_upstanding|{s49} müttefikin {s44} bana göre tehlikeli, güvenilmez ve zayıf ahlaklı bir adam.
+"str_rebellion_argument_favorable|Bakış açına saygı duyuyorum.
+"str_rebellion_argument_neutral|Bakış açını ilgi çekici buluyorum.
+"str_rebellion_argument_unfavorable|Bakış açını ilgi çekici bulmuyorum.
+"str_rebellion_persuasion_favorable|Davanı belagatli bir şekilde ifade ettin.
+"str_rebellion_persuasion_neutral|Mantıklı bir şekilde ifade ettin.
+"str_rebellion_persuasion_unfavorable|Söylediklerinin ikna gücü yoktu.
+"str_rebellion_relation_very_favorable|Kişiliğine büyük saygım var.
+"str_rebellion_relation_favorable|Seni biliyor ve şahsına saygı duyuyorum.
+"str_rebellion_relation_neutral|Seni istediğim kadar tanımıyorum.
+"str_rebellion_relation_unfavorable|Sana güvenmiyorum.
+"str_and_comma_3|Ayrıca,
+"str_but_comma_3|Ancak,
+"str_and_comma_1|, ve
+"str_but_comma_1|, ama
+"str_and_comma_2|. Üstelik,
+"str_but_comma_2|. Bununla beraber,
+"str_rebellion_agree_default|[liege]{***}
+"str_rebellion_agree_martial|Kararımı verdim. Haklı varis olarak desteklediğim taraf {s45} olacak. 
+"str_rebellion_agree_quarrelsome|Ahh, bu kadar düşündüğüm yeter. {s46} hiç beğenimi kazanamamıştı zaten. Haydi gidip tacını ondan alalım!
+"str_rebellion_agree_pitiless|Hayır. İsyanına katılmayacağım.Bu {reg3?sahibi:sahibi} olması gerektiğini düşündüğü ışıltılı oyuncağı elinden alınan bir {reg3?çocuğun:bebeğin} şımarıklığından daha fazla birşeymiş gibi görünmedi bana. Hükmetme kabiliyetini ispatlamış olan {s46} ile yoluma devam edeceğim.
+"str_rebellion_agree_cunning|Üzgünüm, kazanabileceğin yönünde bana pek güven veremedin. Pek çok insan ölecek ama ben onlardan biri olmayı tercih etmeyeceğim. {s46} ile yoluma devam edeceğim.
+"str_rebellion_agree_sadistic|Hayır. Senin bu küçük oyununu oynamayacağım. Tac'a doğru uzanmaya çalışıyorsun ama bence bu darağacına kısa bir yolculuk olarak bitecek ve ben de celladın baltası alçalırken {s46} yanında mevkiimi almış izliyor olacağım.
+"str_rebellion_agree_goodnatured|Üzgünüm. {s46} sırtımı döneceğim biri değil. Savaş alanında bir dahaki karşılaşmamızda alınma.
+"str_rebellion_agree_upstanding|Üzgünüm.  {s45} tarafından ortaya atılan hikaye bu diyarın halkının üzerine bir de iç savaş yükü bindirmem için yeterli değil. {s46} ile yola devam edeceğim. Eğer hatalıysam Gökler beni affetsin.
+"str_rebellion_refuse_default|[liege]{***}
+"str_rebellion_refuse_martial|Üzgünüm. {s45}'ın iddiası epey güçlü bir şekilde ortada duruyor ama bana {s46}'a sırtımı döndürecek kadar güçlü değil. Liderime sadakatim sürecek.
+"str_rebellion_refuse_quarrelsome|I-ıh. Şu senin {s45} bu diyarı yönetecek kapasitede değil. Ben {s46} ile kalıyorum bu durumda.
+"str_rebellion_agree_pitiless|Hayır. İsyanına katılmayacağım.Bu {reg3?sahibi:sahibi} olması gerektiğini düşündüğü ışıltılı oyuncağı elinden alınan bir {reg3?çocuğun:bebeğin} şımarıklığından daha fazla birşeymiş gibi görünmedi bana. Hükmetme kabiliyetini ispatlamış olan {s46} ile yoluma devam edeceğim.
+"str_rebellion_agree_cunning|Üzgünüm, kazanabileceğin yönünde bana pek güven veremedin. Pek çok insan ölecek ama ben onlardan biri olmayı tercih etmeyeceğim. {s46} ile yoluma devam edeceğim.
+"str_rebellion_agree_sadistic|Hayır. Senin bu küçük oyununu oynamayacağım. Tac'a doğru uzanmaya çalışıyorsun ama bence bu darağacına kısa bir yolculuk olarak bitecek ve ben de celladın baltası alçalırken {s46} yanında mevkiimi almış izliyor olacağım.
+"str_rebellion_agree_goodnatured|Üzgünüm. {s46} sırtımı döneceğim biri değil. Savaş alanında bir dahaki karşılaşmamızda alınma.
+"str_rebellion_agree_upstanding|Üzgünüm.  {s45} tarafından ortaya atılan hikaye bu diyarın halkının üzerine bir de iç savaş yükü bindirmem için yeterli değil. {s46} ile yola devam edeceğim. Eğer hatalıysam Gökler beni affetsin.
+"str_talk_later_default|[liege]{***}
+"str_talk_later_martial|Şimdi politica konuşulacak zaman değil! Bugün burada silah kuşanmış lordlarımla beraber muharebe için gelmiş bulunuyorum. Savaşa hazırlansan iyi edersin.
+"str_talk_later_quarrelsome|Gerçekten efendime ihanet edeip etmeyeceğimi mi tartışıyorsun benimle? Bütün ordusu tarafından kuşatılmışken! Beni ne sanıyorsun gerizekalı mı?
+"str_talk_later_pitiless|Sesini alçak tut! Bu konuda söyleyeklerimi burada dillendiremem, ordunun ortasındayken olmaz.
+"str_talk_later_cunning|Şimdi böyle bir tartışmaya girme zamanı değil. Belki bunu başka bir zamanda başka bir yerde gerçekleştirebiliriz ancak şimdilik hala düşmanız.
+"str_talk_later_sadistic|Senin ağzını diktirmeliyim! Diğer vasallar seninle ihanet planları yaptığımı duyarlarsa olabilecekleri aklın alıyor mu?
+"str_talk_later_goodnatured|Demek başlattığın isyanla ilgili konuşmak istiyorsun benimle? Efendimin ordusu etrafımızı sarmamışken tekrar dene o zaman söyleyeceklerini dinleyebilirim.
+"str_talk_later_upstanding|Verasetin meşruluğuyla ilgili görüşüm ne olursa olsun, bunu burada ve şimdi tartışmayacağım. Özel konuşabileceğimiz bir imkanımımız olursa, bu konu üzerine diyeceklerini dinleyebilirim. Ancak şu an için beni düşmanın olarak düşün.
+"str_gossip_about_character_default|Söylediklerine göre {s6} ilginç karakteristik özelliklere sahip değilmiş.
+"str_gossip_about_character_martial|Söylediklerine göre {s6} savaştan başka birşey sevmezmiş.
+"str_gossip_about_character_quarrelsome|Söylediklerine göre {s6} sırf burnuyla ilgili bir espiri yaptı diye diğer lordlardan biriyle savaşın eşiğine gelmiş!
+"str_gossip_about_character_selfrighteous|Duydum ki {s6} sırf ormanda bir geyik öldürdü diye idam ettirmiş
+"str_gossip_about_character_cunning|Söylediklerine göre {s6} pek kurnaz bir rakipmiş.
+"str_gossip_about_character_sadistic|Söylediklerine göre {s6} düşmanlarına işkence yapmayı severmiş. Bu adamın kara listesine girmeyi istemem doğrusu.
+"str_gossip_about_character_goodnatured|Söylediklerine göre {s6} ülkesindeki insanlara adil davranan iyi bir adammış. Bu bile birçok soylu adına söylenebileceklerden fazla.
+"str_gossip_about_character_upstanding|İnsanlar {s6} hizmeti altına girmenin iyi birşey olduğunu söylüyorlar. Tebasına iyi davranır ve hizmetlerini iyi ödüllendirirmiş.
+"str_latest_rumor|{s6} hakkında duyduğun en son söylenti:
+"str_swadian_rebellion_pretender_intro|Adım Isolla, Swadialıların gerçek meşru kraliçesiyim.
+"str_vaegir_rebellion_pretender_intro|Adım Valdym. Bazıları bana “Piç” de diyor. Bir Vaegir prensiyim ama aslında kuzenim Yaroglek yerine benim kral olmam gerekirdi.
+"str_khergit_rebellion_pretender_intro|Adım Dustum Kağan, Janakir Kağan'ın oğlu ve Khergitlerin meşru Kağanı!
+"str_nord_rebellion_pretender_intro|Adım Lethwin, İhtiyar Hakrim'in oğluyum, Kalradya Nordlarının kralı olması gereken Hakrim'in oğlu.
+"str_rhodok_rebellion_pretender_intro|Ben Lord Kastor'um, onları zorba iktidardan kurtaracak olan Rhodoks'un meşru kralıyım.
+"str_swadian_rebellion_pretender_story_1|Babam Kral Esterich'in tek evladıyım. Bir kadın olmama rağmen beni oğlu gibi sevdi ve varisi ilan etti – sadece bir kere de değil, memleketin bütün soyluları önünde pek çok defalar yaptı ki diyarda onun bu kararını duymayan kalmasın. Bir kadını hükmetmekten alıkoyan bir kanunumuz yok – hatta biz Swadialılar uzun zaman önce yaşamış olan savaşçı kraliçelerimizin hikayelerini anlatırız.
+"str_vaegir_rebellion_pretender_story_1|Babam ben gençken öldü, Burelek vekilharcı olan kardeşinin korumasına kaldım. Yaşım kemale erinceye kadar tacı muhafaza etmek yerine, elindeki gücü kullanarak benim kralın tek oğlu olmadığımı iddia ederek annemi zina yapmakla suçladı. Annem ihanet suçundan dolayı idam edildi, ben ise “piç” ilan edildim.
+"str_khergit_rebellion_pretender_story_1|Annelerimiz farklıdır ama Sanjar Kağan kardeşim olur, yaşlı Janakir Kağan da babamız. Küçük kardeş olmama rağmen babamı tanıyanlar yaşlı Kağan'ın hayatı boyunca favorisi olup hükmetme yetkileriyle donattığı oğlu bendim. Sanjar o sırada babamın ahlağı eksik komutanlarının ilgisini çekmek için av partileri ve ziyafetler düzenlemekle meşguldü.
+"str_nord_rebellion_pretender_story_1|Bana “Uzağı gören” derler, çünkü gerçek bilgiye ulaşma adına Nord standartlarına göre bile çok uzaklara mesafeler katetmişliğim vardır. Yaşım kemale ermeden önce babam, meclislerde ve üniversitelerde kendilerini Calradia imparatorluğunun varisleri ilan edeceklerse, o halde bu mevkiye layık olduklarını gösterebilmeliler ve sadece savaşmaktan ve yağmalamaktan değil, kanunlar ve adaletten de anladıklarını gösterebilmeliler. 
+"str_rhodok_rebellion_pretender_story_1|Rhodoklar özgür insanlardır, bir hanedanlar monarşisinin kölesi değildirler! Kral, Jelkala Veluca ve Yalen şehirlerinden gelen temsilciler tarafından diyarın en soylu aileleri arasından seçilir. Konsey Jelkala önlerinde toplanır ve bu toplantıya silahla katılınması idam cezası hükmüyle yasaklanmıştır.
+"str_swadian_rebellion_pretender_story_2|Ancak babam öldüğünde kuzeni Harlaus soyluları aklı başlında hiçbir Swadia kralının kızını varis ilan etmeyeceğine inandırdı. Babamın beni varis ilan etmesinin ancak delilikle açıklanabileceğini söyleyen Harlaus kararın geçersiz olduğunu ilan etti ve babamın en yakın akrabası olarak krallık tacını kendisi için aldı.
+"str_vaegir_rebellion_pretender_story_2|Sadık bir hizmetkar tarafından kurtarılıp uzaklara götürüldüm ama artık yaşım geldi ve hakkım olan şeyi almak için geri geldim. Burelek hainliğinden kısa bir süre sonra öldü – İlahi adalet, kuşkusuz. Şimdi oğlu  Yaroglek kendine kral diyor, o da en az babası kadar hırsız. Ancak yakında onu tahttan düşüreceğim.
+"str_khergit_rebellion_pretender_story_2|Khergit adetlerine göre, bir adam öldüğünde hayvan sürüleri oğulları arasında eşit şekilde paylaştırılır. Khanate'da da aynı şekildedir. Babamın öldüğünü duyduğumda uzaklarda sınırları kontrol ediyordum,ancak derhal Tulga'ya yollandım. Sanjar'a kendi hakkını verip khanate'ı onunla paylaşacaktım.. Ancak vardığımda gördüm ki Sanjar çoktan destekçilerini biraraya getirmiş ve kendini tek, sarsılmaz Kağan ilan ettirmişti.
+"str_nord_rebellion_pretender_story_2|Babam, ben çalışmamı bitiremeden öldü, ben de tacımı almak için eve dönüş yolunda bir fırtına gemimi parçaladı. Babama bağlı derebeylerinden biri, Ragnar, bu fırsatı kaçırmadı ve öldüğüm söylentisini yaydı. Sonra kendini destekleyenleri bir araya toplayarak kendini kral ilan ettirdi ve son birkaç yıldır konumunu güçlendirmek için uğraşıyor.
+"str_rhodok_rebellion_pretender_story_2|En son seçimlerde sadece iki aday vardı, ben ve Lord Graveth. Konsey değerlendirmelsini sürdürürken, elinde bir kılıçla Graveth ortaya çıkıverdi, Onlara konseyin toplantısını yaptığı yere bir Swadia birliğinin yaklaştığını söyledi – bu yalan değildi bu arada – ve eğer onu kral ilan etmezlerse konseyi Swadia birliğinin kucağına atacağını söyledi.
+"str_swadian_rebellion_pretender_story_3|Harlaus ve onu dinleyenlere hakaret etmemin davama fayda sağlamadığını itiraf etmeliyim, ama vezirlerini kazandığımı düşünüyorum. Eski krallarının hatırasını taşıyacak olanlardan bir ordu derleyeceğim ve eğer birisi çıkıp da bir kadının güç sahibi olmasından şüphe duyuyorsa Harlaus'u yakalayıp haksız yere başında tuttuğu tacı ondan alarak bu şüphecilere yanlış olduklarını göstereceğim.
+"str_vaegir_rebellion_pretender_story_3|Vaegirler arasında haklarımı tekrar edinmediğim sürece yapmam gerekeni bana sürekli hatırlatması için “Piç” takma adını kullanmaya devam edeceğim.
+"str_khergit_rebellion_pretender_story_3|Kardeşim Khergitlerin sadece güce saygı duyduklarındna bahsetti: her istediğini elde eden, ne zaman isterse elde eden bir lider. Ancak halkımızın tabiatını yanlış yorumladığını düşünüyorum. --kararlı bir lidere gıpta ile bakarız ama biliriz ki kendi öz kardeşinin haklarına bile saygı duymayan birine tebası olarak biz de saygı duyamayız.
+"str_nord_rebellion_pretender_story_3|Böylece sürgünde yaşıyorum.Tabi artık uzak diyarların bilgeliklerini bana öğretecek alimler yerine benimle birlikte Nord iline varıp tahtımı ve tacımı geri almamda yardımcı olacak savaşçılar arıyorum. Eğer Ragnar hükümdarlığımdan şüphe duyuyorsa bir de karşılıklı kalkanlarımızın kenarından gözlerimin içine bakarken söylesin aynı şeyi. Sonuçta bir alim savaşçı olabilir, bir savaşçı da alim ama bana göre sadece ikisini de özünde birleştirebilen kişi kral olmaya layıktır!
+"str_rhodok_rebellion_pretender_story_3|Graveth Swadialıları yendi, bir Rhodok olarak ona minnettarım. Kral olduğumda, başına zafer halkasını kendi ellerimle takacağım. Hemen ardından onu omuzlarından ayıracağım, çünkü yaptıklarıyla bir Rhodok düşmanı olduğunu kanıtladı.
+"str_swadian_rebellion_monarch_response_1|Isolla Swadia kraliçesi olması gerektiğini mi düşünüyor? Heh, Kral Esterich çok yufka yürekliydi ve kızını çok severdi ancak kafasını kullanmayan iyi kalpli bir kralın kendi insanlarına çok daha fazla zararı dokunabilir. Isolla sana eski zamanların savaşçı prenseslerini anlatmış olabilir, ama unutma ki bütün bu hikayelerin sonu aynı yere bağlanıyor -- Swadia'nın Calradia imparatorunun gönderdiği orduların ayakları altında yerle bir olmasına.
+"str_vaegir_rebellion_monarch_response_1|Eğer Valdym bana barış içinde gelmiş olsaydı, onu mevki ve ünvanlarla şereflendirirdim ve en büyük vasalım yapardım. Ama savaşarak karşıma çıktığı için onu zincire vurdurup önümde sürükleteceğim ki benim mutlak hükümdarı olduğumu itiraf etsin. Sonra da sözünden dönmemesinden emin olmak için dilini kopartacağım.
+"str_khergit_rebellion_monarch_response_1|Kardeşim Dustum belki sana hanlığı koyun sürüsü gibi bölmekte israrlı olduğundan bahsetmiştir?Sana bir şey söyleyeyim, Khergitler bu topraklarda bir devlet olduklarından beri her kağan ölümü aynı şekilde sonuçlandı – yurt bölündü, kağanın oğulları savaşa soyundu, en güçlü olan yinede herşeyi aldı. Neyseki iç savaşı önceden önleyebilecek öngörüm vardı.
+"str_nord_rebellion_monarch_response_1|Lethwin 'Uzağa giden' mi? Lethwin “mürekkep-parmak” daha doğru olacaktır. Belki şu deyimi duymuşsundur, 'Mutsuzdur, kralı bir çocuk olan diyar.' Kralı öğrenci olan bir diyar da aynı şekilde mutsuzdur. Nordlar sakalı bitmemiş bir çaylak tarafından mı yönetilsin istiyorsun? Eli silah tutmaktan sertleşmemiş, asla bir kalkan duvarının ardında savaşa girmemiş? Eğer Lethwin kral olursa bütün soyluları onun suratına güleceklerdir.
+"str_rhodok_rebellion_monarch_response_1|Kuşkusuz Lord Kastor sana kutsal Rhodok geleneklerini hiçe sayarak aristokratların kral tercihlerine karıştığımı anlatmıştır. Bak sana birşey anlatayım. Kentlerdeki aristokratlar sürekli kadim özgürlüklerimiz ve haklarımızdan bahsettikleri konuşmalar yapıyorlar ama sonra gidip hangi soylu onları misafir ettiği şatosunda bir kadeh şarap eşliğinde vergi borçlarını görmezden gelme sözü veriyorsa ona oy veriyorlar.
+"str_swadian_rebellion_monarch_response_2|Tac istediği ama babası Kral ona bunu vermediği için üzülen bir prensese ağlayan insanlar bence onun yerine Vaegirler tarafından soyulup köle pazarlarında satılan Rhodok çobanlarına ağlamalılar. KAvgacı ve gaddar komşularımızın hepsi ortadan kalktığı ve barış diyara tekrar egemen olduğu zaman bana prensesler ve kadim hikayelerden bahsedebilirsin. Ama şimdi değil.
+"str_vaegir_rebellion_monarch_response_2|Babamın tahtı garantiye almak için yaptığı yapmadığı veya yapabileceği şeylerdeh konuşmak artık gereksiz. O bana miras kaldı, bu da böyledir. Her hak iddiası tekrar tekrar önümüze çıkarsa, her adamın veraset hakkı her seferinde tekrar tekrar tartışmaya açılırsa zaten krallık denen şeyin sonu gelir ve sürekli iç savaşın yaşandığı bir duruma geliriz.
+"str_khergit_rebellion_monarch_response_2|Dustum akınları çok yerinde değerlendirebiliyor veya mülk anlaşmazlıklarına hakemliği çok güzel beceriyor olabilir. Ancak böyle bir adamı Han olarak düşünebiliyor musun? Ne olduğunu bile anlamadan komşularımız tarafından topraklarımızdan sürülüp steplerde açlık ve soğukla boğuştuğumuz eski günlere geri döneriz.
+"str_nord_rebellion_monarch_response_2|Yaşlı Hakrim krallığından kurtulmakla ilgili ilginç fikirlere sahip olabilir ama hanedan bağı Nord kralı olmak için yeterli değildir. Soyluların alkışladığı en güçlü ve en nüfuzlu kişi olarak krallık benim hakkım. Bu kandan çok daha önemlidir, tersini söyleyene de acırım.
+"str_rhodok_rebellion_monarch_response_2|Onların ilgilendiği tek özgürlük şişmanlayabilme özgürlüğüdür. Bu sırada benim adamlarım steplerde gecelerken kuru ekmek ve tuzlu balık yiyor,  afakı tutuşan köyleri görebilmek için tarıyor. İşte bir fikir – Eğer Khergit okuyla sakatlanmış veya Swadia kılıcıyla yaralanmış bir tüccar görürsem eğer, o zaman diyeceğim ki, 'İİşte tavsiyeleri dinlenilmesi gereken bir adam!”
+"str_credits_1|At ve Kılıç 0.894 Copyright 2001-2007 Taleworlds Entertainment
+"str_credits_2|Oyun Tasarımı^^Armağan Yavuz^Steve Negus^Cem Çimenbiçer
+"str_credits_3|Programlama^^Armağan Yavuz^Cem Çimenbiçer
+"str_credits_4|3B Tasarım ve Modelleme^^İpek Yavuz^Özgür Saral^Mustafa Öztürk
+"str_credits_8|Animasyon:^Pınar Çekiç^Ümit Singil
+"str_credits_5|Resimleme^^Ganbat Badamkhand
+"str_credits_6|Ek Modelleme^Hilmi Arıç^Ahmet Sarısakal^Katie Beedham^^^Ek Yazım^^Michael Buhler^Patrick Desjardins^^^Seslendirme^^Tassilo Egloffstein^^^Müzik^^Flying Hands Music^^^Ses^^Audiosparx.com^^^At ve Kılıç Editörü^^Josh Dahlby^^^At ve Kılıç Harita Editörü^^Matt Stentiford^^^Taleworlds Forum Programlama^^Brett Flannigan www.fenrisoft.com^^^Kukla Fiziği^Newton Game Dynamics^^^Ses ve Müzik Program Kütüphanesi^^FMOD Sound System by Firelight Technologies^^^Yüz Kaplama Modeli^Ibrahim Dogan^^^Üçüncü Parti Fotoğraf Kaynakları^^Texturemonk^Mayang Textures^^^Gökyüzü Kaplamaları^^Jay Weston www.hyperfocaldesign.com^^^Taleworlds.com Forum Yöneticileri^^Janus^Archonsod^Narcissus^Nairagorn^Lost Lamb^Deus Ex^Ego^Deniz^^^İspanyolca Çeviri^^Çevirmenler^Anabel """"Rhaenys"""" Diaz^Analia """"Immortality"""" Dobarro^^Ortaçağ Danışmanı^Enric """"Palafoxx"""" Clave^^Çeviri Test^Theo de Moree^^^At ve Kılıç Geribildirim ve Öneriler^^Shadowmoses^thormac^pavlov^Rorthic^Ron Losey^Ibrahim Turgut^Toygar Birinci^oksir^shenzay^danover^Michael Elijah """"ironpants"""" Bell-Rao^TG^JonathanStrange^Fuzzpilz^Iesu^Ancientwanker^Andrea """"Skree"""" Giongiani^Patrick """"nox"""" Gallaty^Janus^Cymro^Wanderer^RJii^Deathblow^Fossi^Itchrelief^Vaerraent^Rando^Handel^Elias Maluco^Aqtai^Khalid ibn Walid^Volkier^Damien^Momaw^Destichado^Ingolifs^Eogan^calandale^Merlkir^Raz^Morgoth2005^ThVaz^okiN^oRGy^Ahadhran^Mirathei^jpgray^The Pope^kamov23^Ollieh^Jlgx50^Thus spake Nosferatu^mkeller^Highelf^Yoshiboy^maw^Worbah^El Duke^Tuckles^Amman de Stazia^Stonewall382^Leprechaun^Stella^Merentha^MrCrotch^Oubliette^Hallequin^bryce777^Naridill^HardCode^Tankai^InferiorBeing^Cleaning agent^Allegro^allthesedamnnamesare^Manitas^Dryvus^Lady Tanith^Seff^EasyCo506^DaLagga^mtarini^Kayback^thelast^shikamaru 1993^Highlander^vuk^The Phoenix^Gerif^Tul^Haupper^Ursca^Hellequin^mihoshi^Skyrage^Oldtimer^Lhorkan^larry knight^...and many many other wonderful Mount&Blade players!^^(Kapsamlı bir liste hazırlamak gerçekten çok zor olduğu için, bu liste oyuna önerileri ve geribildirimleriyle katkıda bulunanların ancak küçük bir kısmını kapsamaktadır. Adınız burada yeralmıyorsa da katkılarınızdan ötürü teşekkür ederiz.)
+"str_credits_9|Orjinal Müzik:^Jesse Hopkins
+"str_credits_7|Ek Modelleme:^Hilmi Aric^Ahmet Sarisakal^Katie Beedham^^^Additional Yazarlar:^Michael Buhler^Patrick Desjardins^^^Seslendirme:^Tassilo Egloffstein^Jade E Henderson^^^Original Orijinal Müzik:^Jesse Hopkins^Violin Soloları:^Zoriy Zinger^Ana Tema ve Scherzo:^The Russian State Symphony Cinema Orchestra, Conducted by Sergei Skripka^^^Ses Sampleları:^Audiosparx.com^^^Mount&Blade Map Editor:^Matt Stentiford^^^Taleworlds Forum Programlama:^Brett Flannigan www.fenrisoft.com^^^Mount&Blade Tutorial written by:^Edward Spoerl^^^Gameplay Videos:^Jemes Muia^^^Motion Capture System:^NaturalPoint-Optitrack Arena^^^Horse Motion Capture Animation Supplied by:^Richard Widgery & Kinetic Impulse^^^Ragdoll Physics:^Newton Game Dynamics^^^Sound and Music Program Library:^FMOD Sound System by Firelight Technologies^^^Copy Protection:^Themida by Oreans Technologies^^^Skybox Textures:^Jay Weston www.hyperfocaldesign.com^^^Third Party Art Libraries Used:^Texturemonk^Mayang Textures^cgtextures.com^^^Unofficial Mount&Blade Editor:^Josh Dahlby^^^Many thanks to Marco Tarini for the Mountain shader idea!^^^Special Thanks to:^Ibrahim Dogan^Nova Language Works^Selim Kurtulus and UPS Turkey^^^Taleworlds.com Forum Administrators and Moderators:^Janus^Archonsod^Narcissus^Nairagorn^Lost Lamb^Deus Ex^Merentha^Volkier^Okin^Instag0^Deniz^ego^Guspav^Hallequin^Invictus^okiN^Raz^rejenorst^Skyrage^ThVaz^^^Spanish Translation^^Translators:^Anabel 'Rhaenys' Diaz^Analia 'Immortality' Dobarro^Anoik^^ORtaçağ Danışmanı:^Enric 'Palafoxx' Clave^^Dil Testerları:^Theo de Moree^^^Mount&Blade Öneri ve Geribildirimler:^13 Chain Bloody Spider^Aenarion^AgentSword^Ahadhran^Albino^Allegro^allthesedamnnamesare^Amman de Stazia^Ancientwanker^Anrea 'Skree' Giongiani^Aqtai^Art Falmingaid^bryce777^Bugman^Buxton^Calandale^Cartread^Chel^Chilly5^Cirdan^Cleaning agent^Cymro^DaBlade^DaLagga^Damien^danover^Dearahn^Deathblow^Destichado^Dryvus^dunnno^D'Sparil^ealabor^Ealdormann Hussey^EasyCo506^El Duke^Elias Maluco^Eogan^ex ottoyuhr^Fisheye^Fossi^fujiwara^Fuzzpilz^GandalfTheGrey^Gerif^Grocat^Guspav^Halden The Borch shooter^Hallequin^Handel^Hardcode^Haupper^Hellequin^Highelf^Highlander^Ibrahim Turgut^Iesu^Ilex^Ingolifs^Invictus^Itchrelief^Jlgx50^JHermes^Jik^john259^JonathanStrange^jpgray^kamov23^Kayback^Khalid Ibn Walid^KON Air^Lady Tanith^Larry Knight^LavaLampMaster^Leprechaun^Lhorkan^Llew2^Maelstorm^Manitas^Maw^MAXHARDMAN^Merentha^Merlkir^Michael Elijah 'ironpants' Bell-Rao^mihoshi^Mirathei^mkeller^Momaw^Morgoth2005^MrCrotch^mtarini^n00854180t^Naridill^Nicholas AltamanokiN^oksir^Oldtimer^Ollieh^oRGy^Oubliette^Patrick 'nox' Gallaty^Pavlov^Rando^Raz^rejenorst^Rjii^Ron Losey^Rorthic^RR raptor^Scion^Seff^shenzay^Shadowmoses^shikamaru 1993^Silver^silverkatana^Sir Prince^Sirgigor^Skyrage^Smoson^sneakey pete^Stefano^Stella^Stonewall382^Talak^Tankai^TG^thelast^The Phoenix^The Pope^The Yogi^Thingy Master^Thormac^Thus Spake Nosferatu^ThVaz^Toygar Birinci^Tuckles^Tul^Ursca^Vaerraent^Vilhjalmr^Volkier^vuk^Wanderer^WhoCares^Winter^Worbah^Yoshiboy^...and many many other wonderful Mount&Blade players!^^(This is only a small sample of all the players who have contributed to the game by providing suggestions and feedback.^This list has been compiled by sampling only a few threads in the Taleworlds Forums.^Unfortunately compiling an exhaustive list is almost impossible.^We apologize sincerely if you contributed your suggestions and feedback but were not listed here, and please know that we are grateful to you all the same...)
+"str_credits_10|Paradox Interactive^^President and CEO:^Theodore Bergqvist^^Executive Vice President:^Fredrik Wester^^Chief Financial Officer:^Lena Eriksson^^Finance & Accounting:^Annlouise Larsson^^VP Sales & Marketing US:^Reena M. Miranda^^VP Sales & Marketing EU:^Martin Sirc^^Distribution Manager Nordic:^Erik Helmfridsson^^Director of PR & Marketing:^Susana Meza^^PR & Marketing:^Sofia Forsgren^^Product Manager:^Boel Bermann{***}
+"str_credits_11|Logotype:^Jason Brown^^Cover Art:^Piotr Fox Wysocki^^Layout:^Christian Sabe^Melina Grundel^^Poster:^Piotr Fox Wysocki^^Map & Concept Art:^Ganbat Badamkhand^^Manual Editing:^Digital Wordsmithing: Ryan Newman, Nick Stewart^^Web:^Martin Ericsson^^Marketing Assets:^2Coats^^Localization:^S&H Entertainment Localization^^GamersGate:^Ulf Hedblom^Andreas Pousette^Martin Ericson^Christoffer Lindberg{***}
+"str_credits_12|Thanks to all of our partners worldwide, in particular long-term partners:^Koch Media (Germany & UK)^Blue Label (Italy & France)^Friendware (Spain)^New Era Interactive Media Co. Ltd. (Asia)^Snowball (Russia)^Pinnacle (UK)^Porto Editora (Portugal)^Hell-Tech (Greece)^CD Projekt (Poland, Czech Republic, Slovakia & Hungary)^Paradox Scandinavian Distribution (Scandinavia){***}

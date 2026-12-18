@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "source_scan": "scan_reports_rtw_original/scan_results.json",
+    "target_scan": "scan_reports_rtw/scan_results.json",
+    "identification_table": "docs/opcode_identification_table.json",
+    "description": "Independent conversion candidates for changed opcodes used in RTW"
+  },
+  "candidates": [
+    {
+      "old_opcode": 716,
+      "new_opcode": 717,
+      "old_name": "position_transform_position_to_local",
+      "new_name": "position_transform_position_to_local",
+      "rtw_occurrences": 4,
+      "target_occurrences": 10,
+      "status": "needs_conversion"
+    },
+    {
+      "old_opcode": 715,
+      "new_opcode": 716,
+      "old_name": "position_transform_position_to_parent",
+      "new_name": "position_transform_position_to_parent",
+      "rtw_occurrences": 13,
+      "target_occurrences": 36,
+      "status": "needs_conversion"
+    }
+  ]
+}

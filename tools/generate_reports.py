@@ -1,27 +1,47 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Generate JSON and CSV reports from scan_rtw_opcodes.py
+Generate JSON and CSV reports from scan_rtw_opcodes.py.
 
-Accepts CLI arguments --input (scripts.txt path) and --output-dir (output directory).
+Accepts CLI arguments --input (scripts.txt path), --output-dir (output directory),
+and optional --header (header_operations.py path for known-opcode checking).
 All output is isolated in the specified output directory.
 """
 
-import sys
-import os
-import hashlib
 import argparse
+import os
+import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
 
-from scan_rtw_opcodes import scan_rtw_scripts, _generate_json_report, _generate_csv_report
+try:
+    from tools.opcode_common import (
+        compute_sha256,
+        load_valid_base_opcodes,
+    )
+    from tools.scan_rtw_opcodes import (
+        _generate_csv_report,
+        _generate_json_report,
+        scan_rtw_scripts,
+    )
+except ImportError:
+    from opcode_common import (
+        compute_sha256,
+        load_valid_base_opcodes,
+    )
+    from scan_rtw_opcodes import (
+        _generate_csv_report,
+        _generate_json_report,
+        scan_rtw_scripts,
+    )
 
 
 def _calculate_sha256(filepath):
-    """Calculate SHA-256 hash of a file."""
+    """Calculate SHA-256 hash of a file (None on error)."""
     try:
-        with open(filepath, 'rb') as f:
-            return hashlib.sha256(f.read()).hexdigest()
+        return compute_sha256(filepath)
     except FileNotFoundError:
         return None
     except Exception as e:
@@ -29,72 +49,88 @@ def _calculate_sha256(filepath):
         return None
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
-        description='Generate JSON and CSV reports from scan_rtw_opcodes.py'
+        description="Generate JSON and CSV reports from scan_rtw_opcodes.py"
     )
     parser.add_argument(
-        '--input', required=True,
-        help='Path to the scripts.txt file to scan'
+        "--input",
+        required=True,
+        help="Path to the scripts.txt file to scan",
     )
     parser.add_argument(
-        '--output-dir', required=True,
-        help='Directory to save output reports'
+        "--output-dir",
+        required=True,
+        help="Directory to save output reports",
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--header",
+        default=None,
+        help="Optional header_operations.py path to validate known opcodes",
+    )
+    args = parser.parse_args(argv)
 
     scripts_filepath = args.input
     output_dir = args.output_dir
-
-    # Create output directory if it doesn't exist
     os.makedirs(output_dir, exist_ok=True)
 
-    # Verify input file exists
     if not os.path.exists(scripts_filepath):
         print(f"Error: {scripts_filepath} not found")
         return 1
 
-    # Calculate SHA-256 of the input file
     file_sha256 = _calculate_sha256(scripts_filepath)
     if file_sha256 is None:
         print(f"Error: Could not calculate SHA256 for {scripts_filepath}")
         return 1
 
+    known_opcodes = None
+    table_source = "not_checked"
+    table_hash = "not_checked"
+    table_count = "not_checked"
+
+    if args.header:
+        if not os.path.exists(args.header):
+            print(f"Error: header_operations.py not found at {args.header}")
+            return 1
+        known_opcodes = load_valid_base_opcodes(args.header)
+        table_source = os.path.abspath(args.header)
+        table_hash = _calculate_sha256(args.header)
+        table_count = len(known_opcodes)
+
     print(f"Scanning {scripts_filepath}...")
     print(f"  SHA256: {file_sha256}")
 
-    # Run the scanner with statement detail capture for opcodes 713, 715, 716
-    result = scan_rtw_scripts(scripts_filepath, capture_statement_details=True)
+    result = scan_rtw_scripts(
+        scripts_filepath,
+        known_opcodes=known_opcodes,
+        capture_statement_details=True,
+    )
+    if result is None:
+        return 1
 
-    # Prepare metadata for reports
     report_metadata = {
         "source_path": os.path.abspath(scripts_filepath),
         "source_sha256": file_sha256,
         "scan_tool_version": "scan_rtw_opcodes.py",
         "scan_command": (
             f"generate_reports.py --input {scripts_filepath} --output-dir {output_dir}"
+            + (f" --header {args.header}" if args.header else "")
         ),
-        "known_opcode_table_source": "not_checked",
-        "known_opcode_table_hash": "not_checked",
-        "known_opcode_table_count": "not_checked",
+        "known_opcode_table_source": table_source,
+        "known_opcode_table_hash": table_hash,
+        "known_opcode_table_count": table_count,
     }
 
-    # Merge metadata with scan results
     result_with_meta = dict(result)
     result_with_meta.update(report_metadata)
 
-    # Generate JSON report with metadata
     json_output_path = os.path.join(output_dir, "scan_results.json")
     _generate_json_report(result_with_meta, json_output_path)
-    print(f"JSON report generated at {json_output_path}")
 
-    # Generate CSV report with metadata
     csv_output_path = os.path.join(output_dir, "scan_results.csv")
     _generate_csv_report(result_with_meta, csv_output_path)
-    print(f"CSV report generated at {csv_output_path}")
 
-    # Print summary
-    print(f"\nScan completed successfully!")
+    print("\nScan completed!")
     print(f"  File success: {result['file_success']}")
     print(f"  Structure success: {result['structure_success']}")
     print(f"  Opcode identification status: {result['opcode_identification_status']}")
@@ -107,7 +143,6 @@ def main():
     print(f"  Successful statements: {result['successful_statement_total']}")
     print(f"  SHA256: {result['sha256']}")
 
-    # Exit with non-zero code on failures
     if not result["file_success"]:
         print("Error: File scan failed")
         return 1
@@ -124,5 +159,5 @@ def main():
     return 0
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     sys.exit(main())

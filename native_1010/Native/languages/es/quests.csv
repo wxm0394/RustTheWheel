@@ -1,0 +1,82 @@
+qst_deliver_message|Entregad el mensaje a {s13}
+qst_deliver_message_text|{s9} os ha pedido que entreguéis un mensaje a {s13}. {s13} se encontraba en {s4} cuando os asignaron esta misión.
+qst_deliver_message_to_enemy_lord|Entregad el mensaje a {s13}
+qst_deliver_message_to_enemy_lord_text|{s9} os ha pedido que entreguéis un mensaje a {s13} de {s15}. {s13} estaba en {s4} cuando os asignaron esta misión.
+qst_raise_troops|Reunid {reg1} {s14}
+qst_raise_troops_text|{s9} os ha pedido que reunáis {reg1} {s14} y se los llevéis.
+qst_escort_lady|Escoltad a {s13} a {s14}
+qst_escort_lady_text|Nada
+qst_deal_with_bandits_at_lords_village|Salvad a la aldea de {s15} de los Bandidos Merodeadores
+qst_deal_with_bandits_at_lords_village_text|{s13} os ha pedido que os deshagáis de los bandidos que se refugian en la aldea de {s15} y que luego regreséis a informarle.
+qst_collect_taxes|Recaudad los impuestos de {s3}
+qst_collect_taxes_text|{s9} os ha pedido que recaudéis los impuestos de {s3}. Os ha ofrecido un quinto de lo recaudado como pago por vuestras molestias.
+qst_hunt_down_fugitive|Dad caza a {s4}.
+qst_hunt_down_fugitive_text|{s9} os ha pedido que deis caza al fugitivo conocido como {s4}. Se cree que se encuentra en {s3}.
+qst_kill_local_merchant|Asesinad a un mercader local en {s3}.
+qst_kill_local_merchant_text|{s9} os ha pedido que asesinéis a un mercader local de {s3}.
+qst_bring_back_runaway_serfs|Capturad a los siervos fugitivos.
+qst_bring_back_runaway_serfs_text|{s9} os ha pedido que capturéis y traigáis de vuelta a {s2} a tres grupos de siervos fugitivos. Os ha dicho que los grupos han sido vistos huyendo hacia {s3}.
+qst_follow_spy|Seguid al espía.
+qst_follow_spy_text|{s11} os ha pedido que sigáis a un espía que saldrá de {s12}. Debéis tener cuidado de que no os vea por el camino, o es posible que sospeche y se dé la vuelta. Una vez que el espía se encuentre con su cómplice, debéis emboscarlos y capturarlos a ambos, para llevarlos de regreso a {s11}.
+qst_capture_enemy_hero|Capturad a un Señor de {s13}.
+qst_capture_enemy_hero_text|TODO: {s11} os ha pedido que capturéis a un Señor de {s13}.
+qst_lend_companion|Prestad a vuestro compañero {s3} a {s9}.
+qst_lend_companion_text|{s9} os ha pedido que le prestéis a vuestro compañero {s3} durante una semana.
+qst_collect_debt|Recaudad la deuda que {s3} debe a {s9}
+qst_collect_debt_text|{s9} os ha pedido que recaudéis una deuda de {reg4} denares que {s3} le debe.
+qst_incriminate_loyal_commander|Incriminad al Comandante leal de {s13}, {s16}.
+qst_incriminate_loyal_commander_text|Nada
+qst_raid_caravan_to_start_war|Asaltad {reg13} caravanas de {s13}.
+qst_raid_caravan_to_start_war_text|Nada
+qst_meet_spy_in_enemy_town|Encontraos con el espía en {s13}.
+qst_meet_spy_in_enemy_town_text|Nada
+qst_capture_prisoners|Traed {reg1} prisioneros {s3}.
+qst_capture_prisoners_text|{s9} desea que le llevéis {reg1} {s3} como prisioneros.
+qst_lend_surgeon|Prestad a vuestro cirujano, {s3}, a {s1}.
+qst_lend_surgeon_text|Prestad a vuestro cirujano experto, {s3}, a {s1}.
+qst_follow_army|Seguid al ejército de {s9}.
+qst_follow_army_text|Nada
+qst_report_to_army|Reportad ante {s13}, el Mariscal.
+qst_report_to_army_text|Nada
+qst_deliver_cattle_to_army|Entregad {reg3} cabezas de ganado a {s13}.
+qst_deliver_cattle_to_army_text|Nada
+qst_join_siege_with_army|Uníos al asedio de {s14}.
+qst_join_siege_with_army_text|Nada
+qst_scout_waypoints|Explorad {s13}, {s14} y {s15}.
+qst_scout_waypoints_text|Nada
+qst_rescue_lord_by_replace|Rescatad a {s13} de {s14}.
+qst_rescue_lord_by_replace_text|Nada
+qst_deliver_message_to_prisoner_lord|Entregad el mensaje de {s13} en {s14}.
+qst_deliver_message_to_prisoner_lord_text|Nada
+qst_duel_for_lady|Retad a {s13} a un Juicio por combate.
+qst_duel_for_lady_text|Nada
+qst_move_cattle_herd|Trasladad el rebaño de ganado a {s13}.
+qst_move_cattle_herd_text|El Maestro de la Cofradía de {s10} os ha pedido que trasladéis el rebaño de ganado a {s13}.
+qst_escort_merchant_caravan|Escoltad la caravana de mercancías hasta {s8}.
+qst_escort_merchant_caravan_text|Escoltad a la caravana de mercancías hasta la ciudad de {s8}.
+qst_deliver_wine|Entregad {reg5} unidades de {s6} a {s4}.
+qst_deliver_wine_text|{s9} de {s3} os ha pedido que entreguéis {reg5} unidades de {s6} en la taberna de {s4} en un plazo de de siete días.
+qst_troublesome_bandits|Dad caza a los bandidos problemáticos.
+qst_troublesome_bandits_text|{s9} de {s4} os ha pedido que deis caza a los bandidos problemáticos que se encuentran cerca de la ciudad.
+qst_kidnapped_girl|Pagad a los bandidos por el rescate de la doncella. 
+qst_kidnapped_girl_text|El Maestro de la Cofradía de {s4} os ha entregado {reg12} denares para que paguéis el rescate de la doncella secuestrada por los bandidos. Debéis encontraros con los bandidos cerca de {s3} y darles el dinero. Luego, debéis regresar a {s4} con la doncella. 
+qst_persuade_lords_to_make_peace|Aseguraos de que los Señores no impidan la paz.
+qst_persuade_lords_to_make_peace_text|El Maestro de la Cofradía de {s4} os ha prometido {reg12} denares si lográis que {s12} y {s13} no sigan amenazando la resolución de un tratado de paz entre {s15} y {s14}. Para conseguirlo, debéis convencerlos por las buenas o capturarlos y retenerlos hasta que el tratado de paz sea firmado.
+qst_deal_with_looters|Ocupaos de los saqueadores.
+qst_deal_with_looters_text|El Maestro de la Cofradía de {s4} os ha pedido que os encarguéis de las bandas de saqueadores en los alrededores de {s4}, y que le devolváis las mercancías recuperadas.
+qst_deal_with_night_bandits|Ocupaos de los bandidos nocturnos.
+qst_deal_with_night_bandits_text|TODO: El Maestro de la Cofradía de {s14} os ha pedido que os encarguéis de los bandidos nocturnos de {s14}.
+qst_deliver_grain|Llevad trigo a {s3}.
+qst_deliver_grain_text|El anciano de la aldea de {s3} os ha pedido que le llevéis {reg5} fardos de trigo.
+qst_deliver_cattle|Entregad {reg5} cabezas de ganado en {s3}
+qst_deliver_cattle_text|El anciano de la aldea de {s3} os ha pedido que le llevéis {reg5} cabezas de ganado.
+qst_train_peasants_against_bandits|Entrenad a los campesinos de {s13} para defenderse contra los bandidos.
+qst_train_peasants_against_bandits_text|Nada
+qst_eliminate_bandits_infesting_village|Rescatad a la aldea de {s7} de los bandidos merodeadores.
+qst_eliminate_bandits_infesting_village_text|Un campesino de {s7} os ha rogado que salvéis a su aldea de los bandidos asentados allí.
+qst_join_faction|Jurad lealtad a {s1}.
+qst_join_faction_text|Encontrad a {s1} y juradle lealtad.
+qst_rebel_against_kingdom|Ayudad a {s13} a reclamar el trono de {s14}.
+qst_rebel_against_kingdom_text|Nada
+qst_quests_end|Fin de las búsquedas.
+qst_quests_end_text|.

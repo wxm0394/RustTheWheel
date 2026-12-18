@@ -1,0 +1,512 @@
+qstr_Next_Page|次のページ
+qstr_Game_Rules:^|ルール:^
+qstr_0|0
+qstr_Show_game_rules|ゲームのルールを表示
+qstr_Continue...|続ける……
+qstr_Candidate_#1:_{s1}|候補者#1:{s1}
+qstr_Candidate_#2:_{s1}|候補者#2:{s1}
+qstr_{s3}_of_{s4}_wishes_|{s4}の{s3}は新しい元帥を選ぶために^家臣を集めました。^候補者は{s1}か{s2}が有望です。
+qstr_Who_do_you_wish_to_s|誰を支持しますか？
+qstr_{s1}_gives_his_suppo|{s1}は{s2}を支持しました。
+qstr_Number_of_Supporters|支持数:{reg0}
+qstr_{s2}_has_heard_his_v|{s2}は家臣の助言に従って^{s1}を{s3}の元帥に任命しました。
+qstr_Action|行動方針
+qstr_Mount|騎乗
+qstr_Attack_Type|攻撃方法
+qstr_Stand_Ground|止まれ
+qstr_Charge|突撃！
+qstr_Follow_Me|ついて来い
+qstr_Hold_This_Position|待機
+qstr_Spread_Out|散開
+qstr_Stand_Closer|密集
+qstr_Fall_Back|後退
+qstr_Advance|前進
+qstr_Dismount|下馬
+qstr_Fire_At_Will|任意に撃て
+qstr_Hold_Your_Fire|撃ち方待て
+qstr_Use_Blunt_Weapons|鈍器を使え
+qstr_Use_Any_Weapon|任意の武器を使え
+qstr_Ready|準備完了
+qstr_Wounded|負傷
+qstr_Dead|死亡
+qstr_Number_of_men_knocke|倒された兵士の数:{reg1}
+qstr_Number_of_men_left:_|残された兵士の数:{reg1}
+qstr_Opponents_Beaten:_{r|倒した敵の数:{reg1}
+qstr_Opponents_Remaining:|残っている敵の数:{reg1}
+qstr_Remain_in_retirement|現役復帰しない
+qstr_Go_back_to_the_adven|冒険の生活に戻る
+qstr_You_have_retired_at_|{reg5}日間の冒険のすえ、レベル{reg4}で引退しました。
+qstr_Effect_on_Score|あなたの功績
+qstr_Settlements_owned_by|所有する領地:{reg0}
+qstr_Friendly_Settlements|友好的な領地:{reg0}
+qstr_Hostile_Settlements:|敵対的な領地:{reg0}
+qstr_Friendly_Lords:_{reg|友好的な領主:{reg0}
+qstr_Enemy_Lords:_{reg0}|敵対的な領主:{reg0}
+qstr_Victories:_{reg0}|勝利した回数:{reg0}
+qstr_Defeats:_{reg0}|敗北した回数:{reg0}
+qstr_Quests_Completed:_{r|成功したクエスト:{reg0}
+qstr_Companions_Found:_{r|出会った同志:{reg0}
+qstr_Companions_Lost/Depa|失った/別れた同志:{reg0}
+qstr_Wealth:_{reg0}_denar|財産:{reg0}デナル
+qstr_Inventory:_{reg0}_de|アイテム:{reg0}デナル
+qstr_Renown:_{reg0}|名声:{reg0}
+qstr_Experience:_{reg0}|経験値:{reg0}
+qstr_Days_Passed:_{reg0}|経過日数:{reg0}
+qstr_Difficulty:_{reg0}%|難易度:{reg0}%
+qstr_TOTAL_SCORE:_{reg0}|総合得点:{reg0}
+qstr_None|なし
+qstr_{s1}_of_{s3}_was_def|{s3}の{s1}は戦いに敗れ逃げ出しました。
+qstr_{s54}_is_a_claimant_|{s54}は{s56}の玉座を狙っています。
+qstr_nowhere|なし
+qstr_{s57}_and_{s58}|{s57}と{s58}
+qstr_{reg3?She:He}|{reg3?彼女:彼}
+qstr_The_town_of_{s50}|{s50}の街
+qstr_The_village_of_{s50}|{s52}に近い{s50}の村
+qstr_{s51}_belongs_to_{s1|{s51}は、{s2}の{s1}のものです。^
+qstr_{s7}_and_{s8}|{s7}と{s8}
+qstr_{s2}It_has_no_villag|{s2}の勢力下にある村がありません。^
+qstr_{s2}{reg0?Its_villag|{s2}{s8}{reg0?の村々が勢力下にある:の村々が勢力下にあります}。^
+qstr_{s2}Its_prosperity_i|{s2}繁栄度:{s50}
+qstr_noone|なし
+qstr_{s9}_and_{s10}|{s9}と{s10}
+qstr_{s5}_has_been_defeat|{s5}が敗れました！
+qstr_{s7}_opened_the_gate|{s7}が門を開けました
+qstr_{s7}_closed_the_gate|{s7}が門を閉めました
+qstr_+{reg1}_to_party_mor|パーティーの士気に+{reg1}
+qstr_Requires_{reg1}_inte|この本を読むには知性{reg1}が必要です
+qstr_Reading_Progress:_{r|読書の進み具合:{reg1}%
+qstr_wound_treament|傷の手当
+qstr_trainer|教官
+qstr_surgery|手術
+qstr_+1_to_{s1}_while_in_|所持している間は{s1}スキルに+1
+qstr_Move_here|ここに移動
+qstr_View_notes|情報を見る
+qstr_Accompany|同行
+qstr_killed|死亡
+qstr_wounded|負傷
+qstr_{s0}^TOTAL:_{reg3}__|{s0}^合計{reg3}名:({s2})
+qstr_^None|^なし
+qstr_nothing|なし
+qstr_{reg0}_village{reg1?|{reg0}村{reg1?:}
+qstr_{reg0}_castle{reg1?s|{reg0}城{reg1?:}
+qstr_{reg0}_castle{reg1?s:|{reg0}城{reg1?:}と{s0}
+qstr_{reg0}_town{reg1?s:}|{reg0}街{reg1?:}
+qstr_{reg0}_town{reg1?s:}_|{reg0}街{reg1?:}と{s0}
+qstr_{reg0}_town{reg1?s:}_{|{reg0}街{reg1?:}、{s0}
+qstr_Your_opponents_are_r|敵は戦いの準備が完了しています。
+qstr_Try_to_destroy_as_ma|できるだけ多くの目標を破壊し、^2分30秒以内に突破してください。
+qstr_Stay_behind_the_line|地面に引かれた線の後ろから、目標を撃ってください。^1本たりとも無駄にはできません。
+qstr_Battle_Advantage_=_{|戦闘におけるアドバンテージ={reg0}。
+qstr_{s9}_wants_you_to_re|追って知らせがあるまで後に続くよう{s9}から要請されました。
+qstr__Being_Raided_|(襲撃されている)
+qstr__Looted_|(略奪されている)
+qstr__Under_Siege_|(包囲されている)
+qstr_The_village_of_{s1}_|{s1}の村が{s2}に略奪されました。
+qstr_{s3}_is_no_longer_un|{s3}の包囲が解かれました。
+qstr_Small_bands_of_enemi|{s1}付近で小規模な敵の一団を発見しました。
+qstr_Enemy_patrols_spotte|{s1}付近で敵の巡視兵を発見しました。
+qstr_Medium_sized_group_o|{s1}付近で中規模の敵の一団を発見しました。
+qstr_Significant_group_of|{s1}付近で大規模な敵の一団を発見しました。
+qstr_Army_of_enemies_spot|{s1}付近で敵の軍勢を発見しました。
+qstr_Large_army_of_enemie|{s1}付近で大規模な敵の軍勢を発見しました。
+qstr_Great_host_of_enemie|{s1}付近で非常に大規模な敵の軍勢が発見されました。
+qstr_{s1}_has_been_besieg|{s1}が{s3}の{s2}に包囲されました。
+qstr__{s1}__{s11}:_{s14}|({s1}) {s11}: {s14}
+qstr_{s14}__{s21}_|{s14} ({s21})
+qstr_{s1}_is_the_new_mars|{s1}は{s2}の新しい元帥です。
+qstr_You_gained_{reg12}_r|名声{reg12}を獲得しました。
+qstr_You_lose_{reg12}_ren|名声{reg12}を失いました。
+qstr_Your_relation_with_{|{s1}との関係が向上しました。
+qstr_Your_relation_with_{s|{s1}との関係が悪化しました。
+qstr_You_gain_honour.|名誉を得ました。
+qstr_You_lose_honour.|名誉を失いました。
+qstr_{s1}_has_declared_wa|{s1}が{s2}に宣戦布告しました。
+qstr_{s1}_and_{s2}_have_m|{s1}と{s2}が和平を結びました。
+qstr_{s2}_{reg3?was:is_cu|{s2}は{s3}に{reg3?いた:いる}。
+qstr_{s2}_{reg3?was:is}_t|{s2}は{s3}に向かって{reg3?いた:いる}。^{reg4?彼女:彼}は{reg3?:今現在、}^{s4}あたりに{reg3?いた:いるはずだ}。^
+qstr_{s2}_{reg3?was:is}_i|{s2}は戦場に{reg3?いた:いる}。^{reg4?彼女:彼}は{reg3?:今現在、}{s3}^あたりに{reg3?いた:いるはずだ}。^
+qstr_{s2}_{reg3?was:is}_b|{s2}は{s3}で捕虜になって{reg3?いた:いる}。
+qstr_{s2}_{reg3?was:has_b|{s2}は敵の捕虜に{reg3?なっていた:なった}。
+qstr_{reg3?{s2}_s_locatio|{reg3?{s2}の所在はわからない。:{s2}がどこにいるのかわからない}。
+qstr_{s6}_has_joined_your|{s6}がパーティーに加わりました。
+qstr_You_now_owe_{reg2}_d|{s1}に{reg2}デナルの借りができました。
+qstr_Renown_value_for_thi|この戦闘による名声は{reg8}です。
+qstr_You_have_run_into_a_|罠にかかってしまいました！
+qstr_You_are_attacked_by_|盗賊に襲撃されました！
+qstr_Holding|防衛中
+qstr_Following|追従中
+qstr_Charging|突撃中
+qstr_Advancing|前進中
+qstr_Falling_Back|後退中
+qstr_Standing_Closer|密集中
+qstr_Spreading_Out|散開中
+qstr_Standing|集合中
+qstr_N/A|退却中
+qstr_Free|自由
+qstr_Any_Weapon|任意の武器
+qstr_Blunt_Weapons|打撃武器を使え
+qstr_{s1}_Rebels|{s1}反徒
+qstr_Given_by:_{s62}|依頼者:{s62}
+qstr_Given_on:_{s60}|引き受けた日:{s60}
+qstr_You_have_{reg0}_days|あと{reg0}日でこのクエストを完了しなければなりません。
+qstr_This_quest_has_been_|クエストは完了しました。最後に{s59}と話してください。
+qstr_This_quest_has_been_s|クエストは見事成功しました。{s59}と話して報酬を受け取ってください。
+qstr_This_quest_has_faile|クエストは失敗しました。{s59}に状況を説明してください。
+qstr_At_the_time_quest_wa|クエストを受けたとき:^{s1}
+qstr_{s5}_has_a_strength_|{s5}の兵力は全部で{reg1}人です。
+qstr_The_last_time_you_sa|最後に{reg1?彼女:彼}を見た場所:^{s1}
+qstr_The_last_time_you_he|最後に{reg1?彼女の:彼の}消息を聞いた場所:^{s1}
+qstr_Current_garrison_con|現在、守備隊の兵員は{reg5}名です。^食料の備蓄は{reg6}日分です。
+qstr_Very_Poor|非常に貧しい
+qstr_Poor|貧しい
+qstr_Average|平均
+qstr_Rich|裕福
+qstr_Very_Rich|非常に裕福
+qstr_Manor|邸宅
+qstr_A_manor_lets_you_res|村の邸宅では軍を休めることができ、^その間、兵士の給与は半額ですみます。^^
+qstr_Mill|粉挽き小屋
+qstr_A_mill_increases_vil|粉挽き小屋があると、村の繁栄度が5%増します。^^
+qstr_Watch_Tower|見張り塔
+qstr_A_watch_tower_lets_t|見張り塔があると、村民はより早く危険を察知でき、^敵に略奪されるまでの時間が50%長くなります。^^
+qstr_School|学校
+qstr_A_shool_increases_th|学校があると村民の忠誠心が毎月1増します。^^
+qstr_Messenger_Post|伝令立ち寄り所
+qstr_A_messenger_post_let|伝令立ち寄り所があると、どれほど遠くにいても、^敵が近づくと住民から知らせが届きます。^^
+qstr_Prison_Tower|牢獄塔
+qstr_A_prison_tower_reduc|牢獄塔に捕らわれた捕虜は、逃げ出しにくくなります。^
+qstr_Prosperity_of_{s2}_h|{s2}の繁栄度が{s3}から{s4}に変わりました。
+qstr_{s4}_looks_upset.|{s4}は怒っているようです。
+qstr_your_party|あなたのパーティー
+qstr_{reg0?One_of_your_pr|{reg0?捕虜の1人:}{s3}の{s1}が逃げ出しました！
+qstr_You_brought_{reg3}_h|{reg3}頭の牛を{s1}へ連れて行きました。
+qstr_I_heard_that_there_w|まもなく{s62}で武闘大会が開かれるそうです。
+qstr_I_heard_that_one_can|{s63}では{s62}がとても安いそうです。
+qstr_I_heard_that_they_pa|{s63}では{s62}がとても高いそうです。
+qstr_two_days_ago|2日前
+qstr_Best_threat_of_{s4}_|{s4}の脅威はせいぜい{reg1}程度です。
+qstr_No_center_found_to_d|守るべき拠点が見つかりません。
+qstr_You_gain_right_to_ru|統治権を手に入れました。
+qstr_You_lose_right_to_ru|統治権を失いました。
+qstr_You_got_keys_of_dung|地下牢の鍵を入手した。
+qstr_You_must_stay_behind|地面に引かれた線を越えないように！　さもないと得点になりません。
+qstr_Tutorial|チュートリアル
+qstr_You_came_into_the_wo|あなたは没落貴族の{reg3?娘:息子} としてこの世に生を受けました。 財産と言えば家屋敷ぐらいしかない苦しい生活の中で、 あなたには幼少の頃からすばらしい教育と訓練が施されました。 すべては貴族社会と宮廷生活の厳しさに備えるためです。
+qstr_You_were_born_the_{r|あなたは街から街へと旅をしながら商売をする^行商人の{reg3?娘:息子}として生まれました。^裕福だった両親は、あなたに精一杯の教育を受けさせましたが、^将来一人前の商人になるための準備に明け暮れる毎日では、^友人を作る暇などほとんどありませんでした。
+qstr_As_a_child_your_fami|子どもの頃、地方領主の衛兵を務める父親の給料では、 一家が食べていくのがやっとでした。 そんな苦しい生活では、教育を受けることなど叶いません。 かわりにあなたは、身を守る術を学びました。 素手や武器を使っての戦い方を身につけたのです。
+qstr_{reg3?daughter:son}|{reg3?娘:息子}
+qstr_You_were_the_{reg3?d|あなたは森から日々の糧を得て暮らす一家の{reg3?娘:息子}として 生まれました。狩り、伐採、弓矢作りなど、生きるため には何でもし、ときには密猟にも手を染めました。 一家にとって冬はことさら厳しい季節でした。 寒さは動物にも人間にも平等に襲いかかりました。 あなたは何とか生き延びましたが、弟や妹たちは それほど幸運ではなかったようです。
+qstr_You_were_a_child_of_|あなたは遊牧民の子として生まれました。 部族の人々とともに野営をしながら乾いた草原を移動していくのです。 遊牧民の常として、あなたの両親はあたかも神のように馬を尊び、 あなたには歩き出す前から馬に乗ることを教えました。
+qstr_As_the_{reg3?daughte|あなたは盗人の{reg3?娘:息子}として生まれ、教育らしい教育は ほとんど受けられませんでした。かわりに子ども時代には、 物乞いやスリ、錠前破りの方法を覚えて過ごしました。 その間にあなたは世渡りの術を身につけ、街の薄暗い裏通りに潜む 秘密を嗅ぎつけられるようになりました。
+qstr_As_a_{reg3?girl:boy}|幼少期が過ぎて{reg3?少女:少年}の年頃になると、あなたは貴族の宮廷に 仕えるようになりました。そこで最初に学んだことは、 腰を低くして主人の一家に仕えることでした。 彼らがチェスに興じ、うわさ話に花を咲かせ、 武勇伝や宮廷恋愛の詩を吟じる姿を目の当たりにする うちに、あなたは争い、蹴落としあう大人の世界に ついて学んでいきました。また、子ども同士の荒っぽい 遊びの中からも多くを学びました。棒きれを剣に見立てて 力いっぱい打ち合うのです。
+qstr_As_a_{reg3?girl:boy}_|幼少期が過ぎて{reg3?少女:少年}の年頃になると、あなたは地元の職人のもとへ 奉公に出されました。何年もの間、親方のもとで厳しい 修行に励んだ後、あなたは一人前の職人になり、 十分な給料と安定した生活を手に入れました。
+qstr_As_a_{reg3?girl:boy}_g|幼少期が過ぎて {reg3?少女:少年}の年頃になると、あなたは大商人のもとへ 奉公に出されました。何年もの間、店を切り盛りしたり 隊商を率いたりして商売の腕を磨いていきました。 やがてあなたは、安く仕入れた商品を高く売り、 その一方で客を満足させる才覚を身につけました。
+qstr_As_a_{reg3?girl:boy}_gr|幼少期が過ぎて{reg3?少女:少年}の年頃になると、あなたは家を出ました。 物乞い、盗み、悪党の手下など、弱肉強食の厳しい世界を 生き延びるためには何でもしました。 法律やあなたの不幸を願う者の裏をかきながら。
+qstr_As_a_{reg3?girl:boy}_gro|幼少期が過ぎて{reg3?少女:少年}の年頃になると、あなたはたった1人で馬を駆って 大平原に飛び出し、草原や砂漠での生き方を学んでいきました。 ときには飢えに苦しむこともありましたが、しだいに 狩りの腕も上がり、道なき道を進む力を手に入れて いきました。こうして遊牧民の{reg3?女:男}としての 人生を歩み出す過程で、体もたくましく成長していきました。
+qstr_{reg3?daughter:man}|{reg3?娘:息子}
+qstr_Though_the_distincti|思いがけない展開だったかもしれませんが、 ここに至るまでの間にあなたは一人前の{reg3?女:男}になり、 あなたを取り巻く世界は一変しました。  従士として貴族の宮廷に仕えるようになったあなたは、来る日も来る日も 武術の修練に明け暮れました。また、主君に対する恩義や将来家臣に 対して負うことになる義務の何たるかも教えられました。 しかしあなたが学んだのは騎士道の理想だけではありません。 非情な政治、裏切りと謀反、目的達成のため武勲を悪用した男の話など 老騎士たちが聞かせてくれた話から暗い影の部分も学びました。
+qstr_{reg3?woman:man}|{reg3?女性:男性}
+qstr_Though_the_distinctio|思いがけない展開だったかもしれませんが、 ここに至るまでの間にあなたは一人前の{s13}になり、 あなたを取り巻く世界は一変したようです。 あなたは宮廷の女たちの緊密な輪に加わったのです。 高貴な男性を夫とした婦人も、未婚の女性も、淑女然と 振る舞っています。しかし、ここも駆け引きとは 無縁ではありません。人気の未婚男性の目を引くために あれこれと策を弄しては火花を散らしているのです。 あなたはやがてこのような状況をうまく利用する術を 身につけました。そして、少しばかり頭を働かせれば 世界を大きく変えられることに気づいたのです。
+qstr_Though_the_distinction|思いがけない展開だったかもしれませんが、^ここに至るまでの間にあなたは一人前の{s13}になり、^あなたを取り巻く世界は一変したようです。^楽器と美声だけを頼りに、世の中に乗り出しましたが、^最初は誰もあなたの演奏に耳を傾けず、^腹を空かせたまま眠る夜もたびたびでした。^やがては音楽だけで生活できるようになり、^数年後には自分の酒場で酔っぱらいたちを^如才なくあしらっていました。
+qstr_Though_the_distinction_|思いがけない展開だったかもしれませんが、 ここに至るまでの間にあなたは一人前の{reg3?女:男}になり、 あなたを取り巻く世界は一変したようです。 あなたは大都市の大学に入学して神学と哲学、医学を学びました。 けれども学びの場は大学の講堂だけではありませんでした。 あなたが仲間といっしょに街に繰りだし、酒場でワインを飲み明かしたり けんかをしたりしたかどうかはわかりません。しかし、 外れたあごを元に戻す方法や店を壊されて頭に血が上った店主を言いくるめ、 金で片をつける方法などを自分の目で確かめたはずです。
+qstr_Though_the_distinction_f|思いがけない展開だったかもしれませんが、 ここに至るまでの間にあなたは一人前の{s13}になり、 あなたを取り巻く世界は一変したようです。  果てしなく続く道に導かれるように、あなたは村から村へと 旅をしながら品物を売り買いしました。決して楽な暮らしでは ありませんでしたが、しだいに駆け引きがうまくなり、 ケチな村長が相手でも、値切り交渉ができるようになりました。 あなたはやがて独り立ちできる日が来ることを確信していたはずです。
+qstr_Though_the_distinction_fe|思いがけない展開だったかもしれませんが、ここに至るまでの間に あなたは一人前の{s13}になり、あなたを取り巻く世界は一変しました。 あなたは鍛冶職人として修行に励み、一枚の金属の板から機能的で 美しい道具を作り出せるようになりました。やがて鍛冶長にまで上り詰め、 あなたが作った道具は高い値で売れるようになりました。 日々の暮らしも豊かになり、自分の仕事と高まる名声に満足していました。
+qstr_Though_the_distinction_fel|思いがけない展開だったかもしれませんが、ここに至るまでの間に あなたは一人前の{s13}になり、あなたを取り巻く世界は一変しました。 毎日あくせく働くばかりの平凡な生活に飽きたらず、 領主の森に忍び込み、自然の恵みをいただくことにしたのです。 法律なんか知ったことではありません。鹿、猪、ガチョウを捕まえ、 その貴重な肉を闇で売りさばきました。森の番人の目の前で木を切り倒し、 薪にしたこともあります。そのおかげで多くの貧乏人が 冬の間凍え死なずにすみました。もちろんあなたの懐が  潤ったことは言うまでもありません。
+qstr_Only_you_know_exactl|それまでの人生を捨てて冒険者になった理由は^あなたにしかわかりません。^しかし、胸を怒りの炎で焼き焦がすあなたにとって、^それはたやすい選択でした。^あなたは復讐を願い正義を求めたのです。^あなたになされた仕打ちは許し難く^それは血をもって償わせるしかないのです……
+qstr_Only_you_know_exactly|それまでの人生を捨てて冒険者になった理由は^あなたにしかわかりません。^ただ、あれほど愛した者たちの思い出が残る場所に^とどまれなかった気持ちは痛いほどわかります。^新しい暮らしは辛い過去を忘れさせ、^もはや名前を口することもできない人々の名誉も^回復してくれるでしょう。
+qstr_Only_you_know_exactly_|それまでの人生を捨てて冒険者になった理由は^あなたにしかわかりません。^いつから我が家が息苦しくなり親しい者たちが俗物に見えてきたか、^それはあなたにもわかりませんが、とにかくあなたは放浪の夢に^とりつかれてしまったのです。どこか遠くに行きたいのか、^ただどこまでも気ままに旅をしたいのか、いずれにせよ、^もう同じ場所にはとどまれなくなりました。^ひたすら前に進むだけ。決して後は振り返らずに……
+qstr_Only_you_know_exactly_w|それまでの人生を捨てて冒険者になった理由は、^あなたにしかわかりません。^ただ、後戻りはもうできません。^もはや戻るところはなくなりました。^それがどんなものであったにせよ、^家と呼べるものはもうどこにもないのです。^目の間にあるのは果てのない世界。^後は運を天に任せ、歩き出すしかありません。
+qstr_Only_you_know_exactly_wh|それまでの人生を捨てて冒険者になった理由は^あなたにしかわかりません。^ただ、あなたが私利私欲に駆られていることは誰もが知っています。^あなたは富と力と名声、そして他の者に恐れられることを望んでいます。^誰もがひれ伏し、皆があなたの名を覚え、それを耳にするたびに^恐ろしさに身を震わせること、それがあなたの願いなのです。^あなたはすべてを手に入れたいと考えており、^それを誰にも邪魔させるつもりはありません。
+qstr_Back_to_the_beginnin|始めに戻る……
+qstr_View_next_segment...|次を見る……
+qstr_^No_food:___{reg7}|^食料なし:－{reg7}
+qstr_^Wage_debt:___{reg6}|^未払いの給料:－{reg6}
+qstr_Appoint_next_marshal|次期元帥を指名する
+qstr_Award_{s12}_as_fief|領地として{s12}を与える
+qstr_No_one|誰も
+qstr_Selected_faction_is:|選択された勢力:{s10}^^{s9}
+qstr_You_are_currently_re|{s8}を読んでいます。
+qstr_You_are_not_reading_|何も読んでいません。
+qstr_none|なし
+qstr_{s5}_and_{s6}|{s5}、{s6}
+qstr_Your_estates_are:_{s|領地:{s8}^{s9}
+qstr_Current_party_size_l|現時点でのパーティーの最大規模は{reg5}。^現在のパーティー規模修正は:^^本営の規模:＋30^指揮:{s2}{reg1}^魅力: {s3}{reg2}^名声:{s4}{reg3}^合計:{reg5}
+qstr_Loyal|強い信頼感を抱いている
+qstr_Devoted|絶対的な信頼感を抱いている
+qstr_Fond|信頼感を抱いている
+qstr_Gracious|非常に強い好意を抱いている
+qstr_Friendly|強い好意を抱いている
+qstr_Supportive|好意を抱いている
+qstr_Favorable|協力的な態度を示している
+qstr_Cooperative|敵意は抱いていない
+qstr_Accepting|心を開いている
+qstr_Indifferent|関心を抱いていない
+qstr_Suspicious|信用していない
+qstr_Grumbling|不満を抱いている
+qstr_Hostile|敵意を抱いている
+qstr_Resentful|嫌っている
+qstr_Angry|怒っている
+qstr_Hateful|憎んでいる
+qstr_Revengeful|復讐心に燃えている
+qstr_Vengeful|復讐を誓っている
+qstr_Your_relation_with_t|あなたと勢力との関係は:^{s2}
+qstr_Player_renown_is_inc|プレイヤーの名声が100増えました。 
+qstr_Player_honor_is_incr|プレイヤーの栄誉が1増えて{reg7}になりました。
+qstr_{reg1}_{s1}_{reg2?ac|{reg1}人の{s1}がその申し出を{reg2?受け入れます:受け入れます}。
+qstr_No_one_accepts_the_o|誰もその申し出を受け入れません。
+qstr_You_start_reading_{s|{s2}がいかに有益な本であるかは、^読み始めてすぐにわかりました。^そこで暇なときにいつでも読めるよう、^手元に置くことにしました。
+qstr_You_flip_through_the|ざっと眺めたところ、^{s2}は内容が複雑で読みにくそうでした。^試しに少し読んでみましたが、^すぐに頭痛がして投げ出してしまいました。
+qstr_Villagers|村民
+qstr_You_have_encountered|{s1}に遭遇しました。
+qstr_You_have_engaged_{s1|{s3}を襲撃していた{s1}と交戦しました。
+qstr_You_were_caught_by_{|自軍が{s3}を襲撃している間に^{s1}に捕らわれてしまいました。
+qstr_You_were_victorious!|あなたの勝利です！
+qstr_Battle_was_lost._You|敗北です。あなたの軍は壊滅しました。
+qstr_Your_companions_carr|あなたは同志によって戦場から運び出されました。
+qstr_You_have_defeated_th|敵を撃破しました。
+qstr_You_have_retreated_f|戦闘から撤退しました。
+qstr_^^Ally_Casualties:{s|^^味方の死傷者:{s0}
+qstr_{s1}_of_{s3}_managed|{s3}の{s1}は逃げ延びました。
+qstr_Some_of_your_tendons|戦いの最中に筋を痛めたようです。^筋力が1下がりました。
+qstr_You_took_a_nasty_wou|戦いで負った傷の後遺症で、軽く足を引きずるようになり、敏捷性が1下がりました。
+qstr_You_have_trouble_thi|戦いで頭を強打されたためか、^考えがまとまらず、^たびたび頭痛に悩まされるようになりました。^そのため、知性が1下がりました。
+qstr_Perhaps_I_m_getting_|どうやら運に見放されたようだ……
+qstr_Retirement_is_starti|どうやら引退の潮時かもしれない。
+qstr_No_matter!_I_will_pe|いいや、最後までやり抜くぞ！
+qstr_What_did_I_do_to_des|どうしてこんな目にあわなければならないのか？
+qstr_I_suppose_it_ll_make|少なくとも話の種にはなるだろう……
+qstr_{s9}_wants_you_to_fo|追って知らせがあるまで追従するよう、^{s9}から要請された。
+qstr_{s8}_of_{s9}|{s9}の{s8} 
+qstr__Your_own_banner_fli|あなたの軍旗が城門の上ではためいています。^
+qstr__You_see_the_banner_|{s7}の軍旗が^城門の上ではためいています。^
+qstr__Your_own_banner_flie|あなたの軍旗が街の門の上ではためいています。^
+qstr__You_see_the_banner_o|{s7}の軍旗が^街の門の上ではためいています。^
+qstr_The_{reg6?town_s:cas|{reg6?街の:城の}食料はあと{reg3}日で底をつきます。^
+qstr_The_{reg6?town_s:cast|{reg6?街の:城の}食料は底をつき、守備隊は飢えています。^
+qstr_You_re_preparing_to_|敵の城壁を攻撃する準備が整うまで^あと{reg9}時間かかります。
+qstr_Your_forces_are_buil|現在建設中の攻城塔は完成まで^あと{reg9}時間かかります。
+qstr_You_are_ready_to_att|城壁を攻撃するための準備が整いました。
+qstr_The_siege_tower_is_b|攻城塔が完成し、攻撃の準備が整いました。
+qstr_As_a_last_defensive_|最後の防御手段は砦の正面ホールまで後退し、^そこで残った兵士とともに死に物狂いで^戦うしか道はありません。^ここが破られたなら退却する場所は^もうありません。
+qstr_You_ve_been_driven_a|敵は城壁を突破し、通りへとなだれ込んできました。^しかしここで食い止めることができれば、^情勢を一気に反転できるでしょう。
+qstr_You_ve_breached_the_|あなたは城壁を破り、通りへとなだれ込みましたが、^敵の執拗な抵抗に行く手を阻まれました。^街の中心にある本拠地を攻撃するためには、^なんとしてもここを突破しなければなりません。
+qstr_The_town_centre_is_y|街の中心部は攻略しましたが、^残った守備隊が城に立てこもりました。^完全に勝利するためには、^城を落とさなければなりません。
+qstr_The_remaining_defend|残った守備隊は、^最後の砦である城に立てこもっています。^あなたは城に突入し、^残党を壊滅させなければなりません。
+qstr_However_since_you_ar|あなたは{s9}に忠誠を誓った{者/家臣}ではないため、 この{reg8?街:城}の{領主/女領主}としては認めてもらえないでしょう。
+qstr_The_enemy_has_been_f|敵を退却させ、攻撃は終わりましたが、^まだ包囲は続いています。
+qstr_As_you_approach_you_|{王/女王}の居城に近づくと、^衛兵があなたに気づき、門を開けてくれました。
+qstr_As_you_approach_you_a|{領主/女領主}の居城に近づくと、^衛兵があなたに気づき、門を開けてくれました。
+qstr__This_village_and_th|^この村と周囲の土地はあなたが統治しています。
+qstr__You_remember_that_t|^この村と周囲の土地は{s7}が統治しています。
+qstr__These_lands_belong_|^この土地は誰の統治下にもありません。
+qstr__The_village_is_infe|^村は{reg8}人の{s35}によって占拠されています。^
+qstr__The_village_has_bee|^村は略奪されていました。^焼け跡のそばには、呆然とする^村人たちの姿も見えます。
+qstr__The_village_is_bein|^村は襲撃されています。^
+qstr_No_one_here_seems_to|誰もあなたのパーティーに加わる気はないようです。
+qstr_One_{s3}_volunteers_|1人の{s3}が志願してきました。
+qstr_{reg5}_{s3}_voluntee|{reg5}人の{s3}が志願してきました。
+qstr_Try_as_you_might_you|必死に戦いましたが、盗賊を倒すことはできませんでした。^怒り狂った盗賊は仕返しとして村を破壊し尽くしました。^そして次の獲物を求め、焼け野原となった村を去っていきました。
+qstr_village|村
+qstr_town|街
+qstr_castle|城
+qstr_The_{s17}_has_no_imp|{s17}には施設がありません。
+qstr_The_{s17}_has_the_fo|{s17}にある施設:{s18}
+qstr_The_assasins_beat_yo|暗殺者はあんたを殺害したと思い、^そのまま立ち去りました。
+qstr_You_have_fallen._The|あなたは盗賊に敗れました。^盗賊は倒れたあなたから有り金をすべて奪い、^夜の闇に消えていきました。^しかし、かろうじて命だけ助かりました。
+qstr_Luckily_some_of_your|幸いにも、なかなか戻ってこないあなたを心配し、^探しに来た仲間が道端に倒れているあなたを^見つけてくれました。^彼らはあなたを安全な場所に運び、^傷の手当てをしてくれました。
+qstr_Luckily_some_passing|幸いにも、通りかかった町民が^道端に倒れているあなたを見つけ、^ただの行き倒れでないことに気づいてくれました。^彼らはあなたを近くの宿屋に運び、^傷の手当てをしてくれました。
+qstr_You_fail_to_steal_an|あなたは家畜を盗むことに失敗しました。
+qstr_You_drive_away_{reg1|あなたは村から{reg17}{reg12?頭:頭}の家畜を連れ出しました。
+qstr_You_are_at_{s2}.|あなたは{s2}にいます。
+qstr__This_castle_has_no_| この城には、守備隊がいません。^
+qstr__This_town_has_no_ga| この街には、守備隊がいません。^
+qstr__You_have_successful|^潜入に成功しました。
+qstr_{s13}_A_tournament_w|{s13}^まもなくここで武闘大会が開かれます。
+qstr___{reg1}_denars_per_|(一晩{reg1}デナル)
+qstr_Moreover_you_earn_{r|その上、自分に賭けた分で{reg8}デナルを儲けました。
+qstr_Victory_is_yours!_Yo|おめでとうございます！^今回はあなたの勝利です。^ しかし、すぐに次の試合の準備を^しなければなりません。
+qstr_You_have_been_bested|今回は負けてしまいましたが、^主催者があなたの勇気と腕を^認めてくれたおかげで、^ 次の試合に参加できます。
+qstr_You_were_beaten._The|あなたの負けです。^農民たちは勝利によって自信をつけましたが、^あなたが教えたかったことは伝わらなかったようです。
+qstr_After_beating_your_l|最後の相手を負かした後、^攻撃からうまく身を守る方法を^農民たちに教えました。^うまくいけば、彼らの経験と知識は、^次の戦いに生かされるでしょう。
+qstr_The_bandits_are_brok|盗賊たちを倒しました！^わずかに生き残った者たちは、^農民たちや彼らの新しい指導者に恐れをなし、^命からがら逃げていきました。
+qstr_{s1}_s_Ship|{s1}の船
+qstr_However_{reg3?You_ar|しかし、{reg3?あなたは:{s1}は}^利益をもたらす商品を見つけられません。
+qstr_^Buying_{s4}_here_an|^{s4}を買って{s5}で売れば、1個あたり{reg6}デナルの利益になる。{s3}
+qstr_{reg3?You_find:{s1}_|{reg3?あなたが見つけた:{s1}が見つけた}交易情報:^{s3}
+qstr_{s2}^{reg1}_{s1}_ear|{s2}^{reg1}人の{s1}が経験値{reg0}を得ました。
+qstr_{s2}^{s1}_earned_an_|{s2}^{s1}がさらに経験値{reg0}を得ました。
+qstr_^You_earned_{reg0}_e|^あなたは経験値{reg0}を得ました。{s2}
+qstr_The_training_didn_t_|訓練はまったくの不調に終わりました。
+qstr_The_training_didn_t_g|訓練はあまり順調ではありませんでした。
+qstr_The_training_went_qu|訓練はかなり順調でした。
+qstr_The_training_went_ve|訓練はとても順調でした。
+qstr_The_training_went_pe|訓練はきわめて順調でした。
+qstr_{s13}_asked_you_to_r|{s13}から最低でも{reg13}人の兵を伴って^参集するよう要請されました。
+qstr_{s13}_ordered_you_to|{s13}から{s14}の襲撃に加わるよう命じられました。
+qstr_Find_and_speak_with_|{s4}の{s3}を探し出し、忠誠を誓ってください。
+qstr_There_has_been_an_al|国境で争いがあったようです:{s9}
+qstr_^^Note_that_so_long_|^^王はあなたが元帥でいる限りは、^諸侯を導き、軍事行動を行うのが当然だと思っています。^祝宴や結婚式などの他の目的があるなら、^王に話すことで、元帥を辞任することもできます。
+qstr_Breaking_camp...|旅を再開しました……
+qstr_Your_party_is_spotte|あなたのパーティーが{s1}に発見されました。
+qstr_Party_has_nothing_to|パーティーの食料が底をつきました！
+qstr_{reg1}_{s1}_{reg2?ha|夜の間に{s1}が{reg1}人、パーティーから逃げ出し{reg2?ました:ました}。
+qstr_{s1}_of_{s3}_has_bee|{s3}の{s1}が解放されました。
+qstr_Building_of_{s0}_in_|{s4}で建設中だった{s0}が完成しました。
+qstr_{s1}_has_won_the_tou|{s1}が{s2}で開かれた武闘大会で優勝しました。
+qstr_{s1}_is_no_longer_in|{s1}にはもう盗賊は出没しません。
+qstr_You_pay_for_accommod|宿代を支払いました。
+qstr_Betrothal_to_{s5}_ex|{s5}への婚約の期限が切れます。
+qstr__Your_tactics_skill_|戦術スキルが1上がりました。
+qstr__Your_persuasion_ski|説得力スキルが1上がりました。
+qstr__Your_leadership_ski|統率力スキルが1上がりました。
+qstr__Your_intelligence_h|知性が1上がりました。
+qstr__Your_trade_skill_ha|取引スキルが1上がりました。
+qstr__Your_weapon_master_|武術訓練スキルが1上がりました。
+qstr__Your_engineer_skill|工学スキルが1上がりました。
+qstr_You_have_finished_re|{s1}を読み終えました。^{s2}
+qstr_Book_Read|読み終えた本
+qstr_{s1}_is_scouted.|{s1}を偵察しました。
+qstr_{s1}_has_switched_fr|{s1}は{s2}から{s3}に所属を替えました。
+qstr_{reg65?my_Lady:my_Lo|{reg65?陛下:陛下}
+qstr_{reg65?My_Lady:My_Lo|{reg65?陛下:陛下}
+qstr_{reg65?madame:sir}|{reg65?閣下:閣下}
+qstr_{reg65?Madame:Sir}|{reg65?閣下:閣下}
+qstr__no_fiefs_|(領地なし)
+qstr__fiefs:_{s0}_|(領地:{s0})
+qstr_It_s_your_money_or_y|命が惜しければ金を出すんだな、{アンちゃん/ネエちゃん}。^へたに動いたら命はないぜ。
+qstr_Lucky_for_you_you_ca|今日は気分がいいんだ。^有り金を全部よこせば命だけは助けてやるぞ。
+qstr_This_a_robbery_eh?_I|つべこべ言わずに有り金を全部よこせ。^さもないと命はないぞ。^わかったか？
+qstr_we_have_made_very_li|これまでのところほとんど進んでいません
+qstr_we_have_suceeded_in_|いくらかの領地を手に入れましたが、^まだまだ始まったばかりです
+qstr_we_have_become_a_sig|かなりの勢力を手に入れました。^勝利も夢ではありません
+qstr_we_are_winning_the_w|戦いは有利に進んでいますが、^敵の抵抗は執拗です。
+qstr_we_are_on_the_verge_|勝利は目の前です。^残った敵もたいしたことはありませんが、^最後まで追い詰めなければなりません。
+qstr_{playername}_when_we|{playername}よ、^この長旅が始まった頃、私に手を貸す勇敢な者はわずかで、^大義のために命を捨てる覚悟がある者などほとんどいなかった。^ただ、そなただけは違った。敵を目前にしても怯まなかった。^絶望にかられたことも数多くあったが、協力し、困難を乗り越え、^そして、勝利を手に入れたのだ。だが、そなたとも袂を分かち、^{s3}を統治するという本来の責務を果たすときが来たようだ。^この先も数々の困難が続き、またそなたの力を借りるときが^来るかもしれない。そのときは、^ぜひ私の一番の家臣として力を貸してくれ。
+qstr__We_will_of_course_n|我が国の軍事行動が終了するまで、待つ必要がある。
+qstr_I_am_{s4}_the_ruler_|私は{s4}、{s6}の統治者だ。^
+qstr_I_am_{s4}_a_vassal_o|私は{s4}、{s6}の家臣である。^
+qstr_{s9}{reg5?_and_the_l|{s9}{reg5? {s8}が私の領地だ。:.
+qstr_{s13}_asked_you_to_g|{s13}から{reg3}頭の家畜を集め、^それを彼のもとに届けてほしいと頼まれました。
+qstr_{s9}_asked_you_to_sc|{s9}から{s13}、{s14}、{s15}を偵察し、^結果を報告してほしいと頼まれました。
+qstr_you|そなた
+qstr_You_are_challenging_|この私に決闘を申し込むつもりか？^こっけいな！望み通り相手になってやろう、^{playername}。^暇つぶしに叩きのめしてやる！
+qstr_{s16}_and_{s17}|{s16}と{s17}
+qstr_Very_well_I_will_acc|よかろう。私の隊に戻ってもよいが、^新たに忠誠を誓う覚悟はできているんだろうな？
+qstr_A_pardon_will_only_b|{s17}を私に譲るなら許してやってもいいぞ。^どうだ？
+qstr_No._There_is_no_chan|いいや。お前と和平を結ぶことなどあり得ない。
+qstr_Our_marshal_{s1}|我らが元帥、{s1}
+qstr_{s11}_and_{s12}|{s11}と{s12}
+qstr_We_are_not_at_war_wi|今はどの国とも戦争してはおらん。
+qstr_We_are_at_war_with_{|我々は{s12}と戦争状態にある。
+qstr_go_on_the_offensive_|攻勢をかける。
+qstr_act_to_defend_our_la|領土を守るために行動する。
+qstr_take_more_time_to_ga|戦力の結集により多くの時間をかける。
+qstr_You_promised_to_help|あなたは{s13}の{s14}王即位に力を貸すことを約束しました。
+qstr_What_do_you_say_to_e|傭兵隊長として{s9}に仕えというのはどうですか？　あなたなら適任だと思うのですが。
+qstr_{s9}_asked_you_to_ta|{s9}から{s13}に書簡を届けてほしいと頼まれた。^{s13}は依頼を受けた時点では{s4}にいた。
+qstr_{s9}_asked_you_to_tak|{s9}から{s15}の{s13}に書簡を届けてほしいと頼まれた。^{s13}は依頼を受けた時点では{s4}にいた。
+qstr_{s11}_asked_you_to_e|{s11}から彼の{s17}{s13}を護衛し、^{s14}まで行ってほしいと頼まれた。
+qstr_{s13}_asked_you_to_d|{s13}から{s15}の村に陣取っている盗賊を退治し^結果を報告するように頼まれた。
+qstr_{s9}_asked_you_to_ra|{s9}から{reg1}名の{s14}を育て、^連れてくるよう頼まれた。
+qstr_{s9}_asked_you_to_co|{s9}から{s3}で税金の徴収を頼まれた。^徴収した金の5分の1は報酬として支払われる。
+qstr_{s9}_asked_you_to_hu|{s9}から{s4}という名の逃亡者を捕まえるよう頼まれた。^彼は現在{s3}にいるとされている。
+qstr_{s9}_asked_you_to_as|{s9}から{s3}の商人を暗殺するよう命じられた。
+qstr_{s9}_has_asked_you_t|{s9}から{s13}に潜む密偵に会うよう命じられた。
+qstr_{s11}_asked_you_to_f|{s11}に{s12}から出発しようとしている^密偵を尾行するよう命じられた。^尾行に気づかれずにと密偵を追い、仲間と会った時点で捕まえ、^{s11}のもとに連れ帰れ。
+qstr_{s11}_asked_you_to_c|{s11}から{s13}の領主を捕らえ^{s11}のもとに連れて来るように命じられた。
+qstr_{s9}_asked_you_to_le|{s9}から同志{s3}を1週間貸してほしいと頼まれた。
+qstr_{s9}_asked_you_to_col|{s9}から{s3}に貸した{reg4}デナルを取り立てるように頼まれた。^{s3}は依頼を受けた時点で{s4}にいた。
+qstr_{s11}_gave_you_a_fak|{s11}から偽の手紙を渡された。^目的は{s13}をだまし、家臣の{s16}を追放させること。^{s14}の近くまで行き、何食わぬ顔であなたの{s15}に手紙を渡し、^伝令として彼を街に送り込まなければならない。
+qstr_{s9}_has_requested_y|{s9}から捕虜として{reg1}人の{s3}を連れてくるよう要請された。
+qstr_Lend_your_experience|経験豊かな軍医である{s3}を{s1}に貸す。
+qstr_Then_take_it_with_my|どうかお受け取りください。^感謝の気持ちです。^あなたは本当に高貴な{お方/お方}だ。^助けていただいたことは一生忘れません。
+qstr_Forgive_me_{playerna|{playername}、^後生ですからお受け取りください。^あなたのご恩には及びもつきませんが。 ^どうかお受け取りになって、この話はこれきりにしましょう。
+qstr_{playername}_what_a_|{playername}、^まったくたいした{お方/お方}です。^後生ですから受け取ってください。^こんなものであなた恩に報いられるとは思いませんが、^あなたの手元にある方が役に立つはずです。
+qstr_{s11}_asked_you_to_r|{s11}から彼女の{s17}、{s13}を{s14}から^服を交換し、かわりに牢に入るのことで、^助け出してほしいと頼まれた。^
+qstr_{s11}_asked_you_to_re|{s11}は{s14}から、彼女の{s17} {s13}の救出を頼まれた。
+qstr_{s11}_asked_you_to_d|{s11}から{s14}に捕らわれている{s13}に^手紙を届けてほしいと頼まれた。
+qstr_You_agreed_to_challe|{s11}の名誉を守るため、^{s13}に挑戦することに合意しました。
+qstr_{s5}__Persuasion_str|{s5}^(この説得による影響:{reg5})
+qstr_Persuasion_Attempt|説得の試み
+qstr_A_villager_from_{s7}|{s7}の村民から、村に逃げ込んできた^盗賊を退治してほしいと懇願された。
+qstr_You_chose_well_{sir/|妥当な選択です。連中なら約束を破って^稼ぎを棒に振るようなことはしないでしょう。
+qstr_Well_done_{sir/madam|さすがです。金と酒さえあれば、^カルラディアで恐いものなどあるものですか。
+qstr_We_are_at_your_servi|何なりとお申し付けを。^痛い目にあわせたい者の居場所さえ教えていただければ、^後はこちらでやっておきますとも。
+qstr_The_Guildmaster_of_{|{s13}のギルドマスターから近郊にいる略奪者を^何とかしてほしいと頼まれました。
+qstr_{s9}_of_{s3}_asked_y|{s3}の{s9}から、{reg5}の{s6}を7日以内に^{s4}の宿屋まで運んでほしいと頼まれた。
+qstr_Escort_the_merchant_|隊商を護衛して{s8}の街に行く。
+qstr_Merchant_{s9}_of_{s4|{s4}の商人{s9}から、街の周辺にいる^厄介な盗賊を退治してほしいと頼まれた。
+qstr_Guildmaster_of_{s4}_|{s4}のギルドマスターから、誘拐された少女の身代金として^盗賊に{reg12}デナルを届けてほしいと頼まれた。^{s3}付近で盗賊に会い、身代金を支払った後、^少女を連れて{s4}まで戻ってくる。
+qstr_Guildmaster_of_{s4}_p|{s4}のギルドマスターは、{s12}と{s13}が^{s15}と{s14}の和平交渉を阻害するのを^止める事が出来れば、{reg12}デナルを支払ってくれる。^そのためには2人を説得するか、和平交渉が成立するまで2人を捕縛する必要がある。
+qstr_The_Guildmaster_of_{s|{s14}のギルドマスターから、{s14}を恐怖に陥れている盗賊の一味を^退治してほしいと頼まれた。盗賊は夜だけ出没し、一人旅の者だけを襲っているとのこと。
+qstr_Guildmaster_of_{s10}|{s10}のギルドマスターから、家畜の群れを{s13}まで^移動してほしいと頼まれた。^報酬は{reg8}デナルだ。
+qstr_He_is_not_commanding|現在、彼の指揮下には誰もいません。
+qstr_He_currently_command|現在、彼の指揮下には{reg0}人の兵がおり{reg1?、そのうち{reg1}人が負傷している:}
+qstr_The_elder_of_the_vil|{s3}の村長から穀物を{reg5}袋運んでほしいと頼まれた。
+qstr_The_elder_of_the_vill|{s13}の村長から盗賊と戦えるよう、^農民{reg5}人の訓練を頼まれた。
+qstr_The_elder_of_the_villa|{s3}の村長から、牛を{reg5}頭連れてきてほしいと頼まれた。
+qstr_{s16}_and_{s15}|{s16}と{s15}
+qstr_I_can_smell_a_fat_pu|まるまるとふくらんだ財布の匂いなら、^どんなに遠くからだって嗅ぎ分けられるぜ。^お前さんの財布も少し軽くしてやろうか？
+qstr_Why_it_be_another_tr|今日はまた、よく旅人に会う日だな！^せっかくだから教えてやるが、ここいらはお前さんみたいに^善良な{坊ちゃん/嬢ちゃん}には少々危険な場所だ。^ちょっとした駄賃さえくれれば、^俺たちが旅の安全を約束してやるが、どうする？
+qstr_Well_well_look_at_th|さあ、悪いことは言わねぇから、^さっさと金をよこしな。^さもないと痛い目にあうぜ。
+qstr_There_s_a_toll_for_p|悪いが、ここを通るには通行料がいるんだ。^さっさと払ってもらえると、^こっちも助かるんだがな。
+qstr_Another_fool_come_to|また1人、俺に殺されたいって^馬鹿な奴がやって来やがった。^上等だ。望みを叶えてやろうじゃねえか！
+qstr_We_re_not_afraid_of_|てめえなんかにびびるかよ、{小僧/小娘}が！^やってやろうじゃねえか！
+qstr_That_was_a_mistake._|とんだへまをしたな。^さて、たっぷりかわいがってやろうじゃねえか。
+qstr_Brave_words._Let_s_s|でかい口を叩きやがって。^お手並み拝見と行こうじゃねえか！
+qstr_A_{s5}?_Well..._Yes_|{s5}ですか？^まあ、そうかもしれませんが。^しかしまた妙なことをお尋ねになる……
+qstr_Eh?_No_it_most_certa|いえいえ、{s5}なんてことはあり得ません。^何かの見間違いでしょう。
+qstr_This_is_the_{reg4?to|ここは{s5}の{reg4?街:村}です。
+qstr_{s6}_Our_{reg4?town:|{s6}^もちろん、この{reg4?街:村}と周辺の土地はあなた様のものです。
+qstr_{s6}_Our_{reg4?town:v|{s6}^私達の{reg4?街:村}と周辺の土地は^{s8}の{s7}のものです。
+qstr_{s3}_and_{s5}|{s3}と{s5}
+qstr_{reg20?We_mostly_pro|^{reg20?ここでは主に{s5}を作っています:特に主だった生産品はありません}。^もっとお知りになりたければ、{reg4?ギルドマスター:村長}とお話しください。^この近くにおります。
+qstr_{!}{reg3?{reg3}:}_{s1}_({s2})|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}_({s2}|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}_({s2|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}_({s|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}_({|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}_(|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}_|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1}|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s1|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{reg3?{reg3}:}_{s|{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_({s2})|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_({s2}|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_({s2|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_({s|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_({|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_(|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}_|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1}|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s1|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{s|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_{|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}_|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:}|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}:|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}^{reg3?{reg3}|{s0}^{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_({s2})|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_({s2}|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_({s2|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_({s|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_({|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_(|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}_|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1}|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s1|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{s|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_{|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}_|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:}|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}:|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s0}_{reg3?{reg3}|{s0}、{s1}:{reg3?{reg3}:} ({s2})
+qstr_{!}{s57}_{s58}|{s57}、 {s58}
+qstr_{!}{s7}_{s8}|{s7}、 {s8}
+qstr_{!}{s9}_{s10}|{s9}、 {s10}
+qstr_{!}{s5}_{s6}|{s5}、 {s6}
+qstr_{!}{s18}_{s0}|{s18}、 {s0}
+qstr_{!}{s16}_{s17}|{s16}、 {s17}
+qstr_{!}{s16}_{s15}|{s16}、 {s15}
+qstr_{!}{s3}_{s5}|{s3}、 {s5}
+qstr_{!}{s11}_{s12}|{s11}、 {s12}
+qstr_{!}_{s3}_({reg9}).| {s3} ({reg9})。

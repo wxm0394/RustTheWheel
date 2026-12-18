@@ -1,0 +1,41 @@
+partytemplatesfile version 1
+39
+pt_none none 2 0 1 7 -1 -1 -1 -1 -1 -1 
+pt_rescued_prisoners Rescued_Prisoners 2 0 1 7 -1 -1 -1 -1 -1 -1 
+pt_enemy Enemy 2 0 21 7 -1 -1 -1 -1 -1 -1 
+pt_hero_party Hero_Party 2 0 1 7 -1 -1 -1 -1 -1 -1 
+pt_village_defenders Village_Defenders 6 0 1 7 24 10 20 0 84 0 4 0 -1 -1 -1 -1 
+pt_cattle_herd Cattle_Herd 2814749767106591 0 3 7 23 80 120 0 -1 -1 -1 -1 -1 
+pt_looters Looters 2251799813685257 0 2 312 66 4 25 0 -1 -1 -1 -1 -1 
+pt_manhunters Fingermen 2 0 17 137 74 9 40 0 -1 -1 -1 -1 -1 
+pt_steppe_bandits Steppe_Bandits 562949953421319 0 2 312 72 5 58 0 -1 -1 -1 -1 -1 
+pt_forest_bandits Forest_Bandits 562949953421321 0 20 312 70 5 52 0 -1 -1 -1 -1 -1 
+pt_mountain_bandits Mountain_Bandits 562949953421321 0 19 312 69 5 60 0 -1 -1 -1 -1 -1 
+pt_sea_raiders Sea_Raiders 562949953421321 0 2 312 71 5 50 0 -1 -1 -1 -1 -1 
+pt_deserters Deserters 844424930131971 0 18 312 -1 -1 -1 -1 -1 -1 
+pt_merchant_caravan Merchant_Caravan 5629499534606338 0 1 11 85 1 1 0 27 5 25 0 -1 -1 -1 -1 
+pt_troublesome_bandits Troublesome_Bandits 2533274790658057 0 2 312 67 14 55 0 -1 -1 -1 -1 -1 
+pt_bandits_awaiting_ransom Bandits_Awaiting_Ransom 2533274790789129 0 3 312 67 24 58 0 86 1 1 1 -1 -1 -1 -1 
+pt_kidnapped_girl Kidnapped_Girl 262154 0 3 7 86 1 1 0 -1 -1 -1 -1 -1 
+pt_village_farmers Village_Farmers 6 0 4 7 24 5 10 0 84 3 8 0 -1 -1 -1 -1 
+pt_spy_partners Unremarkable_Travellers 844424930459650 0 3 7 577 1 1 0 27 5 11 0 -1 -1 -1 -1 
+pt_runaway_serfs Runaway_Serfs 2251799814012934 0 3 7 24 6 7 0 84 3 3 0 -1 -1 -1 -1 
+pt_spy Ordinary_Townsman 844424930459650 0 3 7 576 1 1 0 -1 -1 -1 -1 -1 
+pt_sacrificed_messenger Sacrificed_Messenger 844424930459650 0 3 7 -1 -1 -1 -1 -1 -1 
+pt_forager_party Foraging_Party 1407374887747586 0 1 7 -1 -1 -1 -1 -1 -1 
+pt_scout_party Scouts 281474980904962 0 1 312 -1 -1 -1 -1 -1 -1 
+pt_patrol_party Patrol 562949957615618 0 1 137 -1 -1 -1 -1 -1 -1 
+pt_messenger_party Messenger 4194306 0 1 7 -1 -1 -1 -1 -1 -1 
+pt_raider_party Raiders 4503599627632642 0 1 312 -1 -1 -1 -1 -1 -1 
+pt_raider_captives Raider_Captives 0 0 1 0 84 6 30 1 -1 -1 -1 -1 -1 
+pt_kingdom_caravan_party Caravan 7036874421960734 0 1 7 85 1 1 0 27 12 40 0 -1 -1 -1 -1 
+pt_prisoner_train_party Prisoner_Train 1407374887747586 0 1 7 -1 -1 -1 -1 -1 -1 
+pt_default_prisoners Default_Prisoners 0 0 1 0 67 5 10 1 -1 -1 -1 -1 -1 
+pt_center_reinforcements Reinforcements 4503599627370505 0 1 137 25 5 30 0 26 4 20 0 -1 -1 -1 -1 
+pt_kingdom_hero_party War_Party 4259844 0 1 137 -1 -1 -1 -1 -1 -1 
+pt_kingdom_3_reinforcements_a kingdom_3_reinforcements_a 0 0 1 0 37 4 7 0 40 3 6 0 43 2 5 0 36 1 4 0 -1 -1 
+pt_kingdom_3_reinforcements_b kingdom_3_reinforcements_b 0 0 1 0 38 4 7 0 41 3 6 0 44 2 5 0 -1 -1 -1 
+pt_kingdom_3_reinforcements_c kingdom_3_reinforcements_c 0 0 1 0 39 4 7 0 42 3 6 0 45 2 5 0 -1 -1 -1 
+pt_kingdom_6_reinforcements_a kingdom_6_reinforcements_a 0 0 1 0 52 4 7 0 55 3 6 0 58 2 5 0 51 1 4 0 -1 -1 
+pt_kingdom_6_reinforcements_b kingdom_6_reinforcements_b 0 0 1 0 53 4 7 0 56 3 6 0 59 2 5 0 -1 -1 -1 
+pt_kingdom_6_reinforcements_c kingdom_6_reinforcements_c 0 0 1 0 54 4 7 0 57 3 6 0 60 2 5 0 -1 -1 -1 

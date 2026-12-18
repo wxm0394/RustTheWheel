@@ -1,0 +1,1236 @@
+﻿trp_temp_troop|Temp Troop{***}
+trp_temp_troop_pl|temp troop
+trp_game|Oyun
+trp_game_pl|Oyun
+trp_unarmed_troop|Silahsız Birlik
+trp_unarmed_troop_pl|Silahsız Birlik
+trp_random_town_sequence|Random Town Sequence
+trp_random_town_sequence_pl|Random Town Sequence
+trp_tournament_participants|Tournament Participants
+trp_tournament_participants_pl|Tournament Participants
+trp_tutorial_maceman|Topuzcu
+trp_tutorial_maceman_pl|Topuzcu
+trp_tutorial_archer|Okçu
+trp_tutorial_archer_pl|Okçu
+trp_tutorial_swordsman|Kılıççı
+trp_tutorial_swordsman_pl|Kılıççı
+trp_novice_fighter|Acemi Dövüşçü
+trp_novice_fighter_pl|Acemi Dövüşçü
+trp_regular_fighter|Gedikli Dövüşçü
+trp_regular_fighter_pl|Gedikli Dövüşçü
+trp_veteran_fighter|Kıdemli Dövüşçü
+trp_veteran_fighter_pl|Kıdemli Dövüşçü
+trp_champion_fighter|Usta Dövüşçü
+trp_champion_fighter_pl|Usta Dövüşçü
+trp_arena_training_fighter_1|Acemi Dövüşçü
+trp_arena_training_fighter_1_pl|Acemi Dövüşçü
+trp_arena_training_fighter_2|Acemi Dövüşçü
+trp_arena_training_fighter_2_pl|Acemi Dövüşçü
+trp_arena_training_fighter_3|Gedikli Dövüşçü
+trp_arena_training_fighter_3_pl|Gedikli Dövüşçü
+trp_arena_training_fighter_4|Gedikli Dövüşçü
+trp_arena_training_fighter_4_pl|Gedikli Dövüşçü
+trp_arena_training_fighter_5|Gedikli Dövüşçü
+trp_arena_training_fighter_5_pl|Gedikli Dövüşçü
+trp_arena_training_fighter_6|Kıdemli Dövüşçü
+trp_arena_training_fighter_6_pl|Kıdemli Dövüşçü
+trp_arena_training_fighter_7|Kıdemli Dövüşçü
+trp_arena_training_fighter_7_pl|Kıdemli Dövüşçü
+trp_arena_training_fighter_8|Kıdemli Dövüşçü
+trp_arena_training_fighter_8_pl|Kıdemli Dövüşçü
+trp_arena_training_fighter_9|Usta Dövüşçü
+trp_arena_training_fighter_9_pl|Usta Dövüşçü
+trp_arena_training_fighter_10|Usta Dövüşçü
+trp_arena_training_fighter_10_pl|Usta Dövüşçü
+trp_cattle|Sığır
+trp_cattle_pl|Sığır
+trp_farmer|Köylü
+trp_farmer_pl|Köylü
+trp_townsman|Kasabalı
+trp_townsman_pl|Kasabalı
+trp_watchman|Gözcü
+trp_watchman_pl|Gözcü
+trp_caravan_guard|Kervan Muhafızı
+trp_caravan_guard_pl|Kervan Muhafızı
+trp_mercenary_swordsman|Kılıçlı Paralı Asker
+trp_mercenary_swordsman_pl|Kılıçlı Paralı Asker
+trp_hired_blade|Kiralık Kılıç
+trp_hired_blade_pl|Kiralık Kılıç
+trp_mercenary_crossbowman|Arbaletçi Paralı Asker
+trp_mercenary_crossbowman_pl|Arbaletçi Paralı Asker
+trp_mercenary_horseman|Atlı Paralı Asker
+trp_mercenary_horseman_pl|Atlı Paralı Asker
+trp_mercenary_cavalry|Süvari Paralı Asker
+trp_mercenary_cavalry_pl|Süvari Paralı Asker
+trp_mercenaries_end|mercenaries end
+trp_mercenaries_end_pl|mercenaries end
+trp_swadian_recruit|Svadyalı Acemi
+trp_swadian_recruit_pl|Svadyalı Acemi
+trp_swadian_militia|Svadyalı Milis
+trp_swadian_militia_pl|Svadyalı Milis
+trp_swadian_footman|Svadyalı Yaya
+trp_swadian_footman_pl|Svadyalı Yaya
+trp_swadian_infantry|Svadyalı Piyade
+trp_swadian_infantry_pl|Svadyalı Piyade
+trp_swadian_sergeant|Svadyalı Çavuş
+trp_swadian_sergeant_pl|Svadyalı Çavuş
+trp_swadian_skirmisher|Svadyalı Avcı
+trp_swadian_skirmisher_pl|Svadyalı Avcı
+trp_swadian_crossbowman|Svadyalı Arbaletçi
+trp_swadian_crossbowman_pl|Svadyalı Arbaletçi
+trp_swadian_sharpshooter|Svadyalı Keskin Nişancı
+trp_swadian_sharpshooter_pl|Svadyalı Keskin Nişancı
+trp_swadian_man_at_arms|Svadyalı Savaşçı
+trp_swadian_man_at_arms_pl|Svadyalı Savaşçı
+trp_swadian_knight|Svadyalı Şövalye
+trp_swadian_knight_pl|Svadyalı Şövalye
+trp_swadian_messenger|Svadyalı Ulak
+trp_swadian_messenger_pl|Svadyalı Ulak
+trp_swadian_deserter|Svadyalı Firari
+trp_swadian_deserter_pl|Svadyalı Firari
+trp_swadian_prison_guard|Gardiyan
+trp_swadian_prison_guard_pl|Gardiyanlar
+trp_swadian_castle_guard|Kale Muhafızı
+trp_swadian_castle_guard_pl|Kale Muhafızı
+trp_vaegir_recruit|Vaegir Acemisi
+trp_vaegir_recruit_pl|Vaegir Acemisi
+trp_vaegir_footman|Vaegir Yayası
+trp_vaegir_footman_pl|Vaegir Yayası
+trp_vaegir_skirmisher|Vaegir Avcısı
+trp_vaegir_skirmisher_pl|Vaegir Avcısı
+trp_vaegir_archer|Vaegir Okçusu
+trp_vaegir_archer_pl|Vaegir Okçusu
+trp_vaegir_marksman|Vaegir Nişancısı
+trp_vaegir_marksman_pl|Vaegir Nişancısı
+trp_vaegir_veteran|Vaegir Gediklisi
+trp_vaegir_veteran_pl|Vaegir Gediklisi
+trp_vaegir_infantry|Vaegir Piyadesi
+trp_vaegir_infantry_pl|Vaegir Piyadesi
+trp_vaegir_guard|Vaegir Muhafızı
+trp_vaegir_guard_pl|Vaegir Muhafızı
+trp_vaegir_horseman|Vaegir Atlısı
+trp_vaegir_horseman_pl|Vaegir Atlısı
+trp_vaegir_knight|Vaegir Şövalyesi
+trp_vaegir_knight_pl|Vaegir Şövalyesi
+trp_vaegir_messenger|Vaegir Ulağı
+trp_vaegir_messenger_pl|Vaegir Ulağı
+trp_vaegir_deserter|Vaegir Firari
+trp_vaegir_deserter_pl|Vaegir Firarisi
+trp_vaegir_prison_guard|Gardiyan
+trp_vaegir_prison_guard_pl|Gardiyanlar
+trp_vaegir_castle_guard|Kale Muhafızı
+trp_vaegir_castle_guard_pl|Kale Muhafızı
+trp_khergit_tribesman|Kergit Öncüsü
+trp_khergit_tribesman_pl|Kergit Öncüsü
+trp_khergit_skirmisher|Kergit Avcısı
+trp_khergit_skirmisher_pl|Kergit Avcısı
+trp_khergit_horseman|Kergit Bahadırı
+trp_khergit_horseman_pl|Kergit Bahadırı
+trp_khergit_horse_archer|Kergit Atlı Okçusu
+trp_khergit_horse_archer_pl|Kergit Atlı Okçusu
+trp_khergit_veteran_horse_archer|Kıdemli Kergit Atlı Okçusu
+trp_khergit_veteran_horse_archer_pl|Kıdemli Kergit Atlı Okçusu
+trp_khergit_lancer|Kergit Kargıcısı
+trp_khergit_lancer_pl|Kergit Kargıcısı
+trp_khergit_messenger|Kergit Ulağı
+trp_khergit_messenger_pl|Kergit Ulağı
+trp_khergit_deserter|Kergit Firari
+trp_khergit_deserter_pl|Kergit Firari
+trp_khergit_prison_guard|Hapishane Muhafızı
+trp_khergit_prison_guard_pl|Hapishane Muhafızı
+trp_khergit_castle_guard|Kale Muhafızı
+trp_khergit_castle_guard_pl|Kale Muhafızı
+trp_nord_recruit|Nord Acemisi
+trp_nord_recruit_pl|Nord Acemisi
+trp_nord_footman|Nord Yayası
+trp_nord_footman_pl|Nord Yayası
+trp_nord_trained_footman|Talimli Nord Yayası
+trp_nord_trained_footman_pl|Talimli Nord Yayası
+trp_nord_warrior|Nord Savaşçısı
+trp_nord_warrior_pl|Nord Savaşçısı
+trp_nord_veteran|Nord Gediklisi
+trp_nord_veteran_pl|Nord Gediklisi
+trp_nord_champion|Nord Kahramanı
+trp_nord_champion_pl|Nord Kahramanı
+trp_nord_huntsman|Nord Avcısı
+trp_nord_huntsman_pl|Nord Avcısı
+trp_nord_archer|Nord Okçusu
+trp_nord_archer_pl|Nord Okçusu
+trp_nord_veteran_archer|Kıdemli Nord Okçusu
+trp_nord_veteran_archer_pl|Kıdemli Nord Okçusu
+trp_nord_messenger|Nord Ulağı
+trp_nord_messenger_pl|Nord Ulağı
+trp_nord_deserter|Nord Firarisi
+trp_nord_deserter_pl|Nord Firarisi
+trp_nord_prison_guard|Gardiyan
+trp_nord_prison_guard_pl|Gardiyan
+trp_nord_castle_guard|Kale Muhafızı
+trp_nord_castle_guard_pl|Kale Muhafızı
+trp_rhodok_tribesman|Rodok Öncüsü
+trp_rhodok_tribesman_pl|Rodok Öncüsü
+trp_rhodok_spearman|Rodok Mızrakçısı
+trp_rhodok_spearman_pl|Rodok Mızrakçısı
+trp_rhodok_trained_spearman|Talimli Rodok Mızrakçısı
+trp_rhodok_trained_spearman_pl|Talimli Rodok Mızrakçısı
+trp_rhodok_veteran_spearman|Gedikli Rodok Mızrakçısı
+trp_rhodok_veteran_spearman_pl|Gedikli Rhodok Mızrakçısı
+trp_rhodok_sergeant|Rodok Çavuşu
+trp_rhodok_sergeant_pl|Rodok Çavuşu
+trp_rhodok_crossbowman|Rodok Arbaletçisi
+trp_rhodok_crossbowman_pl|Rodok Arbaletçisi
+trp_rhodok_trained_crossbowman|Talimli Rodok Arbaletçisi
+trp_rhodok_trained_crossbowman_pl|Talimli Rodok Arbaletçisi
+trp_rhodok_veteran_crossbowman|Gedikli Rodok Arbaletçisi
+trp_rhodok_veteran_crossbowman_pl|Gedikli Rodok Arbaletçisi
+trp_rhodok_sharpshooter|Rodok Keskin Nişancısı
+trp_rhodok_sharpshooter_pl|Rodok Keskin Nişancısı
+trp_rhodok_messenger|Rodok Ulağı
+trp_rhodok_messenger_pl|Rodok Ulağı
+trp_rhodok_deserter|Rodok Firarisi
+trp_rhodok_deserter_pl|Rodok Firarisi
+trp_rhodok_prison_guard|Hapishane Muhafızı
+trp_rhodok_prison_guard_pl|Hapishane Muhafızı
+trp_rhodok_castle_guard|Kale Muhafızı
+trp_rhodok_castle_guard_pl|Kale Muhafızı
+trp_looter|Çapulcu
+trp_looter_pl|Çapulcu
+trp_bandit|Haydut
+trp_bandit_pl|Haydut
+trp_brigand|Eşkıya
+trp_brigand_pl|Eşkıya
+trp_mountain_bandit|Harami
+trp_mountain_bandit_pl|Harami
+trp_forest_bandit|Orman Haydutu
+trp_forest_bandit_pl|Orman Haydutu
+trp_sea_raider|Yağmacı
+trp_sea_raider_pl|Yağmacı
+trp_steppe_bandit|Bozkır Haydutu
+trp_steppe_bandit_pl|Bozkır Haydutu
+trp_black_khergit_horseman|Kara Kergit Atlısı
+trp_black_khergit_horseman_pl|Kara Kergit Atlısı
+trp_manhunter|Kelle Avcısı
+trp_manhunter_pl|Kelle Avcısı
+trp_slave_driver|Köle Bakıcı
+trp_slave_driver_pl|Köle Bakıcı
+trp_slave_hunter|Köle Avcısı
+trp_slave_hunter_pl|Köle Avcısı
+trp_slave_crusher|Köle Kıran
+trp_slave_crusher_pl|Köle Kıran
+trp_slaver_chief|Kelleci Reisi
+trp_slaver_chief_pl|Kelleci Reisi
+trp_follower_woman|Sığınmacı Kadın
+trp_follower_woman_pl|Sığınmacı Kadın
+trp_hunter_woman|Avcı Kadın
+trp_hunter_woman_pl|Avcı Kadın
+trp_fighter_woman|Dövüşçü Kadın
+trp_fighter_woman_pl|Dövüşçü Kadın
+trp_sword_sister|Kılıç Bacısı
+trp_sword_sister_pl|Kılıç Bacısı
+trp_refugee|Mülteci
+trp_refugee_pl|Mülteci
+trp_peasant_woman|Köylü Kadın
+trp_peasant_woman_pl|Köylü Kadın
+trp_caravan_master|Kervan Başı
+trp_caravan_master_pl|Kervan Başı
+trp_kidnapped_girl|Rehin Kız
+trp_kidnapped_girl_pl|Rehin Kız
+trp_town_walker_1|Kentli adam
+trp_town_walker_1_pl|Kentli adam
+trp_town_walker_2|Kentli kadın
+trp_town_walker_2_pl|Kentli kadın
+trp_village_walker_1|Köylü
+trp_village_walker_1_pl|Köylü
+trp_village_walker_2|Köylü
+trp_village_walker_2_pl|Köylü
+trp_spy_walker_1|Kasabalı
+trp_spy_walker_1_pl|Kasabalı
+trp_spy_walker_2|Kasabalı
+trp_spy_walker_2_pl|Kasabalı
+trp_tournament_master|Turnuva Başı
+trp_tournament_master_pl|Turnuva Başı
+trp_trainer|Talimci
+trp_trainer_pl|Talimci
+trp_constable_hareck|Kahya Harek
+trp_constable_hareck_pl|Kahya Harek
+trp_ramun_the_slave_trader|Köle Taciri Ramun
+trp_ramun_the_slave_trader_pl|Köle Taciri Ramun
+trp_guide|Hızlı Jimmy
+trp_guide_pl|Hızlı Jimmy
+trp_xerina|Zerina
+trp_xerina_pl|Zerina
+trp_dranton|Dranton
+trp_dranton_pl|Dranton
+trp_kradus|Kradus
+trp_kradus_pl|Kradus
+trp_tutorial_trainer|Talim Alanı Üstadı
+trp_tutorial_trainer_pl|Talim Alanı Üstadı
+trp_galeas|Galeas
+trp_galeas_pl|Galeas
+trp_farmer_from_bandit_village|Çiftçi
+trp_farmer_from_bandit_village_pl|Çiftçi
+trp_trainer_1|Talim Üstadı
+trp_trainer_1_pl|Talim Üstadı
+trp_trainer_2|Talim Üstadı
+trp_trainer_2_pl|Talim Üstadı
+trp_trainer_3|Talim Üstadı
+trp_trainer_3_pl|Talim Üstadı
+trp_trainer_4|Talim Üstadı
+trp_trainer_4_pl|Talim Üstadı
+trp_trainer_5|Talim Üstadı
+trp_trainer_5_pl|Talim Üstadı
+trp_ransom_broker_1|Fidye Aracısı
+trp_ransom_broker_1_pl|Fidye Aracısı
+trp_ransom_broker_2|Fidye Aracısı
+trp_ransom_broker_2_pl|Fidye Aracısı
+trp_ransom_broker_3|Fidye Aracısı
+trp_ransom_broker_3_pl|Fidye Aracısı
+trp_ransom_broker_4|Fidye Aracısı
+trp_ransom_broker_4_pl|Fidye Aracısı
+trp_ransom_broker_5|Fidye Aracısı
+trp_ransom_broker_5_pl|Fidye Aracısı
+trp_ransom_broker_6|Fidye Aracısı
+trp_ransom_broker_6_pl|Fidye Aracısı
+trp_ransom_broker_7|Fidye Aracısı
+trp_ransom_broker_7_pl|Fidye Aracısı
+trp_ransom_broker_8|Fidye Aracısı
+trp_ransom_broker_8_pl|Fidye Aracısı
+trp_ransom_broker_9|Fidye Aracısı
+trp_ransom_broker_9_pl|Fidye Aracısı
+trp_ransom_broker_10|Fidye Aracısı
+trp_ransom_broker_10_pl|Fidye Aracısı
+trp_tavern_traveler_1|Gezgin
+trp_tavern_traveler_1_pl|Gezgin
+trp_tavern_traveler_2|Gezgin
+trp_tavern_traveler_2_pl|Gezgin
+trp_tavern_traveler_3|Gezgin
+trp_tavern_traveler_3_pl|Gezgin
+trp_tavern_traveler_4|Gezgin
+trp_tavern_traveler_4_pl|Gezgin
+trp_tavern_traveler_5|Gezgin
+trp_tavern_traveler_5_pl|Gezgin
+trp_tavern_traveler_6|Gezgin
+trp_tavern_traveler_6_pl|Gezgin
+trp_tavern_traveler_7|Gezgin
+trp_tavern_traveler_7_pl|Gezgin
+trp_tavern_traveler_8|Gezgin
+trp_tavern_traveler_8_pl|Gezgin
+trp_tavern_traveler_9|Gezgin
+trp_tavern_traveler_9_pl|Gezgin
+trp_tavern_traveler_10|Gezgin
+trp_tavern_traveler_10_pl|Gezgin
+trp_tavern_bookseller_1|Kitap Tüccarı
+trp_tavern_bookseller_1_pl|Kitap Tüccarı
+trp_tavern_bookseller_2|Kitap Tüccarı
+trp_tavern_bookseller_2_pl|Kitap Tüccarı
+trp_tavern_minstrel_1|Ozan
+trp_tavern_minstrel_1_pl|Ozan
+trp_npc1|Borcha
+trp_npc1_pl|Borcha
+trp_npc2|Marnid
+trp_npc2_pl|Marnid
+trp_npc3|Ymira
+trp_npc3_pl|Ymira
+trp_npc4|Rolf
+trp_npc4_pl|Rolf
+trp_npc5|Baheshtur
+trp_npc5_pl|Baheshtur
+trp_npc6|Firentis
+trp_npc6_pl|Firentis
+trp_npc7|Deshavi
+trp_npc7_pl|Deshavi
+trp_npc8|Matheld
+trp_npc8_pl|Matheld
+trp_npc9|Alayen
+trp_npc9_pl|Alayen
+trp_npc10|Bunduk
+trp_npc10_pl|Bunduk
+trp_npc11|Katrin
+trp_npc11_pl|Katrin
+trp_npc12|Jeremus
+trp_npc12_pl|Jeremus
+trp_npc13|Nizar
+trp_npc13_pl|Nizar
+trp_npc14|Lezalit
+trp_npc14_pl|Lezalit
+trp_npc15|Artimenner
+trp_npc15_pl|Artimenner
+trp_npc16|Klethi
+trp_npc16_pl|Klethi
+trp_kingdom_heroes_including_player_begin|kingdom heroes including player begin
+trp_kingdom_heroes_including_player_begin_pl|kingdom heroes including player begin
+trp_kingdom_1_lord|Kral Harlaus
+trp_kingdom_1_lord_pl|Kingdom 1 Lord
+trp_kingdom_2_lord|Kral Yaroglek
+trp_kingdom_2_lord_pl|Kingdom 2 Lord
+trp_kingdom_3_lord|Sancar Han
+trp_kingdom_3_lord_pl|Kingdom 3 Lord
+trp_kingdom_4_lord|Kral Ragnar
+trp_kingdom_4_lord_pl|Kingdom 4 Lord
+trp_kingdom_5_lord|Kral Graveth
+trp_kingdom_5_lord_pl|Kingdom 5 Lord
+trp_knight_1_1|Lord Klargus
+trp_knight_1_1_pl|knight 1 1
+trp_knight_1_2|Lord Plais
+trp_knight_1_2_pl|knight 1 2
+trp_knight_1_3|Lord Mirchaud
+trp_knight_1_3_pl|knight 1 3
+trp_knight_1_4|Lord Stamar
+trp_knight_1_4_pl|knight 1 4
+trp_knight_1_5|Lord Ryis
+trp_knight_1_5_pl|knight 1 5
+trp_knight_1_6|Lord Meltor
+trp_knight_1_6_pl|knight 1 6
+trp_knight_1_7|Lord Beranz
+trp_knight_1_7_pl|knight 1 7
+trp_knight_1_8|Lord Pelagnar
+trp_knight_1_8_pl|knight 1 8
+trp_knight_1_9|Lord Regos
+trp_knight_1_9_pl|knight 1 9
+trp_knight_1_10|Lord Grainwad
+trp_knight_1_10_pl|knight 1 0
+trp_knight_1_11|Lord Devlian
+trp_knight_1_11_pl|knight 1 1
+trp_knight_1_12|Lord Rafarch
+trp_knight_1_12_pl|knight 1 2
+trp_knight_1_13|Lord Rochabarth
+trp_knight_1_13_pl|knight 1 3
+trp_knight_1_14|Lord Delinard
+trp_knight_1_14_pl|knight 1 4
+trp_knight_1_15|Lord Haringoth
+trp_knight_1_15_pl|knight 1 5
+trp_knight_1_16|Lord Despin
+trp_knight_1_16_pl|knight 1 6
+trp_knight_1_17|Lord Montewar
+trp_knight_1_17_pl|knight 1 7
+trp_knight_1_18|Lord Clais
+trp_knight_1_18_pl|knight 1 8
+trp_knight_1_19|Lord Deglan
+trp_knight_1_19_pl|knight 1 9
+trp_knight_1_20|Lord Tredian
+trp_knight_1_20_pl|knight 1 0
+trp_knight_2_1|Lord Vuldrat
+trp_knight_2_1_pl|knight 2 1
+trp_knight_2_2|Lord Naldera
+trp_knight_2_2_pl|knight 2 2
+trp_knight_2_3|Lord Meriga
+trp_knight_2_3_pl|knight 2 3
+trp_knight_2_4|Lord Khavel
+trp_knight_2_4_pl|knight 2 4
+trp_knight_2_5|Lord Doru
+trp_knight_2_5_pl|knight 2 5
+trp_knight_2_6|Lord Belgaru
+trp_knight_2_6_pl|knight 2 6
+trp_knight_2_7|Lord Ralcha
+trp_knight_2_7_pl|Lord Ralcha
+trp_knight_2_8|Lord Vlan
+trp_knight_2_8_pl|knight 2 8
+trp_knight_2_9|Lord Mleza
+trp_knight_2_9_pl|knight 2 9
+trp_knight_2_10|Lord Nelag
+trp_knight_2_10_pl|knight 2 0
+trp_knight_2_11|Lord Crahask
+trp_knight_2_11_pl|knight 2 1
+trp_knight_2_12|Lord Bracha
+trp_knight_2_12_pl|knight 2 2
+trp_knight_2_13|Lord Druli
+trp_knight_2_13_pl|knight 2 3
+trp_knight_2_14|Lord Marmun
+trp_knight_2_14_pl|knight 2 4
+trp_knight_2_15|Lord Gastya
+trp_knight_2_15_pl|knight 2 5
+trp_knight_2_16|Lord Harish
+trp_knight_2_16_pl|knight 2 6
+trp_knight_2_17|Lord Taisa
+trp_knight_2_17_pl|Ralcha
+trp_knight_2_18|Lord Valishin
+trp_knight_2_18_pl|knight 2 8
+trp_knight_2_19|Lord Rudin
+trp_knight_2_19_pl|knight 2 9
+trp_knight_2_20|Lord Kumipa
+trp_knight_2_20_pl|knight 2 0
+trp_knight_3_1|Lord Alagur
+trp_knight_3_1_pl|knight 3 1
+trp_knight_3_2|Lord Tonju
+trp_knight_3_2_pl|knight 3 2
+trp_knight_3_3|Lord Belir
+trp_knight_3_3_pl|knight 3 3
+trp_knight_3_4|Lord Asugan
+trp_knight_3_4_pl|knight 3 4
+trp_knight_3_5|Lord Brula
+trp_knight_3_5_pl|knight 3 5
+trp_knight_3_6|Lord Imirza
+trp_knight_3_6_pl|knight 3 6
+trp_knight_3_7|Lord Urumuda
+trp_knight_3_7_pl|knight 3 7
+trp_knight_3_8|Lord Kramuk
+trp_knight_3_8_pl|knight 3 8
+trp_knight_3_9|Lord Chaurka
+trp_knight_3_9_pl|knight 3 9
+trp_knight_3_10|Lord Sebula
+trp_knight_3_10_pl|knight 3 0
+trp_knight_3_11|Lord Tulug
+trp_knight_3_11_pl|knight 3 1
+trp_knight_3_12|Lord Nasugei
+trp_knight_3_12_pl|knight 3 2
+trp_knight_3_13|Lord Urubay
+trp_knight_3_13_pl|knight 3 3
+trp_knight_3_14|Lord Hugu
+trp_knight_3_14_pl|knight 3 4
+trp_knight_3_15|Lord Tansugai
+trp_knight_3_15_pl|knight 3 5
+trp_knight_3_16|Lord Tirida
+trp_knight_3_16_pl|knight 3 6
+trp_knight_3_17|Lord Ulusamai
+trp_knight_3_17_pl|knight 3 7
+trp_knight_3_18|Lord Karaban
+trp_knight_3_18_pl|knight 3 8
+trp_knight_3_19|Lord Akadan
+trp_knight_3_19_pl|knight 3 9
+trp_knight_3_20|Lord Dundush
+trp_knight_3_20_pl|knight 3 0
+trp_knight_4_1|Lord Aedin
+trp_knight_4_1_pl|knight 4 1
+trp_knight_4_2|Lord Irya
+trp_knight_4_2_pl|knight 4 2
+trp_knight_4_3|Lord Olaf
+trp_knight_4_3_pl|knight 4 3
+trp_knight_4_4|Lord Reamald
+trp_knight_4_4_pl|knight 4 4
+trp_knight_4_5|Lord Turya
+trp_knight_4_5_pl|knight 4 5
+trp_knight_4_6|Lord Gundur
+trp_knight_4_6_pl|knight 4 6
+trp_knight_4_7|Lord Harald
+trp_knight_4_7_pl|knight 4 7
+trp_knight_4_8|Lord Knudarr
+trp_knight_4_8_pl|knight 4 8
+trp_knight_4_9|Lord Haeda
+trp_knight_4_9_pl|knight 4 9
+trp_knight_4_10|Lord Turegor
+trp_knight_4_10_pl|knight 4 0
+trp_knight_4_11|Lord Logarson
+trp_knight_4_11_pl|knight 4 1
+trp_knight_4_12|Lord Aeric
+trp_knight_4_12_pl|knight 4 2
+trp_knight_4_13|Lord Faarn
+trp_knight_4_13_pl|knight 4 3
+trp_knight_4_14|Lord Bulba
+trp_knight_4_14_pl|knight 4 4
+trp_knight_4_15|Lord Rayeck
+trp_knight_4_15_pl|knight 4 5
+trp_knight_4_16|Lord Dirigun
+trp_knight_4_16_pl|knight 4 6
+trp_knight_4_17|Lord Marayirr
+trp_knight_4_17_pl|knight 4 7
+trp_knight_4_18|Lord Gearth
+trp_knight_4_18_pl|knight 4 8
+trp_knight_4_19|Lord Surdun
+trp_knight_4_19_pl|knight 4 9
+trp_knight_4_20|Lord Gerlad
+trp_knight_4_20_pl|knight 4 0
+trp_knight_5_1|Lord Matheas
+trp_knight_5_1_pl|knight 5 1
+trp_knight_5_2|Lord Gutlans
+trp_knight_5_2_pl|knight 5 2
+trp_knight_5_3|Lord Laruqen
+trp_knight_5_3_pl|knight 5 3
+trp_knight_5_4|Lord Raichs
+trp_knight_5_4_pl|knight 5 4
+trp_knight_5_5|Lord Belanz
+trp_knight_5_5_pl|knight 5 5
+trp_knight_5_6|Lord Tarchias
+trp_knight_5_6_pl|knight 5 6
+trp_knight_5_7|Lord Gharmall
+trp_knight_5_7_pl|knight 5 7
+trp_knight_5_8|Lord Talbar
+trp_knight_5_8_pl|knight 5 8
+trp_knight_5_9|Lord Rimusk
+trp_knight_5_9_pl|knight 5 9
+trp_knight_5_10|Lord Falsevor
+trp_knight_5_10_pl|knight 5 0
+trp_knight_5_11|Lord Etrosq
+trp_knight_5_11_pl|knight 5 1
+trp_knight_5_12|Lord Kurnias
+trp_knight_5_12_pl|knight 5 2
+trp_knight_5_13|Lord Tellrog
+trp_knight_5_13_pl|knight 5 3
+trp_knight_5_14|Lord Tribidan
+trp_knight_5_14_pl|knight 5 4
+trp_knight_5_15|Lord Gerluchs
+trp_knight_5_15_pl|knight 5 5
+trp_knight_5_16|Lord Fudreim
+trp_knight_5_16_pl|knight 5 6
+trp_knight_5_17|Lord Nealcha
+trp_knight_5_17_pl|knight 5 7
+trp_knight_5_18|Lord Fraichin
+trp_knight_5_18_pl|knight 5 8
+trp_knight_5_19|Lord Trimbau
+trp_knight_5_19_pl|knight 5 9
+trp_knight_5_20|Lord Reichsin
+trp_knight_5_20_pl|knight 5 0
+trp_kingdom_1_pretender|Leydi Isolla
+trp_kingdom_1_pretender_pl|Kingdom 1 Lord
+trp_kingdom_2_pretender|Prens Valdym
+trp_kingdom_2_pretender_pl|Kingdom 2 Lord
+trp_kingdom_3_pretender|Dustum Han
+trp_kingdom_3_pretender_pl|Kingdom 3 Lord
+trp_kingdom_4_pretender|Lethwin Uzağa-giden
+trp_kingdom_4_pretender_pl|Kingdom 4 Lord
+trp_kingdom_5_pretender|Veluca Lordu Kastor
+trp_kingdom_5_pretender_pl|Kingdom 5 Lord
+trp_knight_1_1_wife|Lady Anna
+trp_knight_1_1_wife_pl|knight 1 1 wife
+trp_knight_2_1_wife|Lady Junitha
+trp_knight_2_1_wife_pl|knight 2 1 wife
+trp_knight_3_1_wife|Lady Borge
+trp_knight_3_1_wife_pl|knight 3 1 wife
+trp_knight_4_1_wife|Lady Jadeth
+trp_knight_4_1_wife_pl|knight 4 1 wife
+trp_knight_5_1_wife|Lady Brina
+trp_knight_5_1_wife_pl|knight 5 1 wife
+trp_knight_1_2_wife|Lady Nelda
+trp_knight_1_2_wife_pl|knight 1 1 wife
+trp_knight_2_2_wife|Lady Katia
+trp_knight_2_2_wife_pl|knight 2 1 wife
+trp_knight_3_2_wife|Lady Tuan
+trp_knight_3_2_wife_pl|knight 3 1 wife
+trp_knight_4_2_wife|Lady Miar
+trp_knight_4_2_wife_pl|knight 4 1 wife
+trp_knight_5_2_wife|Lady Aliena
+trp_knight_5_2_wife_pl|knight 5 1 wife
+trp_knight_1_1_daughter|Lady Bela
+trp_knight_1_1_daughter_pl|knight 1 1 daughter
+trp_knight_2_1_daughter|Lady Seomis
+trp_knight_2_1_daughter_pl|knight 2 1 daughter
+trp_knight_3_1_daughter|Lady Chedina
+trp_knight_3_1_daughter_pl|knight 3 1 daughter
+trp_knight_4_1_daughter|Lady Dria
+trp_knight_4_1_daughter_pl|knight 4 1 daughter
+trp_knight_5_1_daughter|Lady Aneth
+trp_knight_5_1_daughter_pl|knight 5 1 daughter
+trp_knight_1_2_daughter|Lady Elina
+trp_knight_1_2_daughter_pl|knight 1 1 daughter
+trp_knight_2_2_daughter|Lady Drina
+trp_knight_2_2_daughter_pl|knight 2 1 daughter
+trp_knight_3_2_daughter|Lady Ayasu
+trp_knight_3_2_daughter_pl|knight 3 1 daughter
+trp_knight_4_2_daughter|Lady Glunde
+trp_knight_4_2_daughter_pl|knight 4 1 daughter
+trp_knight_5_2_daughter|Lady Reada
+trp_knight_5_2_daughter_pl|knight 5 1 daughter
+trp_heroes_end|heroes end
+trp_heroes_end_pl|heroes end
+trp_town_1_seneschal|Town 1 Seneschal
+trp_town_1_seneschal_pl|Town 1 Seneschal
+trp_town_2_seneschal|Town 2 Seneschal
+trp_town_2_seneschal_pl|Town 2 Seneschal
+trp_town_3_seneschal|Town 3 Seneschal
+trp_town_3_seneschal_pl|Town 3 Seneschal
+trp_town_4_seneschal|Town 4 Seneschal
+trp_town_4_seneschal_pl|Town 4 Seneschal
+trp_town_5_seneschal|Town 5 Seneschal
+trp_town_5_seneschal_pl|Town 5 Seneschal
+trp_town_6_seneschal|Town 6 Seneschal
+trp_town_6_seneschal_pl|Town 6 Seneschal
+trp_town_7_seneschal|Town 7 Seneschal
+trp_town_7_seneschal_pl|Town 7 Seneschal
+trp_town_8_seneschal|Town 8 Seneschal
+trp_town_8_seneschal_pl|Town 8 Seneschal
+trp_town_9_seneschal|Town 9 Seneschal
+trp_town_9_seneschal_pl|Town 9 Seneschal
+trp_town_10_seneschal|Town 10 Seneschal
+trp_town_10_seneschal_pl|Town 10 Seneschal
+trp_town_11_seneschal|Town 11 Seneschal
+trp_town_11_seneschal_pl|Town 11 Seneschal
+trp_town_12_seneschal|Town 12 Seneschal
+trp_town_12_seneschal_pl|Town 12 Seneschal
+trp_town_13_seneschal|Town 13 Seneschal
+trp_town_13_seneschal_pl|Town 13 Seneschal
+trp_town_14_seneschal|Town 14 Seneschal
+trp_town_14_seneschal_pl|Town 14 Seneschal
+trp_town_15_seneschal|Town 15 Seneschal
+trp_town_15_seneschal_pl|Town 14 Seneschal
+trp_town_16_seneschal|Town 16 Seneschal
+trp_town_16_seneschal_pl|Town 14 Seneschal
+trp_town_17_seneschal|Town 17 Seneschal
+trp_town_17_seneschal_pl|Town 14 Seneschal
+trp_town_18_seneschal|Town 18 Seneschal
+trp_town_18_seneschal_pl|Town 14 Seneschal
+trp_castle_1_seneschal|Castle 1 Seneschal
+trp_castle_1_seneschal_pl|Castle 1 Seneschal
+trp_castle_2_seneschal|Castle 2 Seneschal
+trp_castle_2_seneschal_pl|Castle 2 Seneschal
+trp_castle_3_seneschal|Castle 3 Seneschal
+trp_castle_3_seneschal_pl|Castle 3 Seneschal
+trp_castle_4_seneschal|Castle 4 Seneschal
+trp_castle_4_seneschal_pl|Castle 4 Seneschal
+trp_castle_5_seneschal|Castle 5 Seneschal
+trp_castle_5_seneschal_pl|Castle 5 Seneschal
+trp_castle_6_seneschal|Castle 6 Seneschal
+trp_castle_6_seneschal_pl|Castle 6 Seneschal
+trp_castle_7_seneschal|Castle 7 Seneschal
+trp_castle_7_seneschal_pl|Castle 7 Seneschal
+trp_castle_8_seneschal|Castle 8 Seneschal
+trp_castle_8_seneschal_pl|Castle 8 Seneschal
+trp_castle_9_seneschal|Castle 9 Seneschal
+trp_castle_9_seneschal_pl|Castle 9 Seneschal
+trp_castle_10_seneschal|Castle 10 Seneschal
+trp_castle_10_seneschal_pl|Castle 10 Seneschal
+trp_castle_11_seneschal|Castle 11 Seneschal
+trp_castle_11_seneschal_pl|Castle 11 Seneschal
+trp_castle_12_seneschal|Castle 2 Seneschal
+trp_castle_12_seneschal_pl|Castle 2 Seneschal
+trp_castle_13_seneschal|Castle 3 Seneschal
+trp_castle_13_seneschal_pl|Castle 3 Seneschal
+trp_castle_14_seneschal|Castle 4 Seneschal
+trp_castle_14_seneschal_pl|Castle 4 Seneschal
+trp_castle_15_seneschal|Castle 5 Seneschal
+trp_castle_15_seneschal_pl|Castle 5 Seneschal
+trp_castle_16_seneschal|Castle 6 Seneschal
+trp_castle_16_seneschal_pl|Castle 6 Seneschal
+trp_castle_17_seneschal|Castle 7 Seneschal
+trp_castle_17_seneschal_pl|Castle 7 Seneschal
+trp_castle_18_seneschal|Castle 8 Seneschal
+trp_castle_18_seneschal_pl|Castle 8 Seneschal
+trp_castle_19_seneschal|Castle 9 Seneschal
+trp_castle_19_seneschal_pl|Castle 9 Seneschal
+trp_castle_20_seneschal|Castle 20 Seneschal
+trp_castle_20_seneschal_pl|Castle 20 Seneschal
+trp_castle_21_seneschal|Castle 11 Seneschal
+trp_castle_21_seneschal_pl|Castle 11 Seneschal
+trp_castle_22_seneschal|Castle 2 Seneschal
+trp_castle_22_seneschal_pl|Castle 2 Seneschal
+trp_castle_23_seneschal|Castle 3 Seneschal
+trp_castle_23_seneschal_pl|Castle 3 Seneschal
+trp_castle_24_seneschal|Castle 4 Seneschal
+trp_castle_24_seneschal_pl|Castle 4 Seneschal
+trp_castle_25_seneschal|Castle 5 Seneschal
+trp_castle_25_seneschal_pl|Castle 5 Seneschal
+trp_castle_26_seneschal|Castle 6 Seneschal
+trp_castle_26_seneschal_pl|Castle 6 Seneschal
+trp_castle_27_seneschal|Castle 7 Seneschal
+trp_castle_27_seneschal_pl|Castle 7 Seneschal
+trp_castle_28_seneschal|Castle 8 Seneschal
+trp_castle_28_seneschal_pl|Castle 8 Seneschal
+trp_castle_29_seneschal|Castle 9 Seneschal
+trp_castle_29_seneschal_pl|Castle 9 Seneschal
+trp_castle_30_seneschal|Castle 20 Seneschal
+trp_castle_30_seneschal_pl|Castle 20 Seneschal
+trp_castle_31_seneschal|Castle 11 Seneschal
+trp_castle_31_seneschal_pl|Castle 11 Seneschal
+trp_castle_32_seneschal|Castle 2 Seneschal
+trp_castle_32_seneschal_pl|Castle 2 Seneschal
+trp_castle_33_seneschal|Castle 3 Seneschal
+trp_castle_33_seneschal_pl|Castle 3 Seneschal
+trp_castle_34_seneschal|Castle 4 Seneschal
+trp_castle_34_seneschal_pl|Castle 4 Seneschal
+trp_castle_35_seneschal|Castle 5 Seneschal
+trp_castle_35_seneschal_pl|Castle 5 Seneschal
+trp_castle_36_seneschal|Castle 6 Seneschal
+trp_castle_36_seneschal_pl|Castle 6 Seneschal
+trp_castle_37_seneschal|Castle 7 Seneschal
+trp_castle_37_seneschal_pl|Castle 7 Seneschal
+trp_castle_38_seneschal|Castle 8 Seneschal
+trp_castle_38_seneschal_pl|Castle 8 Seneschal
+trp_castle_39_seneschal|Castle 9 Seneschal
+trp_castle_39_seneschal_pl|Castle 9 Seneschal
+trp_castle_40_seneschal|Castle 20 Seneschal
+trp_castle_40_seneschal_pl|Castle 20 Seneschal
+trp_town_1_arena_master|Turnuva Başı
+trp_town_1_arena_master_pl|Turnuva Başı
+trp_town_2_arena_master|Turnuva Başı
+trp_town_2_arena_master_pl|Turnuva Başı
+trp_town_3_arena_master|Turnuva Başı
+trp_town_3_arena_master_pl|Turnuva Başı
+trp_town_4_arena_master|Turnuva Başı
+trp_town_4_arena_master_pl|Turnuva Başı
+trp_town_5_arena_master|Turnuva Başı
+trp_town_5_arena_master_pl|Turnuva Başı
+trp_town_6_arena_master|Turnuva Başı
+trp_town_6_arena_master_pl|Turnuva Başı
+trp_town_7_arena_master|Turnuva Başı
+trp_town_7_arena_master_pl|Turnuva Başı
+trp_town_8_arena_master|Turnuva Başı
+trp_town_8_arena_master_pl|Turnuva Başı
+trp_town_9_arena_master|Turnuva Başı
+trp_town_9_arena_master_pl|Turnuva Başı
+trp_town_10_arena_master|Turnuva Başı
+trp_town_10_arena_master_pl|Turnuva Başı
+trp_town_11_arena_master|Turnuva Başı
+trp_town_11_arena_master_pl|Turnuva Başı
+trp_town_12_arena_master|Turnuva Başı
+trp_town_12_arena_master_pl|Turnuva Başı
+trp_town_13_arena_master|Turnuva Başı
+trp_town_13_arena_master_pl|Turnuva Başı
+trp_town_14_arena_master|Turnuva Başı
+trp_town_14_arena_master_pl|Turnuva Başı
+trp_town_15_arena_master|Turnuva Başı
+trp_town_15_arena_master_pl|Turnuva Başı
+trp_town_16_arena_master|Turnuva Başı
+trp_town_16_arena_master_pl|Turnuva Başı
+trp_town_17_arena_master|Turnuva Başı
+trp_town_17_arena_master_pl|Turnuva Başı
+trp_town_18_arena_master|Turnuva Başı
+trp_town_18_arena_master_pl|Turnuva Başı
+trp_town_1_armorer|Urumuda
+trp_town_1_armorer_pl|Urumuda
+trp_town_2_armorer|Alin
+trp_town_2_armorer_pl|Alin
+trp_town_3_armorer|Ganzo
+trp_town_3_armorer_pl|Ganzo
+trp_town_4_armorer|Beranz
+trp_town_4_armorer_pl|Beranz
+trp_town_5_armorer|Mirchaud
+trp_town_5_armorer_pl|Mirchaud
+trp_town_6_armorer|Stamar
+trp_town_6_armorer_pl|Stamar
+trp_town_7_armorer|Regos
+trp_town_7_armorer_pl|Regos
+trp_town_8_armorer|Meltor
+trp_town_8_armorer_pl|Meltor
+trp_town_9_armorer|Imirza
+trp_town_9_armorer_pl|Imirza
+trp_town_10_armorer|Rimusk
+trp_town_10_armorer_pl|Rimusk
+trp_town_11_armorer|Talbar
+trp_town_11_armorer_pl|Talbar
+trp_town_12_armorer|Kramuk
+trp_town_12_armorer_pl|Kramuk
+trp_town_13_armorer|Chau
+trp_town_13_armorer_pl|Chau
+trp_town_14_armorer|Zelk
+trp_town_14_armorer_pl|Zelk
+trp_town_15_armorer|Zırh ustası
+trp_town_15_armorer_pl|Zırh ustası
+trp_town_16_armorer|Zırh ustası
+trp_town_16_armorer_pl|Zırh ustası
+trp_town_17_armorer|Zırh ustası
+trp_town_17_armorer_pl|Zırh ustası
+trp_town_18_armorer|Zırh ustası
+trp_town_18_armorer_pl|Zırh ustası
+trp_town_1_weaponsmith|Struga
+trp_town_1_weaponsmith_pl|Struga
+trp_town_2_weaponsmith|Sebula
+trp_town_2_weaponsmith_pl|Sebula
+trp_town_3_weaponsmith|Gutlans
+trp_town_3_weaponsmith_pl|Gutlans
+trp_town_4_weaponsmith|Khavel
+trp_town_4_weaponsmith_pl|Khavel
+trp_town_5_weaponsmith|Ryis
+trp_town_5_weaponsmith_pl|Ryis
+trp_town_6_weaponsmith|Plais
+trp_town_6_weaponsmith_pl|Plais
+trp_town_7_weaponsmith|Belgaru
+trp_town_7_weaponsmith_pl|Belgaru
+trp_town_8_weaponsmith|Norskh
+trp_town_8_weaponsmith_pl|Norskh
+trp_town_9_weaponsmith|Doru
+trp_town_9_weaponsmith_pl|Doru
+trp_town_10_weaponsmith|Nelag
+trp_town_10_weaponsmith_pl|Nelag
+trp_town_11_weaponsmith|Vlan
+trp_town_11_weaponsmith_pl|Vlan
+trp_town_12_weaponsmith|Mleza
+trp_town_12_weaponsmith_pl|Mleza
+trp_town_13_weaponsmith|Dibus
+trp_town_13_weaponsmith_pl|Dibus
+trp_town_14_weaponsmith|Crahask
+trp_town_14_weaponsmith_pl|Crahask
+trp_town_15_weaponsmith|Silah Tüccarı
+trp_town_15_weaponsmith_pl|Silah Tüccarı
+trp_town_16_weaponsmith|Silah Tüccarı
+trp_town_16_weaponsmith_pl|Silah Tüccarı
+trp_town_17_weaponsmith|Silah Tüccarı
+trp_town_17_weaponsmith_pl|Silah Tüccarı
+trp_town_18_weaponsmith|Silah Tüccarı
+trp_town_18_weaponsmith_pl|Silah Tüccarı
+trp_town_1_tavernkeeper|Hancı
+trp_town_1_tavernkeeper_pl|Hancı
+trp_town_2_tavernkeeper|Hancı
+trp_town_2_tavernkeeper_pl|Hancı
+trp_town_3_tavernkeeper|Hancı
+trp_town_3_tavernkeeper_pl|Hancı
+trp_town_4_tavernkeeper|Hancı
+trp_town_4_tavernkeeper_pl|Hancı
+trp_town_5_tavernkeeper|Hancı
+trp_town_5_tavernkeeper_pl|Hancı
+trp_town_6_tavernkeeper|Hancı
+trp_town_6_tavernkeeper_pl|Hancı
+trp_town_7_tavernkeeper|Hancı
+trp_town_7_tavernkeeper_pl|Hancı
+trp_town_8_tavernkeeper|Hancı
+trp_town_8_tavernkeeper_pl|Hancı
+trp_town_9_tavernkeeper|Hancı
+trp_town_9_tavernkeeper_pl|Hancı
+trp_town_10_tavernkeeper|Hancı
+trp_town_10_tavernkeeper_pl|Hancı
+trp_town_11_tavernkeeper|Hancı
+trp_town_11_tavernkeeper_pl|Hancı
+trp_town_12_tavernkeeper|Hancı
+trp_town_12_tavernkeeper_pl|Hancı
+trp_town_13_tavernkeeper|Hancı
+trp_town_13_tavernkeeper_pl|Hancı
+trp_town_14_tavernkeeper|Hancı
+trp_town_14_tavernkeeper_pl|Hancı
+trp_town_15_tavernkeeper|Hancı
+trp_town_15_tavernkeeper_pl|Hancı
+trp_town_16_tavernkeeper|Hancı
+trp_town_16_tavernkeeper_pl|Hancı
+trp_town_17_tavernkeeper|Hancı
+trp_town_17_tavernkeeper_pl|Hancı
+trp_town_18_tavernkeeper|Hancı
+trp_town_18_tavernkeeper_pl|Hancı
+trp_town_1_merchant|Tüccar
+trp_town_1_merchant_pl|Tüccar
+trp_town_2_merchant|Tüccar
+trp_town_2_merchant_pl|Tüccar
+trp_town_3_merchant|Tüccar
+trp_town_3_merchant_pl|Tüccar
+trp_town_4_merchant|Tüccar
+trp_town_4_merchant_pl|Tüccar
+trp_town_5_merchant|Tüccar
+trp_town_5_merchant_pl|Tüccar
+trp_town_6_merchant|Tüccar
+trp_town_6_merchant_pl|Tüccar
+trp_town_7_merchant|Tüccar
+trp_town_7_merchant_pl|Tüccar
+trp_town_8_merchant|Tüccar
+trp_town_8_merchant_pl|Tüccar
+trp_town_9_merchant|Tüccar
+trp_town_9_merchant_pl|Tüccar
+trp_town_10_merchant|Tüccar
+trp_town_10_merchant_pl|Tüccar
+trp_town_11_merchant|Tüccar
+trp_town_11_merchant_pl|Tüccar
+trp_town_12_merchant|Tüccar
+trp_town_12_merchant_pl|Tüccar
+trp_town_13_merchant|Tüccar
+trp_town_13_merchant_pl|Tüccar
+trp_town_14_merchant|Tüccar
+trp_town_14_merchant_pl|Tüccar
+trp_town_15_merchant|Tüccar
+trp_town_15_merchant_pl|Tüccar
+trp_town_16_merchant|Tüccar
+trp_town_16_merchant_pl|Tüccar
+trp_town_17_merchant|Tüccar
+trp_town_17_merchant_pl|Tüccar
+trp_town_18_merchant|Tüccar
+trp_town_18_merchant_pl|Tüccar
+trp_salt_mine_merchant|Tuzcu
+trp_salt_mine_merchant_pl|Tuzcu
+trp_town_1_horse_merchant|At Taciri
+trp_town_1_horse_merchant_pl|At Taciri
+trp_town_2_horse_merchant|At Taciri
+trp_town_2_horse_merchant_pl|At Taciri
+trp_town_3_horse_merchant|At Taciri
+trp_town_3_horse_merchant_pl|At Taciri
+trp_town_4_horse_merchant|At Taciri
+trp_town_4_horse_merchant_pl|At Taciri
+trp_town_5_horse_merchant|At Taciri
+trp_town_5_horse_merchant_pl|At Taciri
+trp_town_6_horse_merchant|At Taciri
+trp_town_6_horse_merchant_pl|At Taciri
+trp_town_7_horse_merchant|At Taciri
+trp_town_7_horse_merchant_pl|At Taciri
+trp_town_8_horse_merchant|At Taciri
+trp_town_8_horse_merchant_pl|At Taciri
+trp_town_9_horse_merchant|At Taciri
+trp_town_9_horse_merchant_pl|At Taciri
+trp_town_10_horse_merchant|At Taciri
+trp_town_10_horse_merchant_pl|At Taciri
+trp_town_11_horse_merchant|At Taciri
+trp_town_11_horse_merchant_pl|At Taciri
+trp_town_12_horse_merchant|At Taciri
+trp_town_12_horse_merchant_pl|At Taciri
+trp_town_13_horse_merchant|At Taciri
+trp_town_13_horse_merchant_pl|At Taciri
+trp_town_14_horse_merchant|At Taciri
+trp_town_14_horse_merchant_pl|At Taciri
+trp_town_15_horse_merchant|At Taciri
+trp_town_15_horse_merchant_pl|At Taciri
+trp_town_16_horse_merchant|At Taciri
+trp_town_16_horse_merchant_pl|At Taciri
+trp_town_17_horse_merchant|At Taciri
+trp_town_17_horse_merchant_pl|At Taciri
+trp_town_18_horse_merchant|At Taciri
+trp_town_18_horse_merchant_pl|At Taciri
+trp_town_1_mayor|Lonca Başkanı
+trp_town_1_mayor_pl|Lonca Başkanı
+trp_town_2_mayor|Lonca Başkanı
+trp_town_2_mayor_pl|Lonca Başkanı
+trp_town_3_mayor|Lonca Başkanı
+trp_town_3_mayor_pl|Lonca Başkanı
+trp_town_4_mayor|Lonca Başkanı
+trp_town_4_mayor_pl|Lonca Başkanı
+trp_town_5_mayor|Lonca Başkanı
+trp_town_5_mayor_pl|Lonca Başkanı
+trp_town_6_mayor|Lonca Başkanı
+trp_town_6_mayor_pl|Lonca Başkanı
+trp_town_7_mayor|Lonca Başkanı
+trp_town_7_mayor_pl|Lonca Başkanı
+trp_town_8_mayor|Lonca Başkanı
+trp_town_8_mayor_pl|Lonca Başkanı
+trp_town_9_mayor|Lonca Başkanı
+trp_town_9_mayor_pl|Lonca Başkanı
+trp_town_10_mayor|Lonca Başkanı
+trp_town_10_mayor_pl|Lonca Başkanı
+trp_town_11_mayor|Lonca Başkanı
+trp_town_11_mayor_pl|Lonca Başkanı
+trp_town_12_mayor|Lonca Başkanı
+trp_town_12_mayor_pl|Lonca Başkanı
+trp_town_13_mayor|Lonca Başkanı
+trp_town_13_mayor_pl|Lonca Başkanı
+trp_town_14_mayor|Lonca Başkanı
+trp_town_14_mayor_pl|Lonca Başkanı
+trp_town_15_mayor|Lonca Başkanı
+trp_town_15_mayor_pl|Lonca Başkanı
+trp_town_16_mayor|Lonca Başkanı
+trp_town_16_mayor_pl|Lonca Başkanı
+trp_town_17_mayor|Lonca Başkanı
+trp_town_17_mayor_pl|Lonca Başkanı
+trp_town_18_mayor|Lonca Başkanı
+trp_town_18_mayor_pl|Lonca Başkanı
+trp_village_1_elder|Köy Yaşlısı
+trp_village_1_elder_pl|Köy Yaşlısı
+trp_village_2_elder|Köy Yaşlısı
+trp_village_2_elder_pl|Köy Yaşlısı
+trp_village_3_elder|Köy Yaşlısı
+trp_village_3_elder_pl|Köy Yaşlısı
+trp_village_4_elder|Köy Yaşlısı
+trp_village_4_elder_pl|Köy Yaşlısı
+trp_village_5_elder|Köy Yaşlısı
+trp_village_5_elder_pl|Köy Yaşlısı
+trp_village_6_elder|Köy Yaşlısı
+trp_village_6_elder_pl|Köy Yaşlısı
+trp_village_7_elder|Köy Yaşlısı
+trp_village_7_elder_pl|Köy Yaşlısı
+trp_village_8_elder|Köy Yaşlısı
+trp_village_8_elder_pl|Köy Yaşlısı
+trp_village_9_elder|Köy Yaşlısı
+trp_village_9_elder_pl|Köy Yaşlısı
+trp_village_10_elder|Köy Yaşlısı
+trp_village_10_elder_pl|Köy Yaşlısı
+trp_village_11_elder|Köy Yaşlısı
+trp_village_11_elder_pl|Köy Yaşlısı
+trp_village_12_elder|Köy Yaşlısı
+trp_village_12_elder_pl|Köy Yaşlısı
+trp_village_13_elder|Köy Yaşlısı
+trp_village_13_elder_pl|Köy Yaşlısı
+trp_village_14_elder|Köy Yaşlısı
+trp_village_14_elder_pl|Köy Yaşlısı
+trp_village_15_elder|Köy Yaşlısı
+trp_village_15_elder_pl|Köy Yaşlısı
+trp_village_16_elder|Köy Yaşlısı
+trp_village_16_elder_pl|Köy Yaşlısı
+trp_village_17_elder|Köy Yaşlısı
+trp_village_17_elder_pl|Köy Yaşlısı
+trp_village_18_elder|Köy Yaşlısı
+trp_village_18_elder_pl|Köy Yaşlısı
+trp_village_19_elder|Köy Yaşlısı
+trp_village_19_elder_pl|Köy Yaşlısı
+trp_village_20_elder|Köy Yaşlısı
+trp_village_20_elder_pl|Köy Yaşlısı
+trp_village_21_elder|Köy Yaşlısı
+trp_village_21_elder_pl|Köy Yaşlısı
+trp_village_22_elder|Köy Yaşlısı
+trp_village_22_elder_pl|Köy Yaşlısı
+trp_village_23_elder|Köy Yaşlısı
+trp_village_23_elder_pl|Köy Yaşlısı
+trp_village_24_elder|Köy Yaşlısı
+trp_village_24_elder_pl|Köy Yaşlısı
+trp_village_25_elder|Köy Yaşlısı
+trp_village_25_elder_pl|Köy Yaşlısı
+trp_village_26_elder|Köy Yaşlısı
+trp_village_26_elder_pl|Köy Yaşlısı
+trp_village_27_elder|Köy Yaşlısı
+trp_village_27_elder_pl|Köy Yaşlısı
+trp_village_28_elder|Köy Yaşlısı
+trp_village_28_elder_pl|Köy Yaşlısı
+trp_village_29_elder|Köy Yaşlısı
+trp_village_29_elder_pl|Köy Yaşlısı
+trp_village_30_elder|Köy Yaşlısı
+trp_village_30_elder_pl|Köy Yaşlısı
+trp_village_31_elder|Köy Yaşlısı
+trp_village_31_elder_pl|Köy Yaşlısı
+trp_village_32_elder|Köy Yaşlısı
+trp_village_32_elder_pl|Köy Yaşlısı
+trp_village_33_elder|Köy Yaşlısı
+trp_village_33_elder_pl|Köy Yaşlısı
+trp_village_34_elder|Köy Yaşlısı
+trp_village_34_elder_pl|Köy Yaşlısı
+trp_village_35_elder|Köy Yaşlısı
+trp_village_35_elder_pl|Köy Yaşlısı
+trp_village_36_elder|Köy Yaşlısı
+trp_village_36_elder_pl|Köy Yaşlısı
+trp_village_37_elder|Köy Yaşlısı
+trp_village_37_elder_pl|Köy Yaşlısı
+trp_village_38_elder|Köy Yaşlısı
+trp_village_38_elder_pl|Köy Yaşlısı
+trp_village_39_elder|Köy Yaşlısı
+trp_village_39_elder_pl|Köy Yaşlısı
+trp_village_40_elder|Köy Yaşlısı
+trp_village_40_elder_pl|Köy Yaşlısı
+trp_village_41_elder|Köy Yaşlısı
+trp_village_41_elder_pl|Köy Yaşlısı
+trp_village_42_elder|Köy Yaşlısı
+trp_village_42_elder_pl|Köy Yaşlısı
+trp_village_43_elder|Köy Yaşlısı
+trp_village_43_elder_pl|Köy Yaşlısı
+trp_village_44_elder|Köy Yaşlısı
+trp_village_44_elder_pl|Köy Yaşlısı
+trp_village_45_elder|Köy Yaşlısı
+trp_village_45_elder_pl|Köy Yaşlısı
+trp_village_46_elder|Köy Yaşlısı
+trp_village_46_elder_pl|Köy Yaşlısı
+trp_village_47_elder|Köy Yaşlısı
+trp_village_47_elder_pl|Köy Yaşlısı
+trp_village_48_elder|Köy Yaşlısı
+trp_village_48_elder_pl|Köy Yaşlısı
+trp_village_49_elder|Köy Yaşlısı
+trp_village_49_elder_pl|Köy Yaşlısı
+trp_village_50_elder|Köy Yaşlısı
+trp_village_50_elder_pl|Köy Yaşlısı
+trp_village_51_elder|Köy Yaşlısı
+trp_village_51_elder_pl|Köy Yaşlısı
+trp_village_52_elder|Köy Yaşlısı
+trp_village_52_elder_pl|Köy Yaşlısı
+trp_village_53_elder|Köy Yaşlısı
+trp_village_53_elder_pl|Köy Yaşlısı
+trp_village_54_elder|Köy Yaşlısı
+trp_village_54_elder_pl|Köy Yaşlısı
+trp_village_55_elder|Köy Yaşlısı
+trp_village_55_elder_pl|Köy Yaşlısı
+trp_village_56_elder|Köy Yaşlısı
+trp_village_56_elder_pl|Köy Yaşlısı
+trp_village_57_elder|Köy Yaşlısı
+trp_village_57_elder_pl|Köy Yaşlısı
+trp_village_58_elder|Köy Yaşlısı
+trp_village_58_elder_pl|Köy Yaşlısı
+trp_village_59_elder|Köy Yaşlısı
+trp_village_59_elder_pl|Köy Yaşlısı
+trp_village_60_elder|Köy Yaşlısı
+trp_village_60_elder_pl|Köy Yaşlısı
+trp_village_61_elder|Köy Yaşlısı
+trp_village_61_elder_pl|Köy Yaşlısı
+trp_village_62_elder|Köy Yaşlısı
+trp_village_62_elder_pl|Köy Yaşlısı
+trp_village_63_elder|Köy Yaşlısı
+trp_village_63_elder_pl|Köy Yaşlısı
+trp_village_64_elder|Köy Yaşlısı
+trp_village_64_elder_pl|Köy Yaşlısı
+trp_village_65_elder|Köy Yaşlısı
+trp_village_65_elder_pl|Köy Yaşlısı
+trp_village_66_elder|Köy Yaşlısı
+trp_village_66_elder_pl|Köy Yaşlısı
+trp_village_67_elder|Köy Yaşlısı
+trp_village_67_elder_pl|Köy Yaşlısı
+trp_village_68_elder|Köy Yaşlısı
+trp_village_68_elder_pl|Köy Yaşlısı
+trp_village_69_elder|Köy Yaşlısı
+trp_village_69_elder_pl|Köy Yaşlısı
+trp_village_70_elder|Köy Yaşlısı
+trp_village_70_elder_pl|Köy Yaşlısı
+trp_village_71_elder|Köy Yaşlısı
+trp_village_71_elder_pl|Köy Yaşlısı
+trp_village_72_elder|Köy Yaşlısı
+trp_village_72_elder_pl|Köy Yaşlısı
+trp_village_73_elder|Köy Yaşlısı
+trp_village_73_elder_pl|Köy Yaşlısı
+trp_village_74_elder|Köy Yaşlısı
+trp_village_74_elder_pl|Köy Yaşlısı
+trp_village_75_elder|Köy Yaşlısı
+trp_village_75_elder_pl|Köy Yaşlısı
+trp_village_76_elder|Köy Yaşlısı
+trp_village_76_elder_pl|Köy Yaşlısı
+trp_village_77_elder|Köy Yaşlısı
+trp_village_77_elder_pl|Köy Yaşlısı
+trp_village_78_elder|Köy Yaşlısı
+trp_village_78_elder_pl|Köy Yaşlısı
+trp_village_79_elder|Köy Yaşlısı
+trp_village_79_elder_pl|Köy Yaşlısı
+trp_village_80_elder|Köy Yaşlısı
+trp_village_80_elder_pl|Köy Yaşlısı
+trp_village_81_elder|Köy Yaşlısı
+trp_village_81_elder_pl|Köy Yaşlısı
+trp_village_82_elder|Köy Yaşlısı
+trp_village_82_elder_pl|Köy Yaşlısı
+trp_village_83_elder|Köy Yaşlısı
+trp_village_83_elder_pl|Köy Yaşlısı
+trp_village_84_elder|Köy Yaşlısı
+trp_village_84_elder_pl|Köy Yaşlısı
+trp_village_85_elder|Köy Yaşlısı
+trp_village_85_elder_pl|Köy Yaşlısı
+trp_village_86_elder|Köy Yaşlısı
+trp_village_86_elder_pl|Köy Yaşlısı
+trp_village_87_elder|Köy Yaşlısı
+trp_village_87_elder_pl|Köy Yaşlısı
+trp_village_88_elder|Köy Yaşlısı
+trp_village_88_elder_pl|Köy Yaşlısı
+trp_village_89_elder|Köy Yaşlısı
+trp_village_89_elder_pl|Köy Yaşlısı
+trp_village_90_elder|Köy Yaşlısı
+trp_village_90_elder_pl|Köy Yaşlısı
+trp_merchants_end|merchants end
+trp_merchants_end_pl|merchants end
+trp_zendar_chest|Zendar Sandığı
+trp_zendar_chest_pl|Zendar Sandığı
+trp_tutorial_chest_1|Silah Sandığı
+trp_tutorial_chest_1_pl|Silah Sandığı
+trp_tutorial_chest_2|Menzilli Silah Sandığı
+trp_tutorial_chest_2_pl|Menzilli Silah Sandığı
+trp_bonus_chest_1|bonus sandığı 1
+trp_bonus_chest_1_pl|bonus sandığı 1
+trp_bonus_chest_2|bonus sandığı 2
+trp_bonus_chest_2_pl|bonus sandığı 2
+trp_bonus_chest_3|bonus sandığı 3
+trp_bonus_chest_3_pl|bonus sandığı 3
+trp_temp_array_a|temp array a
+trp_temp_array_a_pl|temp array a
+trp_temp_array_b|temp array b
+trp_temp_array_b_pl|temp array b
+trp_temp_array_c|temp array c{***}
+trp_temp_array_c_pl|temp array c{***}
+trp_stack_selection_amounts|stack selection amounts{***}
+trp_stack_selection_amounts_pl|stack selection amounts{***}
+trp_stack_selection_ids|stack selection ids{***}
+trp_stack_selection_ids_pl|stack selection ids{***}
+trp_notification_menu_types|notification menu types{***}
+trp_notification_menu_types_pl|notification menu types{***}
+trp_notification_menu_var1|notification menu var1{***}
+trp_notification_menu_var1_pl|notification menu var1{***}
+trp_notification_menu_var2|notification menu var2{***}
+trp_notification_menu_var2_pl|notification menu var2{***}
+trp_banner_background_color_array|banner background color array{***}
+trp_banner_background_color_array_pl|banner background color array{***}
+trp_local_merchant|Mahalli tacir
+trp_local_merchant_pl|Mahalli tacirler
+trp_tax_rebel|Asi çiftçi
+trp_tax_rebel_pl|Asi çiftçiler
+trp_trainee_peasant|Çiftçi
+trp_trainee_peasant_pl|Çiftçiler
+trp_fugitive|Gergin adam
+trp_fugitive_pl|Gergin adamlar
+trp_spy|Sıradan şehirli
+trp_spy_pl|Sıradan şehirliler
+trp_spy_partner|Önemsiz şehirli
+trp_spy_partner_pl|Önemsiz şehirli
+trp_quick_battle_6_player|Çabuk savaş 6 oyunculu
+trp_quick_battle_6_player_pl|Çabuk savaş 6 oyunculu
+trp_log_array_entry_type|Yerel tüccar
+trp_log_array_entry_type_pl|Yerel tüccar
+trp_log_array_entry_time|Yerel tüccar
+trp_log_array_entry_time_pl|Yerel tüccar
+trp_log_array_actor|Yerel tüccar
+trp_log_array_actor_pl|Yerel tüccar
+trp_log_array_center_object|Yerel tüccar
+trp_log_array_center_object_pl|Yerel tüccar
+trp_log_array_center_object_lord|Yerel tüccar
+trp_log_array_center_object_lord_pl|Yerel tüccar
+trp_log_array_center_object_faction|Yerel tüccar
+trp_log_array_center_object_faction_pl|Yerel tüccar
+trp_log_array_troop_object|Yerel tüccar
+trp_log_array_troop_object_pl|Yerel tüccar
+trp_log_array_troop_object_faction|Yerel tüccar
+trp_log_array_troop_object_faction_pl|Yerel tüccar
+trp_log_array_faction_object|Yerel tüccar
+trp_log_array_faction_object_pl|Yerel tüccar

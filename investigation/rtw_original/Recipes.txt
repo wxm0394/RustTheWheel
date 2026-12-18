@@ -1,0 +1,34 @@
+SMITTY
+Charcoal + Sulphur + Saltpetre = Gunpowder
+Gunpowder + Lead = Bullets
+Gunpowder + Lead = Birdshot
+Gunpowder + Steel = Buckshot
+Gunpowder + Lead + Brass = Bandolier
+Gunpowder + Lead + Brass = Magnums
+Gunpowder + Steel + Copper = Hollowpoints
+Gunpowder + Lead + Steel = Armor-Piercing Bullets
+Gunpowder + Styrofoam = Rubber Bullets
+Gunpowder + Iron = Grenade
+Gunpowder + Gasoline + Steel = Rocket Launcher
+Junk + 1000 Denars = Meds
+Tar + 200 Denars = Junk
+Seed Pods + 200 Denars = Tar
+Devil's Weed + 200 Denars = Shish
+
+
+SHINER
+Water + Yeast + Honey = Mead
+Water + Yeast + Hops + Barley = Beer
+Water + Yeast + Grapes = Wine
+Water + Yeast + Cherries = Brandy
+Water + Yeast + Juniper Berries = Gin
+Water + Yeast + Molasses = Rum
+Water + Yeast + Rye = Whiskey
+Water + Yeast + Corn = Bourbon
+Water + Yeast + Agave = Tequila
+Water + Yeast + Potatoes = Vodka
+Water + Yeast + Sugar = Everclear
+Water + Yeast + Wormwood + Spice = Absinthe
+Cabbage + Smoked Fish = Gunslinger Burritos
+Tobacco = Cig
+Devil's weed = Rollie

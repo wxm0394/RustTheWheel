@@ -1,15 +1,30 @@
 #!/usr/bin/env python3
 import ast
 import csv
-import hashlib
 import os
-import re
 import sys
 import tempfile
 
-# Constants for bitwise operations
-NEG_FLAG = 0x80000000
-THIS_OR_NEXT_FLAG = 0x40000000
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
+try:
+    from tools.opcode_common import (
+        NEG_FLAG,
+        THIS_OR_NEXT_FLAG,
+        ExpressionEvaluator,
+        evaluate_expression,
+        compute_sha256 as calculate_sha256,
+    )
+except ImportError:
+    from opcode_common import (
+        NEG_FLAG,
+        THIS_OR_NEXT_FLAG,
+        ExpressionEvaluator,
+        evaluate_expression,
+        compute_sha256 as calculate_sha256,
+    )
 
 # Cross-version name mapping for mission_cam_*_aperture opcodes
 MISSION_CAM_APERTURE_MAPPING = {
@@ -18,118 +33,6 @@ MISSION_CAM_APERTURE_MAPPING = {
     "mission_cam_animate_to_aperture": "mission_cam_animate_to_fov",
     "mission_cam_set_aperture_instant": "mission_cam_set_fov_instant",
 }
-
-def calculate_sha256(filepath):
-    """Calculates the SHA256 hash of a file."""
-    hasher = hashlib.sha256()
-    with open(filepath, 'rb') as f:
-        while True:
-            chunk = f.read(8192)
-            if not chunk:
-                break
-            hasher.update(chunk)
-    return hasher.hexdigest()
-
-class ExpressionEvaluator(ast.NodeVisitor):
-    """
-    Evaluates a Python abstract syntax tree (AST) node to a constant value.
-    Supports constants, names (variables), binary operations, and unary operations.
-    Rejects unsupported node types with explicit errors.
-    """
-    def __init__(self, constants):
-        self.constants = constants
-        self.evaluated_value = None
-
-    def evaluate(self, node):
-        self.visit(node)
-        return self.evaluated_value
-
-    def _require_value(self, value, message):
-        if value is None:
-            raise ValueError(message)
-        return value
-
-    def visit_Constant(self, node):
-        self.evaluated_value = node.value
-
-    def visit_Name(self, node):
-        if node.id in self.constants:
-            self.evaluated_value = self.constants[node.id]
-        else:
-            raise NameError(f"Undefined constant: {node.id}")
-
-    # Reject unsupported AST node types
-    def visit_Call(self, node):
-        raise TypeError(f"Unsupported AST node: function call ({node.func.id if hasattr(node.func, 'id') else node.func})")
-
-    def visit_Attribute(self, node):
-        raise TypeError(f"Unsupported AST node: attribute access ({node.attr})")
-
-    def visit_Subscript(self, node):
-        raise TypeError(f"Unsupported AST node: subscript ({node.slice})")
-
-    def visit_IfExp(self, node):  # Ternary expression
-        raise TypeError("Unsupported AST node: ternary expression")
-
-    def generic_visit(self, node):
-        raise TypeError(f"Unsupported AST node: {type(node).__name__}")
-
-    def visit_BinOp(self, node):
-        left_evaluator = ExpressionEvaluator(self.constants)
-        left_value = left_evaluator.evaluate(node.left)
-        left_value = self._require_value(left_value, "Left operand could not be evaluated")
-
-        right_evaluator = ExpressionEvaluator(self.constants)
-        right_value = right_evaluator.evaluate(node.right)
-        right_value = self._require_value(right_value, "Right operand could not be evaluated")
-
-        if isinstance(node.op, ast.Add):
-            self.evaluated_value = left_value + right_value
-        elif isinstance(node.op, ast.Sub):
-            self.evaluated_value = left_value - right_value
-        elif isinstance(node.op, ast.Mult):
-            self.evaluated_value = left_value * right_value
-        elif isinstance(node.op, ast.Div):
-            self.evaluated_value = left_value / right_value
-        elif isinstance(node.op, ast.Mod):
-            self.evaluated_value = left_value % right_value
-        elif isinstance(node.op, ast.LShift):
-            self.evaluated_value = left_value << right_value
-        elif isinstance(node.op, ast.RShift):
-            self.evaluated_value = left_value >> right_value
-        elif isinstance(node.op, ast.BitOr):
-            self.evaluated_value = left_value | right_value
-        elif isinstance(node.op, ast.BitAnd):
-            self.evaluated_value = left_value & right_value
-        elif isinstance(node.op, ast.BitXor):
-            self.evaluated_value = left_value ^ right_value
-        else:
-            raise TypeError(f"Unsupported binary operator: {type(node.op).__name__}")
-
-    def visit_UnaryOp(self, node):
-        operand_evaluator = ExpressionEvaluator(self.constants)
-        operand_value = operand_evaluator.evaluate(node.operand)
-        operand_value = self._require_value(operand_value, "Operand could not be evaluated")
-
-        if isinstance(node.op, ast.USub):
-            self.evaluated_value = -operand_value
-        elif isinstance(node.op, ast.UAdd):
-            self.evaluated_value = +operand_value
-        elif isinstance(node.op, ast.Invert): # Bitwise NOT (~)
-            self.evaluated_value = ~operand_value
-        else:
-            raise TypeError(f"Unsupported unary operator: {type(node.op).__name__}")
-
-def evaluate_expression(expression_str, known_constants, filepath, line_num):
-    """Evaluates a Python expression string using AST."""
-    try:
-        node = ast.parse(expression_str, mode='eval')
-        evaluator = ExpressionEvaluator(known_constants)
-        return evaluator.evaluate(node.body)
-    except (ValueError, TypeError, NameError) as e:
-        return f"ERROR: {e} in {filepath}:{line_num} - '{expression_str}'"
-    except Exception as e:
-        return f"UNEXPECTED ERROR: {e} in {filepath}:{line_num} - '{expression_str}'"
 
 def _strip_inline_comment(line):
     """Strips inline comments from a line of code."""

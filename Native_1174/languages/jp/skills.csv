@@ -1,0 +1,84 @@
+﻿skl_trade|商人の心
+skl_trade_desc|レベルが上がるごとにトレードの^ペナルティが5%%軽減^(パーティースキル)
+skl_leadership|指導者の器
+skl_leadership_desc|レベルが上がるごとに指揮できる^兵の最大数が5人増員。^また、パーティーの士気が向上し、^兵の賃金が5%%減少^(リーダースキル)
+skl_prisoner_management|奴隷商人
+skl_prisoner_management_desc|レベルが上がるごとに^捕虜にできる人数が%d増加^(リーダースキル)
+skl_reserved_1|リザーブスキル1
+skl_reserved_1_desc|これはリザーブスキルです
+skl_reserved_2|リザーブスキル2
+skl_reserved_2_desc|これはリザーブスキルです
+skl_reserved_3|リザーブスキル3
+skl_reserved_3_desc|これはリザーブスキルです
+skl_reserved_4|リザーブスキル4
+skl_reserved_4_desc|これはリザーブスキルです
+skl_persuasion|人心掌握
+skl_persuasion_desc|このスキルがあると他人を説得して^自分の意見に賛同させることができる。^NPCに要望を出す際に^必要な関係値の最低値をさげる^(個人スキル)
+skl_engineer|一級整備士
+skl_engineer_desc|このスキルがあると攻囲兵器や^領地の改善施設をより効率的に^建設する助けになる^(パーティースキル)
+skl_first_aid|救命救急
+skl_first_aid_desc|ミッション中、レベルがあがるごとに^ヒットポイントを5%%回復^(パーティースキル)
+skl_surgery|外科医
+skl_surgery_desc|レベルが上がるごとに4%%の確率で^致命的なダメージを受けたメンバー^が死亡せず、負傷で済む^(パーティースキル)
+skl_wound_treatment|創傷治療
+skl_wound_treatment_desc|レベルが上がるごとにパーティーの^回復速度が20%%向上^(パーティースキル)
+skl_inventory_management|収納達人
+skl_inventory_management_desc|レベルが上がるごとにアイテムの^所持数が6つ増加^(リーダースキル)
+skl_spotting|斥候
+skl_spotting_desc|レベルが上がるごとにマップ上での^視野が10%%広がる (パーティースキル)
+skl_pathfinding|経路探索
+skl_pathfinding_desc|^レベルが上がるごとにマップ上での^パーティーの移動速度が3%%増加^(パーティースキル)
+skl_tactics|軍師
+skl_tactics_desc|^2レベル上がるごとに1ポイント^有利な状況で バトルを開始^(パーティースキル)
+skl_tracking|追跡調査
+skl_tracking_desc|マップ上でより多くの情報を^得られるようになる ^(パーティースキル)
+skl_trainer|鬼軍曹
+skl_trainer_desc|このスキルを持つメンバーが^1人いるごとに、そのメンバーよりレベルが^低いメンバーは毎日経験値を獲得する。^得られる経験値は、次のように 段階的に上昇：^{0,4,10,16,23,30,38,46,55,65,80}^(個人スキル)
+skl_reserved_5|リザーブスキル5
+skl_reserved_5_desc|これはリザーブスキルです
+skl_reserved_6|リザーブスキル6
+skl_reserved_6_desc|これはリザーブスキルです
+skl_reserved_7|リザーブスキル7
+skl_reserved_7_desc|これはリザーブスキルです
+skl_reserved_8|リザーブスキル8
+skl_reserved_8_desc|これはリザーブスキルです
+skl_looting|火事場泥棒
+skl_looting_desc|^レベルが上がるごとに、^獲得できる戦利品が10%%増加^(パーティースキル)
+skl_horse_archery|騎乗の名射手
+skl_horse_archery_desc|騎乗時、弓や投擲武器を 使用した際のダメージや 命中精度に対するペナルティーが 軽減(個人スキル)
+skl_riding|騎馬隊長
+skl_riding_desc|扱いの難しい馬にも乗ることが^可能になる。また、乗降時の^速度や操作性が向上 (個人スキル)
+skl_athletics|韋駄天
+skl_athletics_desc|^移動速度が向上^(個人スキル)
+skl_shield|防御壁
+skl_shield_desc|レベルが上がるごとに盾への^ダメージが8%%軽減。^また、盾をすばやく広範囲に^扱えるようになる(個人スキル)
+skl_weapon_master|ウェポンマスター
+skl_weapon_master_desc|武器の熟練度が上がりやすくなり、^その上限も増加。^上限は次のように段階的に変化：^{60,100,140,180,220,260,300,^340,380,420}(個人スキル)
+skl_reserved_9|リザーブスキル9
+skl_reserved_9_desc|これはリザーブスキルです
+skl_reserved_10|リザーブスキル10
+skl_reserved_10_desc|これはリザーブスキルです
+skl_reserved_11|リザーブスキル11
+skl_reserved_11_desc|これはリザーブスキルです
+skl_reserved_12|リザーブスキル12
+skl_reserved_12_desc|これはリザーブスキルです
+skl_reserved_13|リザーブスキル13
+skl_reserved_13_desc|これはリザーブスキルです
+skl_power_draw|強弓術士
+skl_power_draw_desc|強力な弓を使えるようになる。^また、レベルが上がるごとに^与えるダメージが14%%上昇^ (上限は+4　弓が必要な強弓術士レベル)^(個人スキル)
+skl_power_throw|遠投
+skl_power_throw_desc|レベルが上がるごとに、投擲武器に^よるダメージが10%%上昇 (個人スキル)
+skl_power_strike|強打
+skl_power_strike_desc|レベルが上がるごとに近接攻撃の^ダメージが8%%上昇 (個人スキル)
+skl_ironflesh|アイアンフレッシュ
+skl_ironflesh_desc|レベルが上がるごとにヒットポイントが^2ポイント増加 (個人スキル)
+skl_reserved_14|リザーブスキル14
+skl_reserved_14_desc|これはリザーブスキルです
+skl_reserved_15|リザーブスキル15
+skl_reserved_15_desc|これはリザーブスキルです
+skl_reserved_16|Reserved Skill 16
+skl_reserved_16_desc|これはリザーブスキルです
+skl_reserved_17|Reserved Skill 17
+skl_reserved_17_desc|これはリザーブスキルです
+skl_reserved_18|Reserved Skill 18
+skl_reserved_18_desc|これはリザーブスキルです

@@ -1,0 +1,30 @@
+# Auto-generated from RTW factions.txt by parse_factions.py
+# This is a fragment to be merged into module_factions.py
+
+factions = [
+  ("fac_no_faction", "No_Faction", 0, 0.900000, [("fac_no_faction", 0.900000)], 0, 11184810),
+  ("fac_commoners", "Commoners", 0, 0.100000, [("fac_commoners", 0.100000), ("fac_outlaws", -0.600000), ("fac_player_faction", 0.100000), ("fac_mountain_bandits", -0.200000), ("fac_forest_bandits", -0.200000), ("fac_undeads", -0.700000)], 0, 11184810),
+  ("fac_outlaws", "Outlaws", 33280, 0.500000, [("fac_commoners", -0.600000), ("fac_outlaws", 0.500000), ("fac_innocents", -0.050000), ("fac_merchants", -0.500000), ("fac_player_faction", -0.150000), ("fac_player_supporters_faction", -0.050000), ("fac_kingdom_3", -0.050000), ("fac_kingdom_6", -0.050000), ("fac_manhunters", -0.600000)], 0, 8947848),
+  ("fac_neutral", "Neutral", 0, 0.100000, [("fac_neutral", 0.100000)], 0, 16777215),
+  ("fac_innocents", "Innocents", 1, 0.500000, [("fac_outlaws", -0.050000), ("fac_innocents", 0.500000), ("fac_dark_knights", -0.900000)], 0, 11184810),
+  ("fac_merchants", "Merchants", 1, 0.500000, [("fac_outlaws", -0.500000), ("fac_merchants", 0.500000), ("fac_deserters", -0.500000), ("fac_mountain_bandits", -0.500000), ("fac_forest_bandits", -0.500000)], 0, 11184810),
+  ("fac_dark_knights", "Dark_Knights", 0, 0.500000, [("fac_innocents", -0.900000), ("fac_dark_knights", 0.500000), ("fac_player_faction", -0.400000)], 0, 11184810),
+  ("fac_culture_3", "culture_3", 0, 0.900000, [("fac_culture_3", 0.900000)], 0, 11184810),
+  ("fac_culture_6", "culture_6", 0, 0.900000, [("fac_culture_6", 0.900000)], 0, 11184810),
+  ("fac_player_faction", "Player_Faction", 0, 0.900000, [("fac_commoners", 0.100000), ("fac_outlaws", -0.150000), ("fac_dark_knights", -0.400000), ("fac_player_faction", 0.900000), ("fac_player_supporters_faction", 1.000000), ("fac_black_khergits", -0.300000), ("fac_manhunters", 0.100000), ("fac_deserters", -0.100000), ("fac_mountain_bandits", -0.150000), ("fac_forest_bandits", -0.150000), ("fac_undeads", -0.500000), ("fac_peasant_rebels", -0.400000)], 0, 11184810),
+  ("fac_player_supporters_faction", "Player_Faction", 0, 0.900000, [("fac_outlaws", -0.050000), ("fac_player_faction", 1.000000), ("fac_player_supporters_faction", 0.900000), ("fac_deserters", -0.020000), ("fac_mountain_bandits", -0.050000), ("fac_forest_bandits", -0.050000), ("fac_peasant_rebels", -0.100000)], 0, 11184810),
+  ("fac_kingdom_3", "The_Red", 0, 0.900000, [("fac_outlaws", -0.050000), ("fac_kingdom_3", 0.900000), ("fac_black_khergits", -0.020000), ("fac_deserters", -0.020000), ("fac_mountain_bandits", -0.050000), ("fac_forest_bandits", -0.050000), ("fac_peasant_rebels", -0.100000)], 0, 4294901760),
+  ("fac_kingdom_6", "The_White", 0, 0.900000, [("fac_outlaws", -0.050000), ("fac_kingdom_6", 0.900000), ("fac_black_khergits", -0.020000), ("fac_deserters", -0.020000), ("fac_mountain_bandits", -0.050000), ("fac_forest_bandits", -0.050000), ("fac_peasant_rebels", -0.100000)], 0, 4294967295),
+  ("fac_kingdoms_end", "kingdoms_end", 0, 0.000000, [], 0, 11184810),
+  ("fac_robber_knights", "robber_knights", 0, 0.100000, [("fac_robber_knights", 0.100000)], 0, 11184810),
+  ("fac_khergits", "Khergits", 0, 0.500000, [("fac_khergits", 0.500000)], 0, 11184810),
+  ("fac_black_khergits", "Black_Khergits", 0, 0.500000, [("fac_player_faction", -0.300000), ("fac_kingdom_3", -0.020000), ("fac_kingdom_6", -0.020000), ("fac_black_khergits", 0.500000)], 0, 11184810),
+  ("fac_manhunters", "Manhunters", 0, 0.500000, [("fac_outlaws", -0.600000), ("fac_player_faction", 0.100000), ("fac_manhunters", 0.500000), ("fac_deserters", -0.600000), ("fac_mountain_bandits", -0.600000), ("fac_forest_bandits", -0.600000)], 0, 11184810),
+  ("fac_deserters", "Deserters", 0, 0.500000, [("fac_merchants", -0.500000), ("fac_player_faction", -0.100000), ("fac_player_supporters_faction", -0.020000), ("fac_kingdom_3", -0.020000), ("fac_kingdom_6", -0.020000), ("fac_manhunters", -0.600000), ("fac_deserters", 0.500000)], 0, 8947848),
+  ("fac_mountain_bandits", "Mountain_Bandits", 0, 0.500000, [("fac_commoners", -0.200000), ("fac_merchants", -0.500000), ("fac_player_faction", -0.150000), ("fac_player_supporters_faction", -0.050000), ("fac_kingdom_3", -0.050000), ("fac_kingdom_6", -0.050000), ("fac_manhunters", -0.600000), ("fac_mountain_bandits", 0.500000)], 0, 8947848),
+  ("fac_forest_bandits", "Forest_Bandits", 0, 0.500000, [("fac_commoners", -0.200000), ("fac_merchants", -0.500000), ("fac_player_faction", -0.150000), ("fac_player_supporters_faction", -0.050000), ("fac_kingdom_3", -0.050000), ("fac_kingdom_6", -0.050000), ("fac_manhunters", -0.600000), ("fac_forest_bandits", 0.500000)], 0, 8947848),
+  ("fac_undeads", "Undeads", 33280, 0.500000, [("fac_commoners", -0.700000), ("fac_player_faction", -0.500000), ("fac_undeads", 0.500000)], 0, 11184810),
+  ("fac_slavers", "Slavers", 0, 0.100000, [("fac_slavers", 0.100000)], 0, 11184810),
+  ("fac_peasant_rebels", "Peasant_Rebels", 0, 1.000000, [("fac_player_faction", -0.400000), ("fac_player_supporters_faction", -0.100000), ("fac_kingdom_3", -0.100000), ("fac_kingdom_6", -0.100000), ("fac_peasant_rebels", 1.000000), ("fac_noble_refugees", -1.000000)], 0, 11184810),
+  ("fac_noble_refugees", "Noble_Refugees", 0, 0.500000, [("fac_peasant_rebels", -1.000000), ("fac_noble_refugees", 0.500000)], 0, 11184810),
+]

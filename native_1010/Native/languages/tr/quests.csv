@@ -1,0 +1,82 @@
+qst_deliver_message|{s13} kişisine mesaj ilet.
+qst_deliver_message_text|{s9} senden {s13} kişisine bir mesaj götürmeni istiyor. Görevi aldığında, {s13} {s4}ndeydi.
+qst_deliver_message_to_enemy_lord|{s13} kişisine mesaj ilet.
+qst_deliver_message_to_enemy_lord_text|{s9} senden {s15}ndan {s13} kişisine bir mesaj götürmeni istiyor. Görevi aldığında, {s13} {s4}ndeydi.
+qst_raise_troops|{reg1} {s14} yetiştir
+qst_raise_troops_text|{s9}, {reg1} {s14} toplamanı ve kendisine getirmeni istedi.
+qst_escort_lady|{s13} için {s14}ne kadar eşlik et.
+qst_escort_lady_text|Yok
+qst_deal_with_bandits_at_lords_village|{s15}nü yağmacı haydutlardan kurtar
+qst_deal_with_bandits_at_lords_village_text|{s13}, senden ona ait {s15}ne yerleşen haydutlarla ilgilenmeni, ardından kendisine rapor vermeni istedi.
+qst_collect_taxes|{s3}nden vergi topla.
+qst_collect_taxes_text|{s9}, {s3}nden vergileri toplamanı istedi. Topladığın tüm paranın beşte birini sana bırakmayı önerdi
+qst_hunt_down_fugitive|{s4} kişisini avla.
+qst_hunt_down_fugitive_text|{s9}, senden {s4} olarak bilinen kaçağı avlamanı istedi. Şu an {s3}nde olduğu sanılıyor.
+qst_kill_local_merchant|{s3}ndeki yerli tüccarı öldür.
+qst_kill_local_merchant_text|{s9}, {s3}ndeki yerli tüccarı öldürmeni istedi.
+qst_bring_back_runaway_serfs|Kaçak Serfleri geri getir.
+qst_bring_back_runaway_serfs_text|{s9}, kaçan üç serf grubunu {s2}ne geri getirmeni istedi. Üç grubun da {s3} yönüne kaçtığını söyledi.
+qst_follow_spy|Casusu buluşmaya kadar izle
+qst_follow_spy_text|{s11}, {s12}nden ayrılacak casusu izlemeni istedi. Yol sırasında casus tarafından görülmemelisin, yoksa şüphelenip geri dönebilir. Casus suç ortağıyla buluştuğunda onları tuzağa düşürüp yakaladıktan sonra onları {s11} kişisine getirmen gerekiyor.
+qst_capture_enemy_hero|{s13}ndan bir Lord ele geçir.
+qst_capture_enemy_hero_text|TODO: {s11}, {s13}ndan bir Lord ele geçirmeni istedi.
+qst_lend_companion|{s9} kişisine {s3} isimli yandaşını ödünç ver.
+qst_lend_companion_text|{s9}, bir hafta için {s3} isimli yandaşını ödünç istedi.
+qst_collect_debt|{s3} kişisinin {s9} kişisine olan borcunu topla.
+qst_collect_debt_text|{s9}, {reg4} dinarlık borcunu şu kişiden toplamanı istedi: {s3}.
+qst_incriminate_loyal_commander|Sadık {s13} komutanı {s16} kişisine iftira at.
+qst_incriminate_loyal_commander_text|Yok
+qst_raid_caravan_to_start_war|{r13} mensubu {reg13} kervan yağmala.
+qst_raid_caravan_to_start_war_text|Yok
+qst_meet_spy_in_enemy_town|{s13}nde casusla buluş
+qst_meet_spy_in_enemy_town_text|Yok
+qst_capture_prisoners|{reg1} {s3} tutsak getir
+qst_capture_prisoners_text|{s1} senden {reg1} {s3} tutsak getirmeni istedi.
+qst_lend_surgeon|{s1}  cerrahını ({s3}) kendisine ödünç vermeni istedi.
+qst_lend_surgeon_text|{s1}  cerrahını ({s3}) kendisine ödünç vermeni istedi.
+qst_follow_army|{s9} kişisinin ordusunu takip et.
+qst_follow_army_text|Yok
+qst_report_to_army|Mareşal {s13} kişisine rapor ver.
+qst_report_to_army_text|Yok
+qst_deliver_cattle_to_army|{s13} için {reg3} baş sığır götür.
+qst_deliver_cattle_to_army_text|Yok
+qst_join_siege_with_army|{s14} kuşatmasına katıl
+qst_join_siege_with_army_text|Yok
+qst_scout_waypoints|{s13}, {s14} ve {s15}ni gözle.
+qst_scout_waypoints_text|Yok
+qst_rescue_lord_by_replace|{s13} kişisini {s14}nden kurtar.
+qst_rescue_lord_by_replace_text|Yok
+qst_deliver_message_to_prisoner_lord|{s14}ndeki {s13} kişisine mesaj ilet.
+qst_deliver_message_to_prisoner_lord_text|Yok
+qst_duel_for_lady|{s13} kişisini düelloya davet et.
+qst_duel_for_lady_text|Yok
+qst_move_cattle_herd|Sığır Sürüsünü {s13}ne sür.
+qst_move_cattle_herd_text|{s10} loncabaşkanı bir sığır sürüsünü {s13}ne götürmeni istedi.
+qst_escort_merchant_caravan|Kervana {s1} Yolunda Refakat Et
+qst_escort_merchant_caravan_text|{s1}ne kadar tüccar kervanına refakat et.
+qst_deliver_wine|{s2}ne {reg5} Adet {s6} Götür
+qst_deliver_wine_text|Tüccar {s1} sana {reg5} adet {s6} verdi ve bunları 7 gün içerisinde {s2}ndeki hana götürmeni istedi.
+qst_troublesome_bandits|Belalı Haydutları Yok Et
+qst_troublesome_bandits_text|{s2}nden tüccar {s1} senden şehrin civarındaki belalı haydutları yok etmeni istedi.
+qst_kidnapped_girl|Kızın Fidyesini Götür
+qst_kidnapped_girl_text|Tüccar {s1} sana haydutların kaçırdığı bir kızın fidyesini götürmen için {reg12} dinar verdi. Haydutlar parayı {s3} yakınlarında bekleyecekler. Daha sonra kızı alıp {s2} şehrine geri götüreceksin.
+qst_persuade_lords_to_make_peace|İki Lordun barışa karşı gelmeyeceklerine emin ol
+qst_persuade_lords_to_make_peace_text|{s4} lonca başkanı, {s15} ve {s14} arasında barış anlaşmasına karşı çıkmamaları için {s12} ve {s13} ile anlaşırsan sana {reg12} denar teklif etti. Bunu yapmak için onları ya ikna etmen, ya da ele geçirip barış kararı çıkana kadar öyle kalmalarını sağlaman gerekiyor
+qst_deal_with_looters|Yağmacılarla ilgilen
+qst_deal_with_looters_text|{s4} loncabaşkanı,  {s4} etrafında gezinen yağmacılarla ilgilenip, ele geçirdiğin malları geri getirmeni istiyor.
+qst_deal_with_night_bandits|Gece haydutlarıyla ilgilen
+qst_deal_with_night_bandits_text|TODO:{s14} loncabaşkanı, {s14} etrafındaki gece haydutlarıyla ilgilenmeni istedi.
+qst_deliver_grain|{s3}ne buğday getir.
+qst_deliver_grain_text|{s3}nün ihtiyarı, onlara {reg5} çuval buğday getirmeni rica etti.
+qst_deliver_cattle|{s3}ne {reg5} baş sığır götür.
+qst_deliver_cattle_text|{s3}nün ihtiyarı, onlara {reg5} baş sığır getirmeni rica etti.
+qst_train_peasants_against_bandits|{s13} sakinlerini haydutlara karşı eğit.
+qst_train_peasants_against_bandits_text|Yok
+qst_eliminate_bandits_infesting_village|{s1} haydutlar tarafından istila edildi. Onları etkisiz hale getir.
+qst_eliminate_bandits_infesting_village_text|{s1} haydutlar tarafından istila edildi. Onları etkisiz hale getir.
+qst_join_faction|{s1} kişisine bağlılık yemini et.
+qst_join_faction_text|{s1} kişisini bul ve ona bağlılık yemini et.
+qst_rebel_against_kingdom|{s13} kişisinin {s14}nın tacını elde etmesine yardım et.
+qst_rebel_against_kingdom_text|Yok
+qst_quests_end|Quests End
+qst_quests_end_text|.

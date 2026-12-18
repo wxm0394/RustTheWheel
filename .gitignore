@@ -1,0 +1,11 @@
+# 超过 GitHub 100MB 限制，不进 Git 历史
+/26.13b.zip
+/native_1010/mountandblade_1011_setup_enhanced.exe
+
+*.bak
+*.tmp
+rgl_log.txt
+_backup*/
+
+__pycache__/
+*.pyc

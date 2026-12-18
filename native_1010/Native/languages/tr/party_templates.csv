@@ -1,0 +1,48 @@
+pt_none|hiç
+pt_rescued_prisoners|Kurtarılmış Mahkumlar
+pt_enemy|Düşman
+pt_hero_party|Kahraman Grubu
+pt_village_defenders|Köyü Savunanlar
+pt_cattle_herd|sığır sürüsü
+pt_looters|Çapulcular
+pt_manhunters|Kelle Avcıları
+pt_steppe_bandits|Bozkır Haydutları
+pt_forest_bandits|Orman Haydutları
+pt_mountain_bandits|Dağ Haydutları
+pt_sea_raiders|Deniz Yağmacıları
+pt_deserters|Kaçaklar
+pt_merchant_caravan|Ticaret Kervanı
+pt_troublesome_bandits|Belalı Haydutlar
+pt_bandits_awaiting_ransom|Fidyeci Haydutlar
+pt_kidnapped_girl|Kaçırılmış Kız
+pt_village_farmers|Köylü Çiftçiler
+pt_spy_partners|Önemsiz Gezginler
+pt_runaway_serfs|Kaçak Serfler
+pt_spy|Sıradan Köylü
+pt_sacrificed_messenger|Kurban Ulak
+pt_forager_party|Toplayıcı Bölüğü
+pt_scout_party|İzciler
+pt_patrol_party|Devriye
+pt_messenger_party|Ulaklar
+pt_raider_party|Yağmacılar
+pt_raider_captives|Tutsak Yağmacılar
+pt_kingdom_caravan_party|Kervan
+pt_prisoner_train_party|Esir Kafilesi
+pt_default_prisoners|Varsayılan Mahkumlar
+pt_center_reinforcements|Destek Kuvvet
+pt_kingdom_hero_party|Savaş Birliği
+pt_kingdom_1_reinforcements_a|kingdom 1 reinforcements a{***}
+pt_kingdom_1_reinforcements_b|kingdom 1 reinforcements b{***}
+pt_kingdom_1_reinforcements_c|kingdom 1 reinforcements c{***}
+pt_kingdom_2_reinforcements_a|kingdom 2 reinforcements a{***}
+pt_kingdom_2_reinforcements_b|kingdom 2 reinforcements b{***}
+pt_kingdom_2_reinforcements_c|kingdom 2 reinforcements c{***}
+pt_kingdom_3_reinforcements_a|kingdom 3 reinforcements a{***}
+pt_kingdom_3_reinforcements_b|kingdom 3 reinforcements b{***}
+pt_kingdom_3_reinforcements_c|kingdom 3 reinforcements c{***}
+pt_kingdom_4_reinforcements_a|kingdom 4 reinforcements a{***}
+pt_kingdom_4_reinforcements_b|kingdom 4 reinforcements b{***}
+pt_kingdom_4_reinforcements_c|kingdom 4 reinforcements c{***}
+pt_kingdom_5_reinforcements_a|kingdom 5 reinforcements a{***}
+pt_kingdom_5_reinforcements_b|kingdom 5 reinforcements b{***}
+pt_kingdom_5_reinforcements_c|kingdom 5 reinforcements c{***}

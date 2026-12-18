@@ -1,0 +1,409 @@
+[b]*Changelog - Ver .026!*[/b]
+~Removed chainsaw noise for now. Didn't work properly.
+~Most troops are now guaranteed ranged weaponry.
+~Replaced .wav files with .ogg files.
+
+[b]*Changelog - Ver .025!*[/b]
+
+~Fixed bugs with inventories of tavern salesmen.
+~TONS of items removed, especially trade goods. This mod was FAR too busy for an apocalyptic mod.
+~Metal bars were about 1/3 the right size for scenes. This has been fixed.
+~Removed Blue Bend of the Rainbow, Green Bend of the Rainbow, Orange Bend of the Rainbow, Military Backpack, Archery Glove, Spurs, Cushioned Insoles, Shield Spike, Improvised Munitions Black Books, Compound Bowstring, Sling and Hypnotist's Pendulum - upon re-examination, these skill bonuses did not work.
+~Black Thirteen and Maerlyn's Grapefruit are now in the possession of Roland Deschain and V, respectively.
+~Sterno is no longer considered food. Price raised a bit.
+~Lighter added as a trade good.
+~Removed all bonus chests, including the native ones... you get nothing free in this challenging world.
+~Four of the previous factions have been removed, leaving The White (was the Guardians) and The Red (was the Anarchists). All related items I could not find a neutral setting for have also been removed.
+~Clown, Vampire and Werewolf faces have been removed.
+~The Barter Faire has been removed - hippie stuff is far too happy for either the settings of V for Vendetta (where such concepts have been eradicated by the government) or The Dark tower (just too gritty for peace and love).
+~Four of the previous companions have been removed leaving only Shiner and Smitty (was City the Gunsmith). They are also now the only two crafters, with new recipes.
+~10 New banners have replaced the multitude of old ones.
+~Added Military Rifle as an equivalent to the AK47.
+~Added Military Helmet.
+~Troops and Troop Trees have been completely redone.
+~Added new Sniper and Maniac Units as the elite troops for The White and The Red armies, respectively, along with rare sets of equipment for each.
+~Added Evey Hammond, Eldred Jonas, Roy Depape and Clay Reynolds as knights of The Red. Added Eddie Dean, Conrad Heyer, Brian Etheridge, Roger Dascombe as knights of The White.
+~Adjusted gun prices, and Red Maniac and White Sniper equipment for new rarities.
+~Manhunters are now Fingermen (again).
+~Now there is a 50/50 chance of permadeath when falling in battle. This is realistic in a world this bloodthirsty. Even if you arent killed in battle your enemies may finish you off...
+~Moved Commit Suicide option to the main camp menu.
+~New Troop Trees are as follows:
+RECRUIT
+|
+v
+INFANTRY1->RANGED1->MOUNTED1
+|          |        |
+v          v        v
+INFANTRY2->RANGED2->MOUNTED2
+|          |        |
+v          v        v
+INFANTRY3->RANGED3->MOUNTED3
+|          |        |
+v          |        |
+ELITE<-----'--------'
+
+
+[b]*Changelog - Ver .024!*[/b]
+
+~Permanent death is now enabled! There is a 1 in 4 chance you will die when falling in a battle now, leaving you the only option of reloading your saved game (if you have one), or starting a new character.
+~Also added "Commit suicide" option to the "Take an action" camping menu. For when you just can't take it anymore...
+~35 extra banners added! Lots of different themes available!
+~Clown, Vampire and Werewolf faces have now been added as extra face textures - now there are a total of 11 textures for men and 8 textures for women.
+~Fixed faces for all lords, ladies, leaders, mercenaries and companions - they all represent their factions: Werewolves have yellow eyes, Vampires have red eyes, Anarchists have clown faces, and everyone else has all other faces. All other troops, including merchants, still have various faces.
+~Werewolf Recruits renamed "Werewolf Bitten".
+~Three new tiers of undead troops: Zombie (melee), Revenant (ranged), and Nightmare (Mounted).
+~Kitty and Crossbones can now summon Zombies in exchange for Human Blood. This is only possible if they are in your party. Finally their outrageous recruitment fee is worth it!
+~Kitty and Crossbones can now also make Bloodwine.
+~Neophyte Necromancer added as a starting profession option. Characters beginning with this choice will start the game with four Zombies in their party, as a head-start on an undead army.
+~Completed character generation menu text for professions, ancestry, etc.
+~Onion Ring recipe description was supposed to read "Flour, Onions and Salt". This has been fixed.
+~Strength requirement of 15 added to Fangs of the Black Baron.
+~Lightsaber (added in last patch, actually), Titanium Tube, Horseman's Doom and Necromancer's Stroke added as melee weapons.
+~Horseman's Legacy added as a shield.
+~Jedi Hood, Jedi Robe, Jedi Boots, Jedi Gloves, Terminator Head, Terminator Body, Terminator Feet, Terminator Hands, Death Head, Death Body, Death Feet, Death Hands, Horseman's Curse, Necromancer's Dementia, Necromancer's Consumption, Necromancer's Palsy, Necromancer's Atrophy, Masterblaster's Helmet and Masterblaster's Armor added as armor.
+~Terminator Plasma Rifle added as a gun.
+~Sneetches added as thrown weapons.
+~Death Horse added as a mount. Added to the inventory of Vampire and werewolf mounted units - that's right, werewolves have mounted units now!
+~Black Thirteen, Maerlyn's Grapefruit, Blue Bend of the Rainbow, Green Bend of the Rainbow, Orange Bend of the Rainbow, Calculator, Handcuffs, First Aid Kit, Military Backpack, Binoculars, The Anarchist Cookbook, Nightvision Goggles, Swiss Army Knife, Archery Glove, Spurs, Cushioned Insoles, Shield Spike, Improvised Munitions Black Books, Compound Bowstring, Sling and Hypnotist's Pendulum added (effectively) as books. The first five can only be found in new hidden chests, while the rest can be found on Book Merchants.
+~There are now four Book Merchants, and their wares are specialized; not just books - they have been renamed "Sporting Goods Salesman", "Medical Supply Salesman", "Mailorder Catalog Salesman" and "Military Surplus Salesman", accordingly.
+~I have renamed many of the game's characters and items to reflect their obvious associations to popular fictional characters. Characters resembling actual living people will remain obscure.
+~Masterblaster added as an anarchist lord.
+~Introduction map message set back to normal.
+~Butcher's Cap and Butcher's Apron renamed as "Bloody Cap" and "Bloody Apron", respectively.
+~Three new hints added. Old hints revised slightly.
+~Werewolf Paws missing from hidden chest. Fixed.
+~Added 7 new hidden chests - all are very hard to find and contain powerful artifacts.
+~Faction Lord armors got adjusted down slightly.
+~Height/Bump/Normal Maps were replaced by images identical to my new textures in previous versions - this led to some odd light behavior in directx9. I have replaced them all with plain white images so light will at least work properly, until I can get the proper addon for my photoshop.
+~Some new scene props.
+
+
+[b]*Changelog - Ver .023!*[/b]
+
+~Faction colors changed slightly.
+~Many new scene props have been added, especially to cities.
+~Stats for many items have been fixed and changed.
+~Faction troops now have more lootable trade items.
+~Werewolf Scout renamed as "Werewolf Moonborn".
+~Silver Dragon items now renamed as "Quicksilver" items.
+~Fixed problem with Bowie Knife, Silver Tanto and Trench Knife not parrying.
+~Werewolf Paws, Silver Werewolf Paws, and White Werewolf Paws renamed as "Pads", respectively.
+~Ceremonial Sandals, Ceremonial Gloves, Werewolf Paws, Silver Werewolf Paws, White Werewolf Paws, Marshal's Hat, Marshal's Chaps, Marshal's Boots, and Marshal's Gloves added as Armor.
+~The Grail added as a shield.
+~Chopsticks, Toothpick and Fangs of the Black Baron added as weapons.
+~Grappling Gun added as a gun.
+~Hard Calibers and Anarchy Flechettes added as gun ammo.
+~Revenge, Glimmer, Howl, and Justice added as mounts.
+~Hashbrowns, Pork Rinds, Breakfast Sandwiches, Muffins, Cookies, Candy, Gum, Shish and Spacecake added as trade goods.
+~S'mores and Spacecake removed from market to make them more rare.
+~Rorschach's Mask renamed as Inkblot Mask. Removed from market and added to secret chest.
+~Banners changed back to normal until I can add extra ones. This will help with some of the scenery (like the stalls with the blood drop on them).
+~New York U and New York T occupied the same location. This has been fixed.
+~City/Castle/Village naming scheme changed. It should be less confusing now.
+~The Barter Faire has been added as a neutral town - it is small now, but will be expanded in time. Not much about this place will make sense to you, unless you have experienced the real thing. You have been warned.
+~Three traders are now available in the Barter Faire - one for Desserts, one for Fried Foods, and one for Drugs! Let the good times roll!
+~Four of the new companions can also craft items now - City the Gunsmith makes munitions, Hel Vansing makes vampire-hunting equipment, Moon Tooth makes werewolf-hunting equipment and eastern cuisine, and Shiner makes most kinds of alcohol and Gunslinger Burritos!
+~Citadel Fiasco added as an Anarchist Lord.
+~Inkblot added as a Guardian Lord.
+
+
+[b]*Changelog - Ver .022!*[/b]
+
+~Cartridges renamed as "Bullets".
+~Werewolf Eagle Eye renamed as "Werewolf Spirit Eye".
+~Mercury Dragon renamed as "Silver Dragon"; perfect freudian egotism, I like it.
+~Silver Dragon Shozoku items now renamed as "Black Dragon Shozoku". Mercury Dragon Shozoku items now renamed as "Silver Dragon Shozoku" items. Claw of the Dragon and Claw of the Dragon (Dual) renamed as "Claw of the Silver Dragon" and "Claw of the Silver Dragon (Dual)", respectively.
+~New Meshes for Black Dragon Shozoku Hood and Armor, and Silver Dragon Shozoku Hood.
+~Some stat changes for Silver Dragon Shozoku items, bringing them up to equal status with other "artifact" items.
+~Added Holy Bolts, Holy Arrows, Holy Pellets, and Holy Bullets as ammunition. Some added to Brotherhood of Abel and Werewolf units.
+~Added Holy Javelin as throwing weapon. Added to some Brotherhood of Abel units.
+~Silver Bag quiver added for Silver Pellets, Silver Bullets and Silver Shuriken.
+~Holy Bag added as a quiver for Holy Pellets, Holy Bullets and Garlic Amulets.
+~All Silver and Holy ammunition, Silver Shuriken, and Holy Javelin max ammo reduced to 15.
+~Repeating Crossbow was a bit offcenter. This has been fixed.
+~Crowbar was invisible while sheathed. This has been fixed.
+~Fixed problem with highest level mounted troops not spawning in the game.
+~There are now SIX bonus chests - have fun finding the new three!
+~Lots of weapons do only piercing damage now, including all the saws, major artifact weapons (Bloodletter, Sword of the Black Baron), holy water, grenades, all the throwing cards, werewolf claws, and the silver throwing star.
+~Changed Bokken thrust damage to blunt.
+~Added Missile, Van, Railcar, Propane Tank, Big Propane Tank (snow versions for all the above too) and Dead Burned Tree as scene props.
+~Added collision mesh to jukebox and other scene props.
+~New "Dark and Dreary" look for the mod - lots of new textures and some old textures were modified.
+~Items with the prefix "Wood" are now "Wooden", for grammar's sake.
+~Changed the texture for Gauntlets of the Black Baron and Gauntlets of the Pawn so the palms are chainmail.
+~Fixed mesh for Silver Fukiya; not so light on the front half now.
+~Fixed mesh for Grenade; waffle looks good now.
+~Necronomicon made larger. Stats changed accordingly.
+~Item sound effects (for Chainsaw, etc.) Weren't playing in villages or sieges. This has been fixed.
+~Ambience sounds applied to cities and villages now.
+
+
+[b]*Changelog - Ver .021!*[/b]
+
+~Manhunter parties were still called "Fingermen". This has been fixed.
+~Black Helmet added to the market and removed from hidden chest.
+~Black Armor and Black Greaves changed to Armor of the Pawn and Greaves of the Pawn; stats also changed.
+~Added missing requirements to Chainsaw Arm, Joker Knife, Armor of the Pawn, Greaves of the Pawn, Exorcist Cap, Exorcist Frock, Exorcist Sandals, Mercury Dragon Shozoku Hood, Mercury Dragon Shozoku Armor, Mercury Dragon Shozoku Boots, and Mercury Dragon Shozoku Gloves.
+~Rotated Coconut mesh.
+~Gauntlets of the Pawn added as gloves; same mesh as Gauntlets of the Black Baron.
+~Silver Dragon Shozoku Gloves mesh replaced with Cat Gloves mesh.
+~"Strange" gear changed to "Samurai" gear; stats also changed.
+~New texture for Cat Gloves and Silver Dragon Shozoku Gloves.
+~New texture for Armorpiercing Bullets.
+~Changed inventories for musician, roadie and groupie mercenaries. They no longer include gloves or any armor with requirements.
+~Changed inventories for some Anarchist faction units for a better mix of equipment; Gunmen and Convicts titles are switched now.
+~Added specular lighting and switched to agent_shader for all my materials. This should solve the "black shadows" problem experienced with directx9.
+~Kitty now has a big, black stallion (Saddle horse; thought it was appropriate). Hel Vansing now has a Hunter.
+
+
+[b]*Changelog - Ver .020!*[/b]
+
+~Added Combat Carapace as a shield. Finally a shield meant to stay on your back (though it works just as well in hand) for all you snipers out there!
+~Boomstick had an undefined requirement, rendering it useless. This has been fixed.
+~Bone and Aluminum Baseball Bat were invisible when sheathed. This has been fixed.
+~Meat Cleaver now requires a minimum strength of 10 and is no longer invisible when sheathed.
+~SEVERAL armors needed adjusting - thought I had already done them (too much late-night programming). This has been fixed.
+~Anarchist now starts with Broken Bottle, rather than Icepick.
+~Guardian Mercenary and Guardian Deserter equipment didn't match first Guardian infantry unit. This has been fixed.
+~A minimum strength of 10 has been added to all faction Recruits.
+~A minimum strength of 12 has been added to all ranged faction units and guards.
+~Brotherhood of Abel units High Priest and Bishop titles switched.
+~A few more minor faction unit equipment changes.
+~Added requirements to Repeating Crossbow, Tojo Blade, Tojo Blade (Dual), and Tojo Blades.
+~Changed all the new companion's stats. They are more powerful now.
+
+
+[b]*Changelog - Ver .019!*[/b]
+
+~Added bloodstained look to the game's ui.
+~Added new night skybox.
+~Replaced "aged" versions of joker, vampire and werewolf faces for both sexes with the same "young" versions.
+
+~229 New Items added altogether:
+(21 items) Added Icepick, Riding Crop, Silver Werewolf Claw, Sword of Faith, Straightrazor, Chainsaw, Nightstick, Baton, Meat Cleaver, Trench Knife, Butterfly Knife, Steel Pipe, Shovel, Stop Sign, Wood Bat, Two By Four, Crowbar, Silver Stake, Primal Concrete Sledge, Broken Bottle, and Tojo Blade as melee weapons.
+(6 items) Added Silver Werewolf claw (Dual), Nightstick (Dual), Police Riot Shield, Tojo Blade (Dual), Meat Cleaver (Dual), and Briefcase as shields.
+(14 items) Added Cinder Block, Empty Bottles, Tojo Blades, Throwing Playing Cards (5 in total), Throwing Tarot Cards (5 in total) and Parlor Darts as thrown weapons.
+(3 items) Added Police Riot Gun, SW76 and Excalibur as guns.
+(3 items) Added Rubber Bullets, Buckshot and Dragonsbreath as gun ammo.
+(34 items) Added Mercury Dragon Shozoku Hood, Mercury Dragon Shozoku Armor, Mercury Dragon Shozoku Boots, Mercury Dragon Shozoku Gloves, Silver Werewolf Head, Silver Werewolf Pelt, Silver Werewolf Paws, Black Leather Mask, Black Leather Suit, Black Leather Boots, Black Leather Gloves, Rorschack Mask, Trenchcoat, Brown Shoes, Derby Hat, Prison Jumpsuit, Prison Shoes, Psycho Mask, Monocle, Combat Cap, Clown Mask, Butcher's Apron, Butcher's Cap, Police Uniform, Police Riot Helmet, Shirt and Tie, Black Shoes, Hornrim Glasses, Combat Fatigues, Combat Boots, Gray Suit, Gray Shoes, Rollie and Cigar as armor.
+(87 items) Added Bean Burritos, Cheeseburgers, Chips, Eggrolls, Fries, Hotdogs, MREs, Nachos, Onionrings, Pizza, Popcorn, Pretzels, Nuts, Pickles, Tacos, Chinese Food, Beans, Pasta, Grenadine, Vanilla, Chocolate, Agave, Molasses, Pastry, Graham Crackers, Cake, Ice Cream, Marshmallows, Pie, Popsicles, S'mores, Sugar, Brown Sugar, Peaches, Pomegranates, Strawberries, Pineapples, Bananas, Oranges, Grapes, Cherries, Berries, Cantaloupe, Coconuts, Grapefruit, Honeydew, Kiwi, Lemons, Limes, Mangoes, Pears, Watermelons, Asparagus, Avocados, Beets, Corn, Olives, Potatoes, Mushrooms, Tomatoes, Broccoli, Carrots, Cauliflower, Celery, Cucumbers, Mild Peppers, Garlic, Onions, Pumpkins, Zucchini, Lettuce, Eggplant, Peas, Radishes, Turnips, Brussel Sprouts, Unmarked Canned Food, Meds, Ice, Barley, Rye, Dry Yeast, Hops, Juniper Berries, Peppermint, Wormwood, Hot Peppers, and Vinegar as food.
+(27 items) Added Beer, Stout, Mead, Bourbon, Brandy, Cognac, Everclear, Gin, Malt Liquor, Schnapps, Tequila, Vodka, Whiskey, Rum, Absinthe, Champagne, Scotch, Sherry, Vermouth, Water, Sparkling Water, Canteen, Soda Pop, Milkshakes, Milk, Tea and Coffee, as drinks.
+(34 items) Added Styrofoam, Tin, Aluminum, Copper, Nickel, Steel, Brass, Bronze, Goldstone, Agate, Alexandrite, Bloodstone, Coral, Jade, Malachite, Onyx, Quartz, Tigerseye, Turquoise, Ivory, Amethyst, Aquamarine, Citrine, Diamond, Emerald, Garnet, Opal, Pearl, Peridot, Ruby, Sapphire, Topaz, and Sterno as trade goods.
+
+~ALL consumable items (including drinks) are considered food now, with their own quality and morale bonuses. This includes changes to some native items as well.
+~Changed MANY stats for items - too many to list. Mostly trade goods, but several pieces of equipment got some needed overhauls.
+~Changed and fixed many meshes for many trade goods - for style purposes, and many meshes lacked hard edges, creating some odd shadows.
+~New textures and altered meshes for Werewolf items and repeating crossbow. Now there are also three tiers of werewolf items - normal, silver and white.
+~The Wood Stake, Silver Stake and Vampire Fangs have been revised to all be longer, slower and more powerful.
+~Changed difficulty requirements on many dual weapons and shields. As a rule, A: one-handed dual weapons get a difficulty of 1, B: one-handed/two-handed dual weapons get a difficulty of 2. For normal shields, size will be used to determine difficulty. The exception to these rules are artifact items like the Shield of the Black Baron and the Necronomicon.
+~All mod items have an Abundance of 100 now, so they will show up in shops and loot more often.
+~Added custom meshes for Anarchy Gloves, Joker Gloves and Gauntlets of the Black Baron.
+~Removed Cowboy Hat and Cig, and Sunglasses and Cig helmets. With the addition of Rollies, Cigars, and other custom headgear, "combined" helmets would get too complex.
+~Fixed mesh for Leather Jacket and Jeans.
+~Changed name of Drain Blood to Vampire Fangs.
+~Changed Shells to Birdshot and Dumdums to Hollowpoints.
+~Changed Stake to Wood Stake.
+~Changed Gunslinger's Hat to Cowboy Hat, Gunslinger's Jacket to Leather Chaps, and Gunslinger's Boots to Snakeskin Boots. I decided these more generic names are better.
+~Wood Stake, Gasoline and Gasmask now added to market.
+~Added "itp_civilian" flag to nearly every item in game - now you can enter castles without changing your costume.
+~Several weapons have had the "itp_no_parry" flag added and any dual weapons for these have been removed - if you can't parry with it you can't block with it either. Due to this new rule, the Suntetsu (Dual) has been removed.
+~Added chainsaw sound effects to Tojo Blade, Tojo Blade (Dual) and Tojos.
+~Turned volume on weapon idle sound effects up, and turned the volume on weapon attack sound effects down.
+~Fixed bug preventing Aluminum Baseball Bat and Bokken from being used one-handed. It can also be used to thrust now.
+
+~The final Guns and Ammo Comparison will be as follows:
+*PISTOLS (1H)*
+#Flintlock Pistol, 	230 , 	weight(1.5), 	spd_rtng(38), thrust_damage(41 ,pierce), 	max_ammo(1), 	accuracy(65)
+Boomstick, 		5000 , 	weight(2.5), 	spd_rtng(76), thrust_damage(58 ,pierce), 	max_ammo(2), 	accuracy(95)
+Anarchy Derringer, 	5000 , 	weight(2.5), 	spd_rtng(76), thrust_damage(75 ,pierce), 	max_ammo(2), 	accuracy(55)
+#Revolver, 		500 , 	weight(2), 	spd_rtng(57), thrust_damage(75 ,pierce), 	max_ammo(6), 	accuracy(75)
+SW76, 			1000 , 	weight(2.5), 	spd_rtng(76), thrust_damage(85 ,pierce), 	max_ammo(30), 	accuracy(65)
+Excalibur, 		5000 , 	weight(2.5), 	spd_rtng(76), thrust_damage(100 ,pierce), 	max_ammo(6), 	accuracy(100)
+*RIFLES (2H)*
+#Police Riot Gun, 	250 , 	weight(2.5), 	spd_rtng(38), thrust_damage(58 ,blunt), 	max_ammo(5), 	accuracy(85)
+#Sawed-Off Shotgun, 	500 , 	weight(2.5), 	spd_rtng(38), thrust_damage(58 ,pierce), 	max_ammo(5), 	accuracy(85)
+AK47, 			1500 ,	weight(3.5), 	spd_rtng(76), thrust_damage(100 ,pierce), 	max_ammo(30), 	accuracy(100)
+MK11, 			3000 , 	weight(3), 	spd_rtng(76), thrust_damage(125 ,pierce), 	max_ammo(10), 	accuracy(100)
+M72 LAW, 		1000 , 	weight(1),	spd_rtng(76), thrust_damage(250 ,pierce), 	max_ammo(1), 	accuracy(100)
+*AMMO*
+#Rubber Bullets, 	41,	weight(2), 	thrust_damage(0,blunt), 	max_ammo(60)
+#Cartridges, 		41,	weight(2.25), 	thrust_damage(1,pierce), 	max_ammo(30)
+#Bandolier, 		123,	weight(6.75), 	thrust_damage(1,pierce), 	max_ammo(90)
+#Birdshot,	 	82,	weight(1), 	thrust_damage(2,pierce), 	max_ammo(30)
+#Buckshot,	  	164,	weight(1), 	thrust_damage(3,pierce), 	max_ammo(30)
+#Magnums, 		328,	weight(2.5), 	thrust_damage(4,pierce),	max_ammo(30)
+Hollowpoints, 		656,	weight(2.5), 	thrust_damage(5,pierce), 	max_ammo(30)
+Armor-Piercing Bullets, 1000,	weight(2.5), 	thrust_damage(6,pierce), 	max_ammo(30)
+Silver Bullets, 	2500,	weight(2),	thrust_damage(7,pierce), 	max_ammo(30)
+Dragonsbreath,	  	5000,	weight(1), 	thrust_damage(8,pierce), 	max_ammo(15)
+M72 Rocket, 		1000,	weight(1), 	thrust_damage(10,pierce), 	max_ammo(1)
+(# = Can be bought.)
+
+~Moved bonus chest from Jelkala to Las Vegas. Have fun finding it.
+~Added all custom items you cannot buy to the hidden chests once again, for testing purposes. Go wild. And nobody should have cause to complain about going broke with all these relics acessable, even from a non-cheating game (which I always play when not quick-testing something).
+~Changed all city names to reflect one city per faction. This has been done in a simple way for now and will be revised later.
+~Cities are now named for Los Angeles, New York, Chicago, New Orleans, Las Vegas, and Philadelphia.
+
+~Fingermen are Manhunters once more (but the party_templates name wasn't changed; see version .021) 
+~All Outlaws and Lawmen have "legal" guns now.
+~Adder Finagollo is now the leader of the Guardians, and Shia Sawmill is the first lord.
+~Added Roadies as mercenaries - basically the same as Groupies, only male.
+~Added five new companions - so essentially there is a companion for each faction available, though they have no faction ties when hired.
+
+~ Faction  troop trees are the same as last version. Finally made a flowchart:
+RECRUIT
+ |
+INFANTRY1    FACTIONMERCENARY
+ |        X   |
+INFANTRY2    RANGED1
+ |        \          \
+INFANTRY3   MOUNTED1   RANGED2
+             |          |
+            MOUNTED2   RANGED3
+             |
+            MOUNTED3
+
+
+[b]*Changelog - Ver .018!*[/b]
+
+~Added Hockey Mask and Hockey Stick to some anarchist units.
+~Changed Vampire unit inventories (including mercenaries). Better armor now.
+~De-randomized faction faces - they all look the same now, but this will be changed later. Now there will be no Vampires amongst the Brotherhood of Abel, and no Werewolf Silver Dragons, etc.
+~Upped armor values on Silver Dragon armor pieces - lowered armor values (and Hit Points, in the case of the dual claws) on all Werewolf armor pieces.
+~Added Sugegasa to all Silver Dragon units.
+~Added Helmet of the Pawn as a helmet. Added Sword of the Pawn as a melee weapon. Added to the inventory of some Vampire units.
+~Added five guitars, three drumsticks, two microphones, and a record as melee weapons. Added three drumsticks, a record and a microphone as thrown weapons. Added three drumstick dual models, one record dual model, and one microphone dual model as shields. All added to the market.
+~Troubadors now start with Shiny Black Guitar, Wood Drumstick, Wood Drumstick (Dual), Wood Drumsticks, Microphone and Stand, Microphone, Microphone (Dual), Microphones, Record, Record (Dual), and Records. No longer start with Smoked Fish. Also start with Throwing skill instead of Crossbow.
+~Added idle and attack sounds for Guitars, Drumsticks and Microphone.
+~Hit points on many dual model items changed - generally 999 for legendary items, 666 for metal items and 333 or less for other items. This includes Werewolf Claw (Dual), which has been set to 333.
+~Added "wooden parry" and "wooden attack" modifier to many new weapons, so they sound right.
+~Removed banner selection if your father was a priest.
+~Troubadors now called Musicians. No longer start with a horse, sword, crossbow or bolts.
+~Added Vocalist, Percussionist, Guitarist, Disk Jockey and Groupie mercenaries.
+~Lowered the volume on all constant sounds from sound effect weapons.
+~Added Bandolier (90 rounds) to market as gun ammunition. Added to the inventory of some Anarchist and Guardian units, and some Outlaw units.
+~Removed Werewolf Cuffs and White Werewolf Cuffs from the mod. Extra armor the werewolves didn't need.
+~Added "itp_primary" and "itp_secondary" to any new items that didn't have it. They should be equipped normally by game characters now.
+~Removed "itp_no_parry" from all new items.
+~Samurai now starts with Bokken (Dual), Suntetsu, Suntetsu (Dual), and Metsubushi.
+~Jukebox added to all taverns. Frogs tavern music replaced by heavy metal soundtrack.
+~Fixed Guardian faction lords and ladies error - due to a bug they were left out in previous versions.
+~Changed some modifiers for items characters start the game with.
+~Contender now called Flintlock Pistol again.
+~Reload speed doubled on Anarchy Derringer and Boomstick.
+
+
+[b]*Changelog - Ver .017!*[/b]
+
+~Added M72 LAW and M72 Rocket to the inventory of Devon Mayhem, Deceit, and some Anarchist unit inventories.
+
+
+[b]*Changelog - Ver .016!*[/b]
+
+~Added stat bonus guides for character creation.
+~MK11 model was backwards; fixed.
+~Manhunters now called Fingermen - fixed after last release.
+~Sugegasa armor WAY too high - this has been fixed.
+~New mesh for Sulphur.
+~Dust now called Junk. Now has its own mesh.
+~Gasmask added as a helmet. Removed from the market due to general illegality. Added to the inventory of some Anarchist units and Devon Mayhem.
+~MK11 added to Silver Dragon Far Death and Guardian Ranger inventories, to even them up with the Anarchist Assassins.
+~Tobacco Max Ammo dropped to 10, to even it up with other "drugs".
+~OTF Knife removed from the market due to general illegality.
+~White Werewolf items added to the inventory of Mortifera.
+~More stat changes, especially to the abundance and weight of items. Abundance of all "unique" items set to 100 - all other new items have an Abundance of 25 for now. Werewolf items and Drain Blood are now weightless.
+~White (horse) now called Purewhite.
+~Tattered modifier removed from Werewolf starting items.
+~San Francisco misspelled. This has been fixed.
+~Added Seed Pods as a trade good. Added to the inventory of some Silver Dragon units.
+~Added M72 LAW as a firearm, and M72 Rocket as ammunition. Both removed from the market due to general illegality.
+~Added Hockey Mask as a helmet. Added Hockey Stick as a two-handed weapon. Both added to market.
+~Damage on Aluminum Baseball Bat upped. Also removed modifiers - aluminum doesn't rust, these bats are cast-made and nearly impossible to bend, and they are all made to be balanced properly.
+~Overall damage on Bokken lowered. Thrust damage changed to piercing.
+~Changed Brotherhood of Abel faction color to violet. Some other faction colors adjusted slightly.
+
+
+[b]*Changelog - Ver .015!*[/b]
+
+~Removed itp_unique flag from all items, so they will show up in loot. 
+
+
+[b]*Changelog - Ver .014!*[/b]
+
+~Tihr now called Los Angeles. Rivacheg now called San Francisco. Halmar now called Las Vegas.
+~All items removed from the Hidden Chests, except the Native samurai ones. Now every new item in the game you must either start with, buy, or loot off certain troops.
+~City the Gunsmith added as a (very expensive and skilled) companion. Will eventually make gunpowder,guns, ammo, etc. with the proper ingredients.
+~18 of the 20 lords for each faction have been replaced - same as Native for now (except faction 6; same as faction 3 for now, with names backwards for fun). New lords matching each faction will be implemented later.
+~Pretender units remade as the second knight of each kingdom - old Pretenders replaced like Native for now.
+~Manhunters now called Fingermen. (ERROR: This was not fully implemented - it will be fixed on the next release) 
+~Many faction troop inventories changed.
+~Many new meshes for trade items.
+~Modifiers now added to many items, including guns and ammo.
+~Removed thrust from Aluminum Baseball Bat.
+~Suntetsu and Stake had code typos - now fixed.
+~Werewolf head had model imperfections - fixed that and slimmed down the nose a bit.
+~Darkened OTF Knife texture.
+~Drain Blood and Stake damage upped to be on par with Werewolf Claws. Speed lowered on both.
+~Priest Cap, Priest Frock, and Priest Sandals added. Added to the inventory of many Brotherhood of Abel units, including mercenaries. Kept off-market, as these are not every day items in todays's world either.
+~Bloodletter added as two-handed weapon. White added as a horse. Both Unique. Added to Father Aegis' inventory. Brotherhood of Abel Banner changed accordingly.
+~Gasoline, Gunslinger Burritos, Bloodwine, Sanguinity and Lunacy trade goods added, along with morale bonuses, where appropriate. Removed from Market. These are special Items that will be craftable via various characters eventually. In the same category as Gunpowder. Gasoline and Gunpowder added to some Anarchist unit inventories.
+~Gold, Tobacco, Lead, Wood, Dango, and Nori trade goods added to Market, along with morale bonuses, where appropriate.
+~Devil's Weed added as trade good, along with minor morale bonus, but removed from Market due to general illegality. Placed in Outlaw, and some Anarchist inventories. Also placed in Fingermen inventories.
+~Dust added as trade good, but removed from Market due to general illegality. Placed in Outlaw and some Anarchist inventories. Also placed in Fingermen inventories.
+~Improvised Shields now respectively renamed Improvised Wood Shield and Improvised Metal Shield. Some stats swapped between the two - consequently swapped in some inventories. Both now on the Market.
+~Chainsaw Arm damage upped dramatically - it is now the god of the melee world (as it should be). Chainsaw Arm made Unique.
+~Boomstick, Black Baron items, V items, Joker items, Ceremonial items, Silver Claw, and Silver Claw (Dual) made unique. Prices changed where appropriate, and placed in proper inventories.
+~Flintlock Pistol now called Contender.
+~Anarchy Pistol now called Anarchy Derringer. Anarchy Bullets now called Armor-Piercing Bullets.
+~Shells damage lowered to +2.
+~Magnums (+3 damage) added to Market for gun ammunition. New mesh also applied to Cartridges and Dumdums.
+~Dumdums (+4 damage) added for gun ammunition. Dumdums, Armor-Piercing Bullets, and Silver Bullets remain off-Market due to general illegality. Now only Cartridges, Shells, and Magnums can be bought.
+~New mesh for Silver Bullets and Armor-Piercing Bullets. Silver Bullet Banner changed accordingly.
+~All bullets Max Ammo set to 30.
+~AK47 and Boomstick now holstered on the back. Revolver now holstered on right hip. Contender, Anarchy Derringer, and Sawed-Off Shotgun still remain without holsters because these guns are often hidden on a person, when not simply held in the hand.
+~Crucifix and Pentacle no longer carried on the back.
+~AK47 removed from Market due to general illegality. Now only Contenders, Shotguns, and Revolvers can be bought.
+~Many outlaws now have some kind of gun (except steppe bandits and khergits, since they specialize in bows, and sea raiders, since they specialize in melee). Fingermen also have guns.
+~Cowboy now called Apprentice Gunslinger; Apprentice Samurai now called Samurai; Itinerant Preacher now called Missionary.
+~Anarchist and Apprentice Gunslinger now begin the game with a Contender and Cartridges.
+~Anarchist no longer starts the game with Aluminum Baseball Bat. Anarchist now starts the game with Tattered Sunglasses.
+~Apprentice Gunslinger no longer starts the game with a Wooden Shield and Getsugasan.
+~Apprentice Gunslinger now starts the game with Gunslinger Burritos, rather than Dried Meat. Apprentice Gunslinger now starts the game with Tattered Gunslinger's Hat
+~Samurai now begin the game with Sugegasa, Getsugasan, and Dango.
+~Bowie Knife thrust damage upped.
+~OTF Knife swing and thrust damage lowered.
+~Necronomicon Hit Points upped to 666. Necronomicon made unique - however, in the evil dead movies there were three books to choose from, and only one was right (Ash of course, chose the wrong one). So there are three Necronomicons - Shia Sawmill, Father Aegis and The Black Baron each have one.
+~Werewolf Claw (Dual) Hit Points lowered to 666. Werewolf Claw (Dual) removed from Werewolf Eagle Eye inventory.
+~AK47, Silver Bullets, Repeating Crossbow, and Silver Pellets added to Silver Dragon Far Death inventory.
+~Fukiya and Fukibari added to Silver Dragon Silent Master inventory.
+~Trade goods added to some faction troops, based on who their faction is aligned against, and the faction's style.
+~All unique items have Abundance 100 for drop rating.
+~Werewolf texture changed a bit.
+~Grenade added as most powerful thrown weapon (just a glorified stone for now, like some of the other thrown weapons). Metsubushi damage decreased to compensate. Size of some thrown weapon models changed.
+~MK11 Sniper rifle added as a firearm - both more powerful than the AK47 and more accurate, but with only a 10-round clip. Removed from the market due to general illegality. Added to the inventory of Deceit, and Anarchist Assassin units.
+
+
+[b]*Changelog - Ver .013!*[/b]
+
+~Menu background lightened for better contrast.
+~Cowboys now start with Swaybacked Saddle Horses. Cowboys and Samurais now start with no head armor.
+~Ambience now replaces most of the original music tracks - Crickets, Frogs, Birds, Wolves, and LOTS of Wind.
+~Turned down the volume on the Bells music track.
+~Aluminum Baseball Bat no longer appears when sheathed.
+~Shotgun Shell meshes are smaller. Shotgun Shell Max Ammo increased to 30.
+~Silver Shuriken no longer use the Silver Bag mesh to show they are being carried.
+~Max Ammo on Metsubushi and Garlic Amulet reduced to 1.
+~Drain Blood item mesh replaced with a bloody dagger for better effect. Drain Blood now in the inventory of all Vampire troops.
+~Blood now comes in 4 unit containers, is less nutritious (on par with Garlic), is worth only 1 denar, and only boosts morale by +1.
+~Vampire Blood and Werewolf Blood items added - both are more nutritious and add more morale (apparently also more delicious). Both are also valuable. Weight reduced on all Blood items. Blood changed to Human Blood. Blood mesh changed.
+~Human Blood, Vampire Blood, or Werewolf Blood is now found in the inventory of ALL units, except for arena units and merchants (which you don't get to loot anyway).
+~Water item added. Same mesh as Holy Water.
+~Added AK47 weapon - best gun in the game so far. Can't use while on horseback. Added to the inventory of some Anarchist and Guardian units. Added to the market.
+~Gun meshes were backwards in game - flipped these.
+~Hit Points on Pentacle increased to 250.
+~Damage on Stake increased to 25p.
+~Darkened Revolver texture.
+~Added mercenaries for every faction in the game - you'll find them in taverns randomly. They tie in with the upgrade trees for their particular faction, as well.
+~Silver Bullets, Silver Pellets (bolts), and Silver Arrows added. For now they just do massive damage (+6). Not found at merchants, so I put a little of each in one of the hidden chests. Silver Arrows added to some Vampire units.
+~Repeating crossbow added (Van Helsing fans rejoice!). Can't use while on horseback. Uses the "heavy_crossbow" model for now. Can be found in one of the hidden chests. Added to the inventory of some Brotherhood of Abel units.
+~Various changes made to the Abundance, and cost, and other stats of items. Guns remain expensive on purpose.

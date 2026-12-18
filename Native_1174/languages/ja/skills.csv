@@ -1,0 +1,84 @@
+skl_trade|取引
+skl_trade_desc|1レベル上がるごとに取引の ペナルティが5%%軽減されます。 (パーティースキル)
+skl_leadership|統率力
+skl_leadership_desc|1レベル上がるごとに指揮できる 兵の最大数が5人増えます。 また、パーティーの士気が向上し、 兵の賃金が5%%安くなります。 (リーダースキル)
+skl_prisoner_management|捕虜管理
+skl_prisoner_management_desc|1レベル上がるごとに、捕虜に できる人数が%d増えます。 (リーダースキル)
+skl_reserved_1|予備技能1
+skl_reserved_1_desc|これは予備の技能です。
+skl_reserved_2|予備技能2
+skl_reserved_2_desc|これは予備の技能です。
+skl_reserved_3|予備技能3
+skl_reserved_3_desc|これは予備の技能です。
+skl_reserved_4|予備技能4
+skl_reserved_4_desc|これは予備の技能です。
+skl_persuasion|説得力
+skl_persuasion_desc|このスキルは、他人を説得して 自分の意見に賛同させる 助けになります。 NPCに要求を出す場合の 必要な友好度の最小値 をさげます。(個人スキル)
+skl_engineer|工学
+skl_engineer_desc|このスキルは、攻囲兵器や 領地の改善施設をより効率的に 構築する助けになります。 (パーティースキル)
+skl_first_aid|応急処置
+skl_first_aid_desc|ミッション中、1レベルごとに ヒットポイントを5%%回復します。 (パーティースキル)
+skl_surgery|手術
+skl_surgery_desc|1レベル上がるごとに4%%の確率で、 致命的なダメージを受けたメンバー が死亡せず、負傷で済みます。 (パーティースキル)
+skl_wound_treatment|治療
+skl_wound_treatment_desc|1レベル上がるごとにパーティーの 回復速度が20%%向上します。 (パーティースキル)
+skl_inventory_management|アイテム管理
+skl_inventory_management_desc|1レベル上がるごとにアイテムの 所持数が6増えます。 (リーダースキル)
+skl_spotting|偵察
+skl_spotting_desc|1レベル上がるごとにマップ上での 視界が10%%広がります。 (パーティースキル)
+skl_pathfinding|経路探索
+skl_pathfinding_desc|1レベル上がるごとにマップ上での パーティーの移動速度が3%%向上 します。(パーティースキル)
+skl_tactics|戦術
+skl_tactics_desc|2レベル上がるごとに戦闘を 1ポイント有利な状態で開始 できます。(パーティースキル)
+skl_tracking|追跡
+skl_tracking_desc|マップ上で、より多くの情報を 得られるようになります。 (パーティースキル)
+skl_trainer|訓練
+skl_trainer_desc|このスキルを持つメンバーが1人 いるごとに、そのメンバーより レベルが低い他のメンバーは、 毎日経験値を獲得できます。 得られる経験値は、次のように 段階的に上昇していきます： {0,4,10,16,23,30,38,46,55,65,80} (個人スキル)
+skl_reserved_5|予備技能5
+skl_reserved_5_desc|これは予備の技能です。
+skl_reserved_6|予備技能6
+skl_reserved_6_desc|これは予備の技能です。
+skl_reserved_7|予備技能7
+skl_reserved_7_desc|これは予備の技能です。
+skl_reserved_8|予備技能8
+skl_reserved_8_desc|これは予備の技能です。
+skl_looting|略奪
+skl_looting_desc|1レベル上がるごとに、 戦利品が10%%増加します。 (パーティースキル)
+skl_horse_archery|騎射
+skl_horse_archery_desc|馬に乗った状態で弓や投擲武器を 使用した際のダメージや 命中精度に対するペナルティーが 軽減されます。(個人スキル)
+skl_riding|騎乗
+skl_riding_desc|扱いの難しい馬にも乗ることが 可能になります。また、乗降時の 速度や操作性が向上します。 (個人スキル)
+skl_athletics|早駆け
+skl_athletics_desc|移動速度が向上します。(個人スキル)
+skl_shield|盾
+skl_shield_desc|1レベル上がるごとに盾への ダメージが8%%軽減されます。 また、盾をすばやく広範囲に 扱えるようになります。(個人スキル)
+skl_weapon_master|武術熟練
+skl_weapon_master_desc|武器の熟練度が上がりやすくなり、 上限も上がります。 上限は次の ように段階的に変化します： {60,100,140,180,220,260,300,340, 380,420}  (個人スキル)
+skl_reserved_9|予備技能9
+skl_reserved_9_desc|これは予備の技能です。
+skl_reserved_10|予備技能10
+skl_reserved_10_desc|これは予備の技能です。
+skl_reserved_11|予備技能11
+skl_reserved_11_desc|これは予備の技能です。
+skl_reserved_12|予備技能12
+skl_reserved_12_desc|これは予備の技能です。
+skl_reserved_13|予備技能13
+skl_reserved_13_desc|これは予備の技能です。
+skl_power_draw|剛弓
+skl_power_draw_desc|強力な弓を使えるようになります。 また、1レベル上がるごとに 与えるダメージが14%%上昇 します (上限は4＋弓が必要な剛弓レベル)。 (個人スキル)
+skl_power_throw|強肩
+skl_power_throw_desc|1レベル上がるごとに、投擲武器に よるダメージが10%%上がります。 (個人スキル)
+skl_power_strike|強打
+skl_power_strike_desc|1レベル上がるごとに、近接攻撃の ダメージが8%%上がります。 (個人スキル)
+skl_ironflesh|鋼の肉体
+skl_ironflesh_desc|1レベル上がるごとにヒットポイント が2ポイント増えます。 (個人スキル)
+skl_reserved_14|予備技能14
+skl_reserved_14_desc|これは予備の技能です。
+skl_reserved_15|予備技能15
+skl_reserved_15_desc|これは予備の技能です。
+skl_reserved_16|予備技能16
+skl_reserved_16_desc|これは予備の技能です。
+skl_reserved_17|予備技能17
+skl_reserved_17_desc|これは予備の技能です。
+skl_reserved_18|予備技能18
+skl_reserved_18_desc|これは予備の技能です。

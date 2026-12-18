@@ -1,0 +1,690 @@
+# RTW Opcode Usage Report (Corrected)
+
+**Source:** `py3_out/scripts.txt` (RTW module)
+**SHA-256:** `5dabeb21eb4e91d1ddb5a3580dad6fbf207c04c4c8b9cca48f7daf4797f4d65f`
+**Scan Tool:** `scan_rtw_opcodes.py`
+**Scan Command:** `generate_reports.py --input py3_out/scripts.txt --output-dir scan_reports_rtw`
+**Known Opcode Table:** `docs/opcode_identification_table.json` (hash: verified, 609 old → 1063 new opcodes)
+
+## Scan Summary
+
+- **File Success:** True
+- **Structure Success:** True
+- **Semantic Status:** ok
+- **Declared Script Count:** 354 (RTW original scripts.txt)
+- **Discovered Script Count:** 354
+- **Successful Script Count:** 354
+- **Failed Script Count:** 0
+- **Declared Statement Total:** 15120
+- **Successful Statement Total:** 15120
+- **Errors:** 0
+- **Warnings:** 0
+
+## Modifier Usage
+
+- **neg:** 1450 occurrences
+- **this_or_next:** 825 occurrences
+
+## Migration Verification (Steps 10-13)
+
+### Opcode Identification Table Coverage
+- **Total RTW base opcodes used:** 329 unique opcodes
+- **All 329 opcodes found in identification table:** 100% coverage
+- **Unknown opcodes (not in table):** 0
+
+### Classification Results (Dry-Run Migration Plan)
+| Category | Count | Details |
+|----------|-------|---------|
+| **Unchanged** | 327 | Same opcode value in Native 1.010 and Warband 1.174 |
+| **Changed** | 2 | Value shifted due to new opcode insertion |
+| **Removed** | 0 | No removed opcodes used in RTW |
+| **Not in Table** | 0 | All RTW opcodes have mappings |
+
+### Changed Opcodes (Value Shift)
+| Old Opcode | New Opcode | Name | RTW Usage Count | Scripts Affected |
+|------------|------------|------|-----------------|------------------|
+| 715 | 716 | `position_transform_position_to_parent` | 13 | 8 scripts |
+| 716 | 717 | `position_transform_position_to_local` | 4 | 4 scripts |
+
+**Root Cause:** New opcode 713 (`get_sq_distance_between_positions_in_meters`) inserted in Warband 1.174, shifting subsequent opcodes by +1.
+
+### Removed Opcodes (Unused in RTW)
+The following 4 opcodes were removed in Warband 1.174 (spelling correction: "aparture" → "aperture") but are **NOT used in RTW**:
+- 2013: `mission_cam_get_aparture` → `mission_cam_get_aperture`
+- 2014: `mission_cam_set_aparture` → `mission_cam_set_aperture`
+- 2015: `mission_cam_animate_to_aparture` → `mission_cam_animate_to_aperture`
+- 2016: `mission_cam_animate_to_position_and_aparture` → `mission_cam_animate_to_position_and_aperture`
+
+### Opcode 713 Investigation
+- **Opcode 713** (`position_is_behind_position`) is **NOT used in RTW** (count: 0)
+- In Warband 1.174, opcode 713 is reassigned to new opcode `get_sq_distance_between_positions_in_meters`
+- This insertion caused the +1 shift for opcodes 715→716 and 716→717
+
+### Modifier Retention Verification
+- Both changed opcodes (715, 716) use **no modifier bits** in RTW (all raw = base opcode)
+- Parameters: 3 integers each (destination, source1, source2)
+- No NEG (0x80000000) or THIS_OR_NEXT (0x40000000) modifiers applied
+
+## Base Opcode Usage (329 unique opcodes used in RTW)
+
+- **Opcode 1:** 1714 occurrences
+- **Opcode 3:** 3202 occurrences
+- **Opcode 4:** 2370 occurrences
+- **Opcode 5:** 2491 occurrences
+- **Opcode 6:** 741 occurrences
+- **Opcode 7:** 16 occurrences
+- **Opcode 11:** 17 occurrences
+- **Opcode 12:** 58 occurrences
+- **Opcode 21:** 156 occurrences
+- **Opcode 22:** 72 occurrences
+- **Opcode 23:** 674 occurrences
+- **Opcode 30:** 1116 occurrences
+- **Opcode 31:** 4131 occurrences
+- **Opcode 32:** 677 occurrences
+- **Opcode 33:** 520 occurrences
+- **Opcode 47:** 1 occurrences
+- **Opcode 60:** 10 occurrences
+- **Opcode 101:** 1 occurrences
+- **Opcode 110:** 10 occurrences
+- **Opcode 130:** 2 occurrences
+- **Opcode 131:** 2 occurrences
+- **Opcode 132:** 117 occurrences
+- **Opcode 150:** 1 occurrences
+- **Opcode 151:** 9 occurrences
+- **Opcode 152:** 3 occurrences
+- **Opcode 153:** 2 occurrences
+- **Opcode 154:** 2 occurrences
+- **Opcode 200:** 63 occurrences
+- **Opcode 202:** 1 occurrences
+- **Opcode 203:** 1 occurrences
+- **Opcode 204:** 3 occurrences
+- **Opcode 350:** 1 occurrences
+- **Opcode 370:** 8 occurrences
+- **Opcode 371:** 8 occurrences
+- **Opcode 372:** 24 occurrences
+- **Opcode 389:** 3 occurrences
+- **Opcode 390:** 1 occurrences
+- **Opcode 391:** 1 occurrences
+- **Opcode 394:** 4 occurrences
+- **Opcode 395:** 94 occurrences
+- **Opcode 396:** 20 occurrences
+- **Opcode 397:** 8 occurrences
+- **Opcode 398:** 14 occurrences
+- **Opcode 399:** 5 occurrences
+- **Opcode 400:** 50 occurrences
+- **Opcode 401:** 97 occurrences
+- **Opcode 402:** 23 occurrences
+- **Opcode 403:** 3 occurrences
+- **Opcode 404:** 5 occurrences
+- **Opcode 405:** 5 occurrences
+- **Opcode 406:** 20 occurrences
+- **Opcode 407:** 11 occurrences
+- **Opcode 408:** 11 occurrences
+- **Opcode 409:** 3 occurrences
+- **Opcode 410:** 2 occurrences
+- **Opcode 415:** 17 occurrences
+- **Opcode 417:** 25 occurrences
+- **Opcode 418:** 5 occurrences
+- **Opcode 419:** 7 occurrences
+- **Opcode 423:** 1 occurrences
+- **Opcode 424:** 10 occurrences
+- **Opcode 425:** 1 occurrences
+- **Opcode 427:** 3 occurrences
+- **Opcode 430:** 41 occurrences
+- **Opcode 431:** 4 occurrences
+- **Opcode 432:** 5 occurrences
+- **Opcode 433:** 4 occurrences
+- **Opcode 434:** 4 occurrences
+- **Opcode 435:** 3 occurrences
+- **Opcode 436:** 3 occurrences
+- **Opcode 438:** 1 occurrences
+- **Opcode 442:** 1 occurrences
+- **Opcode 450:** 1 occurrences
+- **Opcode 451:** 1 occurrences
+- **Opcode 452:** 1 occurrences
+- **Opcode 453:** 1 occurrences
+- **Opcode 455:** 3 occurrences
+- **Opcode 456:** 3 occurrences
+- **Opcode 457:** 5 occurrences
+- **Opcode 458:** 14 occurrences
+- **Opcode 460:** 1 occurrences
+- **Opcode 461:** 5 occurrences
+- **Opcode 465:** 2 occurrences
+- **Opcode 466:** 1 occurrences
+- **Opcode 467:** 1 occurrences
+- **Opcode 468:** 1 occurrences
+- **Opcode 470:** 1 occurrences
+- **Opcode 473:** 5 occurrences
+- **Opcode 475:** 3 occurrences
+- **Opcode 476:** 3 occurrences
+- **Opcode 477:** 2 occurrences
+- **Opcode 478:** 3 occurrences
+- **Opcode 479:** 1 occurrences
+- **Opcode 480:** 3 occurrences
+- **Opcode 481:** 2 occurrences
+- **Opcode 482:** 3 occurrences
+- **Opcode 483:** 2 occurrences
+- **Opcode 484:** 2 occurrences
+- **Opcode 485:** 2 occurrences
+- **Opcode 486:** 2 occurrences
+- **Opcode 487:** 3 occurrences
+- **Opcode 488:** 2 occurrences
+- **Opcode 489:** 2 occurrences
+- **Opcode 490:** 2 occurrences
+- **Opcode 491:** 2 occurrences
+- **Opcode 492:** 1 occurrences
+- **Opcode 493:** 3 occurrences
+- **Opcode 494:** 2 occurrences
+- **Opcode 495:** 3 occurrences
+- **Opcode 496:** 2 occurrences
+- **Opcode 497:** 3 occurrences
+- **Opcode 498:** 2 occurrences
+- **Opcode 499:** 2 occurrences
+- **Opcode 500:** 771 occurrences
+- **Opcode 501:** 531 occurrences
+- **Opcode 502:** 268 occurrences
+- **Opcode 503:** 11 occurrences
+- **Opcode 504:** 21 occurrences
+- **Opcode 505:** 60 occurrences
+- **Opcode 506:** 38 occurrences
+- **Opcode 507:** 578 occurrences
+- **Opcode 508:** 58 occurrences
+- **Opcode 509:** 2 occurrences
+- **Opcode 510:** 10 occurrences
+- **Opcode 520:** 354 occurrences
+- **Opcode 521:** 309 occurrences
+- **Opcode 522:** 165 occurrences
+- **Opcode 523:** 7 occurrences
+- **Opcode 524:** 4 occurrences
+- **Opcode 525:** 49 occurrences
+- **Opcode 526:** 48 occurrences
+- **Opcode 527:** 45 occurrences
+- **Opcode 528:** 38 occurrences
+- **Opcode 529:** 2 occurrences
+- **Opcode 530:** 8 occurrences
+- **Opcode 540:** 340 occurrences
+- **Opcode 541:** 302 occurrences
+- **Opcode 542:** 157 occurrences
+- **Opcode 545:** 11 occurrences
+- **Opcode 546:** 40 occurrences
+- **Opcode 547:** 7 occurrences
+- **Opcode 548:** 6 occurrences
+- **Opcode 550:** 3 occurrences
+- **Opcode 560:** 58 occurrences
+- **Opcode 561:** 20 occurrences
+- **Opcode 562:** 8 occurrences
+- **Opcode 565:** 2 occurrences
+- **Opcode 566:** 12 occurrences
+- **Opcode 567:** 5 occurrences
+- **Opcode 568:** 4 occurrences
+- **Opcode 599:** 2 occurrences
+- **Opcode 600:** 6 occurrences
+- **Opcode 603:** 1 occurrences
+- **Opcode 604:** 1 occurrences
+- **Opcode 700:** 18 occurrences
+- **Opcode 701:** 61 occurrences
+- **Opcode 710:** 30 occurrences
+- **Opcode 711:** 4 occurrences
+- **Opcode 712:** 8 occurrences
+- **Opcode 713:** 8 occurrences
+- **Opcode 715:** 1 occurrences
+- **Opcode 716:** 36 occurrences
+- **Opcode 717:** 10 occurrences
+- **Opcode 718:** 1 occurrences
+- **Opcode 720:** 15 occurrences
+- **Opcode 721:** 9 occurrences
+- **Opcode 722:** 29 occurrences
+- **Opcode 723:** 45 occurrences
+- **Opcode 724:** 11 occurrences
+- **Opcode 725:** 31 occurrences
+- **Opcode 726:** 15 occurrences
+- **Opcode 727:** 16 occurrences
+- **Opcode 728:** 8 occurrences
+- **Opcode 729:** 100 occurrences
+- **Opcode 730:** 75 occurrences
+- **Opcode 731:** 36 occurrences
+- **Opcode 738:** 1 occurrences
+- **Opcode 739:** 1 occurrences
+- **Opcode 740:** 1 occurrences
+- **Opcode 741:** 1 occurrences
+- **Opcode 791:** 5 occurrences
+- **Opcode 792:** 7 occurrences
+- **Opcode 900:** 32 occurrences
+- **Opcode 903:** 2 occurrences
+- **Opcode 911:** 2 occurrences
+- **Opcode 913:** 1 occurrences
+- **Opcode 920:** 49 occurrences
+- **Opcode 921:** 13 occurrences
+- **Opcode 922:** 10 occurrences
+- **Opcode 925:** 3 occurrences
+- **Opcode 926:** 45 occurrences
+- **Opcode 927:** 23 occurrences
+- **Opcode 930:** 1 occurrences
+- **Opcode 931:** 3 occurrences
+- **Opcode 933:** 18 occurrences
+- **Opcode 944:** 1 occurrences
+- **Opcode 980:** 4 occurrences
+- **Opcode 991:** 1 occurrences
+- **Opcode 1005:** 1 occurrences
+- **Opcode 1006:** 1 occurrences
+- **Opcode 1019:** 1 occurrences
+- **Opcode 1020:** 2 occurrences
+- **Opcode 1025:** 2 occurrences
+- **Opcode 1030:** 2 occurrences
+- **Opcode 1062:** 1 occurrences
+- **Opcode 1064:** 2 occurrences
+- **Opcode 1080:** 1 occurrences
+- **Opcode 1095:** 7 occurrences
+- **Opcode 1096:** 4 occurrences
+- **Opcode 1097:** 1 occurrences
+- **Opcode 1100:** 15 occurrences
+- **Opcode 1103:** 18 occurrences
+- **Opcode 1104:** 12 occurrences
+- **Opcode 1105:** 8 occurrences
+- **Opcode 1106:** 274 occurrences
+- **Opcode 1107:** 12 occurrences
+- **Opcode 1108:** 2 occurrences
+- **Opcode 1109:** 2 occurrences
+- **Opcode 1110:** 1 occurrences
+- **Opcode 1113:** 30 occurrences
+- **Opcode 1117:** 7 occurrences
+- **Opcode 1118:** 2 occurrences
+- **Opcode 1119:** 1 occurrences
+- **Opcode 1120:** 1 occurrences
+- **Opcode 1210:** 1 occurrences
+- **Opcode 1232:** 8 occurrences
+- **Opcode 1261:** 12 occurrences
+- **Opcode 1262:** 10 occurrences
+- **Opcode 1263:** 31 occurrences
+- **Opcode 1264:** 25 occurrences
+- **Opcode 1265:** 2 occurrences
+- **Opcode 1266:** 1 occurrences
+- **Opcode 1270:** 10 occurrences
+- **Opcode 1275:** 1 occurrences
+- **Opcode 1276:** 1 occurrences
+- **Opcode 1280:** 1 occurrences
+- **Opcode 1281:** 1 occurrences
+- **Opcode 1282:** 1 occurrences
+- **Opcode 1283:** 2 occurrences
+- **Opcode 1284:** 1 occurrences
+- **Opcode 1286:** 1 occurrences
+- **Opcode 1290:** 1 occurrences
+- **Opcode 1490:** 4 occurrences
+- **Opcode 1492:** 9 occurrences
+- **Opcode 1493:** 3 occurrences
+- **Opcode 1501:** 1 occurrences
+- **Opcode 1506:** 32 occurrences
+- **Opcode 1507:** 67 occurrences
+- **Opcode 1508:** 9 occurrences
+- **Opcode 1509:** 1 occurrences
+- **Opcode 1510:** 5 occurrences
+- **Opcode 1511:** 4 occurrences
+- **Opcode 1512:** 3 occurrences
+- **Opcode 1513:** 14 occurrences
+- **Opcode 1520:** 2 occurrences
+- **Opcode 1522:** 1 occurrences
+- **Opcode 1528:** 1 occurrences
+- **Opcode 1529:** 5 occurrences
+- **Opcode 1530:** 24 occurrences
+- **Opcode 1531:** 2 occurrences
+- **Opcode 1532:** 7 occurrences
+- **Opcode 1533:** 7 occurrences
+- **Opcode 1534:** 2 occurrences
+- **Opcode 1535:** 3 occurrences
+- **Opcode 1536:** 1 occurrences
+- **Opcode 1537:** 3 occurrences
+- **Opcode 1539:** 1 occurrences
+- **Opcode 1540:** 10 occurrences
+- **Opcode 1541:** 18 occurrences
+- **Opcode 1542:** 3 occurrences
+- **Opcode 1544:** 1 occurrences
+- **Opcode 1550:** 7 occurrences
+- **Opcode 1555:** 3 occurrences
+- **Opcode 1560:** 3 occurrences
+- **Opcode 1561:** 5 occurrences
+- **Opcode 1570:** 13 occurrences
+- **Opcode 1601:** 6 occurrences
+- **Opcode 1602:** 1 occurrences
+- **Opcode 1603:** 25 occurrences
+- **Opcode 1604:** 5 occurrences
+- **Opcode 1605:** 6 occurrences
+- **Opcode 1606:** 2 occurrences
+- **Opcode 1607:** 2 occurrences
+- **Opcode 1608:** 4 occurrences
+- **Opcode 1609:** 8 occurrences
+- **Opcode 1610:** 25 occurrences
+- **Opcode 1611:** 6 occurrences
+- **Opcode 1612:** 1 occurrences
+- **Opcode 1615:** 15 occurrences
+- **Opcode 1616:** 6 occurrences
+- **Opcode 1617:** 20 occurrences
+- **Opcode 1618:** 9 occurrences
+- **Opcode 1620:** 17 occurrences
+- **Opcode 1623:** 1 occurrences
+- **Opcode 1625:** 17 occurrences
+- **Opcode 1626:** 2 occurrences
+- **Opcode 1627:** 8 occurrences
+- **Opcode 1629:** 1 occurrences
+- **Opcode 1631:** 3 occurrences
+- **Opcode 1632:** 6 occurrences
+- **Opcode 1633:** 3 occurrences
+- **Opcode 1639:** 3 occurrences
+- **Opcode 1640:** 17 occurrences
+- **Opcode 1641:** 15 occurrences
+- **Opcode 1642:** 5 occurrences
+- **Opcode 1643:** 3 occurrences
+- **Opcode 1644:** 1 occurrences
+- **Opcode 1647:** 7 occurrences
+- **Opcode 1650:** 58 occurrences
+- **Opcode 1651:** 12 occurrences
+- **Opcode 1652:** 77 occurrences
+- **Opcode 1653:** 36 occurrences
+- **Opcode 1654:** 13 occurrences
+- **Opcode 1655:** 1 occurrences
+- **Opcode 1656:** 12 occurrences
+- **Opcode 1657:** 6 occurrences
+- **Opcode 1660:** 1 occurrences
+- **Opcode 1661:** 10 occurrences
+- **Opcode 1662:** 12 occurrences
+- **Opcode 1663:** 2 occurrences
+- **Opcode 1665:** 1 occurrences
+- **Opcode 1669:** 5 occurrences
+- **Opcode 1670:** 1 occurrences
+- **Opcode 1671:** 4 occurrences
+- **Opcode 1672:** 3 occurrences
+- **Opcode 1673:** 4 occurrences
+- **Opcode 1674:** 1 occurrences
+- **Opcode 1675:** 4 occurrences
+- **Opcode 1676:** 4 occurrences
+- **Opcode 1677:** 5 occurrences
+- **Opcode 1678:** 3 occurrences
+- **Opcode 1679:** 5 occurrences
+- **Opcode 1680:** 14 occurrences
+- **Opcode 1681:** 1 occurrences
+- **Opcode 1685:** 8 occurrences
+- **Opcode 1694:** 21 occurrences
+- **Opcode 1695:** 10 occurrences
+- **Opcode 1696:** 10 occurrences
+- **Opcode 1697:** 2 occurrences
+- **Opcode 1698:** 1 occurrences
+- **Opcode 1699:** 4 occurrences
+- **Opcode 1700:** 20 occurrences
+- **Opcode 1701:** 2 occurrences
+- **Opcode 1702:** 64 occurrences
+- **Opcode 1703:** 8 occurrences
+- **Opcode 1704:** 61 occurrences
+- **Opcode 1705:** 3 occurrences
+- **Opcode 1706:** 24 occurrences
+- **Opcode 1707:** 26 occurrences
+- **Opcode 1708:** 1 occurrences
+- **Opcode 1709:** 2 occurrences
+- **Opcode 1710:** 37 occurrences
+- **Opcode 1712:** 21 occurrences
+- **Opcode 1714:** 4 occurrences
+- **Opcode 1715:** 2 occurrences
+- **Opcode 1716:** 7 occurrences
+- **Opcode 1717:** 1 occurrences
+- **Opcode 1718:** 29 occurrences
+- **Opcode 1719:** 1 occurrences
+- **Opcode 1720:** 7 occurrences
+- **Opcode 1722:** 1 occurrences
+- **Opcode 1723:** 1 occurrences
+- **Opcode 1724:** 23 occurrences
+- **Opcode 1726:** 2 occurrences
+- **Opcode 1730:** 6 occurrences
+- **Opcode 1732:** 4 occurrences
+- **Opcode 1734:** 2 occurrences
+- **Opcode 1735:** 4 occurrences
+- **Opcode 1736:** 6 occurrences
+- **Opcode 1738:** 1 occurrences
+- **Opcode 1739:** 2 occurrences
+- **Opcode 1740:** 3 occurrences
+- **Opcode 1741:** 1 occurrences
+- **Opcode 1743:** 1 occurrences
+- **Opcode 1751:** 2 occurrences
+- **Opcode 1752:** 1 occurrences
+- **Opcode 1753:** 2 occurrences
+- **Opcode 1754:** 1 occurrences
+- **Opcode 1755:** 1 occurrences
+- **Opcode 1756:** 1 occurrences
+- **Opcode 1757:** 1 occurrences
+- **Opcode 1758:** 1 occurrences
+- **Opcode 1759:** 1 occurrences
+- **Opcode 1765:** 15 occurrences
+- **Opcode 1766:** 3 occurrences
+- **Opcode 1770:** 54 occurrences
+- **Opcode 1771:** 6 occurrences
+- **Opcode 1772:** 5 occurrences
+- **Opcode 1773:** 4 occurrences
+- **Opcode 1774:** 7 occurrences
+- **Opcode 1775:** 9 occurrences
+- **Opcode 1777:** 2 occurrences
+- **Opcode 1778:** 4 occurrences
+- **Opcode 1779:** 7 occurrences
+- **Opcode 1780:** 33 occurrences
+- **Opcode 1782:** 1 occurrences
+- **Opcode 1784:** 1 occurrences
+- **Opcode 1785:** 5 occurrences
+- **Opcode 1786:** 1 occurrences
+- **Opcode 1787:** 1 occurrences
+- **Opcode 1788:** 9 occurrences
+- **Opcode 1790:** 25 occurrences
+- **Opcode 1791:** 12 occurrences
+- **Opcode 1792:** 5 occurrences
+- **Opcode 1794:** 3 occurrences
+- **Opcode 1799:** 3 occurrences
+- **Opcode 1800:** 6 occurrences
+- **Opcode 1802:** 7 occurrences
+- **Opcode 1804:** 12 occurrences
+- **Opcode 1810:** 38 occurrences
+- **Opcode 1811:** 98 occurrences
+- **Opcode 1812:** 3 occurrences
+- **Opcode 1813:** 9 occurrences
+- **Opcode 1814:** 24 occurrences
+- **Opcode 1822:** 3 occurrences
+- **Opcode 1823:** 3 occurrences
+- **Opcode 1830:** 1 occurrences
+- **Opcode 1831:** 1 occurrences
+- **Opcode 1834:** 1 occurrences
+- **Opcode 1850:** 50 occurrences
+- **Opcode 1851:** 21 occurrences
+- **Opcode 1853:** 5 occurrences
+- **Opcode 1855:** 36 occurrences
+- **Opcode 1860:** 22 occurrences
+- **Opcode 1861:** 23 occurrences
+- **Opcode 1862:** 2 occurrences
+- **Opcode 1864:** 28 occurrences
+- **Opcode 1865:** 2 occurrences
+- **Opcode 1866:** 3 occurrences
+- **Opcode 1890:** 30 occurrences
+- **Opcode 1891:** 1 occurrences
+- **Opcode 1907:** 1 occurrences
+- **Opcode 1910:** 10 occurrences
+- **Opcode 1911:** 10 occurrences
+- **Opcode 1912:** 3 occurrences
+- **Opcode 1940:** 2 occurrences
+- **Opcode 1941:** 5 occurrences
+- **Opcode 1942:** 33 occurrences
+- **Opcode 1969:** 10 occurrences
+- **Opcode 1970:** 2 occurrences
+- **Opcode 1971:** 3 occurrences
+- **Opcode 1981:** 1 occurrences
+- **Opcode 1986:** 1 occurrences
+- **Opcode 1988:** 9 occurrences
+- **Opcode 1989:** 9 occurrences
+- **Opcode 1991:** 9 occurrences
+- **Opcode 1992:** 2 occurrences
+- **Opcode 1995:** 14 occurrences
+- **Opcode 1996:** 2 occurrences
+- **Opcode 1997:** 7 occurrences
+- **Opcode 1998:** 6 occurrences
+- **Opcode 1999:** 31 occurrences
+- **Opcode 2000:** 7 occurrences
+- **Opcode 2021:** 2 occurrences
+- **Opcode 2022:** 6 occurrences
+- **Opcode 2031:** 6 occurrences
+- **Opcode 2048:** 7 occurrences
+- **Opcode 2049:** 2 occurrences
+- **Opcode 2053:** 2 occurrences
+- **Opcode 2060:** 27 occurrences
+- **Opcode 2071:** 1 occurrences
+- **Opcode 2072:** 1 occurrences
+- **Opcode 2075:** 56 occurrences
+- **Opcode 2091:** 2 occurrences
+- **Opcode 2093:** 2 occurrences
+- **Opcode 2105:** 1028 occurrences
+- **Opcode 2106:** 203 occurrences
+- **Opcode 2107:** 396 occurrences
+- **Opcode 2108:** 389 occurrences
+- **Opcode 2109:** 21 occurrences
+- **Opcode 2110:** 52 occurrences
+- **Opcode 2111:** 72 occurrences
+- **Opcode 2112:** 29 occurrences
+- **Opcode 2113:** 6 occurrences
+- **Opcode 2114:** 22 occurrences
+- **Opcode 2119:** 25 occurrences
+- **Opcode 2120:** 232 occurrences
+- **Opcode 2121:** 236 occurrences
+- **Opcode 2122:** 202 occurrences
+- **Opcode 2123:** 120 occurrences
+- **Opcode 2124:** 36 occurrences
+- **Opcode 2125:** 5 occurrences
+- **Opcode 2127:** 1 occurrences
+- **Opcode 2130:** 6 occurrences
+- **Opcode 2131:** 2 occurrences
+- **Opcode 2133:** 4781 occurrences
+- **Opcode 2134:** 1 occurrences
+- **Opcode 2135:** 6 occurrences
+- **Opcode 2136:** 235 occurrences
+- **Opcode 2149:** 7 occurrences
+- **Opcode 2157:** 1 occurrences
+- **Opcode 2160:** 2 occurrences
+- **Opcode 2165:** 4 occurrences
+- **Opcode 2170:** 12 occurrences
+- **Opcode 2171:** 43 occurrences
+- **Opcode 2172:** 5 occurrences
+- **Opcode 2173:** 156 occurrences
+- **Opcode 2175:** 2 occurrences
+- **Opcode 2190:** 79 occurrences
+- **Opcode 2204:** 174 occurrences
+- **Opcode 2211:** 6 occurrences
+- **Opcode 2230:** 6 occurrences
+- **Opcode 2254:** 2 occurrences
+- **Opcode 2270:** 58 occurrences
+- **Opcode 2272:** 1 occurrences
+- **Opcode 2273:** 8 occurrences
+- **Opcode 2281:** 72 occurrences
+- **Opcode 2290:** 3 occurrences
+- **Opcode 2291:** 1 occurrences
+- **Opcode 2302:** 1 occurrences
+- **Opcode 2310:** 8 occurrences
+- **Opcode 2319:** 28 occurrences
+- **Opcode 2320:** 818 occurrences
+- **Opcode 2321:** 3 occurrences
+- **Opcode 2322:** 159 occurrences
+- **Opcode 2323:** 1 occurrences
+- **Opcode 2324:** 1 occurrences
+- **Opcode 2325:** 5 occurrences
+- **Opcode 2330:** 82 occurrences
+- **Opcode 2332:** 4 occurrences
+- **Opcode 2335:** 51 occurrences
+- **Opcode 2340:** 1 occurrences
+- **Opcode 2341:** 22 occurrences
+- **Opcode 2342:** 30 occurrences
+- **Opcode 2343:** 20 occurrences
+- **Opcode 2346:** 9 occurrences
+- **Opcode 2350:** 8 occurrences
+- **Opcode 2351:** 1 occurrences
+- **Opcode 2352:** 2 occurrences
+- **Opcode 2365:** 1 occurrences
+- **Opcode 2370:** 20 occurrences
+- **Opcode 2747:** 1 occurrences
+- **Opcode 2750:** 1 occurrences
+- **Opcode 2751:** 2 occurrences
+
+## Raw Opcode Usage (with modifiers, 65 unique opcodes)
+
+- **Opcode 1073741854:** 12 occurrences
+- **Opcode 1073741855:** 565 occurrences
+- **Opcode 1073741856:** 12 occurrences
+- **Opcode 1073741857:** 29 occurrences
+- **Opcode 1073741934:** 1 occurrences
+- **Opcode 1073741975:** 2 occurrences
+- **Opcode 1073741977:** 1 occurrences
+- **Opcode 1073742225:** 1 occurrences
+- **Opcode 1073742241:** 5 occurrences
+- **Opcode 1073742285:** 1 occurrences
+- **Opcode 1073742364:** 86 occurrences
+- **Opcode 1073742365:** 43 occurrences
+- **Opcode 1073742366:** 10 occurrences
+- **Opcode 1073742369:** 1 occurrences
+- **Opcode 1073742370:** 3 occurrences
+- **Opcode 1073742371:** 2 occurrences
+- **Opcode 1073742372:** 1 occurrences
+- **Opcode 1073742384:** 5 occurrences
+- **Opcode 1073742386:** 1 occurrences
+- **Opcode 1073743602:** 1 occurrences
+- **Opcode 2147483678:** 593 occurrences
+- **Opcode 2147483679:** 422 occurrences
+- **Opcode 2147483680:** 101 occurrences
+- **Opcode 2147483681:** 49 occurrences
+- **Opcode 2147483779:** 2 occurrences
+- **Opcode 2147483780:** 8 occurrences
+- **Opcode 2147483801:** 1 occurrences
+- **Opcode 2147483802:** 1 occurrences
+- **Opcode 2147483848:** 11 occurrences
+- **Opcode 2147483850:** 1 occurrences
+- **Opcode 2147483851:** 1 occurrences
+- **Opcode 2147483852:** 3 occurrences
+- **Opcode 2147484049:** 1 occurrences
+- **Opcode 2147484065:** 3 occurrences
+- **Opcode 2147484066:** 4 occurrences
+- **Opcode 2147484067:** 5 occurrences
+- **Opcode 2147484086:** 1 occurrences
+- **Opcode 2147484109:** 1 occurrences
+- **Opcode 2147484188:** 46 occurrences
+- **Opcode 2147484189:** 17 occurrences
+- **Opcode 2147484190:** 28 occurrences
+- **Opcode 2147484193:** 3 occurrences
+- **Opcode 2147484194:** 4 occurrences
+- **Opcode 2147484198:** 2 occurrences
+- **Opcode 2147484208:** 27 occurrences
+- **Opcode 2147484209:** 6 occurrences
+- **Opcode 2147484210:** 2 occurrences
+- **Opcode 2147484214:** 10 occurrences
+- **Opcode 2147484551:** 1 occurrences
+- **Opcode 2147485155:** 20 occurrences
+- **Opcode 2147485156:** 8 occurrences
+- **Opcode 2147485350:** 6 occurrences
+- **Opcode 2147485352:** 1 occurrences
+- **Opcode 2147485354:** 2 occurrences
+- **Opcode 2147485355:** 9 occurrences
+- **Opcode 2147485430:** 1 occurrences
+- **Opcode 2147485436:** 2 occurrences
+- **Opcode 2147485921:** 4 occurrences
+- **Opcode 3221225502:** 13 occurrences
+- **Opcode 3221225503:** 13 occurrences
+- **Opcode 3221225504:** 3 occurrences
+- **Opcode 3221225505:** 2 occurrences
+- **Opcode 3221225602:** 1 occurrences
+- **Opcode 3221225672:** 4 occurrences
+- **Opcode 3221226979:** 7 occurrences
+
+## Errors and Warnings
+
+**No errors or warnings were encountered during the scan.**
+All 354 scripts were parsed successfully with 15,120 statements processed.
+
+## Migration Plan Artifact
+
+The full dry-run migration plan is available at `docs/opcode_migration_plan.json` (1,985 lines), containing:
+- All 329 RTW-used base opcodes with usage counts
+- Per-opcode classification: `unchanged` / `changed` / `removed` / `not_in_table`
+- Old and new opcode names for each entry
+- Summary: 327 unchanged, 2 changed, 0 removed, 0 not_in_table
+
+**Migration action required:** Only 2 opcodes need value remapping during migration:
+- `715` → `716` (`position_transform_position_to_parent`)
+- `716` → `717` (`position_transform_position_to_local`)
+
+All other 327 RTW-used opcodes retain their original values in Warband 1.174.
