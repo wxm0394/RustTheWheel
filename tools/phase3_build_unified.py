@@ -134,7 +134,7 @@ def enc_stmt(op: int, *params: int) -> list[str]:
 def build_game_start_post_patch(op: dict[str, int], first_free_local: int) -> tuple[int, list[str]]:
     """
     Compile surgical post-init Warband 1.174 bytecode appended to game_start:
-      1. Ensure p_zendar (Barter Faire, 18) has pf_disabled (0x10000) cleared.
+      1. Ensure p_zendar (Barter Faire, 18) has pf_disabled (0x00000100 = 256) cleared.
       2. For every town p_town_1..18 (19..36) and castle p_castle_1..40 (37..76):
          if faction is in minor set (15,16,18,19), reassign alternating to
          The Red (17) / The White (20) via script_give_center_to_faction (108).
@@ -164,6 +164,7 @@ def build_game_start_post_patch(op: dict[str, int], first_free_local: int) -> tu
     op_call = op["call_script"]
     op_store_fac = op["store_faction_of_party"]
     op_p_get_slot = op["party_get_slot"]
+    op_p_set_slot = op["party_set_slot"]
     op_t_get_slot = op["troop_get_slot"]
     op_t_set_slot = op["troop_set_slot"]
     op_p_active = op["party_is_active"]
@@ -205,8 +206,8 @@ def build_game_start_post_patch(op: dict[str, int], first_free_local: int) -> tu
     def emit(opcode: int, *params: int) -> None:
         stmts.append(enc_stmt(opcode, *params))
 
-    # 1. Ensure Barter Faire (p_zendar = 18) is visible/enabled (clear pf_disabled = 0x10000 = 65536)
-    emit(op_p_flags, tag(TAG_PARTY, 18), 65536, 0)
+    # 1. Ensure Barter Faire (p_zendar = 18) is visible/enabled (clear pf_disabled = 0x00000100 = 256)
+    emit(op_p_flags, tag(TAG_PARTY, 18), 256, 0)
 
     # 2. Reassign all towns + castles currently owned by minor factions -> Red (17) / White (20)
     emit(op_assign, loc_tog, 0)
@@ -241,6 +242,16 @@ def build_game_start_post_patch(op: dict[str, int], first_free_local: int) -> tu
     emit(op_try_end)
     emit(op_try_end)
 
+    # 2b. Sync all villages to match their bound Red/White center BEFORE carving out the 4 minor enclaves
+    emit(op_try_for, loc_cur, tag(TAG_PARTY, 77), tag(TAG_PARTY, 167))  # p_village_1 .. p_salt_mine
+    emit(op_p_get_slot, loc_bnd, loc_cur, 120)  # slot_village_bound_center = 120
+    emit(op_try_begin)
+    emit(op_gt, loc_bnd, 0)
+    emit(op_store_fac, loc_fac, loc_bnd)
+    emit(op_call, scr_give_fac, loc_cur, loc_fac)
+    emit(op_try_end)
+    emit(op_try_end)
+
     # 3. Assign the 4 exact corner castles + nearest village to the 4 minor factions & leaders
     corner_assignments = [
         (48, 137, fac_k1, 228),  # Werewolves (NW): castle_12 + village_61 -> Mortifera
@@ -254,6 +265,7 @@ def build_game_start_post_patch(op: dict[str, int], first_free_local: int) -> tu
         lt = tag(TAG_TROOP, lord_idx)
         emit(op_call, scr_give_fac, cp, fac_t)
         emit(op_call, scr_give_lord, cp, lt, 0)
+        emit(op_p_set_slot, vp, 120, cp)  # rebind slot_village_bound_center -> minor castle
         emit(op_call, scr_give_fac, vp, fac_t)
         emit(op_call, scr_give_lord, vp, lt, 0)
         # 4. Buff lone castle garrison (~1.5x survival buffer); wrap cf_ script so failure never aborts game_start
@@ -261,16 +273,6 @@ def build_game_start_post_patch(op: dict[str, int], first_free_local: int) -> tu
             emit(op_try_begin)
             emit(op_call, scr_reinforce, cp)
             emit(op_try_end)
-
-    # Sync any remaining villages to match their bound center's faction
-    emit(op_try_for, loc_cur, tag(TAG_PARTY, 77), tag(TAG_PARTY, 167))  # p_village_1 .. p_salt_mine
-    emit(op_p_get_slot, loc_bnd, loc_cur, 120)  # slot_village_bound_center = 120
-    emit(op_try_begin)
-    emit(op_gt, loc_bnd, 0)
-    emit(op_store_fac, loc_fac, loc_bnd)
-    emit(op_call, scr_give_fac, loc_cur, loc_fac)
-    emit(op_try_end)
-    emit(op_try_end)
 
     # 5. Downsize each minor faction to 1 leader + 3 named lieutenants (deactivate knight_*_4..20)
     inactive_ranges = [
@@ -490,6 +492,40 @@ def patch_scripts_txt(b_scripts_path: Path, dst_path: Path, old_items_end_idx: i
     }
 
 
+EXTRA_BYTECODE_TABLES = (
+    "menus.txt",
+    "mission_templates.txt",
+    "presentations.txt",
+    "conversation.txt",
+    "simple_triggers.txt",
+    "triggers.txt",
+    "tableau_materials.txt",
+    "scene_props.txt",
+    "item_kinds1.txt",
+    "map_icons.txt",
+)
+
+
+def update_items_end_refs_other_tables(out_dir: Path, old_items_end_idx: int, new_items_end_idx: int) -> dict[str, int]:
+    """Update exact TAG_ITEM|old_items_end_idx references across all non-script bytecode TXT tables."""
+    old_tag = str(tag(TAG_ITEM, old_items_end_idx))
+    new_tag = str(tag(TAG_ITEM, new_items_end_idx))
+    pat = re.compile(rf"\b{old_tag}\b")
+    updated: dict[str, int] = {}
+    for fname in EXTRA_BYTECODE_TABLES:
+        fpath = out_dir / fname
+        if not fpath.is_file():
+            continue
+        text = fpath.read_text(encoding="utf-8-sig", errors="replace")
+        if old_tag not in text:
+            continue
+        new_text, count = pat.subn(new_tag, text)
+        if count:
+            fpath.write_text(new_text, encoding="utf-8")
+            updated[fname] = count
+    return updated
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bloodwb", type=Path, default=BLOODWB)
@@ -551,10 +587,12 @@ def main() -> int:
     itm_res = inject_rtw_items(args.bloodwb / "item_kinds1.txt", args.rtw_build / "item_kinds1.txt", out / "item_kinds1.txt")
     print(f"  [ITEMS]  {itm_res['declared_old']} -> {itm_res['declared_new']} (+{itm_res['injected_count']} RTW items, items_end {itm_res['old_items_end_idx']} -> {itm_res['new_items_end_idx']})")
 
-    # 8. Patch scripts.txt (strip '#' comment, update 6 items_end refs, append game_start minor faction setup)
+    # 8. Patch scripts.txt (strip '#' comment, update items_end refs, append game_start minor faction setup)
     op_map = load_op_map()
     scr_res = patch_scripts_txt(args.bloodwb / "scripts.txt", out / "scripts.txt", itm_res["old_items_end_idx"], itm_res["new_items_end_idx"], op_map)
-    print(f"  [SCRIPTS] stripped_comments={scr_res['stripped_comments']}, items_end_refs={scr_res['items_end_refs_updated']}, game_start ops: {scr_res['game_start_ops_before']} -> {scr_res['game_start_ops_after']} (+{scr_res['game_start_ops_added']})")
+    extra_itm_refs = update_items_end_refs_other_tables(out, itm_res["old_items_end_idx"], itm_res["new_items_end_idx"])
+    scr_res["items_end_refs_other_tables"] = extra_itm_refs
+    print(f"  [SCRIPTS] stripped_comments={scr_res['stripped_comments']}, items_end_refs={scr_res['items_end_refs_updated']}, other_tables={extra_itm_refs}, game_start ops: {scr_res['game_start_ops_before']} -> {scr_res['game_start_ops_after']} (+{scr_res['game_start_ops_added']})")
 
     # 9. Automated Verification Gate on build/RTW_Unified/
     print("\n" + "=" * 72)

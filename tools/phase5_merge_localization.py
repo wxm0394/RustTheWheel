@@ -74,7 +74,7 @@ def append_missing_entries(csv_path: Path, entries: dict[str, str]) -> int:
     if not to_add:
         return 0
     raw = csv_path.read_text(encoding="utf-8-sig", errors="replace")
-    sep = "\n" if raw.endswith("\n") or not raw else "\n"
+    sep = "" if (raw.endswith("\n") or not raw) else "\n"
     csv_path.write_text(raw + sep + "\n".join(to_add) + "\n", encoding="utf-8")
     return len(to_add)
 
