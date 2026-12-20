@@ -1,0 +1,612 @@
+{
+  "bloodwb_dir": "/agent_data/GOG Games/Mount Blade Warband/game/Modules/BloodWB",
+  "rtw_dir": "/agent_data/warband_migration/RustTheWheel/build/RustTheWheel_Warband",
+  "buckets": {
+    "Resource": {
+      "bloodwb_count": 23,
+      "rtw_count": 12,
+      "only_in_bloodwb_count": 12,
+      "only_in_rtw_count": 1,
+      "identical_count": 7,
+      "different_count": 4,
+      "only_in_bloodwb": [
+        "banners_h.brf",
+        "blackgauntlets.brf",
+        "ghoulhands.brf",
+        "hornedgloves.brf",
+        "jokergloves.brf",
+        "mercurygauntlets.brf",
+        "myfaces.brf",
+        "necrogauntlets.brf",
+        "silverwolfgloves.brf",
+        "splatterhouse.brf",
+        "terminatorhands.brf",
+        "whitewolfgloves.brf"
+      ],
+      "only_in_rtw": [
+        "bloodyhands.brf"
+      ],
+      "different": [
+        {
+          "file": "banners_b.brf",
+          "bloodwb_size": 357891,
+          "rtw_size": 98743,
+          "bloodwb_md5": "71717e3dc2a1ca1f83524dc94549ad8b",
+          "rtw_md5": "3d4b93c7c452a639998192d0eba69e77"
+        },
+        {
+          "file": "blood.brf",
+          "bloodwb_size": 10941870,
+          "rtw_size": 5075157,
+          "bloodwb_md5": "5df251883a969c9d4f77fce910d9b7b5",
+          "rtw_md5": "b30cb71d2739a06b82cbca4a52425c2d"
+        },
+        {
+          "file": "my_materials.brf",
+          "bloodwb_size": 32830,
+          "rtw_size": 33444,
+          "bloodwb_md5": "ccee988b7519c686c739efe50738f4cf",
+          "rtw_md5": "0a4a871c144719e1ec243397e3d5047e"
+        },
+        {
+          "file": "my_textures.brf",
+          "bloodwb_size": 6304,
+          "rtw_size": 6422,
+          "bloodwb_md5": "75aa5c0ff8f530f84c9d45393e8c6f5b",
+          "rtw_md5": "0daf951af32fb2b4af3ece6241460d4a"
+        }
+      ]
+    },
+    "SceneObj": {
+      "bloodwb_count": 421,
+      "rtw_count": 396,
+      "only_in_bloodwb_count": 25,
+      "only_in_rtw_count": 0,
+      "identical_count": 377,
+      "different_count": 19,
+      "only_in_bloodwb": [
+        "scn_multi_scene_1.sco",
+        "scn_multi_scene_10.sco",
+        "scn_multi_scene_11.sco",
+        "scn_multi_scene_12.sco",
+        "scn_multi_scene_13.sco",
+        "scn_multi_scene_14.sco",
+        "scn_multi_scene_15.sco",
+        "scn_multi_scene_16.sco",
+        "scn_multi_scene_17.sco",
+        "scn_multi_scene_18.sco",
+        "scn_multi_scene_19.sco",
+        "scn_multi_scene_2.sco",
+        "scn_multi_scene_20.sco",
+        "scn_multi_scene_21.sco",
+        "scn_multi_scene_3.sco",
+        "scn_multi_scene_4.sco",
+        "scn_multi_scene_5.sco",
+        "scn_multi_scene_6.sco",
+        "scn_multi_scene_7.sco",
+        "scn_multi_scene_8.sco",
+        "scn_multi_scene_9.sco",
+        "scn_random_multi_plain_large.sco",
+        "scn_random_multi_plain_medium.sco",
+        "scn_random_multi_steppe_large.sco",
+        "scn_random_multi_steppe_medium.sco"
+      ],
+      "only_in_rtw": [],
+      "different": [
+        {
+          "file": "scn_town_13_castle.sco",
+          "bloodwb_size": 7939,
+          "rtw_size": 7714,
+          "bloodwb_md5": "295d80a99ab0bb7762c8de7264d7ddbc",
+          "rtw_md5": "dd19cd958daee3b676c187c5c3230050"
+        },
+        {
+          "file": "scn_town_13_center.sco",
+          "bloodwb_size": 54080,
+          "rtw_size": 53975,
+          "bloodwb_md5": "1071989dd293d492cbe0c73b541eabc9",
+          "rtw_md5": "80a82060294d6b2b9129207ab65095c3"
+        },
+        {
+          "file": "scn_town_13_store.sco",
+          "bloodwb_size": 6019,
+          "rtw_size": 5444,
+          "bloodwb_md5": "2c21ba8aa73d6375b172df1d448d9246",
+          "rtw_md5": "2620b39cdf648723d264add1b73aba32"
+        },
+        {
+          "file": "scn_town_14_arena.sco",
+          "bloodwb_size": 34645,
+          "rtw_size": 34344,
+          "bloodwb_md5": "5ebcefd6ca3a920da990377865331951",
+          "rtw_md5": "268f9766accfc194f0425b34f69f08c1"
+        },
+        {
+          "file": "scn_town_14_castle.sco",
+          "bloodwb_size": 15819,
+          "rtw_size": 15722,
+          "bloodwb_md5": "8c7d9df5182c9e0eed1c8b22e370d6c4",
+          "rtw_md5": "027f5c27c56569922cd992ab199a8472"
+        },
+        {
+          "file": "scn_town_14_center.sco",
+          "bloodwb_size": 98892,
+          "rtw_size": 98783,
+          "bloodwb_md5": "43a9df90acf2d853d149c8fab336e39c",
+          "rtw_md5": "60787fb3350d33486cdffc7ed3881e3a"
+        },
+        {
+          "file": "scn_town_16_center.sco",
+          "bloodwb_size": 38023,
+          "rtw_size": 37914,
+          "bloodwb_md5": "ce90b29a4b27cd5e78ef2089d2efa930",
+          "rtw_md5": "cc1bc34f31b02285cf23388f6e1b478f"
+        },
+        {
+          "file": "scn_town_16_store.sco",
+          "bloodwb_size": 7739,
+          "rtw_size": 6747,
+          "bloodwb_md5": "257277c11f0cf38b6eb47eded7e32e35",
+          "rtw_md5": "0bfdc8f43cd00e7cfe0870c52fc61080"
+        },
+        {
+          "file": "scn_town_2_castle.sco",
+          "bloodwb_size": 9220,
+          "rtw_size": 7707,
+          "bloodwb_md5": "8f3c46110d4130ab3ceab4f840b1ea10",
+          "rtw_md5": "e7bb51164a621b42ce8bcc0b59393550"
+        },
+        {
+          "file": "scn_town_2_center.sco",
+          "bloodwb_size": 55720,
+          "rtw_size": 55611,
+          "bloodwb_md5": "e48222704bea7a4dc310a5cbea8f98c8",
+          "rtw_md5": "ec879ced7681d2d836cf7574c00618d0"
+        },
+        {
+          "file": "scn_town_2_store.sco",
+          "bloodwb_size": 9548,
+          "rtw_size": 8491,
+          "bloodwb_md5": "58501589255610928b826b8814a0be8b",
+          "rtw_md5": "d136c507e1f70992e605c53c86fc75d5"
+        },
+        {
+          "file": "scn_town_5_castle.sco",
+          "bloodwb_size": 10199,
+          "rtw_size": 9508,
+          "bloodwb_md5": "86ad6b7f0a17e4b42596e4e393fd5159",
+          "rtw_md5": "346b6c709283ff7071987eae9d301165"
+        },
+        {
+          "file": "scn_town_5_center.sco",
+          "bloodwb_size": 100372,
+          "rtw_size": 100263,
+          "bloodwb_md5": "8c64b74ccac1d7653d85feb8368387c2",
+          "rtw_md5": "3fde879a553876e763b92157d7ef9350"
+        },
+        {
+          "file": "scn_town_7_center.sco",
+          "bloodwb_size": 79956,
+          "rtw_size": 79749,
+          "bloodwb_md5": "5be367a1c44c9fe28c5cfffd856f61dd",
+          "rtw_md5": "d0baadf2a82f3ff17aa089f5ecba59da"
+        },
+        {
+          "file": "scn_town_7_tavern.sco",
+          "bloodwb_size": 10807,
+          "rtw_size": 10702,
+          "bloodwb_md5": "46fbb079544e6d898b7686392e4a90ff",
+          "rtw_md5": "87748310c2e6f629daf5317c4f5aa8b8"
+        },
+        {
+          "file": "scn_village_35.sco",
+          "bloodwb_size": 147162,
+          "rtw_size": 146366,
+          "bloodwb_md5": "0a0e78059ca69a1c3d7ebc586c380c10",
+          "rtw_md5": "88d84f0cfe558fc7e7d262976c2594f2"
+        },
+        {
+          "file": "scn_village_41.sco",
+          "bloodwb_size": 176195,
+          "rtw_size": 175223,
+          "bloodwb_md5": "e644046843fb4dd254401b89e7b1bc87",
+          "rtw_md5": "24fa8ec3ac72b8e5c9cf535dda7cc080"
+        },
+        {
+          "file": "scn_village_48.sco",
+          "bloodwb_size": 382791,
+          "rtw_size": 382017,
+          "bloodwb_md5": "5a36e061f89b28e3f57200dcb2cc9ff1",
+          "rtw_md5": "89be222ade6cd5d6d424f5b316c4b5dc"
+        },
+        {
+          "file": "scn_zendar_center.sco",
+          "bloodwb_size": 40797,
+          "rtw_size": 21096,
+          "bloodwb_md5": "f90d8ad5d2d68e44883534975059f3bd",
+          "rtw_md5": "1ab08b60380a66c6dc05b2d3841cb339"
+        }
+      ]
+    },
+    "Textures": {
+      "bloodwb_count": 463,
+      "rtw_count": 434,
+      "only_in_bloodwb_count": 31,
+      "only_in_rtw_count": 2,
+      "identical_count": 407,
+      "different_count": 25,
+      "only_in_bloodwb": [
+        "Artificer.dds",
+        "Blindness.dds",
+        "Brick.dds",
+        "Cleaver2.dds",
+        "EggshellBlack.dds",
+        "EggshellBlue.dds",
+        "EggshellGreen.dds",
+        "EggshellOrange.dds",
+        "EggshellPurple.dds",
+        "EggshellRed.dds",
+        "EggshellWhite.dds",
+        "EggshellYellow.dds",
+        "Ghastface.dds",
+        "Gore.dds",
+        "Gorebody.dds",
+        "GorebodyArmless.dds",
+        "GorebodyBurned.dds",
+        "Goreface1.dds",
+        "Goreface2.dds",
+        "Goreface3.dds",
+        "Goreface4.dds",
+        "NinjaCloth.dds",
+        "NinjaWeapon.dds",
+        "Saphodrunk.dds",
+        "Splatterhouse.dds",
+        "Thumbs.db",
+        "banners_kingdoms.dds",
+        "mp_ui_maps_a.dds",
+        "mp_ui_maps_b.dds",
+        "mp_ui_maps_c.dds",
+        "mp_ui_maps_d.dds"
+      ],
+      "only_in_rtw": [
+        "Bic.dds",
+        "M1A1.dds"
+      ],
+      "different": [
+        {
+          "file": "BangoSkank.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "f1b91bd187b92781cd33fbb9565e9181",
+          "rtw_md5": "61e2476aae831c7598b9cd3c6ffa7e3e"
+        },
+        {
+          "file": "BloodyHands.dds",
+          "bloodwb_size": 87536,
+          "rtw_size": 87536,
+          "bloodwb_md5": "af0fac80949d2c5e8467ca563f1034da",
+          "rtw_md5": "cff3adbd907285cbde1961aa2a88eb8d"
+        },
+        {
+          "file": "Marshal.dds",
+          "bloodwb_size": 87536,
+          "rtw_size": 87536,
+          "bloodwb_md5": "5a2d8e474e33d0a6dcdc98c30afc1a0b",
+          "rtw_md5": "c55480a8323e4e7325d3df966a8065f7"
+        },
+        {
+          "file": "Nightvision.dds",
+          "bloodwb_size": 87536,
+          "rtw_size": 87536,
+          "bloodwb_md5": "a7abe0aea67be3b29d8fb6b4b2a8e0a8",
+          "rtw_md5": "be1324ae1757691a29ec57599ad7ef6e"
+        },
+        {
+          "file": "OntheEdge.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "224915ec8afdf93e42469e7764cf6e1f",
+          "rtw_md5": "15bfd5d21db435504364ff5e717f75b5"
+        },
+        {
+          "file": "banners_g.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "6e8ef95a6c5f07257cf806539a6e0195",
+          "rtw_md5": "d9e04bd9cc2612edbb88c31d132a8da5"
+        },
+        {
+          "file": "bg2.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "bf46025a56217ca4080ac1f85640f5f2",
+          "rtw_md5": "e5ab67b81498f3181ba743e46887bc59"
+        },
+        {
+          "file": "button_drop.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "ebae7236d1722008065870ad19a514d4",
+          "rtw_md5": "2632573a49708a2cf45610634310375c"
+        },
+        {
+          "file": "character_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "42b2046213fe44b4e9bb0e1828c1fff6",
+          "rtw_md5": "cbd7ace3ccec145ae5508cc7ede48b74"
+        },
+        {
+          "file": "dialogue_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "88b1d73bcebedd2050e612e4afb450e3",
+          "rtw_md5": "07157d22cdfccc5bdeb67835c6459d5d"
+        },
+        {
+          "file": "face_gen_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "edfedd6f12999bd899c19fb059524fe5",
+          "rtw_md5": "9663b4e61f9f3cd5494b2f7316dde785"
+        },
+        {
+          "file": "interface.dds",
+          "bloodwb_size": 1048704,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "8d54f92e49dda7a25b85120a6515f9d3",
+          "rtw_md5": "08e15a36e1a4b18d75d18344968141cc"
+        },
+        {
+          "file": "inventory_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "df28d842b5a6201a627eddbe79ccd342",
+          "rtw_md5": "334264266655179216d1517b2e860219"
+        },
+        {
+          "file": "note_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "d92a8cd9609b67cb35a9c393779dcf6b",
+          "rtw_md5": "e99c26637448942ee9250b8d3aa665d9"
+        },
+        {
+          "file": "party_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "fd7859875504b22a214c29b5a72f9bba",
+          "rtw_md5": "6ef4de4af95cff176a46fc3e3c1fbac0"
+        },
+        {
+          "file": "pic_horse_archers.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "f083b544b7b500af6b2df5ecea1a467c",
+          "rtw_md5": "5baad2a9e3bf41ddcba90e4ca50290f0"
+        },
+        {
+          "file": "pic_mb_warrior_1.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "a052174b04dd7fe91b4b18ee11f82826",
+          "rtw_md5": "a0825199c48dfe99dff833b0a04bcd3f"
+        },
+        {
+          "file": "pic_mb_warrior_2.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "503152e2ca6d56ee4588be86616acaeb",
+          "rtw_md5": "345faa59d90bb18b744504806069dcee"
+        },
+        {
+          "file": "pic_mb_warrior_3.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "09f5c062da855f8f502f055268a1ae43",
+          "rtw_md5": "080ccb922722aa7e00e8897b71e83478"
+        },
+        {
+          "file": "pic_mercenary.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "2bae41efc33b2f61e92fe4a76f988f66",
+          "rtw_md5": "8c720f9569d68e607b27060d850a18cd"
+        },
+        {
+          "file": "quests_window.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "40708c33dc5f27a9ca24804fc4dbf00e",
+          "rtw_md5": "633aed11e07b19fb6eb7cb95ed57e8a2"
+        },
+        {
+          "file": "thouartdead.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 349680,
+          "bloodwb_md5": "25c6174c1b03f07dbf6f7d322dbab399",
+          "rtw_md5": "0e16a54799e33ffcbf44849d964988d1"
+        },
+        {
+          "file": "ui.dds",
+          "bloodwb_size": 1398256,
+          "rtw_size": 1398256,
+          "bloodwb_md5": "9668b1294f45a5a4536206483929ddec",
+          "rtw_md5": "c037c5aa013e9b92aaa7cebf99a37f90"
+        },
+        {
+          "file": "user_interface_b.dds",
+          "bloodwb_size": 349680,
+          "rtw_size": 87536,
+          "bloodwb_md5": "97c3928660d867f5581f23ec2f4950b3",
+          "rtw_md5": "04144ed298dafc6432a5d940f7b7a2ca"
+        },
+        {
+          "file": "warrider_logo.dds",
+          "bloodwb_size": 349712,
+          "rtw_size": 349712,
+          "bloodwb_md5": "ca92ebdb97592afb160ea398086d5be9",
+          "rtw_md5": "424ac0b8606d27489cd8f011e0f35d32"
+        }
+      ]
+    },
+    "Music": {
+      "bloodwb_count": 7,
+      "rtw_count": 6,
+      "only_in_bloodwb_count": 7,
+      "only_in_rtw_count": 6,
+      "identical_count": 0,
+      "different_count": 0,
+      "only_in_bloodwb": [
+        "Bells.wav",
+        "Birds.wav",
+        "Crickets.wav",
+        "Frogs.wav",
+        "Soundtrack.wav",
+        "Wind.wav",
+        "Wolves.wav"
+      ],
+      "only_in_rtw": [
+        "Bells.ogg",
+        "Birds.ogg",
+        "Crickets.ogg",
+        "Frogs.ogg",
+        "Wind.ogg",
+        "Wolves.ogg"
+      ],
+      "different": []
+    },
+    "Sounds": {
+      "bloodwb_count": 57,
+      "rtw_count": 11,
+      "only_in_bloodwb_count": 57,
+      "only_in_rtw_count": 11,
+      "identical_count": 0,
+      "different_count": 0,
+      "only_in_bloodwb": [
+        "Beat.wav",
+        "Deathrattle.wav",
+        "Dog.wav",
+        "Drip.wav",
+        "GameOver.ogg",
+        "Heart.ogg",
+        "Idlesaw.wav",
+        "Lasercharge.wav",
+        "Laugh.wav",
+        "Lightidle.wav",
+        "Lightswing.wav",
+        "Manscreaming1.ogg",
+        "Manscreaming2.ogg",
+        "OpeningTheme.ogg",
+        "Pause.ogg",
+        "Radio.wav",
+        "Ravens.wav",
+        "Record.wav",
+        "Rev.ogg",
+        "Riff.wav",
+        "Roll.wav",
+        "Scratch.wav",
+        "Splattermusic(1).ogg",
+        "Splattermusic(10).ogg",
+        "Splattermusic(11).ogg",
+        "Splattermusic(12).ogg",
+        "Splattermusic(13).ogg",
+        "Splattermusic(14).ogg",
+        "Splattermusic(15).ogg",
+        "Splattermusic(16).ogg",
+        "Splattermusic(17).ogg",
+        "Splattermusic(18).ogg",
+        "Splattermusic(19).ogg",
+        "Splattermusic(2).ogg",
+        "Splattermusic(3).ogg",
+        "Splattermusic(4).ogg",
+        "Splattermusic(5).ogg",
+        "Splattermusic(6).ogg",
+        "Splattermusic(7).ogg",
+        "Splattermusic(8).ogg",
+        "Splattermusic(9).ogg",
+        "StageCompleted.ogg",
+        "StageIntro.ogg",
+        "Strum.wav",
+        "Swingsaw.wav",
+        "Thunder.wav",
+        "Wind.wav",
+        "Wolves.wav",
+        "Womanscreaming.ogg",
+        "Womanscreaming2.ogg",
+        "Womanscreaming3.ogg",
+        "Womanscreaming4.ogg",
+        "Womanscreaming5.ogg",
+        "Womanscreaming6.ogg",
+        "Womanscreaming7.ogg",
+        "Womanscreaming8.ogg",
+        "Yeah.wav"
+      ],
+      "only_in_rtw": [
+        "Birds.ogg",
+        "Crickets.ogg",
+        "Deathrattle.ogg",
+        "Dog.ogg",
+        "Drip.ogg",
+        "Frogs.ogg",
+        "Radio.ogg",
+        "Ravens.ogg",
+        "Thunder.ogg",
+        "Wind.ogg",
+        "Wolves.ogg"
+      ],
+      "different": []
+    },
+    "languages": {
+      "bloodwb_count": 27,
+      "rtw_count": 1,
+      "only_in_bloodwb_count": 26,
+      "only_in_rtw_count": 0,
+      "identical_count": 0,
+      "different_count": 1,
+      "only_in_bloodwb": [
+        "cn_s/dialogs.csv",
+        "cn_s/factions.csv",
+        "cn_s/game_menus.csv",
+        "cn_s/game_strings.csv",
+        "cn_s/item_kinds.csv",
+        "cn_s/item_modifiers.csv",
+        "cn_s/parties.csv",
+        "cn_s/party_templates.csv",
+        "cn_s/quests.csv",
+        "cn_s/quick_strings.csv",
+        "cn_s/skills.csv",
+        "cn_s/skins.csv",
+        "cn_s/troops.csv",
+        "cns/dialogs.csv",
+        "cns/factions.csv",
+        "cns/game_menus.csv",
+        "cns/game_strings.csv",
+        "cns/item_kinds.csv",
+        "cns/item_modifiers.csv",
+        "cns/parties.csv",
+        "cns/party_templates.csv",
+        "cns/quests.csv",
+        "cns/quick_strings.csv",
+        "cns/skills.csv",
+        "cns/skins.csv",
+        "cns/troops.csv"
+      ],
+      "only_in_rtw": [],
+      "different": [
+        {
+          "file": "en/hints.csv",
+          "bloodwb_size": 1689,
+          "rtw_size": 610,
+          "bloodwb_md5": "48a9b7dadbf00ad95b8ee4e6e4f47b4e",
+          "rtw_md5": "665cca0a6d6edf82f0798702421157bb"
+        }
+      ]
+    }
+  },
+  "root_extras": {
+    "bloodwb_has_game_variables_txt": true,
+    "rtw_has_game_variables_txt": false,
+    "main_bmp_identical": false
+  }
+}

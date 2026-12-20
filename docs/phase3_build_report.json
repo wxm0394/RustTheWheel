@@ -1,0 +1,96 @@
+{
+  "out_dir": "/agent_data/warband_migration/RustTheWheel/build/RTW_Unified",
+  "assets": {
+    "Resource": 25,
+    "SceneObj": 421,
+    "Textures": 465,
+    "Music": 8,
+    "Sounds": 61
+  },
+  "tables_copied": [
+    "actions.txt",
+    "conversation.txt",
+    "dialog_states.txt",
+    "factions.txt",
+    "game_variables.txt",
+    "info_pages.txt",
+    "map.txt",
+    "map_icons.txt",
+    "menus.txt",
+    "meshes.txt",
+    "mission_templates.txt",
+    "particle_systems.txt",
+    "parties.txt",
+    "party_templates.txt",
+    "postfx.txt",
+    "presentations.txt",
+    "quests.txt",
+    "quick_strings.txt",
+    "scene_props.txt",
+    "scenes.txt",
+    "simple_triggers.txt",
+    "skills.txt",
+    "skins.txt",
+    "strings.txt",
+    "tableau_materials.txt",
+    "tag_uses.txt",
+    "triggers.txt",
+    "troops.txt"
+  ],
+  "music": {
+    "remapped_wav_to_ogg": 64,
+    "missing": []
+  },
+  "sounds": {
+    "samples": 399,
+    "remapped_wav_to_ogg": 23
+  },
+  "variables": {
+    "original_lines": 1418,
+    "kept_lines": 770,
+    "removed_junk_lines": 648,
+    "disambiguated_slots": [
+      "764: g_tutorial_training_ground_current_score -> g_tutorial_training_ground_current_score_slot764",
+      "766: g_presentation_obj_custom_battle_designer_18 -> g_presentation_obj_custom_battle_designer_18_slot766",
+      "767: g_presentation_obj_custom_battle_designer_18 -> g_presentation_obj_custom_battle_designer_18_slot767",
+      "768: g_presentation_obj_custom_battle_designer_18 -> g_presentation_obj_custom_battle_designer_18_slot768"
+    ],
+    "duplicates_in_kept": {}
+  },
+  "items": {
+    "declared_old": 947,
+    "injected_count": 16,
+    "declared_new": 963,
+    "old_items_end_idx": 946,
+    "new_items_end_idx": 962,
+    "injected_ids": [
+      "itm_opium",
+      "itm_lighter",
+      "itm_shovel2",
+      "itm_pitchfork2",
+      "itm_m1a1",
+      "itm_balaklava",
+      "itm_fatiguehelmet",
+      "itm_bloodyarmor",
+      "itm_bloodyshoes",
+      "itm_bloodygloves",
+      "itm_aviators",
+      "itm_blackcap",
+      "itm_swatmask",
+      "itm_swatarmor",
+      "itm_swatshoes",
+      "itm_swatgloves"
+    ]
+  },
+  "scripts": {
+    "stripped_comments": 1,
+    "items_end_refs_updated": 6,
+    "game_start_ops_before": 1227,
+    "game_start_ops_added": 143,
+    "game_start_ops_after": 1370
+  },
+  "check_A_status": "PASS",
+  "skins_missing_sounds": [],
+  "item_count_ok": true,
+  "overall_pass": true
+}

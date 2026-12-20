@@ -1,0 +1,77 @@
+{
+  "languages_dir": "/agent_data/warband_migration/RustTheWheel/build/RTW_Unified/languages",
+  "added_entries": {
+    "cn_s": {
+      "items_added": 32,
+      "factions_added": 6
+    },
+    "cns": {
+      "items_added": 32,
+      "factions_added": 0
+    }
+  },
+  "cn_s_coverage": {
+    "factions": {
+      "total": 40,
+      "translated": 38,
+      "coverage_pct": 95.0,
+      "missing_count": 1,
+      "missing_sample": [
+        "fac_culture_6"
+      ]
+    },
+    "items": {
+      "total": 963,
+      "translated": 449,
+      "coverage_pct": 46.6,
+      "missing_count": 513,
+      "missing_sample": [
+        "itm_book_firstaidkit",
+        "itm_book_calculator",
+        "itm_book_swissarmyknife",
+        "itm_book_insoles",
+        "itm_book_spurs",
+        "itm_book_shieldspike",
+        "itm_book_sling",
+        "itm_book_bowstring",
+        "itm_book_archeryglove",
+        "itm_book_pendulum",
+        "itm_book_blackbooks",
+        "itm_book_cookbook",
+        "itm_book_binoculars",
+        "itm_book_nightvision",
+        "itm_book_backpack"
+      ]
+    },
+    "troops": {
+      "total": 744,
+      "translated": 700,
+      "coverage_pct": 94.1,
+      "missing_count": 43,
+      "missing_sample": [
+        "trp_player",
+        "trp_temp_troop",
+        "trp_game",
+        "trp_unarmed_troop",
+        "trp_multiplayer_data",
+        "trp_multiplayer_profile_troop_male",
+        "trp_multiplayer_profile_troop_female",
+        "trp_swadian_crossbowman_multiplayer_ai",
+        "trp_swadian_infantry_multiplayer_ai",
+        "trp_swadian_man_at_arms_multiplayer_ai",
+        "trp_vaegir_archer_multiplayer_ai",
+        "trp_vaegir_spearman_multiplayer_ai",
+        "trp_vaegir_horseman_multiplayer_ai",
+        "trp_khergit_dismounted_lancer_multiplayer_ai",
+        "trp_khergit_veteran_horse_archer_multiplayer_ai"
+      ]
+    },
+    "party_templates": {
+      "total": 53,
+      "translated": 53,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "missing_sample": []
+    }
+  }
+}

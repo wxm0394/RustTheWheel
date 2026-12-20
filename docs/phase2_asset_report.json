@@ -1,0 +1,300 @@
+{
+  "brf": {
+    "copied": [
+      "banners_h.brf",
+      "blackgauntlets.brf",
+      "ghoulhands.brf",
+      "hornedgloves.brf",
+      "jokergloves.brf",
+      "mercurygauntlets.brf",
+      "myfaces.brf",
+      "necrogauntlets.brf",
+      "silverwolfgloves.brf",
+      "splatterhouse.brf",
+      "terminatorhands.brf",
+      "whitewolfgloves.brf"
+    ],
+    "merged": {
+      "my_textures.brf": {
+        "primary": "my_textures.brf",
+        "secondary": "my_textures.brf",
+        "output_size": 6422,
+        "section_counts": {
+          "texture": 327
+        },
+        "stats": {
+          "texture_from_primary": 327,
+          "texture_skipped_dup": 321
+        }
+      },
+      "my_materials.brf": {
+        "primary": "my_materials.brf",
+        "secondary": "my_materials.brf",
+        "output_size": 33444,
+        "section_counts": {
+          "material": 326
+        },
+        "stats": {
+          "material_from_primary": 326,
+          "material_skipped_dup": 320
+        }
+      },
+      "blood.brf": {
+        "primary": "blood.brf",
+        "secondary": "blood.brf",
+        "output_size": 11474394,
+        "section_counts": {
+          "mesh": 544,
+          "body": 28
+        },
+        "stats": {
+          "mesh_from_primary": 221,
+          "body_from_primary": 18,
+          "mesh_skipped_dup": 203,
+          "mesh_from_secondary": 323,
+          "body_skipped_dup": 18,
+          "body_from_secondary": 10
+        }
+      },
+      "banners_b.brf": {
+        "primary": "banners_b.brf",
+        "secondary": "banners_b.brf",
+        "output_size": 357891,
+        "section_counts": {
+          "mesh": 58
+        },
+        "stats": {
+          "mesh_from_primary": 58,
+          "mesh_skipped_dup": 16
+        }
+      }
+    },
+    "cross_brf_duplicates": {},
+    "splatterhouse_dedup_removed": {
+      "texture": [
+        "bloodyhands.dds",
+        "chainsaw2.dds",
+        "hockeymask2.dds",
+        "rickbody.dds"
+      ],
+      "material": [
+        "bloodyhands.dds",
+        "chainsaw2.dds",
+        "hockeymask2.dds",
+        "rickbody.dds"
+      ],
+      "mesh": [
+        "BloodyChainsaw",
+        "Bloodyhand_L",
+        "Bloodyhand_L.lod1",
+        "Bloodyhand_L.lod2",
+        "Bloodyhand_L.lod3",
+        "Bloodyhand_R",
+        "Bloodyhand_R.lod1",
+        "Bloodyhand_R.lod2",
+        "Bloodyhand_R.lod3",
+        "RickBody2",
+        "Rickfoot_L",
+        "Rickfoot_R",
+        "Shovel2"
+      ]
+    }
+  },
+  "sco": {
+    "mp_copied": [
+      "scn_multi_scene_1.sco",
+      "scn_multi_scene_10.sco",
+      "scn_multi_scene_11.sco",
+      "scn_multi_scene_12.sco",
+      "scn_multi_scene_13.sco",
+      "scn_multi_scene_14.sco",
+      "scn_multi_scene_15.sco",
+      "scn_multi_scene_16.sco",
+      "scn_multi_scene_17.sco",
+      "scn_multi_scene_18.sco",
+      "scn_multi_scene_19.sco",
+      "scn_multi_scene_2.sco",
+      "scn_multi_scene_20.sco",
+      "scn_multi_scene_21.sco",
+      "scn_multi_scene_3.sco",
+      "scn_multi_scene_4.sco",
+      "scn_multi_scene_5.sco",
+      "scn_multi_scene_6.sco",
+      "scn_multi_scene_7.sco",
+      "scn_multi_scene_8.sco",
+      "scn_multi_scene_9.sco",
+      "scn_random_multi_plain_large.sco",
+      "scn_random_multi_plain_medium.sco",
+      "scn_random_multi_steppe_large.sco",
+      "scn_random_multi_steppe_medium.sco"
+    ],
+    "synced_diff": [
+      "scn_town_13_castle.sco",
+      "scn_town_13_center.sco",
+      "scn_town_13_store.sco",
+      "scn_town_14_arena.sco",
+      "scn_town_14_castle.sco",
+      "scn_town_14_center.sco",
+      "scn_town_16_center.sco",
+      "scn_town_16_store.sco",
+      "scn_town_2_castle.sco",
+      "scn_town_2_center.sco",
+      "scn_town_2_store.sco",
+      "scn_town_5_castle.sco",
+      "scn_town_5_center.sco",
+      "scn_town_7_center.sco",
+      "scn_town_7_tavern.sco",
+      "scn_village_35.sco",
+      "scn_village_41.sco",
+      "scn_village_48.sco",
+      "scn_zendar_center.sco"
+    ],
+    "audit_count": 19
+  },
+  "textures": {
+    "copied": [
+      "Artificer.dds",
+      "Blindness.dds",
+      "Brick.dds",
+      "Cleaver2.dds",
+      "EggshellBlack.dds",
+      "EggshellBlue.dds",
+      "EggshellGreen.dds",
+      "EggshellOrange.dds",
+      "EggshellPurple.dds",
+      "EggshellRed.dds",
+      "EggshellWhite.dds",
+      "EggshellYellow.dds",
+      "Ghastface.dds",
+      "Gore.dds",
+      "Gorebody.dds",
+      "GorebodyArmless.dds",
+      "GorebodyBurned.dds",
+      "Goreface1.dds",
+      "Goreface2.dds",
+      "Goreface3.dds",
+      "Goreface4.dds",
+      "NinjaCloth.dds",
+      "NinjaWeapon.dds",
+      "Saphodrunk.dds",
+      "Splatterhouse.dds",
+      "banners_kingdoms.dds",
+      "mp_ui_maps_a.dds",
+      "mp_ui_maps_b.dds",
+      "mp_ui_maps_c.dds",
+      "mp_ui_maps_d.dds"
+    ],
+    "synced_diff": [
+      "banners_g.dds"
+    ]
+  },
+  "audio": {
+    "ffmpeg": true,
+    "music_added": [
+      {
+        "source": "Soundtrack.wav",
+        "target": "Soundtrack.ogg",
+        "src_bytes": 10880300,
+        "dst_bytes": 1700424
+      }
+    ],
+    "sounds_ogg_copied": [
+      "GameOver.ogg",
+      "Heart.ogg",
+      "Manscreaming1.ogg",
+      "Manscreaming2.ogg",
+      "OpeningTheme.ogg",
+      "Pause.ogg",
+      "Rev.ogg",
+      "Splattermusic(1).ogg",
+      "Splattermusic(10).ogg",
+      "Splattermusic(11).ogg",
+      "Splattermusic(12).ogg",
+      "Splattermusic(13).ogg",
+      "Splattermusic(14).ogg",
+      "Splattermusic(15).ogg",
+      "Splattermusic(16).ogg",
+      "Splattermusic(17).ogg",
+      "Splattermusic(18).ogg",
+      "Splattermusic(19).ogg",
+      "Splattermusic(2).ogg",
+      "Splattermusic(3).ogg",
+      "Splattermusic(4).ogg",
+      "Splattermusic(5).ogg",
+      "Splattermusic(6).ogg",
+      "Splattermusic(7).ogg",
+      "Splattermusic(8).ogg",
+      "Splattermusic(9).ogg",
+      "StageCompleted.ogg",
+      "StageIntro.ogg",
+      "Womanscreaming.ogg",
+      "Womanscreaming2.ogg",
+      "Womanscreaming3.ogg",
+      "Womanscreaming4.ogg",
+      "Womanscreaming5.ogg",
+      "Womanscreaming6.ogg",
+      "Womanscreaming7.ogg",
+      "Womanscreaming8.ogg"
+    ],
+    "sounds_wav_converted": [
+      {
+        "source": "Beat.wav",
+        "target": "Beat.ogg"
+      },
+      {
+        "source": "Idlesaw.wav",
+        "target": "Idlesaw.ogg"
+      },
+      {
+        "source": "Lasercharge.wav",
+        "target": "Lasercharge.ogg"
+      },
+      {
+        "source": "Laugh.wav",
+        "target": "Laugh.ogg"
+      },
+      {
+        "source": "Lightidle.wav",
+        "target": "Lightidle.ogg"
+      },
+      {
+        "source": "Lightswing.wav",
+        "target": "Lightswing.ogg"
+      },
+      {
+        "source": "Record.wav",
+        "target": "Record.ogg"
+      },
+      {
+        "source": "Riff.wav",
+        "target": "Riff.ogg"
+      },
+      {
+        "source": "Roll.wav",
+        "target": "Roll.ogg"
+      },
+      {
+        "source": "Scratch.wav",
+        "target": "Scratch.ogg"
+      },
+      {
+        "source": "Strum.wav",
+        "target": "Strum.ogg"
+      },
+      {
+        "source": "Swingsaw.wav",
+        "target": "Swingsaw.ogg"
+      },
+      {
+        "source": "Yeah.wav",
+        "target": "Yeah.ogg"
+      }
+    ]
+  },
+  "module_ini": {
+    "entries": 24,
+    "local_brfs": 24,
+    "missing": [],
+    "unregistered": []
+  }
+}
