@@ -676,7 +676,7 @@ def main() -> int:
         if len(toks) >= 20 and toks[3].startswith("p_"):
             pid = toks[3]
             name = toks[4]
-            nx, ny = float(toks[13]), float(toks[14])
+            nx, ny = float(toks[14]), float(toks[15])
             if pid == "p_zendar":
                 name = "Barter_Faire"
                 nx, ny = pos_barter
