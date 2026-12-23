@@ -1,0 +1,16 @@
+{
+  "parties": {
+    "parties_fixed_and_verified": 200
+  },
+  "speed_script": {
+    "action": "appended",
+    "declared_before": 450,
+    "declared_after": 451,
+    "opcodes_used": {
+      "store_script_param": 23,
+      "party_get_current_terrain": 1608,
+      "set_trigger_result": 2075
+    }
+  },
+  "check_A": "PASS"
+}

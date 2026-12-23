@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "bounds": [
+    -235.0,
+    235.0,
+    -120.0,
+    120.0
+  ],
+  "west_centers_count": 28,
+  "east_centers_count": 26,
+  "minor_pairs": {
+    "p_castle_12": [
+      48,
+      106
+    ],
+    "p_castle_14": [
+      50,
+      108
+    ],
+    "p_castle_4": [
+      40,
+      98
+    ],
+    "p_castle_30": [
+      66,
+      124
+    ]
+  },
+  "villages_bound": 90,
+  "sea_trapped": [],
+  "zh_updated": {
+    "cn_s": 152,
+    "cns": 152
+  },
+  "scripts": {
+    "itm_items_end_refs": 6,
+    "game_start_ops_after": 1562,
+    "ford_3x_speed_patched": false,
+    "comment_lines": 0
+  },
+  "check_A": "PASS"
+}

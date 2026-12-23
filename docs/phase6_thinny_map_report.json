@@ -1,0 +1,46 @@
+{
+  "version": "v7_hadrians_wall_border_south_fords",
+  "bounds": {
+    "min_x": -235.0,
+    "max_x": 235.0,
+    "min_y": -120.0,
+    "max_y": 120.0
+  },
+  "vertices": 29760,
+  "faces": 58794,
+  "map_size_bytes": 2283726,
+  "atlantic_gap_units_approx": 256.9,
+  "special_castles": {
+    "p_castle_12": {
+      "name": "Werewolf_Hollow",
+      "x": -198.0,
+      "y": 84.0,
+      "role": "WEREWOLVES"
+    },
+    "p_castle_14": {
+      "name": "Dragon_Pier",
+      "x": -198.0,
+      "y": -68.0,
+      "role": "SILVER DRAGON"
+    },
+    "p_castle_4": {
+      "name": "Baron_Keep",
+      "x": 176.0,
+      "y": 90.73,
+      "role": "VAMPIRES"
+    },
+    "p_castle_30": {
+      "name": "Abel_Abbey",
+      "x": 178.0,
+      "y": -72.0,
+      "role": "BROTHERHOOD"
+    },
+    "p_castle_20": {
+      "name": "Fort_Dublin",
+      "x": 56.0,
+      "y": 12.0,
+      "role": "IRELAND"
+    }
+  },
+  "preview_png": "/agent_data/warband_migration/RustTheWheel/docs/thinny_atlantic_map_preview.png"
+}

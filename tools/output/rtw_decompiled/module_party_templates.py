@@ -1,0 +1,47 @@
+# -*- coding: utf-8 -*-
+# Auto-decompiled from RustTheWheel 1.011 TXT for Warband 1.174 Module System
+
+from header_common import *
+from header_parties import *
+
+party_templates = [
+  ('none', 'none', 2, 0, 1, 7, []),
+  ('rescued_prisoners', 'Rescued Prisoners', 2, 0, 1, 7, []),
+  ('enemy', 'Enemy', 2, 0, 21, 7, []),
+  ('hero_party', 'Hero Party', 2, 0, 1, 7, []),
+  ('village_defenders', 'Village Defenders', 6, 0, 1, 7, [(24, 10, 20), (84, 0, 4)]),
+  ('cattle_herd', 'Cattle Herd', 2814749767106591, 0, 3, 7, [(23, 80, 120)]),
+  ('looters', 'Looters', 2251799813685257, 0, 2, 312, [(66, 4, 25)]),
+  ('manhunters', 'Fingermen', 2, 0, 17, 137, [(74, 9, 40)]),
+  ('steppe_bandits', 'Steppe Bandits', 562949953421319, 0, 2, 312, [(72, 5, 58)]),
+  ('forest_bandits', 'Forest Bandits', 562949953421321, 0, 20, 312, [(70, 5, 52)]),
+  ('mountain_bandits', 'Mountain Bandits', 562949953421321, 0, 19, 312, [(69, 5, 60)]),
+  ('sea_raiders', 'Sea Raiders', 562949953421321, 0, 2, 312, [(71, 5, 50)]),
+  ('deserters', 'Deserters', 844424930131971, 0, 18, 312, []),
+  ('merchant_caravan', 'Merchant Caravan', 5629499534606338, 0, 1, 11, [(85, 1, 1), (27, 5, 25)]),
+  ('troublesome_bandits', 'Troublesome Bandits', 2533274790658057, 0, 2, 312, [(67, 14, 55)]),
+  ('bandits_awaiting_ransom', 'Bandits Awaiting Ransom', 2533274790789129, 0, 3, 312, [(67, 24, 58), (86, 1, 1, 1)]),
+  ('kidnapped_girl', 'Kidnapped Girl', 262154, 0, 3, 7, [(86, 1, 1)]),
+  ('village_farmers', 'Village Farmers', 6, 0, 4, 7, [(24, 5, 10), (84, 3, 8)]),
+  ('spy_partners', 'Unremarkable Travellers', 844424930459650, 0, 3, 7, [(577, 1, 1), (27, 5, 11)]),
+  ('runaway_serfs', 'Runaway Serfs', 2251799814012934, 0, 3, 7, [(24, 6, 7), (84, 3, 3)]),
+  ('spy', 'Ordinary Townsman', 844424930459650, 0, 3, 7, [(576, 1, 1)]),
+  ('sacrificed_messenger', 'Sacrificed Messenger', 844424930459650, 0, 3, 7, []),
+  ('forager_party', 'Foraging Party', 1407374887747586, 0, 1, 7, []),
+  ('scout_party', 'Scouts', 281474980904962, 0, 1, 312, []),
+  ('patrol_party', 'Patrol', 562949957615618, 0, 1, 137, []),
+  ('messenger_party', 'Messenger', 4194306, 0, 1, 7, []),
+  ('raider_party', 'Raiders', 4503599627632642, 0, 1, 312, []),
+  ('raider_captives', 'Raider Captives', 0, 0, 1, 0, [(84, 6, 30, 1)]),
+  ('kingdom_caravan_party', 'Caravan', 7036874421960734, 0, 1, 7, [(85, 1, 1), (27, 12, 40)]),
+  ('prisoner_train_party', 'Prisoner Train', 1407374887747586, 0, 1, 7, []),
+  ('default_prisoners', 'Default Prisoners', 0, 0, 1, 0, [(67, 5, 10, 1)]),
+  ('center_reinforcements', 'Reinforcements', 4503599627370505, 0, 1, 137, [(25, 5, 30), (26, 4, 20)]),
+  ('kingdom_hero_party', 'War Party', 4259844, 0, 1, 137, []),
+  ('kingdom_3_reinforcements_a', 'kingdom 3 reinforcements a', 0, 0, 1, 0, [(37, 4, 7), (40, 3, 6), (43, 2, 5), (36, 1, 4)]),
+  ('kingdom_3_reinforcements_b', 'kingdom 3 reinforcements b', 0, 0, 1, 0, [(38, 4, 7), (41, 3, 6), (44, 2, 5)]),
+  ('kingdom_3_reinforcements_c', 'kingdom 3 reinforcements c', 0, 0, 1, 0, [(39, 4, 7), (42, 3, 6), (45, 2, 5)]),
+  ('kingdom_6_reinforcements_a', 'kingdom 6 reinforcements a', 0, 0, 1, 0, [(52, 4, 7), (55, 3, 6), (58, 2, 5), (51, 1, 4)]),
+  ('kingdom_6_reinforcements_b', 'kingdom 6 reinforcements b', 0, 0, 1, 0, [(53, 4, 7), (56, 3, 6), (59, 2, 5)]),
+  ('kingdom_6_reinforcements_c', 'kingdom 6 reinforcements c', 0, 0, 1, 0, [(54, 4, 7), (57, 3, 6), (60, 2, 5)]),
+]

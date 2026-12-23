@@ -1,0 +1,243 @@
+{
+  "mod_dir": "/agent_data/warband_migration/RustTheWheel/investigation/rtw_original/RustTheWheel",
+  "output_dir": "/agent_data/warband_migration/RustTheWheel/tools/output/rtw_decompiled",
+  "applied_to_port": "/agent_data/warband_migration/RustTheWheel/rtw_port",
+  "header_path": "module_system_1174/header_operations.py",
+  "changed_mappings": {
+    "713": 714,
+    "715": 716,
+    "716": 717
+  },
+  "all_ok": true,
+  "modules_decompiled": 24,
+  "bytecode_stats": {
+    "blocks_decompiled": 5905,
+    "statements_decompiled": 34741,
+    "opcodes_migrated": 36,
+    "local_fallback_blocks": 0,
+    "missing_warband_anims": {}
+  },
+  "modules": [
+    {
+      "module": "variables",
+      "declared": 500,
+      "parsed": 500,
+      "output": "tools/output/rtw_decompiled/module_variables.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "strings",
+      "declared": 1349,
+      "parsed": 1349,
+      "output": "tools/output/rtw_decompiled/module_strings.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "skills",
+      "declared": 42,
+      "parsed": 42,
+      "output": "tools/output/rtw_decompiled/module_skills.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "music",
+      "declared": 65,
+      "parsed": 65,
+      "output": "tools/output/rtw_decompiled/module_music.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "meshes",
+      "declared": 423,
+      "parsed": 423,
+      "output": "tools/output/rtw_decompiled/module_meshes.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "sounds",
+      "source_version": 2,
+      "declared": 172,
+      "parsed": 172,
+      "samples": 354,
+      "output": "tools/output/rtw_decompiled/module_sounds.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "factions",
+      "declared": 25,
+      "parsed": 25,
+      "output": "tools/output/rtw_decompiled/module_factions.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "quests",
+      "declared": 41,
+      "parsed": 41,
+      "output": "tools/output/rtw_decompiled/module_quests.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "particle_systems",
+      "declared": 46,
+      "parsed": 46,
+      "output": "tools/output/rtw_decompiled/module_particle_systems.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "scenes",
+      "declared": 412,
+      "parsed": 412,
+      "output": "tools/output/rtw_decompiled/module_scenes.py",
+      "tier": 1,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "map_icons",
+      "declared": 175,
+      "parsed": 175,
+      "output": "tools/output/rtw_decompiled/module_map_icons.py",
+      "tier": 2,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "items",
+      "source_version": 2,
+      "declared": 596,
+      "parsed": 596,
+      "output": "tools/output/rtw_decompiled/module_items.py",
+      "tier": 2,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "troops",
+      "source_version": 1,
+      "declared": 588,
+      "parsed": 588,
+      "output": "tools/output/rtw_decompiled/module_troops.py",
+      "tier": 2,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "party_templates",
+      "declared": 39,
+      "parsed": 39,
+      "output": "tools/output/rtw_decompiled/module_party_templates.py",
+      "tier": 2,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "parties",
+      "declared": 200,
+      "parsed": 200,
+      "output": "tools/output/rtw_decompiled/module_parties.py",
+      "tier": 2,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "scene_props",
+      "declared": 823,
+      "parsed": 823,
+      "output": "tools/output/rtw_decompiled/module_scene_props.py",
+      "tier": 2,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "tableau_materials",
+      "declared": 49,
+      "parsed": 49,
+      "output": "tools/output/rtw_decompiled/module_tableau_materials.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "presentations",
+      "declared": 14,
+      "parsed": 14,
+      "output": "tools/output/rtw_decompiled/module_presentations.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "scripts",
+      "declared": 354,
+      "parsed": 354,
+      "output": "tools/output/rtw_decompiled/module_scripts.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "mission_templates",
+      "declared": 35,
+      "parsed": 35,
+      "output": "tools/output/rtw_decompiled/module_mission_templates.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "game_menus",
+      "declared": 185,
+      "parsed": 185,
+      "output": "tools/output/rtw_decompiled/module_game_menus.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "simple_triggers",
+      "declared": 83,
+      "parsed": 83,
+      "output": "tools/output/rtw_decompiled/module_simple_triggers.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "triggers",
+      "declared": 23,
+      "parsed": 23,
+      "output": "tools/output/rtw_decompiled/module_triggers.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    },
+    {
+      "module": "dialogs",
+      "source_version": 1,
+      "declared": 1780,
+      "parsed": 1780,
+      "output": "tools/output/rtw_decompiled/module_dialogs.py",
+      "tier": 3,
+      "syntax_ok": true,
+      "count_match": true
+    }
+  ]
+}

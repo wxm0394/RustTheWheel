@@ -1,14 +1,10 @@
 scenesfile version 1
- 554
+ 412
 scn_random_scene random_scene 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
  0 
 scn_conversation_scene conversation_scene 0 encounter_spot bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_water water 0 none none -1000.000000 -1000.000000 1000.000000 1000.000000 -0.500000 0 
   0 
   0 
  0 
@@ -27,7 +23,7 @@ scn_random_scene_snow random_scene_snow 1792 none none 0.000000 0.000000 240.000
 scn_random_scene_desert random_scene_desert 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x0000000229602800000691a400003efe00004b34000059be 
   0 
   0 
- outer_terrain_desert_b 
+ outer_terrain_steppe 
 scn_random_scene_steppe_forest random_scene_steppe_forest 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -43,7 +39,7 @@ scn_random_scene_snow_forest random_scene_snow_forest 1792 none none 0.000000 0.
 scn_random_scene_desert_forest random_scene_desert_forest 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
- outer_terrain_desert 
+ outer_terrain_plain 
 scn_camp_scene camp_scene 1280 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -52,10 +48,10 @@ scn_camp_scene_horse_track camp_scene_horse_track 1280 none none 0.000000 0.0000
   0 
   0 
  outer_terrain_plain 
-scn_four_ways_inn four_ways_inn 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x0000000030015f2b000350d4000011a4000017ee000054af 
+scn_four_ways_inn four_ways_inn 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x0230817a00028ca300007f4a0000479400161992 
   0 
   0 
- outer_terrain_town_thir_1 
+ outer_terrain_plain 
 scn_test_scene test_scene 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x0230817a00028ca300007f4a0000479400161992 
   0 
   0 
@@ -142,7 +138,7 @@ scn_reserved12 reserved12 1 thirsty_lion bo_thirsty_lion -100.000000 -100.000000
  0 
 scn_training_ground training_ground 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x30000500400360d80000189f00002a8380006d91 
   0 
-  2  823  824 
+  2  561  562 
  outer_terrain_plain_1 
 scn_tutorial_1 tutorial_1 1 tutorial_1_scene bo_tutorial_1_scene -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -205,42 +201,42 @@ scn_training_ground_ranged_melee_5 training_ground_ranged_melee_5 256 none none 
   0 
  outer_terrain_plain 
 scn_zendar_center zendar_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300bc5430001e0780000448a0000049f00007932 
-  3  52  0  53 
+  3  51  0  52 
   0 
  outer_terrain_plain_1 
 scn_the_happy_boar the_happy_boar 1 interior_town_house_f bo_interior_town_house_f -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  51 
-  1  822 
+  1  50 
+  1  560 
  0 
 scn_zendar_merchant zendar_merchant 1 interior_town_house_i bo_interior_town_house_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
-scn_town_1_center town_1_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000003002498000035cd50000104100005e940000147b 
-  0 
-  1  827 
- outer_terrain_town_thir_1 
-scn_town_2_center town_2_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000030015f2b000350d4000011a4000017ee000054af 
-  0 
-  1  827 
- outer_terrain_town_thir_1 
-scn_town_3_center town_3_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000300214100003ecfb00002b930000051900002c29 
+scn_town_1_center town_1_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x20008a110002589600006af30000356b00002c27 
   0 
   0 
  outer_terrain_plain 
+scn_town_2_center town_2_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0xa009c7070002589600002b6300001ef60000122e 
+  0 
+  0 
+ outer_terrain_town_thir_1 
+scn_town_3_center town_3_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000002005591e00040506000059a100002cd500005052 
+  0 
+  0 
+ outer_terrain_steppe 
 scn_town_4_center town_4_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x30001d9300031ccb0000156f000048ba0000361c 
   0 
   0 
  outer_terrain_plain 
-scn_town_5_center town_5_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000300214100003ecfb00002b930000051900002c29 
-  0 
-  1  826 
- outer_terrain_plain 
-scn_town_6_center town_6_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002300491830004a529000036230000312a00003653 
+scn_town_5_center town_5_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000300798b2000380e3000037960000573900003f48 
   0 
   0 
  outer_terrain_plain 
-scn_town_7_center town_7_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300785320004c93200002bc700005e48000008d2 
+scn_town_6_center town_6_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x3000148000025896000074e600006c260000125a 
+  0 
+  0 
+ outer_terrain_plain 
+scn_town_7_center town_7_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x30050d0d0002d4b300000e2f000027d200005f66 
   0 
   0 
  outer_terrain_plain 
@@ -263,19 +259,19 @@ scn_town_11_center town_11_center 256 none none 0.000000 0.000000 100.000000 100
 scn_town_12_center town_12_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x3002cd340002b4ac00002ccd800026dc00000c1d 
   0 
   0 
- outer_terrain_town_thir_1 
+ outer_terrain_town_thir 
 scn_town_13_center town_13_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300416a600035cd600007ee80000012100003fbc 
   0 
-  1  825 
+  0 
  0 
 scn_town_14_center town_14_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000200016da000364d9000060f500007591000064e7 
   0 
   0 
  outer_terrain_steppe 
-scn_town_15_center town_15_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000030024e108003fd0100007bd300006c31000061aa 
+scn_town_15_center town_15_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x2007956000025896000037e800000e860000674b 
   0 
   0 
- outer_terrain_plain 
+ outer_terrain_steppe 
 scn_town_16_center town_16_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000130001887000334d0000073ed00004f1a00007a35 
   0 
   0 
@@ -288,119 +284,87 @@ scn_town_18_center town_18_center 256 none none 0.000000 0.000000 100.000000 100
   0 
   0 
  outer_terrain_steppe 
-scn_town_19_center town_19_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000020049cbd00025896000048e90000164400002b3f 
+scn_town_1_castle town_1_castle 1 interior_castle_y bo_interior_castle_y -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
-  0 
- outer_terrain_steppe 
-scn_town_20_center town_20_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000a0650001e9a00a505418000581f000028c800000143 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_21_center town_21_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000150051a800004190400003f8c0000352b000014d8 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_22_center town_22_center 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000025a03253200042d08000079d6000004fd00006910 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_1_castle town_1_castle 1 viking_interior_keep_a bo_viking_interior_keep_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  464 
+  1  284 
  0 
-scn_town_2_castle town_2_castle 1 viking_interior_keep_a bo_viking_interior_keep_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_2_castle town_2_castle 1 interior_castle_t bo_interior_castle_t -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  465 
+  1  285 
  0 
-scn_town_3_castle town_3_castle 1 castle_h_interior_b bo_castle_h_interior_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_3_castle town_3_castle 1 interior_castle_a bo_interior_castle_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  466 
+  1  286 
  0 
 scn_town_4_castle town_4_castle 1 interior_castle_q bo_interior_castle_q -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  467 
+  1  287 
  0 
-scn_town_5_castle town_5_castle 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_5_castle town_5_castle 1 interior_castle_c bo_interior_castle_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  468 
+  1  288 
  0 
 scn_town_6_castle town_6_castle 1 interior_castle_z bo_interior_castle_z -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  469 
+  1  289 
  0 
 scn_town_7_castle town_7_castle 1 interior_castle_v bo_interior_castle_v -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  470 
+  1  290 
  0 
 scn_town_8_castle town_8_castle 1 interior_castle_w bo_interior_castle_w -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  471 
+  1  291 
  0 
 scn_town_9_castle town_9_castle 1 interior_castle_g bo_interior_castle_g -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  472 
+  1  292 
  0 
 scn_town_10_castle town_10_castle 256 none none -100.000000 -100.000000 100.000000 100.000000 -100.000000 0x00000007300005000002308c00004a840000624700004fda 
   1  100000 
-  1  473 
+  1  293 
  0 
 scn_town_11_castle town_11_castle 1 interior_castle_i bo_interior_castle_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  474 
+  1  294 
  0 
-scn_town_12_castle town_12_castle 1 viking_interior_keep_a bo_viking_interior_keep_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_12_castle town_12_castle 1 interior_castle_x bo_interior_castle_x -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  475 
+  1  295 
  0 
 scn_town_13_castle town_13_castle 1 interior_castle_b bo_interior_castle_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  476 
+  1  296 
  0 
 scn_town_14_castle town_14_castle 1 interior_castle_g_square_keep bo_interior_castle_g_square_keep -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  477 
+  1  297 
  0 
-scn_town_15_castle town_15_castle 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_15_castle town_15_castle 1 interior_castle_e bo_interior_castle_e -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  478 
+  1  298 
  0 
 scn_town_16_castle town_16_castle 1 interior_castle_n bo_interior_castle_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  479 
+  1  299 
  0 
 scn_town_17_castle town_17_castle 1 interior_castle_g_square_keep bo_interior_castle_g_square_keep -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  480 
+  1  300 
  0 
 scn_town_18_castle town_18_castle 256 none none -100.000000 -100.000000 100.000000 100.000000 -100.000000 0x00000007300005000002308c00004a840000624700004fda 
   1  100000 
-  1  481 
+  1  301 
  0 
-scn_town_19_castle town_19_castle 1 arabian_interior_keep_a bo_arabian_interior_keep_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  482 
- 0 
-scn_town_20_castle town_20_castle 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  483 
- 0 
-scn_town_21_castle town_21_castle 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  484 
- 0 
-scn_town_22_castle town_22_castle 1 arabian_interior_keep_a bo_arabian_interior_keep_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0x00000007300005000002308c00004a840000624700004fda 
-  1  100000 
-  1  485 
- 0 
-scn_town_1_tavern town_1_tavern 1 viking_interior_tavern_a bo_viking_interior_tavern_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
+scn_town_1_tavern town_1_tavern 1 interior_town_house_f bo_interior_town_house_f -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+  0 
   0 
  0 
-scn_town_2_tavern town_2_tavern 1 viking_interior_tavern_a bo_viking_interior_tavern_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_2_tavern town_2_tavern 1 interior_tavern_e bo_interior_tavern_e -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  outer_terrain_town_thir_1 
-scn_town_3_tavern town_3_tavern 1 interior_rhodok_houses_b bo_interior_rhodok_houses_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_3_tavern town_3_tavern 1 interior_town_house_d bo_interior_town_house_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -408,7 +372,7 @@ scn_town_4_tavern town_4_tavern 1 interior_tavern_f bo_interior_tavern_f -100.00
   1  100000 
   0 
  0 
-scn_town_5_tavern town_5_tavern 1 interior_rhodok_houses_d bo_interior_rhodok_houses_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_5_tavern town_5_tavern 1 interior_tavern_h bo_interior_tavern_h -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -436,7 +400,7 @@ scn_town_11_tavern town_11_tavern 1 interior_tavern_c bo_interior_tavern_c -100.
   1  100000 
   0 
  0 
-scn_town_12_tavern town_12_tavern 1 viking_interior_tavern_a bo_viking_interior_tavern_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_12_tavern town_12_tavern 1 interior_town_house_aa bo_interior_town_house_aa -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -448,7 +412,7 @@ scn_town_14_tavern town_14_tavern 1 interior_town_house_steppe_g bo_interior_tow
   1  100000 
   0 
  0 
-scn_town_15_tavern town_15_tavern 1 interior_rhodok_houses_d bo_interior_rhodok_houses_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_15_tavern town_15_tavern 1 interior_tavern_d bo_interior_tavern_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -464,31 +428,15 @@ scn_town_18_tavern town_18_tavern 1 interior_town_house_steppe_c bo_interior_tow
   1  100000 
   0 
  0 
-scn_town_19_tavern town_19_tavern 1 interior_town_house_steppe_d bo_interior_town_house_steppe_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_1_store town_1_store 1 interior_town_house_i bo_interior_town_house_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+  0 
+  0 
+ 0 
+scn_town_2_store town_2_store 1 interior_town_house_j bo_interior_town_house_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
-scn_town_20_tavern town_20_tavern 1 interior_town_house_steppe_c bo_interior_town_house_steppe_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_21_tavern town_21_tavern 1 interior_town_house_steppe_g bo_interior_town_house_steppe_g -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_22_tavern town_22_tavern 1 interior_town_house_steppe_c bo_interior_town_house_steppe_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_1_store town_1_store 1 viking_interior_merchant_a bo_viking_interior_merchant_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_2_store town_2_store 1 viking_interior_merchant_a bo_viking_interior_merchant_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_3_store town_3_store 1 interior_rhodok_houses_d bo_interior_rhodok_houses_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_3_store town_3_store 1 interior_town_house_e bo_interior_town_house_e -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -496,7 +444,7 @@ scn_town_4_store town_4_store 1 interior_town_house_a bo_interior_town_house_a -
   1  100000 
   0 
  0 
-scn_town_5_store town_5_store 1 interior_rhodok_houses_b bo_interior_rhodok_houses_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_5_store town_5_store 1 interior_town_house_d bo_interior_town_house_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -524,7 +472,7 @@ scn_town_11_store town_11_store 1 interior_town_house_j bo_interior_town_house_j
   1  100000 
   0 
  0 
-scn_town_12_store town_12_store 1 viking_interior_merchant_a bo_viking_interior_merchant_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_12_store town_12_store 1 interior_house_a bo_interior_house_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -536,7 +484,7 @@ scn_town_14_store town_14_store 1 interior_house_extension_h bo_interior_house_e
   1  100000 
   0 
  0 
-scn_town_15_store town_15_store 1 interior_rhodok_houses_b bo_interior_rhodok_houses_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_15_store town_15_store 1 interior_town_house_c bo_interior_town_house_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -549,22 +497,6 @@ scn_town_17_store town_17_store 1 interior_town_house_steppe_g bo_interior_town_
   0 
  0 
 scn_town_18_store town_18_store 1 interior_town_house_steppe_d bo_interior_town_house_steppe_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_19_store town_19_store 1 interior_town_house_steppe_d bo_interior_town_house_steppe_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_20_store town_20_store 1 interior_town_house_steppe_d bo_interior_town_house_steppe_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_21_store town_21_store 1 interior_town_house_steppe_g bo_interior_town_house_steppe_g -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_22_store town_22_store 1 interior_town_house_steppe_d bo_interior_town_house_steppe_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -640,27 +572,11 @@ scn_town_18_arena town_18_arena 256 none none 0.000000 0.000000 100.000000 100.0
   0 
   0 
  outer_terrain_steppe 
-scn_town_19_arena town_19_arena 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002200005000005f57b00005885000046bd00006d9c 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_20_arena town_20_arena 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002200005000005f57b00005885000046bd00006d9c 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_21_arena town_21_arena 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002200005000005f57b00005885000046bd00006d9c 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_22_arena town_22_arena 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002200005000005f57b00005885000046bd00006d9c 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_1_prison town_1_prison 1 interior_prison_cell_a bo_interior_prison_cell_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_1_prison town_1_prison 1 interior_prison_a bo_interior_prison_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
-scn_town_2_prison town_2_prison 1 interior_prison_cell_a bo_interior_prison_cell_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_2_prison town_2_prison 1 interior_prison_b bo_interior_prison_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
@@ -672,7 +588,7 @@ scn_town_4_prison town_4_prison 1 interior_prison_g bo_interior_prison_g -100.00
   0 
   0 
  0 
-scn_town_5_prison town_5_prison 1 interior_prison_f bo_interior_prison_f -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_5_prison town_5_prison 1 interior_prison_h bo_interior_prison_h -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -700,7 +616,7 @@ scn_town_11_prison town_11_prison 1 dungeon_a bo_dungeon_a -100.000000 -100.0000
   1  100000 
   0 
  0 
-scn_town_12_prison town_12_prison 1 interior_prison_cell_a bo_interior_prison_cell_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_town_12_prison town_12_prison 1 interior_prison_d bo_interior_prison_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
   0 
  0 
@@ -728,46 +644,30 @@ scn_town_18_prison town_18_prison 1 interior_prison_o bo_interior_prison_o -100.
   1  100000 
   0 
  0 
-scn_town_19_prison town_19_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_20_prison town_20_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_21_prison town_21_prison 1 interior_prison_n bo_interior_prison_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_22_prison town_22_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_1_walls town_1_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300010c800054d5c00004af000005d3f00002ca0 
+scn_town_1_walls town_1_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013002491600055157000000d20000152a0000611a 
   0 
   0 
  outer_terrain_plain 
-scn_town_2_walls town_2_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300010c800054d5c00004af000005d3f00002ca0 
+scn_town_2_walls town_2_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013002491600055157000000d20000152a0000611a 
   0 
   0 
  outer_terrain_plain 
-scn_town_3_walls town_3_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000300214100003ecfb00002b930000051900002c29 
+scn_town_3_walls town_3_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000120044ecf0005955e0000119b0000290000001f11 
   0 
   0 
- outer_terrain_plain 
+ outer_terrain_steppe 
 scn_town_4_walls town_4_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300010c800054d5c00004af000005d3f00002ca0 
   0 
   0 
  outer_terrain_plain 
-scn_town_5_walls town_5_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000030024e108003fd0100007bd300006c31000061aa 
+scn_town_5_walls town_5_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000130028e320005e17b00004a14000006d70000019d 
   0 
   0 
  outer_terrain_plain 
-scn_town_6_walls town_6_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002300015e300063d8800002757000055df00001b08 
+scn_town_6_walls town_6_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300010c800054d5c00004af000005d3f00002ca0 
   0 
   0 
- sea_outer_terrain_1 
+ outer_terrain_plain 
 scn_town_7_walls town_7_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013002491600055157000000d20000152a0000611a 
   0 
   0 
@@ -800,10 +700,10 @@ scn_town_14_walls town_14_walls 256 none none 0.000000 0.000000 100.000000 100.0
   0 
   0 
  outer_terrain_steppe 
-scn_town_15_walls town_15_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000030024e108003fd0100007bd300006c31000061aa 
+scn_town_15_walls town_15_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000530040ece0005b56d000072a70000240a00001534 
   0 
   0 
- outer_terrain_plain 
+ outer_terrain_steppe 
 scn_town_16_walls town_16_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013001c98d0005b56d000072a70000240a00001e09 
   0 
   0 
@@ -816,22 +716,6 @@ scn_town_18_walls town_18_walls 256 none none 0.000000 0.000000 100.000000 100.0
   0 
   0 
  outer_terrain_steppe 
-scn_town_19_walls town_19_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002200011af00065192000067110000688300003435 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_20_walls town_20_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000a0650001e9a00a505418000581f000028c800000143 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_21_walls town_21_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000150051a800004190400003f8c0000352b000014d8 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_22_walls town_22_walls 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000025a00723200046d1b00003e020000147600004387 
-  0 
-  0 
- outer_terrain_desert 
 scn_town_1_alley town_1_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300bc5430001e0780000448a0000049f00007932 
   0 
   0 
@@ -839,7 +723,7 @@ scn_town_1_alley town_1_alley 256 none none 0.000000 0.000000 100.000000 100.000
 scn_town_2_alley town_2_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300bc5430001e0780000448a0000049f00007932 
   0 
   0 
- outer_terrain_town_thir_1 
+ outer_terrain_town_thir 
 scn_town_3_alley town_3_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300bc5430001e0780000448a0000049f00007932 
   0 
   0 
@@ -879,7 +763,7 @@ scn_town_11_alley town_11_alley 256 none none 0.000000 0.000000 100.000000 100.0
 scn_town_12_alley town_12_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300bc5430001e0780000448a0000049f00007932 
   0 
   0 
- outer_terrain_town_thir_1 
+ outer_terrain_town_thir 
 scn_town_13_alley town_13_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x300bc5430001e0780000448a0000049f00007932 
   0 
   0 
@@ -904,29 +788,13 @@ scn_town_18_alley town_18_alley 256 none none 0.000000 0.000000 100.000000 100.0
   0 
   0 
  outer_terrain_steppe 
-scn_town_19_alley town_19_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000220002f000003fd0400006e120000359900004e13 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_20_alley town_20_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000a0650001e9a00a505418000581f000028c800000143 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_21_alley town_21_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000150051a800004190400003f8c0000352b000014d8 
-  0 
-  0 
- outer_terrain_desert 
-scn_town_22_alley town_22_alley 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000025a00723200046d1b00003e0200001476000052ae 
-  0 
-  0 
- outer_terrain_desert 
 scn_castle_1_exterior castle_1_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x30054da28004050000005a76800022aa00002e3b 
   0 
   0 
  outer_terrain_steppe 
 scn_castle_1_interior castle_1_interior 1 dungeon_entry_a bo_dungeon_entry_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  486 
+  1  302 
  0 
 scn_castle_1_prison castle_1_prison 1 interior_prison_a bo_interior_prison_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -938,7 +806,7 @@ scn_castle_2_exterior castle_2_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_plain 
 scn_castle_2_interior castle_2_interior 1 interior_castle_u bo_interior_castle_u -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  487 
+  1  303 
  0 
 scn_castle_2_prison castle_2_prison 1 interior_prison_d bo_interior_prison_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -950,7 +818,7 @@ scn_castle_3_exterior castle_3_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_plain 
 scn_castle_3_interior castle_3_interior 1 interior_castle_m bo_interior_castle_m -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  488 
+  1  304 
  0 
 scn_castle_3_prison castle_3_prison 1 interior_prison_e bo_interior_prison_e -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -962,7 +830,7 @@ scn_castle_4_exterior castle_4_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_plain 
 scn_castle_4_interior castle_4_interior 1 interior_castle_k bo_interior_castle_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  489 
+  1  305 
  0 
 scn_castle_4_prison castle_4_prison 1 interior_prison_l bo_interior_prison_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -974,7 +842,7 @@ scn_castle_5_exterior castle_5_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_plain 
 scn_castle_5_interior castle_5_interior 1 interior_castle_j bo_interior_castle_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  490 
+  1  306 
  0 
 scn_castle_5_prison castle_5_prison 1 interior_prison_l bo_interior_prison_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -986,7 +854,7 @@ scn_castle_6_exterior castle_6_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_plain 
 scn_castle_6_interior castle_6_interior 1 interior_castle_p bo_interior_castle_p -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  491 
+  1  307 
  0 
 scn_castle_6_prison castle_6_prison 1 interior_prison_j bo_interior_prison_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -998,7 +866,7 @@ scn_castle_7_exterior castle_7_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_snow 
 scn_castle_7_interior castle_7_interior 1 interior_castle_o bo_interior_castle_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  492 
+  1  308 
  0 
 scn_castle_7_prison castle_7_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1010,7 +878,7 @@ scn_castle_8_exterior castle_8_exterior 256 none none 0.000000 0.000000 100.0000
  outer_terrain_plain 
 scn_castle_8_interior castle_8_interior 1 interior_castle_t bo_interior_castle_t -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  493 
+  1  309 
  0 
 scn_castle_8_prison castle_8_prison 1 interior_prison_e bo_interior_prison_e -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1019,24 +887,24 @@ scn_castle_8_prison castle_8_prison 1 interior_prison_e bo_interior_prison_e -10
 scn_castle_9_exterior castle_9_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0xa0048e000004d93700004f91000065980000229b 
   0 
   0 
- outer_terrain_steppe 
+ outer_terrain_castle_9 
 scn_castle_9_interior castle_9_interior 1 interior_castle_l bo_interior_castle_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  494 
+  1  310 
  0 
 scn_castle_9_prison castle_9_prison 1 interior_prison_d bo_interior_prison_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
-scn_castle_10_exterior castle_10_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000023007b23200049d2a00003c37000040ef000037cd 
+scn_castle_10_exterior castle_10_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0xa0045f200004751b000051cf00007f7a00002cd9 
   0 
   0 
- outer_terrain_castle_9 
-scn_castle_10_interior castle_10_interior 1 interior_castle_j bo_interior_castle_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+ outer_terrain_steppe 
+scn_castle_10_interior castle_10_interior 1 interior_castle_n bo_interior_castle_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  495 
+  1  311 
  0 
-scn_castle_10_prison castle_10_prison 1 interior_prison_l bo_interior_prison_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
+scn_castle_10_prison castle_10_prison 1 interior_prison_k bo_interior_prison_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
@@ -1046,7 +914,7 @@ scn_castle_11_exterior castle_11_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_11_interior castle_11_interior 1 interior_castle_a bo_interior_castle_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  496 
+  1  312 
  0 
 scn_castle_11_prison castle_11_prison 1 interior_prison_k bo_interior_prison_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1058,7 +926,7 @@ scn_castle_12_exterior castle_12_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_town_thir_1 
 scn_castle_12_interior castle_12_interior 1 interior_castle_y bo_interior_castle_y -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  497 
+  1  313 
  0 
 scn_castle_12_prison castle_12_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1070,7 +938,7 @@ scn_castle_13_exterior castle_13_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_13_interior castle_13_interior 1 interior_castle_v bo_interior_castle_v -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  498 
+  1  314 
  0 
 scn_castle_13_prison castle_13_prison 1 interior_prison_j bo_interior_prison_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1082,7 +950,7 @@ scn_castle_14_exterior castle_14_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_14_interior castle_14_interior 1 interior_castle_j bo_interior_castle_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  499 
+  1  315 
  0 
 scn_castle_14_prison castle_14_prison 1 interior_prison_m bo_interior_prison_m -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1094,7 +962,7 @@ scn_castle_15_exterior castle_15_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_15_interior castle_15_interior 1 interior_castle_p bo_interior_castle_p -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  500 
+  1  316 
  0 
 scn_castle_15_prison castle_15_prison 1 interior_prison_a bo_interior_prison_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1106,7 +974,7 @@ scn_castle_16_exterior castle_16_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_16_interior castle_16_interior 1 interior_castle_k bo_interior_castle_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  501 
+  1  317 
  0 
 scn_castle_16_prison castle_16_prison 1 interior_prison_l bo_interior_prison_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1118,7 +986,7 @@ scn_castle_17_exterior castle_17_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_steppe 
 scn_castle_17_interior castle_17_interior 1 interior_castle_l bo_interior_castle_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  502 
+  1  318 
  0 
 scn_castle_17_prison castle_17_prison 1 interior_prison_a bo_interior_prison_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1130,7 +998,7 @@ scn_castle_18_exterior castle_18_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_snow 
 scn_castle_18_interior castle_18_interior 1 interior_castle_n bo_interior_castle_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  503 
+  1  319 
  0 
 scn_castle_18_prison castle_18_prison 1 interior_prison_k bo_interior_prison_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1142,7 +1010,7 @@ scn_castle_19_exterior castle_19_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_snow 
 scn_castle_19_interior castle_19_interior 1 interior_castle_c bo_interior_castle_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  504 
+  1  320 
  0 
 scn_castle_19_prison castle_19_prison 1 interior_prison_e bo_interior_prison_e -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1154,19 +1022,19 @@ scn_castle_20_exterior castle_20_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_20_interior castle_20_interior 1 interior_castle_a bo_interior_castle_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  505 
+  1  321 
  0 
 scn_castle_20_prison castle_20_prison 1 interior_prison_d bo_interior_prison_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
-scn_castle_21_exterior castle_21_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000230011ab20005d57800003a2600004b7a000071ef 
+scn_castle_21_exterior castle_21_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000030011ab20005d57800003a2600004b7a000071ef 
   0 
   0 
  outer_terrain_plain 
 scn_castle_21_interior castle_21_interior 1 interior_castle_c bo_interior_castle_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  506 
+  1  322 
  0 
 scn_castle_21_prison castle_21_prison 1 interior_prison_d bo_interior_prison_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1178,7 +1046,7 @@ scn_castle_22_exterior castle_22_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_22_interior castle_22_interior 1 interior_castle_a bo_interior_castle_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  507 
+  1  323 
  0 
 scn_castle_22_prison castle_22_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1190,7 +1058,7 @@ scn_castle_23_exterior castle_23_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_23_interior castle_23_interior 1 interior_castle_y bo_interior_castle_y -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  508 
+  1  324 
  0 
 scn_castle_23_prison castle_23_prison 1 interior_prison_b bo_interior_prison_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1202,7 +1070,7 @@ scn_castle_24_exterior castle_24_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_24_interior castle_24_interior 1 castle_h_interior_b bo_castle_h_interior_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  509 
+  1  325 
  0 
 scn_castle_24_prison castle_24_prison 1 interior_prison_f bo_interior_prison_f -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1214,7 +1082,7 @@ scn_castle_25_exterior castle_25_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_25_interior castle_25_interior 1 castle_h_interior_b bo_castle_h_interior_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  510 
+  1  326 
  0 
 scn_castle_25_prison castle_25_prison 1 interior_prison_a bo_interior_prison_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1226,7 +1094,7 @@ scn_castle_26_exterior castle_26_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_26_interior castle_26_interior 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  511 
+  1  327 
  0 
 scn_castle_26_prison castle_26_prison 1 interior_prison_h bo_interior_prison_h -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1238,7 +1106,7 @@ scn_castle_27_exterior castle_27_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_27_interior castle_27_interior 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  512 
+  1  328 
  0 
 scn_castle_27_prison castle_27_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1250,7 +1118,7 @@ scn_castle_28_exterior castle_28_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_28_interior castle_28_interior 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  513 
+  1  329 
  0 
 scn_castle_28_prison castle_28_prison 1 interior_prison_j bo_interior_prison_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1262,19 +1130,19 @@ scn_castle_29_exterior castle_29_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_snow 
 scn_castle_29_interior castle_29_interior 1 interior_castle_n bo_interior_castle_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  514 
+  1  330 
  0 
 scn_castle_29_prison castle_29_prison 1 interior_prison_a bo_interior_prison_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
-scn_castle_30_exterior castle_30_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000220035e32000611840000147f00003dac00000660 
+scn_castle_30_exterior castle_30_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000620035e32000611840000147f00003dac00000660 
   0 
   0 
  outer_terrain_plain 
 scn_castle_30_interior castle_30_interior 1 interior_castle_g_square_keep bo_interior_castle_g_square_keep -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  515 
+  1  331 
  0 
 scn_castle_30_prison castle_30_prison 1 interior_prison_n bo_interior_prison_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1286,7 +1154,7 @@ scn_castle_31_exterior castle_31_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_31_interior castle_31_interior 1 interior_castle_y bo_interior_castle_y -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  516 
+  1  332 
  0 
 scn_castle_31_prison castle_31_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1298,7 +1166,7 @@ scn_castle_32_exterior castle_32_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_32_interior castle_32_interior 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  517 
+  1  333 
  0 
 scn_castle_32_prison castle_32_prison 1 interior_prison_j bo_interior_prison_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1310,7 +1178,7 @@ scn_castle_33_exterior castle_33_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_33_interior castle_33_interior 1 interior_castle_v bo_interior_castle_v -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  518 
+  1  334 
  0 
 scn_castle_33_prison castle_33_prison 1 interior_prison_d bo_interior_prison_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1322,7 +1190,7 @@ scn_castle_34_exterior castle_34_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_34_interior castle_34_interior 1 interior_castle_c bo_interior_castle_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  519 
+  1  335 
  0 
 scn_castle_34_prison castle_34_prison 1 interior_prison_f bo_interior_prison_f -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1334,7 +1202,7 @@ scn_castle_35_exterior castle_35_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_35_interior castle_35_interior 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  520 
+  1  336 
  0 
 scn_castle_35_prison castle_35_prison 1 interior_prison_f bo_interior_prison_f -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1346,7 +1214,7 @@ scn_castle_36_exterior castle_36_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_36_interior castle_36_interior 1 castle_h_interior_b bo_castle_h_interior_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  521 
+  1  337 
  0 
 scn_castle_36_prison castle_36_prison 1 interior_prison_h bo_interior_prison_h -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1358,7 +1226,7 @@ scn_castle_37_exterior castle_37_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_plain 
 scn_castle_37_interior castle_37_interior 1 interior_castle_k bo_interior_castle_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  522 
+  1  338 
  0 
 scn_castle_37_prison castle_37_prison 1 interior_prison_l bo_interior_prison_l -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1370,7 +1238,7 @@ scn_castle_38_exterior castle_38_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_steppe 
 scn_castle_38_interior castle_38_interior 256 none none -100.000000 -100.000000 100.000000 100.000000 -100.000000 0x00000007300005000002308c00004a840000624700004fda 
   1  100000 
-  1  523 
+  1  339 
  0 
 scn_castle_38_prison castle_38_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1382,7 +1250,7 @@ scn_castle_39_exterior castle_39_exterior 256 none none 0.000000 0.000000 100.00
  outer_terrain_snow 
 scn_castle_39_interior castle_39_interior 1 interior_castle_n bo_interior_castle_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  524 
+  1  340 
  0 
 scn_castle_39_prison castle_39_prison 1 interior_prison_k bo_interior_prison_k -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
@@ -1391,108 +1259,12 @@ scn_castle_39_prison castle_39_prison 1 interior_prison_k bo_interior_prison_k -
 scn_castle_40_exterior castle_40_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000012007985300055550000064d500005c060000759e 
   0 
   0 
- outer_terrain_steppe 
+ outer_terrain_plain 
 scn_castle_40_interior castle_40_interior 1 interior_castle_g_square_keep bo_interior_castle_g_square_keep -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   1  100000 
-  1  525 
+  1  341 
  0 
 scn_castle_40_prison castle_40_prison 1 interior_prison_n bo_interior_prison_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_41_exterior castle_41_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000005a0932320004cd3000004e7d00007d6e00006c58 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_41_interior castle_41_interior 1 interior_castle_y bo_interior_castle_y -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  516 
- 0 
-scn_castle_41_prison castle_41_prison 1 interior_prison_i bo_interior_prison_i -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_42_exterior castle_42_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000005a039fb20005114400004f690000467a00004400 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_42_interior castle_42_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  517 
- 0 
-scn_castle_42_prison castle_42_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_43_exterior castle_43_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000005a0ae6480004952400003e1800005d9f00002c7e 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_43_interior castle_43_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  518 
- 0 
-scn_castle_43_prison castle_43_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_44_exterior castle_44_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000053e3b2320004ed3800001eb400006277000068ea 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_44_interior castle_44_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  519 
- 0 
-scn_castle_44_prison castle_44_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_45_exterior castle_45_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000254c2ec0000042509000016da0000017200000ed3 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_45_interior castle_45_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  520 
- 0 
-scn_castle_45_prison castle_45_prison 1 interior_prison_n bo_interior_prison_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_46_exterior castle_46_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000254c2ec0000042509000016da0000017200000ed3 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_46_interior castle_46_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  521 
- 0 
-scn_castle_46_prison castle_46_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_47_exterior castle_47_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000005a07b2320002b8ad000036c80000409d00001987 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_47_interior castle_47_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  522 
- 0 
-scn_castle_47_prison castle_47_prison 1 interior_prison_n bo_interior_prison_n -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_castle_48_exterior castle_48_exterior 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000056c3da200003a0e6000002a900002d7a0000409e 
-  0 
-  0 
- outer_terrain_desert 
-scn_castle_48_interior castle_48_interior 1 arabian_interior_keep_b bo_arabian_interior_keep_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  1  522 
- 0 
-scn_castle_48_prison castle_48_prison 1 interior_prison_o bo_interior_prison_o -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
   0 
   0 
  0 
@@ -1663,7 +1435,7 @@ scn_village_41 village_41 256 none none 0.000000 0.000000 100.000000 100.000000 
 scn_village_42 village_42 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000022007b23200062d8d000060b900003b8b00006c93 
   0 
   0 
- outer_terrain_steppe 
+ outer_terrain_castle_9 
 scn_village_43 village_43 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000022000320e0005856300001d770000792700002aa1 
   0 
   0 
@@ -1740,10 +1512,10 @@ scn_village_61 village_61 256 none none 0.000000 0.000000 100.000000 100.000000 
   0 
   0 
  outer_terrain_plain 
-scn_village_62 village_62 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000143c08f060004e53a00000a500000187700007c9b 
+scn_village_62 village_62 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000130038cbc00062d8b00006cb100002b9f00002ca6 
   0 
   0 
- outer_terrain_snow 
+ outer_terrain_steppe 
 scn_village_63 village_63 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013007a6b20006258b00006bb8000074df00002f18 
   0 
   0 
@@ -1856,86 +1628,6 @@ scn_village_90 village_90 256 none none 0.000000 0.000000 100.000000 100.000000 
   0 
   0 
  outer_terrain_steppe 
-scn_village_91 village_91 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_92 village_92 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_93 village_93 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_94 village_94 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_95 village_95 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_96 village_96 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_97 village_97 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_98 village_98 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_99 village_99 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_100 village_100 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_101 village_101 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_102 village_102 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_103 village_103 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_104 village_104 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_105 village_105 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_106 village_106 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_107 village_107 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_108 village_108 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_109 village_109 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
-scn_village_110 village_110 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001500410320005a96800006b5300004edc00000d11 
-  0 
-  0 
- outer_terrain_desert 
 scn_field_1 field_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000033a059a5a0009525600002005000060e300001175 
   0 
   0 
@@ -1956,263 +1648,3 @@ scn_field_5 field_5 256 none none 0.000000 0.000000 100.000000 100.000000 -100.0
   0 
   0 
  outer_terrain_steppe 
-scn_test2 test2 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000b0078cb20003fd0000005e480000288c0000286f 
-  0 
-  0 
- outer_terrain_steppe 
-scn_test3 test3 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000b00511d98004b12e0000039f00004e6300005c7d 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_1 multi_scene_1 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300389800003a4ea000058340000637a0000399b 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_2 multi_scene_2 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000012002a0b20004992700006e54000007fe00001fd2 
-  0 
-  0 
- outer_terrain_steppe 
-scn_multi_scene_3 multi_scene_3 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013002e0b20005154500006e540000235600007b55 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_4 multi_scene_4 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300659630003c8f300003ca000006a8900003c89 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_5 multi_scene_5 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000023002a1ba0004210900003ca000006a8900007a7b 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_6 multi_scene_6 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002300494b200048524000059e80000453300001d32 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_7 multi_scene_7 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000130010e0e0005fd84000011c60000285b00005cbe 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_8 multi_scene_8 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000020004db18004611400005c918000397b00004c2e 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_9 multi_scene_9 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000400032320003c0f300001f9e000011180000031c 
-  0 
-  0 
- outer_terrain_snow 
-scn_multi_scene_10 multi_scene_10 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000003009cde1000599630000423b00005756000000af 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_11 multi_scene_11 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000030015f2b000350d4000011a4000017ee000054af 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_12 multi_scene_12 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013003d7e30005053f00003b4e0000146300006e84 
-  0 
-  0 
- outer_terrain_beach 
-scn_multi_scene_13 multi_scene_13 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300389800003a4ea000058340000637a0000399b 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_14 multi_scene_14 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000040000c910003e8fa0000538900003e9e00005301 
-  0 
-  0 
- outer_terrain_snow 
-scn_multi_scene_15 multi_scene_15 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000500b1d158005394c00001230800072880000018f 
-  0 
-  0 
- outer_terrain_desert 
-scn_multi_scene_16 multi_scene_16 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000d007abd20002c8b1000050c50000752a0000788c 
-  0 
-  0 
- outer_terrain_desert 
-scn_multi_scene_17 multi_scene_17 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000002200005000005f57b00005885000046bd00006d9c 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_18 multi_scene_18 4352 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000b00037630002308c00000c9400005d4c00000f3a 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_19 multi_scene_19 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300389800003a4ea000058340000637a0000399b 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_20 multi_scene_20 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000013002ab630004651800000d7a00007f3100002701 
-  0 
-  0 
- outer_terrain_plain 
-scn_multi_scene_21 multi_scene_21 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x0000000040000c910003e8fa0000538900003e9e00005301 
-  0 
-  0 
- outer_terrain_beach_snowy 
-scn_random_multi_plain_medium random_multi_plain_medium 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x00000001394018dd000649920004406900002920000056d7 
-  0 
-  0 
- outer_terrain_plain 
-scn_random_multi_plain_large random_multi_plain_large 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x000000013a001853000aa6a40004406900002920001e4f81 
-  0 
-  0 
- outer_terrain_plain 
-scn_random_multi_steppe_medium random_multi_steppe_medium 1792 none none 0.000000 0.000000 100.000000 100.000000 -0.500000 0x0000000128601ae300063d8f0004406900002920001e4f81 
-  0 
-  0 
- outer_terrain_steppe 
-scn_random_multi_steppe_large random_multi_steppe_large 1792 none none 0.000000 0.000000 100.000000 100.000000 -0.500000 0x000000012a00d8630009fe7f0004406900002920001e4f81 
-  0 
-  0 
- outer_terrain_steppe 
-scn_multiplayer_maps_end multiplayer_maps_end 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300389800003a4ea000058340000637a0000399b 
-  0 
-  0 
- outer_terrain_plain 
-scn_wedding wedding 1 castle_h_interior_a bo_castle_h_interior_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_lair_steppe_bandits lair_steppe_bandits 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000200c69ac80043d0d0000556b0000768400003ea9 
-  0 
-  0 
- outer_terrain_steppe 
-scn_lair_taiga_bandits lair_taiga_bandits 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000004c079c3e000499280000420f0000495d000048d6 
-  0 
-  0 
- outer_terrain_snow 
-scn_lair_desert_bandits lair_desert_bandits 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000005024cd120005595400003882000037a90000673e 
-  0 
-  0 
- outer_terrain_desert 
-scn_lair_forest_bandits lair_forest_bandits 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000b00326d90003ecfb0000657e0000213500002461 
-  0 
-  0 
- outer_terrain_plain 
-scn_lair_mountain_bandits lair_mountain_bandits 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000200434070004450c000022bf00006ad6000060ed 
-  0 
-  0 
- outer_terrain_steppe 
-scn_lair_sea_raiders lair_sea_raiders 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000000b00562e200040900000063f40000679f00006cda 
-  0 
-  0 
- sea_outer_terrain_1 
-scn_quick_battle_scene_1 quick_battle_scene_1 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x000000023002dee300045d1d000001bf0000299a0000638f 
-  0 
-  0 
- outer_terrain_plain 
-scn_quick_battle_scene_2 quick_battle_scene_2 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x0000000250001d630005114300006228000053bf00004eb9 
-  0 
-  0 
- outer_terrain_desert_b 
-scn_quick_battle_scene_3 quick_battle_scene_3 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x000000023002b76300046d2400000190000076300000692a 
-  0 
-  0 
- outer_terrain_plain 
-scn_quick_battle_scene_4 quick_battle_scene_4 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x000000025a00f23700057d5f00006d6a000050ba000036df 
-  0 
-  0 
- outer_terrain_desert_b 
-scn_quick_battle_scene_5 quick_battle_scene_5 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x000000012007985300055550000064d500005c060000759e 
-  0 
-  0 
- outer_terrain_plain 
-scn_quick_battle_maps_end quick_battle_maps_end 256 none none 0.000000 0.000000 100.000000 100.000000 -100.000000 0x00000001300389800003a4ea000058340000637a0000399b 
-  0 
-  0 
- outer_terrain_plain 
-scn_tutorial_training_ground tutorial_training_ground 256 none none 0.000000 0.000000 120.000000 120.000000 -100.000000 0x000000003000050000046d1b0000189f00002a8380006d91 
-  0 
-  0 
- outer_terrain_plain 
-scn_town_1_room town_1_room 1 viking_interior_tavern_a bo_viking_interior_tavern_a -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_town_5_room town_5_room 1 interior_town_house_d bo_interior_town_house_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_6_room town_6_room 1 interior_town_house_j bo_interior_town_house_j -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_8_room town_8_room 1 interior_house_b bo_interior_house_b -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_10_room town_10_room 1 interior_town_house_steppe_c bo_interior_town_house_steppe_c -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_town_19_room town_19_room 1 interior_town_house_steppe_d bo_interior_town_house_steppe_d -100.000000 -100.000000 100.000000 100.000000 -100.000000 0 
-  1  100000 
-  0 
- 0 
-scn_meeting_scene_steppe meeting_scene_steppe 0 ch_meet_steppe_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_plain meeting_scene_plain 0 ch_meet_plain_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_snow meeting_scene_snow 0 ch_meet_snow_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_desert meeting_scene_desert 0 ch_meet_desert_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_steppe_forest meeting_scene_steppe_forest 0 ch_meet_steppe_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_plain_forest meeting_scene_plain_forest 0 ch_meet_plain_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_snow_forest meeting_scene_snow_forest 0 ch_meet_snow_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_meeting_scene_desert_forest meeting_scene_desert_forest 0 ch_meet_desert_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_tannery enterprise_tannery 256 ch_meet_steppe_a bo_encounter_spot -40.000000 -40.000000 40.000000 40.000000 -100.000000 0x000000012004480500040902000041cb00005ae800000ff5 
-  0 
-  0 
- 0 
-scn_enterprise_winery enterprise_winery 1 winery_interior bo_winery_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_mill enterprise_mill 1 mill_interior bo_mill_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_smithy enterprise_smithy 1 smithy_interior bo_smithy_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_dyeworks enterprise_dyeworks 1 weavery_interior bo_weavery_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_linen_weavery enterprise_linen_weavery 1 weavery_interior bo_weavery_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_wool_weavery enterprise_wool_weavery 1 weavery_interior bo_weavery_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_brewery enterprise_brewery 1 brewery_interior bo_brewery_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 
-scn_enterprise_oil_press enterprise_oil_press 1 oil_press_interior bo_oil_press_interior -40.000000 -40.000000 40.000000 40.000000 -100.000000 0 
-  0 
-  0 
- 0 

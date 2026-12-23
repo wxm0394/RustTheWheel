@@ -1,2721 +1,598 @@
-import random
+# -*- coding: utf-8 -*-
+# Auto-decompiled from RustTheWheel 1.011 TXT for Warband 1.174 Module System
 
 from header_common import *
 from header_items import *
 from header_troops import *
 from header_skills import *
-from ID_factions import *
-from ID_items import *
-from ID_scenes import *
-
-####################################################################################################################
-#  Each troop contains the following fields:
-#  1) Troop id (string): used for referencing troops in other files. The prefix trp_ is automatically added before each troop-id .
-#  2) Troop name (string).
-#  3) Plural troop name (string).
-#  4) Troop flags (int). See header_troops.py for a list of available flags
-#  5) Scene (int) (only applicable to heroes) For example: scn_reyvadin_castle|entry(1) puts troop in reyvadin castle's first entry point
-#  6) Reserved (int). Put constant "reserved" or 0.
-#  7) Faction (int)
-#  8) Inventory (list): Must be a list of items
-#  9) Attributes (int): Example usage:
-#           str_6|agi_6|int_4|cha_5|level(5)
-# 10) Weapon proficiencies (int): Example usage:
-#           wp_one_handed(55)|wp_two_handed(90)|wp_polearm(36)|wp_archery(80)|wp_crossbow(24)|wp_throwing(45)
-#     The function wp(x) will create random weapon proficiencies close to value x.
-#     To make an expert archer with other weapon proficiencies close to 60 you can use something like:
-#           wp_archery(160) | wp(60)
-# 11) Skills (int): See header_skills.py to see a list of skills. Example:
-#           knows_ironflesh_3|knows_power_strike_2|knows_athletics_2|knows_riding_2
-# 12) Face code (int): You can obtain the face code by pressing ctrl+E in face generator screen
-# 13) Face code (int)(2) (only applicable to regular troops, can be omitted for heroes):
-#     The game will create random faces between Face code 1 and face code 2 for generated troops
-# 14) Troop image (string): If this variable is set, the troop will use an image rather than its 3D visual during the conversations
-#  town_1   Sargoth
-#  town_2   Tihr
-#  town_3   Veluca
-#  town_4   Suno
-#  town_5   Jelkala
-#  town_6   Praven
-#  town_7   Uxkhal
-#  town_8   Reyvadin
-#  town_9   Khudan
-#  town_10  Tulga
-#  town_11  Curaw
-#  town_12  Wercheg
-#  town_13  Rivacheg
-#  town_14  Halmar
-####################################################################################################################
-
-# Some constant and function declarations to be used below... 
-# wp_one_handed () | wp_two_handed () | wp_polearm () | wp_archery () | wp_crossbow () | wp_throwing ()
-def wp(x):
-  n = 0
-  r = 10 + int(x / 10)
-#  n |= wp_one_handed(x + random.randrange(r))
-#  n |= wp_two_handed(x + random.randrange(r))
-#  n |= wp_polearm(x + random.randrange(r))
-#  n |= wp_archery(x + random.randrange(r))
-#  n |= wp_crossbow(x + random.randrange(r))
-#  n |= wp_throwing(x + random.randrange(r))
-  n |= wp_one_handed(x)
-  n |= wp_two_handed(x)
-  n |= wp_polearm(x)
-  n |= wp_archery(x)
-  n |= wp_crossbow(x)
-  n |= wp_throwing(x)
-  return n
-
-def wpe(m,a,c,t):
-   n = 0
-   n |= wp_one_handed(m)
-   n |= wp_two_handed(m)
-   n |= wp_polearm(m)
-   n |= wp_archery(a)
-   n |= wp_crossbow(c)
-   n |= wp_throwing(t)
-   return n
-
-def wpex(o,w,p,a,c,t):
-   n = 0
-   n |= wp_one_handed(o)
-   n |= wp_two_handed(w)
-   n |= wp_polearm(p)
-   n |= wp_archery(a)
-   n |= wp_crossbow(c)
-   n |= wp_throwing(t)
-   return n
-   
-def wp_melee(x):
-  n = 0
-  r = 10 + int(x / 10)
-#  n |= wp_one_handed(x + random.randrange(r))
-#  n |= wp_two_handed(x + random.randrange(r))
-#  n |= wp_polearm(x + random.randrange(r))
-  n |= wp_one_handed(x + 20)
-  n |= wp_two_handed(x)
-  n |= wp_polearm(x + 10)
-  return n
-
-#Skills
-knows_common = knows_riding_1|knows_trade_2|knows_inventory_management_2|knows_prisoner_management_1|knows_leadership_1
-knows_common_multiplayer = knows_trade_10|knows_inventory_management_10|knows_prisoner_management_10|knows_leadership_10|knows_spotting_10|knows_pathfinding_10|knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10
-def_attrib = str_7 | agi_5 | int_4 | cha_4
-def_attrib_multiplayer = int_30 | cha_30
-
-
-
-knows_lord_1 = knows_riding_3|knows_trade_2|knows_inventory_management_2|knows_tactics_4|knows_prisoner_management_4|knows_leadership_7
-
-knows_warrior_npc = knows_weapon_master_2|knows_ironflesh_1|knows_athletics_1|knows_power_strike_2|knows_riding_2|knows_shield_1|knows_inventory_management_2
-knows_merchant_npc = knows_riding_2|knows_trade_3|knows_inventory_management_3 #knows persuasion
-knows_tracker_npc = knows_weapon_master_1|knows_athletics_2|knows_spotting_2|knows_pathfinding_2|knows_tracking_2|knows_ironflesh_1|knows_inventory_management_2
-
-lord_attrib = str_20|agi_20|int_20|cha_20|level(38)
-
-knight_attrib_1 = str_15|agi_14|int_8|cha_16|level(22)
-knight_attrib_2 = str_16|agi_16|int_10|cha_18|level(26)
-knight_attrib_3 = str_18|agi_17|int_12|cha_20|level(30)
-knight_attrib_4 = str_19|agi_19|int_13|cha_22|level(35)
-knight_attrib_5 = str_20|agi_20|int_15|cha_25|level(41)
-knight_skills_1 = knows_riding_3|knows_ironflesh_2|knows_power_strike_3|knows_athletics_1|knows_tactics_2|knows_prisoner_management_1|knows_leadership_3
-knight_skills_2 = knows_riding_4|knows_ironflesh_3|knows_power_strike_4|knows_athletics_2|knows_tactics_3|knows_prisoner_management_2|knows_leadership_5
-knight_skills_3 = knows_riding_5|knows_ironflesh_4|knows_power_strike_5|knows_athletics_3|knows_tactics_4|knows_prisoner_management_2|knows_leadership_6
-knight_skills_4 = knows_riding_6|knows_ironflesh_5|knows_power_strike_6|knows_athletics_4|knows_tactics_5|knows_prisoner_management_3|knows_leadership_7
-knight_skills_5 = knows_riding_7|knows_ironflesh_6|knows_power_strike_7|knows_athletics_5|knows_tactics_6|knows_prisoner_management_3|knows_leadership_9
-
-#These face codes are generated by the in-game face generator.
-#Enable edit mode and press ctrl+E in face generator screen to obtain face codes.
-
-
-reserved = 0
-
-no_scene = 0
-
-swadian_face_younger_1 = 0x0000000000000001124000000020000000000000001c00800000000000000000
-swadian_face_young_1   = 0x0000000400000001124000000020000000000000001c00800000000000000000
-swadian_face_middle_1  = 0x0000000800000001124000000020000000000000001c00800000000000000000
-swadian_face_old_1     = 0x0000000d00000001124000000020000000000000001c00800000000000000000
-swadian_face_older_1   = 0x0000000fc0000001124000000020000000000000001c00800000000000000000
-
-swadian_face_younger_2 = 0x00000000000062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-swadian_face_young_2   = 0x00000003c00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-swadian_face_middle_2  = 0x00000007c00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-swadian_face_old_2     = 0x0000000bc00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-swadian_face_older_2   = 0x0000000fc00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-
-vaegir_face_younger_1 = 0x0000000000000001124000000020000000000000001c00800000000000000000
-vaegir_face_young_1   = 0x0000000400000001124000000020000000000000001c00800000000000000000
-vaegir_face_middle_1  = 0x0000000800000001124000000020000000000000001c00800000000000000000
-vaegir_face_old_1     = 0x0000000d00000001124000000020000000000000001c00800000000000000000
-vaegir_face_older_1   = 0x0000000fc0000001124000000020000000000000001c00800000000000000000
-
-vaegir_face_younger_2 = 0x000000003f00230c4deeffffffffffff00000000001efff90000000000000000
-vaegir_face_young_2   = 0x00000003bf00230c4deeffffffffffff00000000001efff90000000000000000
-vaegir_face_middle_2  = 0x00000007bf00230c4deeffffffffffff00000000001efff90000000000000000
-vaegir_face_old_2     = 0x0000000cbf00230c4deeffffffffffff00000000001efff90000000000000000
-vaegir_face_older_2   = 0x0000000ff100230c4deeffffffffffff00000000001efff90000000000000000
-
-khergit_face_younger_1 = 0x0000000009003109207000000000000000000000001c80470000000000000000
-khergit_face_young_1   = 0x00000003c9003109207000000000000000000000001c80470000000000000000
-khergit_face_middle_1  = 0x00000007c9003109207000000000000000000000001c80470000000000000000
-khergit_face_old_1     = 0x0000000b89003109207000000000000000000000001c80470000000000000000
-khergit_face_older_1   = 0x0000000fc9003109207000000000000000000000001c80470000000000000000
-
-khergit_face_younger_2 = 0x000000003f0061cd6d7ffbdf9df6ebee00000000001ffb7f0000000000000000
-khergit_face_young_2   = 0x00000003bf0061cd6d7ffbdf9df6ebee00000000001ffb7f0000000000000000
-khergit_face_middle_2  = 0x000000077f0061cd6d7ffbdf9df6ebee00000000001ffb7f0000000000000000
-khergit_face_old_2     = 0x0000000b3f0061cd6d7ffbdf9df6ebee00000000001ffb7f0000000000000000
-khergit_face_older_2   = 0x0000000fff0061cd6d7ffbdf9df6ebee00000000001ffb7f0000000000000000
-
-nord_face_younger_1 = 0x0000000000000001124000000020000000000000001c00800000000000000000
-nord_face_young_1   = 0x0000000400000001124000000020000000000000001c00800000000000000000
-nord_face_middle_1  = 0x0000000800000001124000000020000000000000001c00800000000000000000
-nord_face_old_1     = 0x0000000d00000001124000000020000000000000001c00800000000000000000
-nord_face_older_1   = 0x0000000fc0000001124000000020000000000000001c00800000000000000000
-
-nord_face_younger_2 = 0x00000000310023084deeffffffffffff00000000001efff90000000000000000
-nord_face_young_2   = 0x00000003b10023084deeffffffffffff00000000001efff90000000000000000
-nord_face_middle_2  = 0x00000008310023084deeffffffffffff00000000001efff90000000000000000
-nord_face_old_2     = 0x0000000c710023084deeffffffffffff00000000001efff90000000000000000
-nord_face_older_2   = 0x0000000ff10023084deeffffffffffff00000000001efff90000000000000000
-
-rhodok_face_younger_1 = 0x0000000009002003140000000000000000000000001c80400000000000000000
-rhodok_face_young_1   = 0x0000000449002003140000000000000000000000001c80400000000000000000
-rhodok_face_middle_1  = 0x0000000849002003140000000000000000000000001c80400000000000000000
-rhodok_face_old_1     = 0x0000000cc9002003140000000000000000000000001c80400000000000000000
-rhodok_face_older_1   = 0x0000000fc9002003140000000000000000000000001c80400000000000000000
-
-rhodok_face_younger_2 = 0x00000000000062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-rhodok_face_young_2   = 0x00000003c00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-rhodok_face_middle_2  = 0x00000007c00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-rhodok_face_old_2     = 0x0000000bc00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-rhodok_face_older_2   = 0x0000000fc00062c76ddcdf7feefbffff00000000001efdbc0000000000000000
-
-man_face_younger_1 = 0x0000000000000001124000000020000000000000001c00800000000000000000
-man_face_young_1   = 0x0000000400000001124000000020000000000000001c00800000000000000000
-man_face_middle_1  = 0x0000000800000001124000000020000000000000001c00800000000000000000
-man_face_old_1     = 0x0000000d00000001124000000020000000000000001c00800000000000000000
-man_face_older_1   = 0x0000000fc0000001124000000020000000000000001c00800000000000000000
-
-man_face_younger_2 = 0x000000003f0052064deeffffffffffff00000000001efff90000000000000000
-man_face_young_2   = 0x00000003bf0052064deeffffffffffff00000000001efff90000000000000000
-man_face_middle_2  = 0x00000007bf0052064deeffffffffffff00000000001efff90000000000000000
-man_face_old_2     = 0x0000000bff0052064deeffffffffffff00000000001efff90000000000000000
-man_face_older_2   = 0x0000000fff0052064deeffffffffffff00000000001efff90000000000000000
-
-merchant_face_1    = man_face_young_1
-merchant_face_2    = man_face_older_2
-
-woman_face_1    = 0x0000000000000001000000000000000000000000001c00000000000000000000
-woman_face_2    = 0x00000003bf0030067ff7fbffefff6dff00000000001f6dbf0000000000000000
-
-swadian_woman_face_1 = 0x0000000180102006124925124928924900000000001c92890000000000000000
-swadian_woman_face_2 = 0x00000001bf1000061db6d75db6b6dbad00000000001c92890000000000000000
-
-khergit_woman_face_1 = 0x0000000180103006124925124928924900000000001c92890000000000000000
-khergit_woman_face_2 = 0x00000001af1030025b6eb6dd6db6dd6d00000000001eedae0000000000000000
-
-refugee_face1 = woman_face_1
-refugee_face2 = woman_face_2
-girl_face1    = woman_face_1
-girl_face2    = woman_face_2
-
-mercenary_face_1 = 0x0000000000000000000000000000000000000000001c00000000000000000000
-mercenary_face_2 = 0x0000000cff00730b6db6db6db7fbffff00000000001efffe0000000000000000
-
-vaegir_face1  = vaegir_face_young_1
-vaegir_face2  = vaegir_face_older_2
-
-bandit_face1  = man_face_young_1
-bandit_face2  = man_face_older_2
-
-undead_face1  = 0x00000000002000000000000000000000
-undead_face2  = 0x000000000020010000001fffffffffff
-
-#NAMES:
-#
-
-tf_guarantee_all = tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield|tf_guarantee_ranged
-tf_guarantee_all_wo_ranged = tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield
-
 
 troops = [
-  ["player","Player","Player",tf_hero|tf_unmoveable_in_party_window,no_scene,reserved,fac_player_faction,
-   [],
-   str_4|agi_4|int_4|cha_4,wp(15),0,0x000000018000000136db6db6db6db6db00000000001db6db0000000000000000],
-  ["multiplayer_profile_troop_male","multiplayer_profile_troop_male","multiplayer_profile_troop_male", tf_hero|tf_guarantee_all, 0, 0,fac_commoners,
-   [itm_leather_jerkin, itm_leather_boots],
-   0, 0, 0, 0x000000018000000136db6db6db6db6db00000000001db6db0000000000000000],
-  ["multiplayer_profile_troop_female","multiplayer_profile_troop_female","multiplayer_profile_troop_female", tf_hero|tf_female|tf_guarantee_all, 0, 0,fac_commoners,
-   [itm_tribal_warrior_outfit, itm_leather_boots],
-   0, 0, 0, 0x000000018000000136db6db6db6db6db00000000001db6db0000000000000000],
-  ["temp_troop","Temp Troop","Temp Troop",tf_hero,no_scene,reserved,fac_commoners,[],def_attrib,0,knows_common|knows_inventory_management_10,0],
-##  ["game","Game","Game",tf_hero,no_scene,reserved,fac_commoners,[],def_attrib,0,knows_common,0],
-##  ["unarmed_troop","Unarmed Troop","Unarmed Troops",tf_hero,no_scene,reserved,fac_commoners,[itm_arrows,itm_short_bow],def_attrib|str_14,0,knows_common|knows_power_draw_2,0],
-
-####################################################################################################################
-# Troops before this point are hardwired into the game and their order should not be changed!
-####################################################################################################################
-  ["find_item_cheat","find_item_cheat","find_item_cheat",tf_hero|tf_is_merchant,no_scene,reserved,fac_commoners,[],def_attrib,0,knows_common|knows_inventory_management_10,0],
-  ["random_town_sequence","Random Town Sequence","Random Town Sequence",tf_hero,no_scene,reserved,fac_commoners,[],def_attrib,0,knows_common|knows_inventory_management_10,0],
-  ["tournament_participants","Tournament Participants","Tournament Participants",tf_hero,no_scene,reserved,fac_commoners,[],def_attrib,0,knows_common|knows_inventory_management_10,0],
-  ["tutorial_maceman","Maceman","Maceman",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_tutorial_club,itm_leather_jerkin,itm_hide_boots],
-   str_6|agi_6|level(1),wp(50),knows_common,mercenary_face_1,mercenary_face_2],
-  ["tutorial_archer","Archer","Archer",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged,no_scene,reserved,fac_commoners,
-   [itm_tutorial_short_bow,itm_tutorial_arrows,itm_linen_tunic,itm_hide_boots],
-   str_6|agi_6|level(5),wp(100),knows_common|knows_power_draw_4,mercenary_face_1,mercenary_face_2],
-  ["tutorial_swordsman","Swordsman","Swordsman",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_tutorial_sword,itm_leather_vest,itm_hide_boots],
-   str_6|agi_6|level(5),wp(80),knows_common,mercenary_face_1,mercenary_face_2],
-
-  ["novice_fighter","Novice Fighter","Novice Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_6|agi_6|level(5),wp(60),knows_common,mercenary_face_1, mercenary_face_2],
-  ["regular_fighter","Regular Fighter","Regular Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_8|agi_8|level(11),wp(90),knows_common|knows_ironflesh_1|knows_power_strike_1|knows_athletics_1|knows_riding_1|knows_shield_2,mercenary_face_1, mercenary_face_2],
-  ["veteran_fighter","Veteran Fighter","Veteran Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,0,fac_commoners,
-   [itm_hide_boots],
-   str_10|agi_10|level(17),wp(110),knows_common|knows_ironflesh_3|knows_power_strike_2|knows_athletics_2|knows_riding_2|knows_shield_3,mercenary_face_1, mercenary_face_2],
-  ["champion_fighter","Champion Fighter","Champion Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_12|agi_11|level(22),wp(140),knows_common|knows_ironflesh_4|knows_power_strike_3|knows_athletics_3|knows_riding_3|knows_shield_4,mercenary_face_1, mercenary_face_2],
-
-  ["arena_training_fighter_1","Novice Fighter","Novice Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_6|agi_6|level(5),wp(60),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_2","Novice Fighter","Novice Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_7|agi_6|level(7),wp(70),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_3","Regular Fighter","Regular Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_8|agi_7|level(9),wp(80),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_4","Regular Fighter","Regular Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_8|agi_8|level(11),wp(90),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_5","Regular Fighter","Regular Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_9|agi_8|level(13),wp(100),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_6","Veteran Fighter","Veteran Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_10|agi_9|level(15),wp(110),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_7","Veteran Fighter","Veteran Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_10|agi_10|level(17),wp(120),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_8","Veteran Fighter","Veteran Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_11|agi_10|level(19),wp(130),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_9","Champion Fighter","Champion Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_12|agi_11|level(21),wp(140),knows_common,mercenary_face_1, mercenary_face_2],
-  ["arena_training_fighter_10","Champion Fighter","Champion Fighters",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_hide_boots],
-   str_12|agi_12|level(23),wp(150),knows_common,mercenary_face_1, mercenary_face_2],
-
-  ["cattle","Cattle","Cattle",0,no_scene,reserved,fac_neutral, [], def_attrib|level(1),wp(60),0,mercenary_face_1, mercenary_face_2],
-
-
-#soldiers:
-#This troop is the troop marked as soldiers_begin
-  ["farmer","Farmer","Farmers",tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_cleaver,itm_knife,itm_pitch_fork,itm_sickle,itm_club,itm_stones,itm_leather_cap,itm_felt_hat,itm_felt_hat,itm_linen_tunic,itm_coarse_tunic,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,man_face_middle_1, man_face_old_2],
-  ["townsman","Townsman","Townsmen",tf_guarantee_boots|tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_cleaver,itm_knife,itm_club,itm_quarter_staff,itm_dagger,itm_stones,itm_leather_cap,itm_linen_tunic,itm_coarse_tunic,itm_leather_apron,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,mercenary_face_1, mercenary_face_2],
-  ["watchman","Watchman","Watchmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,no_scene,reserved,fac_commoners,
-   [itm_bolts,itm_spiked_club,itm_fighting_pick,itm_sword_medieval_a,itm_boar_spear,itm_hunting_crossbow,itm_light_crossbow,itm_tab_shield_round_a,itm_tab_shield_round_b,itm_padded_cloth,itm_leather_jerkin,itm_leather_cap,itm_padded_coif,itm_footman_helmet,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(9),wp(75),knows_common|knows_shield_1,mercenary_face_1, mercenary_face_2],
-  ["caravan_guard","Caravan Guard","Caravan Guards",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_shield,no_scene,0,fac_commoners,
-   [itm_spear,itm_fighting_pick,itm_sword_medieval_a,itm_voulge,itm_tab_shield_round_b,itm_tab_shield_round_c,itm_leather_jerkin,itm_leather_vest,itm_hide_boots,itm_padded_coif,itm_nasal_helmet,itm_footman_helmet,itm_saddle_horse],
-   def_attrib|level(14),wp(85),knows_common|knows_riding_2|knows_ironflesh_1|knows_shield_3,mercenary_face_1, mercenary_face_2],
-  ["mercenary_swordsman","Mercenary Swordsman","Mercenary Swordsmen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield,no_scene,reserved,fac_commoners,
-   [itm_bastard_sword_a,itm_sword_medieval_b,itm_sword_medieval_b_small,itm_tab_shield_heater_c,itm_mail_hauberk,itm_haubergeon,itm_leather_boots,itm_mail_chausses,itm_kettle_hat,itm_mail_coif,itm_flat_topped_helmet, itm_helmet_with_neckguard],
-   def_attrib|level(20),wp(100),knows_common|knows_riding_3|knows_ironflesh_3|knows_shield_3|knows_power_strike_3,mercenary_face_1, mercenary_face_2],
-  ["hired_blade","Hired Blade","Hired Blades",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_shield,no_scene,reserved,fac_commoners,
-   [itm_bastard_sword_b,itm_sword_medieval_c,itm_tab_shield_heater_cav_a,itm_haubergeon,itm_mail_chausses,itm_iron_greaves,itm_plate_boots,itm_guard_helmet,itm_great_helmet,itm_bascinet, itm_leather_gloves],
-   def_attrib|level(25),wp(130),knows_common|knows_riding_3|knows_athletics_5|knows_shield_5|knows_power_strike_5|knows_ironflesh_5,mercenary_face_1, mercenary_face_2],
-  ["mercenary_crossbowman","Mercenary Crossbowman","Mercenary Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged,no_scene,reserved,fac_commoners,
-   [itm_bolts,itm_spiked_club,itm_fighting_pick,itm_sword_medieval_a,itm_boar_spear,itm_crossbow,itm_tab_shield_pavise_a,itm_tab_shield_round_b,itm_padded_cloth,itm_leather_jerkin,itm_leather_cap,itm_padded_coif,itm_footman_helmet,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(19),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (90) | wp_crossbow (130) | wp_throwing (90),knows_common|knows_athletics_5|knows_shield_1,mercenary_face_1, mercenary_face_2],
-  ["mercenary_horseman","Mercenary Horseman","Mercenary Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,no_scene,reserved,fac_commoners,
-   [itm_lance,itm_bastard_sword_a,itm_sword_medieval_b,itm_tab_shield_heater_c,itm_mail_shirt,itm_haubergeon,itm_leather_boots,itm_norman_helmet,itm_mail_coif,itm_helmet_with_neckguard,itm_saddle_horse,itm_courser],
-   def_attrib|level(20),wp(100),knows_common|knows_riding_4|knows_ironflesh_3|knows_shield_2|knows_power_strike_3,mercenary_face_1, mercenary_face_2],
-  ["mercenary_cavalry","Mercenary Cavalry","Mercenary Cavalry",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,no_scene,reserved,fac_commoners,
-   [itm_heavy_lance,itm_bastard_sword_a,itm_sword_medieval_b,itm_tab_shield_heater_c,itm_cuir_bouilli,itm_banded_armor,itm_hide_boots,itm_kettle_hat,itm_mail_coif,itm_flat_topped_helmet,itm_helmet_with_neckguard,itm_warhorse,itm_hunter],
-   def_attrib|level(25),wp(130),knows_common|knows_riding_5|knows_ironflesh_4|knows_shield_5|knows_power_strike_4,mercenary_face_1, mercenary_face_2],
-  ["mercenaries_end","mercenaries_end","mercenaries_end",0,no_scene,reserved,fac_commoners,
-   [],
-   def_attrib|level(4),wp(60),knows_common,mercenary_face_1, mercenary_face_2],
-
-#peasant - retainer - footman - man-at-arms -  knight
-  ["swadian_recruit","Swadian Recruit","Swadian Recruits",tf_guarantee_armor,0,0,fac_kingdom_1,
-   [itm_scythe,itm_hatchet,itm_pickaxe,itm_club,itm_stones,itm_tab_shield_heater_a,itm_leather_cap,itm_felt_hat,itm_felt_hat,
-    itm_shirt,itm_coarse_tunic,itm_leather_apron,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,swadian_face_younger_1, swadian_face_middle_2],
-  ["swadian_militia","Swadian Militia","Swadian Militia",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_bolts,itm_spiked_club,itm_fighting_pick,itm_boar_spear,itm_hunting_crossbow,itm_tab_shield_heater_a,
-    itm_padded_cloth,itm_red_gambeson,itm_arming_cap,itm_arming_cap,itm_ankle_boots,itm_wrapping_boots],
-   def_attrib|level(9),wp(75),knows_common,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_footman","Swadian Footman","Swadian Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_spear,itm_fighting_pick,itm_sword_medieval_b_small,itm_sword_medieval_a,itm_tab_shield_heater_b,
-    itm_mail_with_tunic_red,itm_ankle_boots,itm_mail_coif,itm_norman_helmet],
-   def_attrib|level(14),wp_melee(85),knows_common|knows_ironflesh_2|knows_shield_2|knows_athletics_2|knows_power_strike_2,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_infantry","Swadian Infantry","Swadian Infantry",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_pike,itm_fighting_pick,itm_bastard_sword_a,itm_sword_medieval_a,itm_sword_medieval_b_small,itm_tab_shield_heater_c,
-    itm_mail_with_surcoat,itm_haubergeon,itm_mail_chausses,itm_leather_boots,itm_segmented_helmet,itm_flat_topped_helmet,itm_helmet_with_neckguard],
-   def_attrib|level(20),wp_melee(105),knows_common|knows_riding_3|knows_ironflesh_2|knows_power_strike_2|knows_shield_3|knows_athletics_3,swadian_face_middle_1, swadian_face_old_2],
-  ["swadian_sergeant","Swadian Sergeant","Swadian Sergeants",tf_mounted|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_awlpike,itm_bastard_sword_b,itm_morningstar,itm_sword_medieval_c,itm_tab_shield_heater_d,
-    itm_coat_of_plates,itm_brigandine_red,itm_mail_boots,itm_iron_greaves,itm_flat_topped_helmet,itm_guard_helmet,itm_mail_mittens,itm_gauntlets],
-   def_attrib|level(25),wp_melee(135),knows_common|knows_shield_4|knows_ironflesh_4|knows_power_strike_4|knows_athletics_4,swadian_face_middle_1, swadian_face_older_2],
-  ["swadian_skirmisher","Swadian Skirmisher","Swadian Skirmishers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_1,
-   [itm_bolts,itm_light_crossbow,itm_hunting_crossbow,itm_club,itm_voulge,itm_tab_shield_heater_a,
-    itm_red_gambeson,itm_padded_cloth,itm_ankle_boots,itm_arming_cap,itm_arming_cap],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_2|knows_ironflesh_1,swadian_face_young_1, swadian_face_middle_2],
-  ["swadian_crossbowman","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_1,
-   [itm_bolts,itm_crossbow,itm_light_crossbow,itm_fighting_pick,itm_sword_medieval_a,itm_voulge,itm_tab_shield_heater_b,
-    itm_leather_jerkin,itm_red_gambeson,itm_leather_boots,itm_ankle_boots,itm_norman_helmet,itm_segmented_helmet],
-   def_attrib|level(19),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (90) | wp_crossbow (100) | wp_throwing (90),knows_common|knows_riding_2|knows_ironflesh_1|knows_athletics_1,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_sharpshooter","Swadian Sharpshooter","Swadian Sharpshooters",tf_guarantee_ranged|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_bolts,itm_arrows,itm_crossbow,itm_crossbow,itm_heavy_crossbow,itm_sword_medieval_b_small,itm_sword_medieval_a,itm_voulge,itm_tab_shield_heater_c,
-    itm_haubergeon,itm_arena_armor_red,itm_leather_boots,itm_mail_chausses,itm_kettle_hat,itm_helmet_with_neckguard,itm_leather_gloves],
-   str_14 | agi_10 | int_4 | cha_4|level(24),wp_one_handed (100) | wp_two_handed (100) | wp_polearm (100) | wp_archery (100) | wp_crossbow (120) | wp_throwing (100),knows_common|knows_power_draw_3|knows_ironflesh_1|knows_power_strike_1|knows_athletics_2,swadian_face_middle_1, swadian_face_older_2],
-  ["swadian_man_at_arms","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_lance,itm_fighting_pick,itm_bastard_sword_b,itm_sword_medieval_b,itm_sword_medieval_c_small,itm_tab_shield_heater_cav_a,
-    itm_haubergeon,itm_mail_with_surcoat,itm_mail_chausses,itm_norman_helmet,itm_mail_coif,itm_flat_topped_helmet,itm_helmet_with_neckguard,itm_warhorse,itm_warhorse,itm_hunter],
-   def_attrib|level(21),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_knight","Swadian Knight","Swadian Knights",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_1,
-   [itm_heavy_lance,itm_sword_two_handed_b,itm_sword_medieval_d_long,itm_morningstar,itm_morningstar,itm_sword_medieval_d_long,itm_tab_shield_heater_cav_b,
-    itm_coat_of_plates_red,itm_cuir_bouilli,itm_plate_boots,itm_guard_helmet,itm_great_helmet,itm_bascinet,itm_charger,itm_warhorse,itm_gauntlets,itm_mail_mittens],
-   def_attrib|level(28),wp_one_handed (150) | wp_two_handed (130) | wp_polearm (130) | wp_archery (75) | wp_crossbow (75) | wp_throwing (75),knows_common|knows_riding_5|knows_shield_5|knows_ironflesh_5|knows_power_strike_5,swadian_face_middle_1, swadian_face_older_2],
-  ["swadian_messenger","Swadian Messenger","Swadian Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_1,
-   [itm_sword_medieval_a,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves,itm_light_crossbow,itm_bolts],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_deserter","Swadian Deserter","Swadian Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_bolts,itm_light_crossbow,itm_hunting_crossbow,itm_dagger,itm_club,itm_voulge,itm_wooden_shield,itm_leather_jerkin,itm_padded_cloth,itm_hide_boots,itm_padded_coif,itm_nasal_helmet,itm_footman_helmet],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_2|knows_ironflesh_1,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_prison_guard","Prison Guard","Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_awlpike,itm_pike,itm_great_sword,itm_morningstar,itm_sword_medieval_b,itm_tab_shield_heater_c,itm_coat_of_plates,itm_plate_armor,itm_plate_boots,itm_guard_helmet,itm_helmet_with_neckguard,itm_bascinet,itm_guard_helmet,itm_leather_gloves],
-   def_attrib|level(25),wp(130),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_castle_guard","Castle Guard","Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_1,
-   [itm_awlpike,itm_pike,itm_great_sword,itm_morningstar,itm_sword_medieval_b,itm_tab_shield_heater_c,itm_tab_shield_heater_d,itm_coat_of_plates,itm_plate_armor,itm_plate_boots,itm_guard_helmet,itm_helmet_with_neckguard,itm_bascinet,itm_guard_helmet,itm_leather_gloves],
-   def_attrib|level(25),wp(130),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-
-# Vaegir watchman?
-  ["vaegir_recruit","Vaegir Recruit","Vaegir Recruits",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_scythe,itm_hatchet,itm_cudgel,itm_axe,itm_stones,itm_tab_shield_kite_a, itm_tab_shield_kite_a,
-    itm_linen_tunic, itm_rawhide_coat,itm_nomad_boots],
-   def_attrib|level(4),wp(60),knows_common, vaegir_face_younger_1, vaegir_face_middle_2],
-  ["vaegir_footman","Vaegir Footman","Vaegir Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_spiked_club,itm_hand_axe,itm_sword_viking_1,itm_two_handed_axe,itm_tab_shield_kite_a,itm_tab_shield_kite_b,itm_spear,itm_nomad_cap,itm_vaegir_fur_cap,itm_rawhide_coat,itm_nomad_armor,itm_nomad_boots],
-   def_attrib|level(9),wp(75),knows_common, vaegir_face_young_1, vaegir_face_middle_2],
-  ["vaegir_skirmisher","Vaegir Skirmisher","Vaegir Skirmishers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_arrows,itm_spiked_mace,itm_axe,itm_sword_khergit_1,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap,itm_leather_vest,itm_leather_vest,itm_nomad_armor,itm_nomad_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(60),knows_ironflesh_1|knows_power_draw_1|knows_power_throw_1,vaegir_face_young_1, vaegir_face_old_2],
-  ["vaegir_archer","Vaegir Archer","Vaegir Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_arrows,itm_axe,itm_sword_khergit_1,itm_nomad_bow,itm_nomad_bow,itm_short_bow,
-    itm_leather_jerkin,itm_leather_vest,itm_nomad_boots,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_vaegir_fur_cap,itm_nomad_cap],
-   str_12 | agi_5 | int_4 | cha_4|level(19),wp_one_handed (70) | wp_two_handed (70) | wp_polearm (70) | wp_archery (110) | wp_crossbow (70) | wp_throwing (70),knows_ironflesh_1|knows_power_draw_3|knows_athletics_2|knows_power_throw_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_marksman","Vaegir Marksman","Vaegir Marksmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_barbed_arrows,itm_axe,itm_voulge,itm_sword_khergit_2,itm_strong_bow,itm_war_bow,itm_strong_bow,
-    itm_leather_vest,itm_studded_leather_coat,itm_leather_boots,itm_vaegir_lamellar_helmet,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet],
-   str_14 | agi_5 | int_4 | cha_4|level(24),wp_one_handed (80) | wp_two_handed (80) | wp_polearm (80) | wp_archery (140) | wp_crossbow (80) | wp_throwing (80),knows_ironflesh_2|knows_power_draw_5|knows_athletics_3|knows_power_throw_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_veteran","Vaegir Veteran","Vaegir Veterans",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_spiked_mace,itm_two_handed_axe,itm_sword_viking_1,itm_tab_shield_kite_b,itm_tab_shield_kite_c,itm_spear,
-    itm_steppe_cap,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_vaegir_fur_cap,itm_leather_jerkin,itm_studded_leather_coat,itm_nomad_boots,itm_saddle_horse],
-   def_attrib|level(14),wp_melee(85),knows_athletics_2|knows_ironflesh_1|knows_power_strike_2|knows_shield_2,vaegir_face_young_1, vaegir_face_old_2],
-  ["vaegir_infantry","Vaegir Infantry","Vaegir Infantries",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_pike,itm_battle_axe,itm_sword_viking_2,itm_sword_khergit_2,itm_tab_shield_kite_c,itm_spear,
-    itm_mail_hauberk,itm_lamellar_vest,itm_leather_boots,itm_vaegir_lamellar_helmet,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet],
-   def_attrib|level(19),wp_melee(100),knows_athletics_3|knows_ironflesh_2|knows_power_strike_3|knows_shield_2,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_guard","Vaegir Guard","Vaegir Guards",tf_mounted|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_ashwood_pike,itm_fighting_axe,itm_bardiche,itm_battle_axe,itm_fighting_axe,itm_tab_shield_kite_d,
-    itm_banded_armor,itm_lamellar_vest,itm_lamellar_armor,itm_mail_chausses,itm_iron_greaves,itm_vaegir_war_helmet,itm_vaegir_war_helmet,itm_vaegir_lamellar_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp_melee(130),knows_riding_2|knows_athletics_4|knows_shield_2|knows_ironflesh_3|knows_power_strike_4,vaegir_face_middle_1, vaegir_face_older_2],
-  ["vaegir_horseman","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_battle_axe,itm_sword_khergit_2,itm_lance,itm_tab_shield_kite_cav_a,itm_spear,
-    itm_studded_leather_coat,itm_lamellar_vest,itm_leather_boots,itm_vaegir_lamellar_helmet,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_steppe_horse,itm_hunter],
-   def_attrib|level(21),wp(100),knows_riding_3|knows_ironflesh_3|knows_power_strike_3,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_knight","Vaegir Knight","Vaegir Knights",tf_mounted|tf_guarantee_boots|tf_guarantee_gloves|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_bardiche,itm_great_bardiche,itm_war_axe,itm_fighting_axe,itm_lance,itm_lance,itm_tab_shield_kite_cav_b,
-    itm_banded_armor,itm_lamellar_vest,itm_lamellar_armor,itm_mail_boots,itm_plate_boots,itm_vaegir_war_helmet,itm_vaegir_war_helmet,itm_vaegir_lamellar_helmet,itm_hunter, itm_warhorse_steppe,itm_leather_gloves],
-   def_attrib|level(26),wp_one_handed (120) | wp_two_handed (140) | wp_polearm (120) | wp_archery (120) | wp_crossbow (120) | wp_throwing (120),knows_riding_4|knows_shield_2|knows_ironflesh_4|knows_power_strike_4,vaegir_face_middle_1, vaegir_face_older_2],
-  ["vaegir_messenger","Vaegir Messenger","Vaegir Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_2,
-   [itm_sword_medieval_b,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves,itm_short_bow,itm_arrows],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_deserter","Vaegir Deserter","Vaegir Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_axe,itm_falchion,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap,itm_leather_vest,itm_leather_vest,itm_nomad_armor,itm_nomad_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_ashwood_pike,itm_battle_fork,itm_bardiche,itm_battle_axe,itm_fighting_axe,itm_tab_shield_kite_b,itm_studded_leather_coat,itm_lamellar_armor,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3,vaegir_face_middle_1, vaegir_face_older_2],
-  ["vaegir_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_2,
-   [itm_ashwood_pike,itm_battle_fork,itm_bardiche,itm_battle_axe,itm_fighting_axe,itm_tab_shield_kite_d,itm_studded_leather_coat,itm_lamellar_armor,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3,vaegir_face_middle_1, vaegir_face_older_2],
-
-
-  ["khergit_tribesman","Khergit Tribesman","Khergit Tribesmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_3,
-   [itm_arrows,itm_club,itm_spear,itm_hunting_bow,
-    itm_steppe_cap,itm_nomad_cap_b,itm_leather_vest,itm_steppe_armor,itm_nomad_boots,itm_khergit_leather_boots],
-   def_attrib|level(5),wp(50),knows_common|knows_riding_3|knows_power_draw_2|knows_horse_archery_2,khergit_face_younger_1, khergit_face_old_2],
-  ["khergit_skirmisher","Khergit Skirmisher","Khergit Skirmishers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_3,
-   [itm_arrows,itm_sword_khergit_1,itm_winged_mace,itm_spear,itm_nomad_bow,itm_javelin,itm_tab_shield_small_round_a,
-    itm_steppe_cap,itm_nomad_cap_b,itm_leather_steppe_cap_a,itm_khergit_armor,itm_steppe_armor,itm_leather_vest,itm_nomad_boots,itm_khergit_leather_boots,itm_steppe_horse,itm_saddle_horse],
-   def_attrib|level(10),wp_one_handed (60) | wp_two_handed (60) | wp_polearm (60) | wp_archery (80) | wp_crossbow (60) | wp_throwing (80),knows_common|knows_riding_4|knows_power_draw_3|knows_power_throw_1|knows_horse_archery_3,khergit_face_younger_1, khergit_face_old_2],
-  ["khergit_horseman","Khergit Horseman","Khergit Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_horse,0,0,fac_kingdom_3,
-  [itm_arrows,itm_light_lance,itm_nomad_bow,itm_sword_khergit_2,itm_tab_shield_small_round_a,itm_tab_shield_small_round_b,itm_spear,
-   itm_leather_steppe_cap_a, itm_leather_steppe_cap_b,itm_nomad_robe,itm_nomad_vest,itm_khergit_leather_boots,itm_hide_boots,itm_spiked_helmet,itm_nomad_cap,itm_steppe_horse,itm_hunter],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_5|knows_power_draw_4|knows_ironflesh_2|knows_power_throw_2|knows_horse_archery_3|knows_shield_1,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_horse_archer","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_horse,0,0,fac_kingdom_3,
-   [itm_arrows,itm_sword_khergit_2,itm_winged_mace,itm_spear,itm_khergit_bow,itm_tab_shield_small_round_a,itm_tab_shield_small_round_a,itm_tab_shield_small_round_b,itm_bodkin_arrows,itm_arrows,itm_javelin,
-    itm_leather_steppe_cap_b,itm_nomad_cap_b,itm_tribal_warrior_outfit,itm_nomad_robe,itm_khergit_leather_boots,itm_tab_shield_small_round_a,itm_tab_shield_small_round_b,itm_steppe_horse],
-   def_attrib|level(14),wp_one_handed (80) | wp_two_handed (80) | wp_polearm (80) | wp_archery (110) | wp_crossbow (80) | wp_throwing (110),knows_riding_5|knows_power_draw_3|knows_ironflesh_1|knows_horse_archery_4|knows_power_throw_3,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_veteran_horse_archer","Khergit Veteran Horse Archer","Khergit Veteran Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_3,itm_winged_mace,itm_spear,itm_khergit_bow,itm_khergit_bow,itm_khergit_bow
-   ,itm_nomad_bow,itm_arrows,itm_khergit_arrows,itm_khergit_arrows,itm_khergit_arrows,itm_javelin,itm_tab_shield_small_round_b,itm_tab_shield_small_round_c,
-    itm_khergit_cavalry_helmet,itm_khergit_cavalry_helmet,itm_leather_warrior_cap,itm_lamellar_vest_khergit,itm_tribal_warrior_outfit,itm_khergit_leather_boots,itm_leather_gloves,itm_steppe_horse,itm_courser],
-   def_attrib|level(21),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (130) | wp_crossbow (90) | wp_throwing (130),knows_riding_7|knows_power_draw_5|knows_ironflesh_3|knows_horse_archery_7|knows_power_throw_4|knows_shield_1,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_lancer","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all_wo_ranged,0,0,fac_kingdom_3,
-   [itm_sword_khergit_4,itm_spiked_mace,itm_one_handed_war_axe_b,itm_hafted_blade_a,itm_hafted_blade_b,itm_heavy_lance,itm_lance,
-    itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_khergit_war_helmet,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_splinted_leather_greaves,itm_leather_gloves,itm_scale_gauntlets,itm_tab_shield_small_round_b,itm_tab_shield_small_round_c,itm_courser,itm_warhorse_steppe,itm_warhorse_steppe,itm_warhorse_steppe],
-   def_attrib|level(23),wp_one_handed (110) | wp_two_handed (110) | wp_polearm (150) | wp_archery (110) | wp_crossbow (110) | wp_throwing (110),knows_riding_7|knows_power_strike_4|knows_power_draw_4|knows_power_throw_2|knows_ironflesh_4|knows_horse_archery_1|knows_shield_2,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_messenger","Khergit Messenger","Khergit Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_3,
-   [itm_sword_khergit_2,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves,itm_short_bow,itm_arrows],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(125),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_deserter","Khergit Deserter","Khergit Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_axe,itm_sword_khergit_1,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap_b,itm_khergit_armor,itm_steppe_armor,itm_tribal_warrior_outfit,itm_nomad_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,khergit_face_young_1, khergit_face_older_2],
-  ["khergit_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
-   [itm_sword_khergit_3,itm_tab_shield_small_round_b,itm_tab_shield_small_round_a,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_iron_greaves,itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_leather_warrior_cap],
-   def_attrib|level(24),wp(130),knows_athletics_5|knows_shield_2|knows_ironflesh_5,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_3,
-   [itm_sword_khergit_4,itm_tab_shield_small_round_b,itm_tab_shield_small_round_a,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_iron_greaves,itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_leather_warrior_cap],
-   def_attrib|level(24),wp(130),knows_athletics_5|knows_shield_2|knows_ironflesh_5,khergit_face_middle_1, khergit_face_older_2],
-
-
-  ["nord_recruit","Nord Recruit","Nord Recruits",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_axe,itm_hatchet,itm_spear,itm_tab_shield_round_a,itm_tab_shield_round_a,
-    itm_blue_tunic,itm_coarse_tunic,itm_hide_boots,itm_nomad_boots],
-   def_attrib|level(6),wp(50),knows_power_strike_1|knows_power_throw_1|knows_riding_1|knows_athletics_1,nord_face_younger_1, nord_face_old_2],
-  ["nord_footman","Nord Footman","Nord Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_4,
-   [itm_fighting_axe,itm_one_handed_war_axe_a,itm_spear,itm_tab_shield_round_a,itm_tab_shield_round_b,itm_javelin,itm_throwing_axes,
-    itm_leather_cap,itm_skullcap,itm_nomad_vest,itm_leather_boots,itm_nomad_boots],
-   def_attrib|level(10),wp(70),knows_ironflesh_2|knows_power_strike_2|knows_power_throw_2|knows_riding_2|knows_athletics_2|knows_shield_1,nord_face_young_1, nord_face_old_2],
-  ["nord_trained_footman","Nord Trained Footman","Nord Trained Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_one_handed_war_axe_a,itm_one_handed_war_axe_b,itm_one_handed_battle_axe_a,itm_tab_shield_round_b,
-    itm_skullcap,itm_nasal_helmet,itm_nordic_footman_helmet,itm_byrnie,itm_studded_leather_coat,itm_leather_boots],
-   def_attrib|level(14),wp(100),knows_ironflesh_3|knows_power_strike_3|knows_power_throw_2|knows_riding_2|knows_athletics_3|knows_shield_2,nord_face_young_1, nord_face_old_2],
-  ["nord_warrior","Nord Warrior","Nord Warriors",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_sword_viking_1,itm_one_handed_war_axe_b,itm_one_handed_battle_axe_a,itm_tab_shield_round_c,itm_javelin,
-    itm_nordic_footman_helmet,itm_nordic_fighter_helmet,itm_mail_shirt,itm_studded_leather_coat,itm_hunter_boots,itm_leather_boots],
-   def_attrib|level(19),wp(115),knows_ironflesh_4|knows_power_strike_4|knows_power_throw_3|knows_riding_2|knows_athletics_4|knows_shield_3,nord_face_young_1, nord_face_older_2],
-  ["nord_veteran","Nord Veteran","Nord Veterans",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_sword_viking_2,itm_sword_viking_2_small,itm_one_handed_battle_axe_b,itm_spiked_mace,itm_tab_shield_round_d,itm_javelin,itm_throwing_axes,
-    itm_nordic_helmet,itm_nordic_fighter_helmet,itm_mail_hauberk,itm_mail_shirt,itm_splinted_leather_greaves,itm_leather_boots,itm_leather_gloves],
-   def_attrib|level(24),wp(145),knows_ironflesh_5|knows_power_strike_5|knows_power_throw_4|knows_riding_3|knows_athletics_5|knows_shield_4,nord_face_young_1, nord_face_older_2],
-  ["nord_champion","Nord Huscarl","Nord Huscarls",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_sword_viking_3,itm_sword_viking_3_small,itm_great_axe,itm_one_handed_battle_axe_c,itm_tab_shield_round_e,itm_throwing_spears,itm_heavy_throwing_axes,itm_heavy_throwing_axes,
-    itm_nordic_huscarl_helmet,itm_nordic_warlord_helmet,itm_banded_armor,itm_mail_boots,itm_mail_chausses,itm_mail_mittens],
-   def_attrib|level(28),wp(170),knows_ironflesh_7|knows_power_strike_7|knows_power_throw_5|knows_riding_2|knows_athletics_7|knows_shield_6,nord_face_middle_1, nord_face_older_2],
-  ["nord_huntsman","Nord Huntsman","Nord Huntsmen",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_arrows,itm_rawhide_coat,itm_hatchet,itm_hunting_bow,itm_hide_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(11),wp_one_handed (60) | wp_two_handed (60) | wp_polearm (60) | wp_archery (70) | wp_crossbow (60) | wp_throwing (60),knows_ironflesh_1|knows_power_draw_1|knows_athletics_2,nord_face_young_1, nord_face_old_2],
-  ["nord_archer","Nord Archer","Nord Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_arrows,itm_axe,itm_short_bow,itm_padded_leather,itm_leather_jerkin,itm_padded_leather,itm_leather_boots,itm_nasal_helmet,itm_nordic_archer_helmet,itm_leather_cap],
-   str_11 | agi_5 | int_4 | cha_4|level(15),wp_one_handed (80) | wp_two_handed (80) | wp_polearm (80) | wp_archery (95) | wp_crossbow (80) | wp_throwing (80),knows_ironflesh_2|knows_power_draw_3|knows_athletics_5,nord_face_young_1, nord_face_old_2],
-  ["nord_veteran_archer","Nord Veteran Archer","Nord Veteran Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_4,
-   [itm_bodkin_arrows,itm_sword_viking_2,itm_fighting_axe,itm_two_handed_axe,itm_long_bow,itm_mail_shirt,itm_mail_shirt,itm_byrnie,itm_leather_boots,itm_nordic_archer_helmet,itm_nordic_veteran_archer_helmet],
-   str_12 | agi_5 | int_4 | cha_4|level(19),wp_one_handed (95) | wp_two_handed (95) | wp_polearm (95) | wp_archery (120) | wp_crossbow (95) | wp_throwing (95),knows_power_strike_3|knows_ironflesh_4|knows_power_draw_5|knows_athletics_7,nord_face_middle_1, nord_face_older_2],
-  ["nord_messenger","Nord Messenger","Nord Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_4,
-   [itm_sword_viking_2,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves,itm_short_bow,itm_arrows],
-   str_7 | agi_21 | int_4 | cha_4|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,nord_face_young_1, nord_face_older_2],
-  ["nord_deserter","Nord Deserter","Nord Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_axe,itm_falchion,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap,itm_leather_vest,itm_leather_vest,itm_nomad_armor,itm_nomad_boots],
-   str_10 | agi_5 | int_4 | cha_4|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,nord_face_young_1, nord_face_older_2],
-  ["nord_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_round_d,itm_mail_hauberk,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3,nord_face_middle_1, nord_face_older_2],
-  ["nord_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_4,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_round_d,itm_tab_shield_round_e,itm_mail_hauberk,itm_heraldic_mail_with_tabard,itm_mail_chausses,itm_iron_greaves,itm_nordic_helmet,itm_nordic_helmet,itm_nordic_helmet,itm_spiked_helmet,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3,nord_face_middle_1, nord_face_older_2],
-
-
-  ["rhodok_tribesman","Rhodok Tribesman","Rhodok Tribesmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_5,
-   [itm_pitch_fork,itm_tab_shield_pavise_a,
-    itm_shirt,itm_coarse_tunic,itm_wrapping_boots,itm_nomad_boots,itm_head_wrappings,itm_straw_hat],
-   def_attrib|level(4),wp(55),knows_common|knows_power_draw_2|knows_ironflesh_1,rhodok_face_younger_1, rhodok_face_old_2],
-  ["rhodok_spearman","Rhodok Spearman","Rhodok Spearmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_5,
-   [itm_spear,itm_pike,itm_spear,itm_tab_shield_pavise_a,itm_falchion,
-    itm_felt_hat_b,itm_common_hood,itm_leather_armor,itm_arena_tunic_green,itm_wrapping_boots,itm_nomad_boots],
-   def_attrib|level(9),wp(80),knows_common|knows_ironflesh_2|knows_shield_1|knows_power_strike_2|knows_athletics_1,rhodok_face_young_1, rhodok_face_old_2],
-  ["rhodok_trained_spearman","Rhodok Trained Spearman","Rhodok Trained Spearmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_pike,itm_war_spear,itm_tab_shield_pavise_b,
-    itm_footman_helmet,itm_padded_coif,itm_aketon_green,itm_aketon_green,itm_ragged_outfit,itm_nomad_boots,itm_leather_boots],
-   def_attrib|level(14),wp_one_handed (105) | wp_two_handed (105) | wp_polearm (115) | wp_archery (105) | wp_crossbow (105) | wp_throwing (105),knows_common|knows_ironflesh_3|knows_shield_2|knows_power_strike_2|knows_athletics_2,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_veteran_spearman","Rhodok Veteran Spearman","Rhodok Veteran Spearmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_glaive,itm_tab_shield_pavise_c,
-    itm_kettle_hat,itm_mail_coif,itm_mail_with_tunic_green,itm_leather_boots,itm_splinted_leather_greaves,itm_leather_gloves],
-   def_attrib|level(19),wp_one_handed (115) | wp_two_handed (115) | wp_polearm (130) | wp_archery (115) | wp_crossbow (115) | wp_throwing (115),knows_common|knows_ironflesh_5|knows_shield_3|knows_power_strike_4|knows_athletics_3,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_sergeant","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_gloves,0,0,fac_kingdom_5,
-   [itm_glaive,itm_military_hammer,itm_military_cleaver_c,itm_tab_shield_pavise_d,
-    itm_full_helm, itm_bascinet_3,itm_bascinet_2,itm_surcoat_over_mail,itm_surcoat_over_mail,itm_heraldic_mail_with_surcoat,itm_mail_chausses,itm_leather_gloves,itm_mail_mittens],
-   def_attrib|level(25),wp_one_handed (130) | wp_two_handed (115) | wp_polearm (155) | wp_archery (115) | wp_crossbow (115) | wp_throwing (115),knows_common|knows_ironflesh_6|knows_shield_5|knows_power_strike_5|knows_athletics_5,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_crossbowman","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_falchion,itm_club_with_spike_head,itm_tab_shield_pavise_a,itm_crossbow,itm_bolts,
-    itm_arena_tunic_green,itm_felt_hat_b,itm_common_hood,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(10),wp(85),knows_common|knows_ironflesh_2|knows_shield_1|knows_power_strike_1|knows_athletics_2,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_trained_crossbowman","Rhodok Trained Crossbowman","Rhodok Trained Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_sword_medieval_b_small,itm_club_with_spike_head,itm_tab_shield_pavise_a,itm_crossbow,itm_bolts,
-    itm_common_hood,itm_leather_armor,itm_arena_tunic_green,itm_nomad_boots],
-   def_attrib|level(15),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (90) | wp_crossbow (105) | wp_throwing (90),knows_common|knows_ironflesh_1|knows_shield_2|knows_power_strike_2|knows_athletics_3,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_veteran_crossbowman","Rhodok Veteran Crossbowman","Rhodok Veteran Crossbowmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_sword_medieval_b_small,itm_fighting_pick,itm_club_with_spike_head,itm_tab_shield_pavise_b,itm_tab_shield_pavise_c,itm_heavy_crossbow,itm_bolts,
-    itm_leather_cap,itm_felt_hat_b,itm_aketon_green,itm_leather_boots],
-   def_attrib|level(20),wp_one_handed (100) | wp_two_handed (100) | wp_polearm (100) | wp_archery (100) | wp_crossbow (120) | wp_throwing (100),knows_common|knows_ironflesh_2|knows_shield_3|knows_power_strike_3|knows_athletics_4,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_sharpshooter","Rhodok Sharpshooter","Rhodok Sharpshooters",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_5,
-   [itm_sword_medieval_b,itm_military_pick,itm_military_hammer,itm_tab_shield_pavise_c,itm_sniper_crossbow,itm_steel_bolts,
-    itm_kettle_hat,itm_mail_coif,itm_mail_with_tunic_green,itm_leather_boots,itm_splinted_leather_greaves],
-   str_14 | agi_5 | int_4 | cha_4|level(25),wp_one_handed (110) | wp_two_handed (110) | wp_polearm (110) | wp_archery (100) | wp_crossbow (140) | wp_throwing (100),knows_common|knows_ironflesh_3|knows_shield_4|knows_power_strike_4|knows_athletics_6,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_messenger","Rhodok Messenger","Rhodok Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_5,
-   [itm_sword_medieval_b,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves,itm_short_bow,itm_arrows],
-   def_attrib|agi_21|level(25),wp(130),knows_common|knows_riding_7|knows_horse_archery_5|knows_power_draw_5,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_deserter","Rhodok Deserter","Rhodok Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_arrows,itm_spiked_mace,itm_axe,itm_falchion,itm_short_bow,itm_short_bow,itm_hunting_bow,itm_javelin,itm_javelin,itm_steppe_cap,itm_nomad_cap,itm_leather_vest,itm_leather_vest,itm_nomad_armor,itm_nomad_boots],
-   def_attrib|str_10|level(14),wp(80),knows_ironflesh_1|knows_power_draw_1,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_prison_guard","Prison Guard","Prison Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_pavise_b,itm_bascinet_2,itm_surcoat_over_mail,itm_mail_chausses,itm_iron_greaves,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_castle_guard","Castle Guard","Castle Guards", tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_battle_fork,itm_battle_axe,itm_fighting_axe,itm_tab_shield_pavise_c,itm_bascinet_2,itm_surcoat_over_mail,itm_mail_chausses,itm_iron_greaves,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_athletics_3|knows_shield_2|knows_ironflesh_3,rhodok_face_middle_1, rhodok_face_older_2],
-#peasant - retainer - footman - man-at-arms -  knight
-
-
- ["sarranid_recruit","Sarranid Recruit","Sarranid Recruits",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_scythe,itm_hatchet,itm_pickaxe,itm_club,itm_stones,itm_tab_shield_heater_a,itm_sarranid_felt_hat,itm_turban,itm_sarranid_boots_a,
-    itm_sarranid_cloth_robe, itm_sarranid_cloth_robe_b],
-   def_attrib|level(4),wp(60),knows_common|knows_athletics_1,swadian_face_younger_1, swadian_face_middle_2],
- ["sarranid_footman","Sarranid Footman","Sarranid Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_bamboo_spear,itm_arabian_sword_a,itm_tab_shield_kite_a,itm_desert_turban,
-    itm_skirmisher_armor,itm_turban,itm_sarranid_boots_a,itm_sarranid_boots_b],
-   def_attrib|level(9),wp(75),knows_common|knows_athletics_2,swadian_face_young_1, swadian_face_old_2],
- ["sarranid_veteran_footman","Sarranid Veteran Footman","Sarranid Veteran Footmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_bamboo_spear,itm_arabian_sword_a,itm_arabian_sword_b,itm_tab_shield_kite_b,
-    itm_sarranid_boots_b,itm_sarranid_warrior_cap,itm_sarranid_leather_armor,itm_jarid,itm_arabian_sword_a,itm_mace_3],
-   def_attrib|level(14),wp_one_handed (85) | wp_two_handed (85) | wp_polearm (85) | wp_archery (75) | wp_crossbow (75) | wp_throwing (100),knows_common|knows_athletics_2|knows_power_throw_2|knows_ironflesh_1|knows_power_strike_2|knows_shield_2,swadian_face_young_1, swadian_face_old_2],
- ["sarranid_infantry","Sarranid Infantry","Sarranid Infantries",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_sarranid_mail_shirt,itm_sarranid_mail_coif,itm_jarid,itm_sarranid_boots_c,itm_sarranid_boots_b,itm_sarranid_axe_a,itm_arabian_sword_b,itm_mace_3,itm_spear,itm_tab_shield_kite_c],
-   def_attrib|level(20),wp_one_handed (105) | wp_two_handed (105) | wp_polearm (105) | wp_archery (75) | wp_crossbow (75) | wp_throwing (110),knows_common|knows_riding_3|knows_ironflesh_2|knows_power_strike_3|knows_shield_3 | knows_power_throw_3|knows_athletics_3,swadian_face_middle_1, swadian_face_old_2],
- ["sarranid_guard","Sarranid Guard","Sarranid Guards",tf_mounted|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_military_pick,itm_sarranid_two_handed_axe_a,itm_jarid,itm_scimitar_b,itm_war_spear,itm_mace_4,itm_sarranid_boots_d, itm_sarranid_boots_c,itm_arabian_armor_b,itm_sarranid_mail_coif,itm_sarranid_veiled_helmet,itm_mail_mittens,itm_leather_gloves,itm_tab_shield_kite_d],
-   def_attrib|level(25),wp_one_handed (135) | wp_two_handed (135) | wp_polearm (135) | wp_archery (75) | wp_crossbow (75) | wp_throwing (140),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_4|knows_power_throw_4|knows_athletics_5,swadian_face_middle_1, swadian_face_older_2],
- ["sarranid_skirmisher","Sarranid Skirmisher","Sarranid Skirmishers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_turban,itm_desert_turban,itm_skirmisher_armor,itm_jarid,itm_jarid,itm_arabian_sword_a,itm_spiked_club,itm_tab_shield_small_round_a,itm_sarranid_warrior_cap,itm_sarranid_boots_a],
-   def_attrib|level(14),wp(80),knows_common|knows_riding_2|knows_power_throw_2|knows_ironflesh_1|knows_athletics_3,swadian_face_young_1, swadian_face_middle_2],
- ["sarranid_archer","Sarranid Archer","Sarranid Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_arrows,itm_arrows,itm_nomad_bow,itm_arabian_sword_a,itm_archers_vest,itm_sarranid_boots_b,itm_sarranid_helmet1,itm_sarranid_warrior_cap,itm_turban,itm_desert_turban],
-   def_attrib|level(19),wp_one_handed (90) | wp_two_handed (90) | wp_polearm (90) | wp_archery (100) | wp_crossbow (90) | wp_throwing (100),knows_common|knows_power_draw_3|knows_ironflesh_2|knows_power_throw_3|knows_athletics_4,swadian_face_young_1, swadian_face_old_2],
- ["sarranid_master_archer","Sarranid Master Archer","Sarranid Master Archers",tf_guarantee_ranged|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_barbed_arrows,itm_barbed_arrows,itm_arabian_sword_b,itm_mace_3,itm_strong_bow,itm_nomad_bow,
-    itm_arabian_armor_b,itm_sarranid_boots_c,itm_sarranid_boots_b,itm_sarranid_mail_coif],
-   str_14 | agi_5 | int_4 | cha_4|level(24),wp_one_handed (100) | wp_two_handed (100) | wp_polearm (100) | wp_archery (130) | wp_crossbow (100) | wp_throwing (130),knows_common|knows_power_draw_4|knows_power_throw_4|knows_ironflesh_3|knows_athletics_5,swadian_face_middle_1, swadian_face_older_2],
- ["sarranid_horseman","Sarranid Horseman","Sarranid Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_lance,itm_arabian_sword_b,itm_scimitar_b,itm_mace_4,itm_tab_shield_small_round_b,
-    itm_sarranid_mail_shirt,itm_sarranid_boots_c,itm_sarranid_boots_b, itm_sarranid_horseman_helmet,itm_leather_gloves,itm_arabian_horse_a,itm_courser,itm_hunter],
-   def_attrib|level(20),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
- ["sarranid_mamluke","Sarranid Mamluke","Sarranid Mamlukes",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_heavy_lance,itm_scimitar_b,itm_sarranid_two_handed_mace_1,itm_sarranid_cavalry_sword,itm_tab_shield_small_round_c,
-    itm_mamluke_mail,itm_sarranid_boots_d,itm_sarranid_boots_c,itm_sarranid_veiled_helmet,itm_arabian_horse_b,itm_warhorse_sarranid,itm_scale_gauntlets,itm_mail_mittens],
-   def_attrib|level(27),wp_one_handed (150) | wp_two_handed (130) | wp_polearm (130) | wp_archery (75) | wp_crossbow (75) | wp_throwing (110),knows_common|knows_riding_6|knows_shield_5|knows_ironflesh_5|knows_power_strike_5,swadian_face_middle_1, swadian_face_older_2],
-
-   ["sarranid_messenger","Sarranid Messenger","Sarranid Messengers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse|tf_guarantee_ranged,0,0,fac_kingdom_6,
-   [itm_lance,itm_arabian_sword_b,itm_scimitar_b,itm_mace_4,itm_tab_shield_small_round_b,
-    itm_sarranid_mail_shirt,itm_mail_chausses,itm_sarranid_helmet1,itm_courser,itm_hunter],
-   def_attrib|level(20),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["sarranid_deserter","Sarranid Deserter","Sarranid Deserters",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_deserters,
-   [itm_lance,itm_arabian_sword_b,itm_scimitar_b,itm_mace_4,itm_tab_shield_small_round_b,
-    itm_sarranid_mail_shirt,itm_mail_chausses,itm_desert_turban,itm_arabian_horse_a],
-   def_attrib|level(20),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["sarranid_prison_guard","Prison Guard","Prison Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_arabian_sword_b,itm_scimitar_b,itm_war_spear,itm_mace_4,itm_sarranid_boots_c,itm_arabian_armor_b,itm_sarranid_mail_coif,itm_sarranid_helmet1,itm_sarranid_horseman_helmet,itm_mail_boots,itm_iron_greaves,itm_mail_mittens,itm_leather_gloves,itm_tab_shield_kite_d],
-   def_attrib|level(25),wp_melee(135)|wp_throwing(100),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,swadian_face_middle_1, swadian_face_older_2],
-  ["sarranid_castle_guard","Castle Guard","Castle Guards",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_arabian_sword_b,itm_scimitar_b,itm_war_spear,itm_mace_4,itm_sarranid_boots_c, itm_sarranid_boots_d,itm_arabian_armor_b,itm_sarranid_mail_coif,itm_sarranid_helmet1,itm_sarranid_horseman_helmet,itm_mail_boots,itm_iron_greaves,itm_mail_mittens,itm_leather_gloves,itm_tab_shield_kite_d],
-   def_attrib|level(25),wp_melee(135)|wp_throwing(100),knows_common|knows_shield_3|knows_ironflesh_3|knows_power_strike_3,swadian_face_middle_1, swadian_face_older_2],
-
-
-  ["looter","Looter","Looters",0,0,0,fac_outlaws,
-   [itm_hatchet,itm_club,itm_butchering_knife,itm_falchion,itm_rawhide_coat,itm_stones,itm_nomad_armor,itm_nomad_armor,itm_woolen_cap,itm_woolen_cap,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(20),knows_common,bandit_face1, bandit_face2],
-  ["bandit","Bandit","Bandits",tf_guarantee_armor,0,0,fac_outlaws,
-   [itm_arrows,itm_spiked_mace,itm_sword_viking_1,itm_short_bow,itm_falchion,itm_nordic_shield,itm_rawhide_coat,itm_leather_cap,itm_leather_jerkin,itm_nomad_armor,itm_nomad_boots,itm_wrapping_boots,itm_saddle_horse],
-   def_attrib|level(10),wp(60),knows_common|knows_power_draw_1,bandit_face1, bandit_face2],
-  ["brigand","Brigand","Brigands",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_outlaws,
-   [itm_arrows,itm_spiked_mace,itm_sword_viking_1,itm_falchion,itm_wooden_shield,itm_hide_covered_round_shield,itm_long_bow,itm_leather_cap,itm_leather_jerkin,itm_nomad_boots,itm_saddle_horse],
-   def_attrib|level(16),wp(90),knows_common|knows_power_draw_3,bandit_face1, bandit_face2],
-  ["mountain_bandit","Mountain Bandit","Mountain Bandits",tf_guarantee_armor|tf_guarantee_boots,0,0,fac_outlaws,
-   [itm_arrows,itm_sword_viking_1,itm_spear,itm_winged_mace,itm_maul,itm_falchion,itm_short_bow,itm_javelin,itm_fur_covered_shield,itm_hide_covered_round_shield,
-    itm_felt_hat,itm_head_wrappings,itm_skullcap,itm_ragged_outfit,itm_rawhide_coat,itm_leather_armor,itm_hide_boots,itm_nomad_boots,itm_wooden_shield,itm_nordic_shield],
-   def_attrib|level(11),wp(90),knows_common|knows_power_draw_2,rhodok_face_young_1, rhodok_face_old_2],
-  ["forest_bandit","Forest Bandit","Forest Bandits",tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_boots,0,0,fac_outlaws,
-   [itm_arrows,itm_axe,itm_hatchet,itm_quarter_staff,itm_short_bow,itm_hunting_bow,
-    itm_common_hood,itm_black_hood,itm_shirt,itm_padded_leather,itm_leather_jerkin,itm_ragged_outfit,itm_hide_boots,itm_leather_boots],
-   def_attrib|level(11),wp(90),knows_common|knows_power_draw_3,swadian_face_young_1, swadian_face_old_2],
-  ["sea_raider","Sea Raider","Sea Raiders",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_shield,0,0,fac_outlaws,
-   [itm_arrows,itm_sword_viking_1,itm_sword_viking_2,itm_fighting_axe,itm_battle_axe,itm_spear,itm_nordic_shield,itm_nordic_shield,itm_nordic_shield,itm_wooden_shield,itm_long_bow,itm_javelin,itm_throwing_axes,
-    itm_nordic_helmet,itm_nordic_helmet,itm_nasal_helmet,itm_nomad_vest,itm_byrnie,itm_mail_shirt,itm_leather_boots, itm_nomad_boots],
-   def_attrib|level(16),wp(110),knows_ironflesh_2|knows_power_strike_2|knows_power_draw_3|knows_power_throw_2|knows_riding_1|knows_athletics_2,nord_face_young_1, nord_face_old_2],
-  ["steppe_bandit","Steppe Bandit","Steppe Bandits",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_guarantee_ranged|tf_mounted,0,0,fac_outlaws,
-   [itm_arrows,itm_sword_khergit_1,itm_winged_mace,itm_spear, itm_light_lance,itm_nomad_bow,itm_nomad_bow,itm_short_bow,itm_jarid,itm_leather_steppe_cap_a,itm_leather_steppe_cap_b,itm_nomad_cap,itm_nomad_cap_b,itm_khergit_armor,itm_steppe_armor,itm_leather_vest,itm_hide_boots,itm_nomad_boots,itm_leather_covered_round_shield,itm_leather_covered_round_shield,itm_saddle_horse,itm_steppe_horse,itm_steppe_horse],
-   def_attrib|level(12),wp(100),knows_riding_4|knows_horse_archery_3|knows_power_draw_3,khergit_face_young_1, khergit_face_old_2],
-  ["taiga_bandit","Taiga Bandit","Taiga Bandits",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged,0,0,fac_outlaws,
-   [itm_arrows,itm_sword_khergit_1,itm_winged_mace,itm_spear, itm_light_lance,itm_nomad_bow,itm_nomad_bow,itm_short_bow,itm_jarid,itm_javelin,itm_vaegir_fur_cap,itm_leather_steppe_cap_c,itm_nomad_armor,itm_leather_jerkin,itm_hide_boots,itm_nomad_boots,itm_leather_covered_round_shield,itm_leather_covered_round_shield],
-   def_attrib|level(15),wp(110),knows_common|knows_power_draw_4|knows_power_throw_3,vaegir_face_young_1, vaegir_face_old_2],
-  ["desert_bandit","Desert Bandit","Desert Bandits",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse|tf_mounted,0,0,fac_outlaws,
-   [itm_arrows,itm_arabian_sword_a,itm_winged_mace,itm_spear, itm_light_lance,itm_jarid,itm_nomad_bow,itm_short_bow,itm_jarid,itm_sarranid_cloth_robe, itm_sarranid_cloth_robe, itm_skirmisher_armor, itm_desert_turban, itm_turban,itm_leather_steppe_cap_b,itm_leather_covered_round_shield,itm_leather_covered_round_shield,itm_saddle_horse,itm_arabian_horse_a],
-   def_attrib|level(12),wp(100),knows_riding_4|knows_horse_archery_3|knows_power_draw_3,khergit_face_young_1, khergit_face_old_2],
-  
-  ["black_khergit_horseman","Black Khergit Horseman","Black Khergit Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_black_khergits,
-   [itm_arrows,itm_sword_khergit_2,itm_scimitar,itm_scimitar,itm_winged_mace,itm_spear,itm_lance,itm_khergit_bow,itm_khergit_bow,itm_nomad_bow,itm_nomad_bow,itm_steppe_cap,itm_nomad_cap,itm_khergit_war_helmet,itm_khergit_war_helmet,itm_mail_hauberk,itm_lamellar_armor,itm_hide_boots,itm_plate_covered_round_shield,itm_plate_covered_round_shield,itm_saddle_horse,itm_steppe_horse],
-   def_attrib|level(21),wp(100),knows_riding_3|knows_ironflesh_3|knows_horse_archery_3|knows_power_draw_3,khergit_face_young_1, khergit_face_old_2],
-
-  ["manhunter","Manhunter","Manhunters",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_manhunters,
-   [itm_mace_3,itm_winged_mace,itm_nasal_helmet,itm_padded_cloth,itm_aketon_green,itm_aketon_green,itm_wooden_shield,itm_nomad_boots,itm_wrapping_boots,itm_sumpter_horse],
-   def_attrib|level(10),wp(50),knows_common,bandit_face1, bandit_face2],
-##  ["deserter","Deserter","Deserters",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_swadian_deserters,
-##   [itm_arrows,itm_spear,itm_fighting_pick,itm_short_bow,itm_sword,itm_voulge,itm_nordic_shield,itm_round_shield,itm_kettle_hat,itm_leather_cap,itm_padded_cloth,itm_leather_armor,itm_scale_armor,itm_saddle_horse],
-##   def_attrib|level(12),wp(60),knows_common,bandit_face1, bandit_face2],
-
-#fac_slavers
-##  ["slave_keeper","Slave Keeper","Slave Keepers",tf_guarantee_armor ,0,0,fac_slavers,
-##   [itm_cudgel,itm_club,itm_woolen_cap,itm_rawhide_coat,itm_coarse_tunic,itm_nomad_armor,itm_nordic_shield,itm_nomad_boots,itm_wrapping_boots,itm_sumpter_horse],
-##   def_attrib|level(10),wp(60),knows_common,bandit_face1, bandit_face2],
-  ["slave_driver","Slave Driver","Slave Drivers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse ,0,0,fac_slavers,
-   [itm_club_with_spike_head,itm_segmented_helmet,itm_tribal_warrior_outfit,itm_nordic_shield,itm_leather_boots,itm_leather_gloves,itm_khergit_leather_boots,itm_steppe_horse],
-   def_attrib|level(14),wp(80),knows_common,bandit_face1, bandit_face2],
-  ["slave_hunter","Slave Hunter","Slave Hunters",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield ,0,0,fac_slavers,
-   [itm_winged_mace,itm_maul,itm_kettle_hat,itm_mail_shirt,itm_tab_shield_round_c,itm_leather_boots,itm_leather_gloves,itm_courser],
-   def_attrib|level(18),wp(90),knows_common,bandit_face1, bandit_face2],
-  ["slave_crusher","Slave Crusher","Slave Crushers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield ,0,0,fac_slavers,
-   [itm_sledgehammer,itm_spiked_mace,itm_mail_hauberk,itm_bascinet_2,itm_bascinet_3,itm_mail_mittens,itm_tab_shield_round_d,itm_mail_chausses,itm_splinted_leather_greaves,itm_hunter],
-   def_attrib|level(22),wp(110),knows_common|knows_riding_4|knows_power_strike_3,bandit_face1, bandit_face2],
-  ["slaver_chief","Slaver Chief","Slaver Chiefs",tf_mounted|tf_guarantee_all_wo_ranged,0,0,fac_slavers,
-   [itm_military_hammer,itm_warhammer,itm_brigandine_red,itm_steel_shield,itm_scale_gauntlets,itm_mail_mittens,itm_guard_helmet,itm_plate_boots,itm_mail_boots,itm_warhorse],
-   def_attrib|level(26),wp(130),knows_common|knows_riding_4|knows_power_strike_5,bandit_face1, bandit_face2],
-
-#Rhodok tribal, Hunter, warrior, veteran, warchief
-
-
-
-
-
-
-#  ["undead_walker","undead_walker","undead_walkers",tf_undead|tf_allways_fall_dead,0,0,fac_undeads,
-#   [], 
-#   def_attrib|level(3),wp(60),knows_common,undead_face1, undead_face2],
-#  ["undead_horseman","undead_horseman","undead_horsemen",tf_undead|tf_allways_fall_dead|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse,0,0,fac_undeads,
-#   [], 
-#   def_attrib|level(19),wp(100),knows_common,undead_face1, undead_face2],
-#  ["undead_nomad","undead_nomad","undead_nomads",tf_undead|tf_allways_fall_dead|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_black_khergits,
-#   [], 
-#   def_attrib|level(21),wp(100),knows_common|knows_riding_4,khergit_face1, khergit_face2],
-#  ["undead","undead","undead",tf_undead|tf_allways_fall_dead,0,0,fac_undeads,
-#   [], 
-#   def_attrib|level(3),wp(60),knows_common,undead_face1, undead_face2],
-#  ["hell_knight","hell_knight","hell_knights",tf_undead|tf_allways_fall_dead|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_undeads,
-#   [], 
-#   def_attrib|level(23),wp(100),knows_common|knows_riding_3,undead_face1, undead_face2],
-
-
-
-  ["follower_woman","Camp Follower","Camp Follower",tf_female|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_bolts,itm_light_crossbow,itm_short_bow,itm_crossbow,itm_nordic_shield,itm_hide_covered_round_shield,itm_hatchet,itm_hand_axe,itm_voulge,itm_fighting_pick,itm_club,itm_dress,itm_woolen_dress, itm_skullcap, itm_wrapping_boots],
-   def_attrib|level(5),wp(70),knows_common,refugee_face1,refugee_face2],
-  ["hunter_woman","Huntress","Huntresses",tf_female|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_bolts,itm_arrows,itm_light_crossbow,itm_short_bow,itm_crossbow,itm_nordic_shield,itm_hide_covered_round_shield,itm_hatchet,itm_hand_axe,itm_voulge,itm_fighting_pick,itm_club,itm_dress,itm_leather_jerkin, itm_skullcap, itm_wrapping_boots],
-   def_attrib|level(10),wp(85),knows_common|knows_power_strike_1,refugee_face1,refugee_face2],
-  ["fighter_woman","Camp Defender","Camp Defenders",tf_female|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_bolts,itm_arrows,itm_light_crossbow,itm_short_bow,itm_crossbow,itm_fur_covered_shield,itm_hide_covered_round_shield,itm_hatchet,itm_voulge,itm_mail_shirt,itm_byrnie, itm_skullcap, itm_wrapping_boots],
-   def_attrib|level(16),wp(100),knows_common|knows_riding_3|knows_power_strike_2|knows_athletics_2|knows_ironflesh_1,refugee_face1,refugee_face2],
-  ["sword_sister","Sword Sister","Sword Sisters",tf_female|tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_shield|tf_guarantee_horse,0,0,fac_commoners,
-   [itm_bolts,itm_sword_medieval_b,itm_sword_khergit_3,itm_plate_covered_round_shield,itm_tab_shield_small_round_c, itm_crossbow,itm_plate_armor,itm_coat_of_plates,itm_plate_boots,itm_guard_helmet,itm_helmet_with_neckguard,itm_courser,itm_leather_gloves],
-   def_attrib|level(22),wp(140),knows_common|knows_power_strike_3|knows_riding_5|knows_athletics_3|knows_ironflesh_2|knows_shield_2,refugee_face1,refugee_face2],
-
-  ["refugee","Refugee","Refugees",tf_female|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_knife,itm_pitch_fork,itm_sickle,itm_hatchet,itm_club,itm_dress,itm_robe,itm_woolen_dress, itm_headcloth, itm_woolen_hood, itm_wrapping_boots],
-   def_attrib|level(1),wp(45),knows_common,refugee_face1,refugee_face2],
-  ["peasant_woman","Peasant Woman","Peasant Women",tf_female|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_knife,itm_pitch_fork,itm_sickle,itm_hatchet,itm_club,itm_dress,itm_woolen_dress, itm_headcloth, itm_woolen_hood, itm_wrapping_boots],
-   def_attrib|level(1),wp(40),knows_common,refugee_face1,refugee_face2],
-
- 
-  ["caravan_master","Caravan Master","Caravan Masters",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_commoners,
-   [itm_sword_medieval_c,itm_fur_coat,itm_hide_boots,itm_saddle_horse,
-    itm_saddle_horse,itm_saddle_horse,itm_saddle_horse,
-    itm_leather_jacket, itm_leather_cap],
-   def_attrib|level(9),wp(100),knows_common|knows_riding_4|knows_ironflesh_3,mercenary_face_1, mercenary_face_2],
-
-  ["kidnapped_girl","Kidnapped Girl","Kidnapped Girls",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_commoners,
-   [itm_dress,itm_leather_boots],
-   def_attrib|level(2),wp(50),knows_common|knows_riding_2,woman_face_1, woman_face_2],
-
-
-#This troop is the troop marked as soldiers_end and town_walkers_begin
- ["town_walker_1","Townsman","Townsmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_short_tunic, itm_linen_tunic,itm_fur_coat, itm_coarse_tunic, itm_tabard, itm_leather_vest, itm_arena_tunic_white, itm_leather_apron, itm_shirt, itm_arena_tunic_green, itm_arena_tunic_blue, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_hide_boots, itm_ankle_boots, itm_leather_boots, itm_fur_hat, itm_leather_cap, itm_straw_hat, itm_felt_hat],
-   def_attrib|level(4),wp(60),knows_common,man_face_young_1, man_face_old_2],
- ["town_walker_2","Townswoman","Townswomen",tf_female|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_blue_dress, itm_dress, itm_woolen_dress, itm_peasant_dress, itm_woolen_hose, itm_blue_hose, itm_wimple_a, itm_wimple_with_veil, itm_female_hood],
-   def_attrib|level(2),wp(40),knows_common,woman_face_1,woman_face_2],
- ["khergit_townsman","Townsman","Townsmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_sarranid_felt_hat,itm_turban,itm_wrapping_boots,itm_khergit_leather_boots,itm_sarranid_cloth_robe, itm_sarranid_cloth_robe_b],
-   def_attrib|level(4),wp(60),knows_common,swadian_face_younger_1, swadian_face_middle_2],
- ["khergit_townswoman","Townswoman","Townswomen",tf_female|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_blue_dress, itm_dress, itm_woolen_dress, itm_peasant_dress, itm_woolen_hose, itm_blue_hose, itm_wimple_a, itm_wimple_with_veil, itm_female_hood],
-   def_attrib|level(2),wp(40),knows_common,woman_face_1,woman_face_2],
- ["sarranid_townsman","Townsman","Townsmen",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_sarranid_felt_hat,itm_turban,itm_wrapping_boots,itm_sarranid_boots_a,itm_sarranid_cloth_robe, itm_sarranid_cloth_robe_b],
-   def_attrib|level(4),wp(60),knows_common,swadian_face_younger_1, swadian_face_middle_2],
- ["sarranid_townswoman","Townswoman","Townswomen",tf_female|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_sarranid_common_dress, itm_sarranid_common_dress_b,itm_woolen_hose,itm_sarranid_boots_a, itm_sarranid_felt_head_cloth, itm_sarranid_felt_head_cloth_b],
-   def_attrib|level(2),wp(40),knows_common,woman_face_1,woman_face_2],
-  
-#This troop is the troop marked as town_walkers_end and village_walkers_begin
- ["village_walker_1","Villager","Villagers",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_short_tunic, itm_linen_tunic, itm_coarse_tunic, itm_leather_vest, itm_leather_apron, itm_shirt, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_hide_boots, itm_ankle_boots, itm_leather_boots, itm_fur_hat, itm_leather_cap, itm_straw_hat, itm_felt_hat],
-   def_attrib|level(4),wp(60),knows_common,man_face_younger_1, man_face_older_2],
- ["village_walker_2","Villager","Villagers",tf_female|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_blue_dress, itm_dress, itm_woolen_dress, itm_peasant_dress, itm_woolen_hose, itm_blue_hose, itm_wimple_a, itm_wimple_with_veil, itm_female_hood],
-   def_attrib|level(2),wp(40),knows_common,woman_face_1,woman_face_2],
-
-#This troop is the troop marked as village_walkers_end and spy_walkers_begin
- ["spy_walker_1","Townsman","Townsmen",tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_commoners,
-   [itm_short_tunic, itm_linen_tunic, itm_coarse_tunic, itm_tabard, itm_leather_vest, itm_robe, itm_leather_apron, itm_shirt, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_hide_boots, itm_ankle_boots, itm_leather_boots, itm_fur_hat, itm_leather_cap, itm_straw_hat, itm_felt_hat],
-   def_attrib|level(4),wp(60),knows_common,man_face_middle_1, man_face_old_2],
- ["spy_walker_2","Townswoman","Townswomen",tf_female|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_commoners,
-   [itm_blue_dress, itm_dress, itm_woolen_dress, itm_peasant_dress, itm_woolen_hose, itm_blue_hose, itm_wimple_a, itm_wimple_with_veil, itm_female_hood],
-   def_attrib|level(2),wp(40),knows_common,woman_face_1,woman_face_2],
-# Ryan END
-
-#This troop is the troop marked as spy_walkers_end
-# Zendar
-  ["tournament_master","Tournament Master","Tournament Master",tf_hero, scn_zendar_center|entry(1),reserved,  fac_commoners,[itm_nomad_armor,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common,0x000000000008414401e28f534c8a2d09],
-  ["trainer","Trainer","Trainer",tf_hero, scn_zendar_center|entry(2),reserved,  fac_commoners,[itm_leather_jerkin,itm_hide_boots],def_attrib|level(2),wp(20),knows_common,0x00000000000430c701ea98836781647f],
-  ["Constable_Hareck","Constable Hareck","Constable Hareck",tf_hero, scn_zendar_center|entry(5),reserved,  fac_commoners,[itm_leather_jacket,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,0x00000000000c41c001fb15234eb6dd3f],
-
-# Ryan BEGIN
-  ["Ramun_the_slave_trader","Ramun, the slave trader","Ramun, the slave trader",tf_hero, no_scene,reserved, fac_commoners,[itm_leather_jacket,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,0x0000000fd5105592385281c55b8e44eb00000000001d9b220000000000000000],
-
-  ["guide","Quick Jimmy","Quick Jimmy",tf_hero, no_scene,0,  fac_commoners,[itm_coarse_tunic,itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x00000000000c318301f24e38a36e38e3],
-# Ryan END
-
-  ["Xerina","Xerina","Xerina",tf_hero|tf_female, scn_the_happy_boar|entry(5),reserved,  fac_commoners,[itm_leather_jerkin,itm_hide_boots],def_attrib|str_15|agi_15|level(39),wp(312),knows_power_strike_5|knows_ironflesh_5|knows_riding_6|knows_power_draw_4|knows_athletics_8|knows_shield_3,0x00000001ac0820074920561d0b51e6ed00000000001d40ed0000000000000000],
-  ["Dranton","Dranton","Dranton",tf_hero, scn_the_happy_boar|entry(2),reserved,  fac_commoners,[itm_leather_vest,itm_hide_boots],def_attrib|str_15|agi_14|level(42),wp(324),knows_power_strike_5|knows_ironflesh_7|knows_riding_4|knows_power_draw_4|knows_athletics_4|knows_shield_3,0x0000000a460c3002470c50f3502879f800000000001ce0a00000000000000000],
-  ["Kradus","Kradus","Kradus",tf_hero, scn_the_happy_boar|entry(3),reserved,  fac_commoners,[itm_padded_leather,itm_hide_boots],def_attrib|str_15|agi_14|level(43),wp(270),knows_power_strike_5|knows_ironflesh_7|knows_riding_4|knows_power_draw_4|knows_athletics_4|knows_shield_3,0x0000000f5b1052c61ce1a9521db1375200000000001ed31b0000000000000000],
-
-
-#Tutorial
-  ["tutorial_trainer","Training Ground Master","Training Ground Master",tf_hero, 0, 0, fac_commoners,[itm_robe,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common,0x000000000008414401e28f534c8a2d09],
-  ["tutorial_student_1","{!}tutorial_student_1","{!}tutorial_student_1",tf_guarantee_boots|tf_guarantee_armor, 0, 0, fac_neutral,
-   [itm_practice_sword, itm_practice_shield, itm_leather_jerkin,itm_padded_leather,itm_leather_armor,itm_ankle_boots,itm_padded_coif,itm_footman_helmet],
-   def_attrib|level(2),wp(20),knows_common, swadian_face_young_1, swadian_face_old_2],
-  ["tutorial_student_2","{!}tutorial_student_2","{!}tutorial_student_2",tf_guarantee_boots|tf_guarantee_armor, 0, 0, fac_neutral,
-   [itm_practice_sword, itm_practice_shield, itm_leather_jerkin,itm_padded_leather,itm_leather_armor,itm_ankle_boots,itm_padded_coif,itm_footman_helmet],
-   def_attrib|level(2),wp(20),knows_common, swadian_face_young_1, swadian_face_old_2],
-  ["tutorial_student_3","{!}tutorial_student_3","{!}tutorial_student_3",tf_guarantee_boots|tf_guarantee_armor, 0, 0, fac_neutral,
-   [itm_practice_staff, itm_leather_jerkin,itm_padded_leather,itm_leather_armor,itm_ankle_boots,itm_padded_coif,itm_footman_helmet],
-   def_attrib|level(2),wp(20),knows_common, swadian_face_young_1, swadian_face_old_2],
-  ["tutorial_student_4","{!}tutorial_student_4","{!}tutorial_student_4",tf_guarantee_boots|tf_guarantee_armor, 0, 0, fac_neutral,
-   [itm_practice_staff, itm_leather_jerkin,itm_padded_leather,itm_leather_armor,itm_ankle_boots,itm_padded_coif,itm_footman_helmet],
-   def_attrib|level(2),wp(20),knows_common, swadian_face_young_1, swadian_face_old_2],
-
-#Sargoth
-  #halkard, hardawk. lord_taucard lord_caupard. lord_paugard
-
-#Salt mine
-  ["Galeas","Galeas","Galeas",tf_hero, 0, reserved, fac_commoners,[itm_leather_jacket,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,0x000000000004718201c073191a9bb10c],
-
-#Dhorak keep
-
-  ["farmer_from_bandit_village","Farmer","Farmers",tf_guarantee_armor,no_scene,reserved,fac_commoners,
-   [itm_linen_tunic,itm_coarse_tunic,itm_shirt,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,man_face_middle_1, man_face_older_2],
-
-  ["trainer_1","Trainer","Trainer",tf_hero, scn_training_ground_ranged_melee_1|entry(6),reserved,  fac_commoners,[itm_leather_jerkin,itm_hide_boots],def_attrib|level(2),wp(20),knows_common,0x0000000d0d1030c74ae8d661b651c6840000000000000e220000000000000000],
-  ["trainer_2","Trainer","Trainer",tf_hero, scn_training_ground_ranged_melee_2|entry(6),reserved,  fac_commoners,[itm_nomad_vest,itm_hide_boots],def_attrib|level(2),wp(20),knows_common,0x0000000e5a04360428ec253846640b5d0000000000000ee80000000000000000],
-  ["trainer_3","Trainer","Trainer",tf_hero, scn_training_ground_ranged_melee_3|entry(6),reserved,  fac_commoners,[itm_padded_leather,itm_hide_boots],def_attrib|level(2),wp(20),knows_common,0x0000000e4a0445822ca1a11ab1e9eaea0000000000000f510000000000000000],
-  ["trainer_4","Trainer","Trainer",tf_hero, scn_training_ground_ranged_melee_4|entry(6),reserved,  fac_commoners,[itm_leather_jerkin,itm_hide_boots],def_attrib|level(2),wp(20),knows_common,0x0000000e600452c32ef8e5bb92cf1c970000000000000fc20000000000000000],
-  ["trainer_5","Trainer","Trainer",tf_hero, scn_training_ground_ranged_melee_5|entry(6),reserved,  fac_commoners,[itm_leather_vest,itm_hide_boots],def_attrib|level(2),wp(20),knows_common,0x0000000e77082000150049a34c42ec960000000000000e080000000000000000],
-
-# Ransom brokers.
-  ["ransom_broker_1","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_vest,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_2","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_tabard,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_3","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_vest,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_4","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_short_tunic,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_5","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_gambeson,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_6","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_blue_gambeson,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_7","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_red_gambeson,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_8","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_fur_coat,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_9","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_vest,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["ransom_broker_10","Ransom_Broker","Ransom_Broker",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_jacket,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-
-# Tavern traveler.
-  ["tavern_traveler_1","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_fur_coat,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_2","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_tabard,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_3","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_vest,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_4","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_blue_gambeson,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_5","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_short_tunic,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_6","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_fur_coat,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_7","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_jacket,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_8","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_tabard,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_9","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_fur_coat,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_traveler_10","Traveller","Traveller",tf_hero|tf_randomize_face, 0, reserved, fac_commoners,[itm_leather_jacket,itm_hide_boots],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-
-# Tavern traveler.
-  ["tavern_bookseller_1","Book_Merchant","Book_Merchant",tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_commoners,[itm_fur_coat,itm_hide_boots,
-               itm_book_tactics, itm_book_persuasion, itm_book_wound_treatment_reference, itm_book_leadership, 
-               itm_book_intelligence, itm_book_training_reference, itm_book_surgery_reference],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],
-  ["tavern_bookseller_2","Book_Merchant","Book_Merchant",tf_hero|tf_is_merchant|tf_randomize_face, 0, reserved, fac_commoners,[itm_fur_coat,itm_hide_boots,
-               itm_book_wound_treatment_reference, itm_book_leadership, itm_book_intelligence, itm_book_trade, 
-               itm_book_engineering, itm_book_weapon_mastery],def_attrib|level(5),wp(20),knows_common,merchant_face_1, merchant_face_2],
-
-# Tavern minstrel.
-  ["tavern_minstrel_1","Wandering Minstrel","Minstrel",tf_hero|tf_randomize_face|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots, 0, reserved, fac_commoners,[itm_leather_jacket, itm_hide_boots, itm_lute],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2], #lute
-  ["tavern_minstrel_2","Wandering Bard","Minstrel",tf_hero|tf_randomize_face|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots, 0, reserved, fac_commoners,[itm_tunic_with_green_cape, itm_hide_boots, itm_lyre],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2],  #early harp/lyre
-  ["tavern_minstrel_3","Wandering Ashik","Minstrel",tf_hero|tf_randomize_face|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots, 0, reserved, fac_commoners,[itm_nomad_robe, itm_hide_boots, itm_lute],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2], #lute/oud or rebab
-  ["tavern_minstrel_4","Wandering Skald","Minstrel",tf_hero|tf_randomize_face|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots, 0, reserved, fac_commoners,[itm_fur_coat, itm_hide_boots, itm_lyre],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2], #No instrument or lyre
-  ["tavern_minstrel_5","Wandering Troubadour","Minstrel",tf_hero|tf_randomize_face|tf_guarantee_shield|tf_guarantee_armor|tf_guarantee_boots, 0, reserved, fac_commoners,[itm_short_tunic, itm_hide_boots, itm_lute],def_attrib|level(5),wp(20),knows_common,merchant_face_1,merchant_face_2], #Lute or Byzantine/Occitan lyra
-  
-#NPC system changes begin
-#Companions
-  ["kingdom_heroes_including_player_begin",  "kingdom_heroes_including_player_begin",  "kingdom_heroes_including_player_begin",  tf_hero, 0,reserved,  fac_kingdom_1,[],          lord_attrib,wp(220),knows_lord_1, 0x000000000010918a01f248377289467d],
-
-  ["npc1","Borcha","Borcha",tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_khergit_armor,itm_nomad_boots,itm_knife],
-   str_8|agi_7|int_12|cha_7|level(3),wp(60),knows_tracker_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_pathfinding_3|knows_athletics_2|knows_tracking_1|knows_riding_2, #skills 2/3 player at that level
-   0x00000004bf086143259d061a9046e23500000000001db52c0000000000000000],
-  ["npc2","Marnid","Marnid", tf_hero|tf_unmoveable_in_party_window, 0,reserved, fac_commoners,[itm_linen_tunic,itm_hide_boots,itm_club],
-   str_7|agi_7|int_11|cha_6|level(1),wp(40),knows_merchant_npc|
-   knows_trade_2|knows_weapon_master_1|knows_ironflesh_1|knows_wound_treatment_1|knows_athletics_2|knows_first_aid_1|knows_leadership_1,
-   0x000000019d004001570b893712c8d28d00000000001dc8990000000000000000],
-  ["npc3","Ymira","Ymira",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_dress,itm_woolen_hose,itm_knife],
-   str_6|agi_9|int_11|cha_6|level(1),wp(20),knows_merchant_npc|
-   knows_wound_treatment_1|knows_trade_1|knows_first_aid_3|knows_surgery_1|knows_athletics_1|knows_riding_1,
-   0x0000000083040001583b6db8dec5925b00000000001d80980000000000000000],
-  ["npc4","Rolf","Rolf",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_leather_jerkin,itm_nomad_boots, itm_sword_medieval_a],
-   str_10|agi_9|int_13|cha_10|level(10),wp(110),knows_warrior_npc|
-   knows_weapon_master_2|knows_power_strike_2|knows_riding_2|knows_athletics_2|knows_power_throw_2|knows_first_aid_1|knows_surgery_1|knows_tactics_2|knows_leadership_2,
-   0x000000057f1074002c75c6a8a58ad72e00000000001e1a890000000000000000],
-  ["npc5","Baheshtur","Baheshtur",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_nomad_vest,itm_nomad_boots, itm_sword_khergit_1],
-   str_9|agi_9|int_12|cha_7|level(5),wp(90),knows_warrior_npc|
-   knows_riding_2|knows_horse_archery_3|knows_power_draw_3|knows_leadership_2|knows_weapon_master_1,
-   0x000000088910318b5c6f972328324a6200000000001cd3310000000000000000],
-  ["npc6","Firentis","Firentis",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_tabard,itm_nomad_boots, itm_sword_medieval_a],
-   str_10|agi_12|int_10|cha_5|level(6),wp(105),knows_warrior_npc|
-   knows_riding_2|knows_weapon_master_2|knows_power_strike_2|knows_athletics_3|knows_trainer_1|knows_leadership_1,
-  0x00000002050052036a1895d0748f3ca30000000000000f0b0000000000000000],
-  ["npc7","Deshavi","Deshavi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_ragged_outfit,itm_wrapping_boots, itm_hunting_bow, itm_arrows, itm_quarter_staff],
-   str_8|agi_9|int_10|cha_6|level(2),wp(80),knows_tracker_npc|
-   knows_tracking_2|knows_athletics_2|knows_spotting_1|knows_pathfinding_1|knows_power_draw_2,
-   0x00000001fc08400533a15297634d44f400000000001e02db0000000000000000],
-  ["npc8","Matheld","Matheld",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_tribal_warrior_outfit,itm_nomad_boots, itm_sword_viking_1],
-   str_9|agi_10|int_9|cha_10|level(7),wp(90),knows_warrior_npc|
-   knows_weapon_master_3|knows_power_strike_2|knows_athletics_2|knows_leadership_3|knows_tactics_1,
-   0x00000005800c000637db8314e331e76e00000000001c46db0000000000000000],
-  ["npc9","Alayen","Alayen",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_tabard,itm_nomad_boots, itm_sword_medieval_b_small],
-   str_11|agi_8|int_7|cha_8|level(2),wp(100),knows_warrior_npc|
-   knows_weapon_master_1|knows_riding_1|knows_athletics_1|knows_leadership_1|knows_tactics_1|knows_power_strike_1,
-   0x000000030100300f499d5b391b6db8d300000000001dc2e10000000000000000],
-  ["npc10","Bunduk","Bunduk",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_padded_leather,itm_nomad_boots, itm_crossbow, itm_bolts, itm_pickaxe],
-   str_12|agi_8|int_9|cha_11|level(9),wp(105),knows_warrior_npc|
-   knows_weapon_master_3|knows_tactics_1|knows_leadership_1|knows_ironflesh_3|knows_trainer_2|knows_first_aid_2,
-   0x0000000a3f081006572c91c71c8d46cb00000000001e468a0000000000000000],
-  ["npc11","Katrin","Katrin",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_leather_apron, itm_falchion, itm_wrapping_boots],
-   str_8|agi_11|int_10|cha_10|level(8),wp(70),knows_merchant_npc|
-   knows_weapon_master_1|knows_first_aid_1|knows_wound_treatment_2|knows_ironflesh_3|knows_inventory_management_5,
-   0x0000000d7f0400035915aa226b4d975200000000001ea49e0000000000000000],
-  ["npc12","Jeremus","Jeremus",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_pilgrim_disguise,itm_nomad_boots, itm_staff],
-   str_8|agi_7|int_13|cha_7|level(4),wp(30),   knows_merchant_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_surgery_4|knows_wound_treatment_3|knows_first_aid_3,
-   0x000000078000500e4f8ba62a9cd5d36d00000000001e36250000000000000000],
-  ["npc13","Nizar","Nizar",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_nomad_robe,itm_nomad_boots, itm_scimitar, itm_courser],
-   str_7|agi_7|int_12|cha_8|level(3),wp(80),knows_warrior_npc|
-   knows_riding_2|knows_leadership_2|knows_athletics_2|knows_ironflesh_2|knows_power_strike_1|knows_weapon_master_1,
-   0x00000004bf0475c85f4e9592de4e574c00000000001e369c0000000000000000],
-  ["npc14","Lezalit","Lezalit",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_nobleman_outfit,itm_nomad_boots, itm_sword_medieval_b_small],
-   str_9|agi_8|int_11|cha_8|level(5),wp(100),knows_warrior_npc|
-   knows_trainer_4|knows_weapon_master_3|knows_leadership_2|knows_power_strike_1,
-   0x00000001a410259144d5d1d6eb55e96a00000000001db0db0000000000000000],
-  ["npc15","Artimenner","Artimenner",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_rich_outfit,itm_nomad_boots, itm_sword_medieval_b_small],
-   str_9|agi_9|int_12|cha_8|level(7),wp(80),knows_warrior_npc|
-   knows_tactics_2|knows_engineer_4|knows_trade_3|knows_tracking_1|knows_spotting_1,
-   0x0000000f2e1021862b4b9123594eab5300000000001d55360000000000000000],
-  ["npc16","Klethi","Klethi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_peasant_dress,itm_nomad_boots, itm_dagger, itm_throwing_knives],
-   str_7|agi_11|int_8|cha_7|level(2),wp(80),knows_tracker_npc|
-   knows_power_throw_3|knows_athletics_2|knows_power_strike_1,
-   0x00000000000c100739ce9c805d2f381300000000001cc7ad0000000000000000],
-#NPC system changes end
-
-
-#governers olgrel rasevas                                                                        Horse          Bodywear                Footwear_in                     Footwear_out                    Armor                       Weapon                  Shield                  Headwaer
-  ["kingdom_1_lord",  "King Harlaus",  "Harlaus",  tf_hero, 0,reserved,  fac_kingdom_1,[itm_charger,   itm_rich_outfit,        itm_blue_hose,                  itm_plate_boots,               itm_plate_armor, itm_gauntlets,    itm_bastard_sword_b,      itm_tab_shield_heater_cav_b,       itm_great_helmet],          knight_attrib_5,wp(220),knight_skills_5|knows_trainer_5, 0x0000000f45041105241acd2b5a66a86900000000001e98310000000000000000,swadian_face_older_2],
-  ["kingdom_2_lord",  "King Yaroglek",  "Yaroglek",  tf_hero, 0,reserved,  fac_kingdom_2,[itm_hunter,    itm_courtly_outfit,      itm_leather_boots,              itm_plate_boots,              itm_heraldic_mail_with_surcoat, itm_gauntlets,      itm_military_pick,      itm_tab_shield_kite_cav_b,      itm_vaegir_mask],    knight_attrib_5,wp(220),knight_skills_5|knows_trainer_4, 0x0000000ec50001400a2269f919dee11700000000001cc57d0000000000000000, vaegir_face_old_2],
-  ["kingdom_3_lord",  "Sanjar Khan",  "Sanjar",  tf_hero, 0,reserved,  fac_kingdom_3,[itm_courser,   itm_nomad_robe,             itm_leather_boots,              itm_splinted_greaves,           itm_khergit_guard_armor,  itm_lamellar_gauntlets,       itm_sword_khergit_3,              itm_tab_shield_small_round_c,       itm_guard_helmet],      knight_attrib_5,wp(220),knight_skills_5|knows_trainer_6, 0x0000000cee0051cc44be2d14d370c65c00000000001ed6df0000000000000000,khergit_face_old_2],
-  ["kingdom_4_lord",  "King Ragnar",  "Ragnar",  tf_hero, 0,reserved,  fac_kingdom_4,[itm_hunter,    itm_nobleman_outfit,    itm_leather_boots,              itm_mail_boots,                 itm_cuir_bouilli,  itm_gauntlets,    itm_great_axe,           itm_tab_shield_round_e,    itm_nordic_helmet],            knight_attrib_5,wp(220),knight_skills_5|knows_trainer_4, 0x0000000e2c0c028a068e8c18557b12a500000000001c0fe80000000000000000, nord_face_older_2],
-  ["kingdom_5_lord",  "King Graveth",  "Graveth",  tf_hero, 0,reserved,  fac_kingdom_5,[itm_warhorse,  itm_tabard,             itm_leather_boots,              itm_splinted_leather_greaves,   itm_heraldic_mail_with_tabard,  itm_gauntlets,         itm_bastard_sword_b,         itm_tab_shield_heater_cav_b,        itm_spiked_helmet],         knight_attrib_4,wp(220),knight_skills_4|knows_trainer_5, 0x0000000efc04119225848dac5d50d62400000000001d48b80000000000000000, rhodok_face_old_2],
-  ["kingdom_6_lord",  "Sultan Hakim",  "Hakim",  tf_hero, 0,reserved,  fac_kingdom_6,[itm_warhorse_sarranid,     itm_mamluke_mail,          itm_sarranid_boots_c,       itm_sarranid_mail_coif,  itm_mail_mittens,      itm_sarranid_cavalry_sword,    itm_tab_shield_small_round_c],         knight_attrib_4,wp(220),knight_skills_5|knows_trainer_5, 0x0000000a4b103354189c71d6d386e8ac00000000001e24eb0000000000000000, rhodok_face_old_2],
-
-
-#    Imbrea   Belinda Ruby Qaelmas Rose    Willow 
-#  Alin  Ganzo            Zelka Rabugti
-#  Qlurzach Ruhbus Givea_alsev  Belanz        Bendina  
-# Dunga        Agatha     Dibus Crahask
-  
-#                                                                               Horse                   Bodywear                Armor                               Footwear_in                 Footwear_out                        Headwear                    Weapon               Shield
-  #Swadian civilian clothes: itm_courtly_outfit itm_gambeson itm_blue_gambeson itm_red_gambeson itm_nobleman_outfit itm_rich_outfit itm_short_tunic itm_tabard
-  #Older knights with higher skills moved to top
-  ["knight_1_1", "Count Klargus", "Klargus", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_courtly_outfit,      itm_heraldic_mail_with_surcoat,   itm_nomad_boots, itm_splinted_greaves,       itm_great_helmet,           itm_sword_medieval_c,  itm_scale_gauntlets,         itm_tab_shield_heater_cav_a],   knight_attrib_5,wp(230),knight_skills_5|knows_trainer_1|knows_trainer_3, 0x0000000c3e08601414ab4dc6e39296b200000000001e231b0000000000000000, swadian_face_older_2],
-  ["knight_1_2", "Count Delinard", "Delinard", tf_hero, 0, reserved,  fac_kingdom_1, [itm_courser,           itm_red_gambeson,      itm_heraldic_mail_with_surcoat,               itm_nomad_boots,            itm_iron_greaves,                    itm_guard_helmet,  itm_gauntlets,        itm_bastard_sword_a,    itm_tab_shield_heater_cav_b],       knight_attrib_5,wp(240),knight_skills_5, 0x0000000c0f0c320627627238dcd6599400000000001c573d0000000000000000, swadian_face_young_2],
-  ["knight_1_3", "Count Haringoth", "Haringoth", tf_hero, 0, reserved,  fac_kingdom_1, [itm_warhorse,          itm_nobleman_outfit,     itm_coat_of_plates,                 itm_leather_boots,          itm_splinted_leather_greaves,        itm_flat_topped_helmet, itm_gauntlets, itm_bastard_sword_b,   itm_tab_shield_heater_d],  knight_attrib_5,wp(260),knight_skills_5|knows_trainer_3, 0x0000000cb700210214ce89db276aa2f400000000001d36730000000000000000, swadian_face_young_2],
-  ["knight_1_4", "Count Clais", "Clais", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_short_tunic,       itm_heraldic_mail_with_surcoat,           itm_leather_boots,          itm_mail_chausses,                   itm_winged_great_helmet, itm_gauntlets,       itm_bastard_sword_a,  itm_sword_two_handed_a,  itm_tab_shield_heater_d],    knight_attrib_5,wp(180),knight_skills_5|knows_trainer_4, 0x0000000c370c1194546469ca6c4e450e00000000001ebac40000000000000000, swadian_face_older_2],
-  ["knight_1_5", "Count Deglan", "Deglan", tf_hero, 0, reserved,  fac_kingdom_1, [itm_hunter,            itm_rich_outfit,        itm_mail_hauberk,itm_woolen_hose, itm_mail_chausses, itm_guard_helmet, itm_gauntlets,         itm_sword_medieval_c,    itm_tab_shield_heater_d],      knight_attrib_4,wp(200),knight_skills_4|knows_trainer_6, 0x0000000c0c1064864ba34e2ae291992b00000000001da8720000000000000000, swadian_face_older_2],
-  ["knight_1_6", "Count Tredian", "Tredian", tf_hero, 0, reserved,  fac_kingdom_1, [itm_hunter,            itm_tabard,      itm_heraldic_mail_with_surcoat,               itm_leather_boots,          itm_mail_boots,                      itm_winged_great_helmet, itm_gauntlets, itm_bastard_sword_b, itm_sword_two_handed_b,  itm_tab_shield_heater_cav_b], knight_attrib_5,wp(240),knight_skills_4|knows_trainer_4, 0x0000000c0a08038736db74c6a396a8e500000000001db8eb0000000000000000, swadian_face_older_2],
-  ["knight_1_7", "Count Grainwad", "Grainwad", tf_hero, 0, reserved,  fac_kingdom_1, [itm_hunter,            itm_tabard,      itm_heraldic_mail_with_surcoat,               itm_leather_boots,          itm_mail_boots,                      itm_flat_topped_helmet, itm_gauntlets, itm_bastard_sword_b,   itm_sword_two_handed_b, itm_tab_shield_heater_cav_b], knight_attrib_5,wp(290),knight_skills_4|knows_trainer_4, 0x0000000c1e001500589dae4094aa291c00000000001e37a80000000000000000, swadian_face_young_2],
-  ["knight_1_8", "Count Ryis", "Ryis", tf_hero, 0, reserved,  fac_kingdom_1, [itm_warhorse,          itm_nobleman_outfit,     itm_coat_of_plates,                 itm_leather_boots,          itm_splinted_leather_greaves,        itm_winged_great_helmet,  itm_gauntlets,itm_bastard_sword_b,  itm_sword_two_handed_a, itm_tab_shield_heater_d],  knight_attrib_4,wp(250),knight_skills_4, 0x0000000c330855054aa9aa431a48d74600000000001ed5240000000000000000, swadian_face_older_2],
-
-#Swadian younger knights  
-  ["knight_1_9", "Count Plais", "Plais", tf_hero, 0, reserved,  fac_kingdom_1, [itm_steppe_horse,      itm_gambeson,     itm_heraldic_mail_with_surcoat,                 itm_blue_hose,              itm_mail_boots,                      itm_nasal_helmet,  itm_scale_gauntlets,     itm_fighting_pick,   itm_tab_shield_heater_c],    knight_attrib_3,wp(160),knight_skills_3, 0x0000000c0f08000458739a9a1476199800000000001fb6f10000000000000000, swadian_face_old_2],
-  ["knight_1_10", "Count Mirchaud", "Mirchaud", tf_hero, 0, reserved,  fac_kingdom_1, [itm_courser,           itm_blue_gambeson,        itm_mail_hauberk,                   itm_woolen_hose,            itm_mail_chausses,                   itm_guard_helmet,    itm_gauntlets,    itm_sword_two_handed_b,        itm_tab_shield_heater_cav_b],   knight_attrib_3,wp(190),knight_skills_3, 0x0000000c0610351048e325361d7236cd00000000001d532a0000000000000000, swadian_face_older_2],
-  ["knight_1_11", "Count Stamar", "Stamar", tf_hero, 0, reserved,  fac_kingdom_1, [itm_courser,           itm_red_gambeson,      itm_heraldic_mail_with_surcoat,               itm_nomad_boots,            itm_iron_greaves,                    itm_guard_helmet,   itm_gauntlets,       itm_bastard_sword_a,    itm_tab_shield_heater_cav_b],       knight_attrib_3,wp(220),knight_skills_3, 0x0000000c03104490280a8cb2a24196ab00000000001eb4dc0000000000000000, swadian_face_older_2],
-  ["knight_1_12", "Count Meltor", "Meltor", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_rich_outfit,        itm_heraldic_mail_with_surcoat,                    itm_nomad_boots,            itm_mail_boots,                      itm_guard_helmet,   itm_gauntlets,         itm_fighting_pick,   itm_tab_shield_heater_c],    knight_attrib_3,wp(130),knight_skills_3, 0x0000000c2a0805442b2c6cc98c8dbaac00000000001d389b0000000000000000, swadian_face_older_2],
-  ["knight_1_13", "Count Beranz", "Beranz", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_ragged_outfit,      itm_heraldic_mail_with_surcoat,           itm_nomad_boots,            itm_splinted_greaves,                itm_guard_helmet,   itm_gauntlets,         itm_sword_medieval_c,  itm_sword_two_handed_a,     itm_tab_shield_heater_c],   knight_attrib_2,wp(160),knight_skills_2, 0x0000000c380c30c2392a8e5322a5392c00000000001e5c620000000000000000, swadian_face_older_2],
-  ["knight_1_14", "Count Rafard", "Rafard", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_short_tunic,       itm_heraldic_mail_with_tabard,           itm_leather_boots,          itm_mail_chausses,                   itm_nasal_helmet,  itm_scale_gauntlets,     itm_bastard_sword_a,    itm_tab_shield_heater_cav_a],    knight_attrib_2,wp(190),knight_skills_3|knows_trainer_6, 0x0000000c3f10000532d45203954e192200000000001e47630000000000000000, swadian_face_older_2],
-  ["knight_1_15", "Count Regas", "Regas", tf_hero, 0, reserved,  fac_kingdom_1, [itm_hunter,            itm_rich_outfit,        itm_mail_hauberk,                   itm_woolen_hose,            itm_mail_chausses,                   itm_great_helmet,   itm_gauntlets,       itm_sword_viking_3, itm_sword_two_handed_a,  itm_tab_shield_heater_d],      knight_attrib_4,wp(140),knight_skills_2, 0x0000000c5c0840034895654c9b660c5d00000000001e34530000000000000000, swadian_face_young_2],
-  ["knight_1_16", "Count Devlian", "Devlian", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_courtly_outfit,      itm_heraldic_mail_with_surcoat,                     itm_nomad_boots,            itm_splinted_greaves,                itm_great_helmet,   itm_gauntlets,         itm_sword_medieval_c,           itm_tab_shield_heater_c],   knight_attrib_1,wp(130),knight_skills_2, 0x000000095108144657a1ba3ad456e8cb00000000001e325a0000000000000000, swadian_face_young_2],
-  ["knight_1_17", "Count Rafarch", "Rafarch", tf_hero, 0, reserved,  fac_kingdom_1, [itm_steppe_horse,      itm_gambeson,     itm_heraldic_mail_with_surcoat,                 itm_blue_hose,              itm_mail_boots,                      itm_nasal_helmet,   itm_scale_gauntlets,    itm_fighting_pick,   itm_tab_shield_heater_cav_b],    knight_attrib_2,wp(190),knight_skills_1|knows_trainer_4, 0x0000000c010c42c14d9d6918bdb336e200000000001dd6a30000000000000000, swadian_face_young_2],
-  ["knight_1_18", "Count Rochabarth", "Rochabarth", tf_hero, 0, reserved,  fac_kingdom_1, [itm_courser,           itm_blue_gambeson,        itm_mail_hauberk,                   itm_woolen_hose,            itm_mail_chausses,                   itm_winged_great_helmet,   itm_gauntlets,     itm_sword_two_handed_a,        itm_tab_shield_heater_cav_a],   knight_attrib_3,wp(210),knight_skills_1, 0x0000000c150045c6365d8565932a8d6400000000001ec6940000000000000000, swadian_face_young_2],
-  ["knight_1_19", "Count Despin", "Despin", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_rich_outfit,        itm_heraldic_mail_with_surcoat,                    itm_nomad_boots,            itm_mail_boots,                      itm_great_helmet, itm_gauntlets,           itm_fighting_pick,  itm_sword_two_handed_a, itm_tab_shield_heater_cav_a],    knight_attrib_1,wp(120),knight_skills_1, 0x00000008200012033d9b6d4a92ada53500000000001cc1180000000000000000, swadian_face_young_2],
-  ["knight_1_20", "Count Montewar", "Montewar", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_ragged_outfit,      itm_heraldic_mail_with_surcoat,           itm_nomad_boots,            itm_splinted_greaves,                itm_great_helmet, itm_gauntlets,           itm_sword_medieval_c,   itm_sword_two_handed_a,   itm_tab_shield_heater_cav_a],   knight_attrib_2,wp(150),knight_skills_1, 0x0000000c4d0840d24a9b2ab4ac2a332400000000001d34db0000000000000000, swadian_face_young_2],
-
-
-
-  
-#  ["knight_1_21", "Lord Swadian 21", "knight_1_7", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_ragged_outfit,      itm_heraldic_mail_with_surcoat,           itm_nomad_boots,            itm_splinted_greaves,                itm_great_helmet, itm_gauntlets,           itm_sword_medieval_c,   itm_sword_two_handed_a,   itm_tab_shield_heater_cav_a],   knight_attrib_2,wp(150),knight_skills_2, 0x0000000c4d0840d24a9b2ab4ac2a332400000000001d34db0000000000000000, swadian_face_young_2],
- # ["knight_1_22", "Lord Swadian 22", "knight_1_8", tf_hero, 0, reserved,  fac_kingdom_1, [itm_saddle_horse,      itm_short_tunic,       itm_heraldic_mail_with_surcoat,           itm_leather_boots,          itm_mail_chausses,                   itm_winged_great_helmet, itm_gauntlets,       itm_bastard_sword_a,  itm_sword_two_handed_a,  itm_tab_shield_heater_d],    knight_attrib_3,wp(180),knight_skills_3|knows_trainer_4, 0x0000000c370c1194546469ca6c4e450e00000000001ebac40000000000000000, swadian_face_older_2],
-#  ["knight_1_23", "Lord Swadian 23", "knight_1_9", tf_hero, 0, reserved,  fac_kingdom_1, [itm_hunter,            itm_rich_outfit,        itm_mail_hauberk,                   itm_woolen_hose,            itm_mail_chausses,                   itm_guard_helmet, itm_gauntlets,         itm_sword_medieval_c,    itm_tab_shield_heater_d],      knight_attrib_4,wp(200),knight_skills_4|knows_trainer_6, 0x0000000c0c1064864ba34e2ae291992b00000000001da8720000000000000000, swadian_face_older_2],
-#  ["knight_1_24", "Lord Swadian 24", "knight_1_0", tf_hero, 0, reserved,  fac_kingdom_1, [itm_hunter,            itm_tabard,      itm_heraldic_mail_with_surcoat,               itm_leather_boots,          itm_mail_boots,                      itm_winged_great_helmet, itm_gauntlets, itm_bastard_sword_b, itm_sword_two_handed_b,  itm_tab_shield_heater_cav_b], knight_attrib_5,wp(240),knight_skills_5|knows_trainer_5, 0x0000000c0a08038736db74c6a396a8e500000000001db8eb0000000000000000, swadian_face_older_2],
-
-  
-  
-  ["knight_2_1", "Boyar Vuldrat", "Vuldrat", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_fur_coat,     itm_vaegir_elite_armor,                   itm_nomad_boots,            itm_splinted_leather_greaves,        itm_vaegir_noble_helmet,    itm_mail_mittens,       itm_sword_viking_3,           itm_tab_shield_kite_c],    knight_attrib_1,wp(130),knight_skills_1|knows_trainer_3, 0x00000005590011c33d9b6d4a92ada53500000000001cc1180000000000000000, vaegir_face_middle_2],
-  ["knight_2_2", "Boyar Naldera", "Naldera", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_rich_outfit,        itm_lamellar_armor,               itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_noble_helmet,  itm_mail_mittens,      itm_shortened_military_scythe,    itm_tab_shield_kite_cav_a],    knight_attrib_2,wp(160),knight_skills_2, 0x0000000c2a0015d249b68b46a98e176400000000001d95a40000000000000000, vaegir_face_old_2],
-  ["knight_2_3", "Boyar Meriga", "Meriga", tf_hero, 0, reserved,  fac_kingdom_2, [itm_warhorse_steppe,            itm_short_tunic,        itm_mail_hauberk,                   itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_lamellar_helmet, itm_lamellar_gauntlets,           itm_great_bardiche,           itm_tab_shield_kite_cav_b],     knight_attrib_3,wp(190),knight_skills_3, 0x0000000c131031c546a38a2765b4c86000000000001e58d30000000000000000, vaegir_face_older_2],
-  ["knight_2_4", "Boyar Khavel", "Khavel", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_courtly_outfit,     itm_lamellar_armor,               itm_leather_boots,          itm_mail_boots,                      itm_vaegir_noble_helmet, itm_lamellar_gauntlets,         itm_bastard_sword_b,   itm_tab_shield_kite_cav_b],    knight_attrib_4,wp(220),knight_skills_4, 0x0000000c2f0832c748f272540d8ab65900000000001d34e60000000000000000, vaegir_face_older_2],
-  ["knight_2_5", "Boyar Doru", "Doru", tf_hero, 0, reserved,  fac_kingdom_2, [itm_warhorse_steppe,            itm_rich_outfit,        itm_haubergeon,                     itm_leather_boots,          itm_mail_chausses,                   itm_vaegir_noble_helmet, itm_scale_gauntlets,   itm_bastard_sword_b,   itm_tab_shield_kite_d],       knight_attrib_5,wp(250),knight_skills_5, 0x0000000e310061435d76bb5f55bad9ad00000000001ed8ec0000000000000000, vaegir_face_older_2],
-  ["knight_2_6", "Boyar Belgaru", "Belgaru", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_nomad_vest,      itm_vaegir_elite_armor,                   itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_lamellar_helmet,  itm_mail_mittens,          itm_sword_viking_3,           itm_tab_shield_kite_c],   knight_attrib_1,wp(130),knight_skills_1|knows_trainer_3, 0x0000000a0100421038da7157aa4e430a00000000001da8bc0000000000000000, vaegir_face_middle_2],
-  ["knight_2_7", "Boyar Ralcha", "Ralcha", tf_hero, 0, reserved,  fac_kingdom_2, [itm_steppe_horse,      itm_leather_jacket,     itm_mail_hauberk,                   itm_leather_boots,          itm_mail_boots,                      itm_vaegir_noble_helmet,  itm_lamellar_gauntlets,          itm_great_bardiche,    itm_tab_shield_kite_cav_a],     knight_attrib_2,wp(160),knight_skills_2|knows_trainer_4, 0x0000000c04100153335ba9390b2d277500000000001d89120000000000000000, vaegir_face_old_2],
-  ["knight_2_8", "Boyar Vlan", "Vlan", tf_hero, 0, reserved,  fac_kingdom_2, [itm_hunter,            itm_nomad_robe,             itm_nomad_vest,                     itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_noble_helmet, itm_lamellar_gauntlets,       itm_shortened_military_scythe,    itm_tab_shield_kite_d],    knight_attrib_3,wp(200),knight_skills_3|knows_trainer_5, 0x0000000c00046581234e8da2cdd248db00000000001f569c0000000000000000, vaegir_face_older_2],
-  ["knight_2_9", "Boyar Mleza", "Mleza", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_rich_outfit,        itm_vaegir_elite_armor,                     itm_leather_boots,          itm_mail_chausses,                   itm_vaegir_lamellar_helmet,  itm_lamellar_gauntlets,        itm_great_bardiche,   itm_tab_shield_kite_d],    knight_attrib_4,wp(230),knight_skills_4, 0x0000000c160451d2136469c4d9b159ad00000000001e28f10000000000000000, vaegir_face_older_2],
-  ["knight_2_10", "Boyar Nelag", "Nelag", tf_hero, 0, reserved,  fac_kingdom_2, [itm_warhorse_steppe,          itm_fur_coat,        itm_lamellar_armor,               itm_woolen_hose,            itm_mail_boots,                      itm_vaegir_noble_helmet,  itm_scale_gauntlets,      itm_military_pick,   itm_tab_shield_kite_cav_b],      knight_attrib_5,wp(260),knight_skills_5|knows_trainer_6, 0x0000000f7c00520e66b76edd5cd5eb6e00000000001f691e0000000000000000, vaegir_face_older_2],
-  ["knight_2_11", "Boyar Crahask", "Crahask", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_leather_jacket,     itm_vaegir_elite_armor,                   itm_nomad_boots,            itm_splinted_leather_greaves,        itm_vaegir_noble_helmet, itm_scale_gauntlets,           itm_sword_viking_3,           itm_tab_shield_kite_cav_a],    knight_attrib_1,wp(130),knight_skills_1, 0x0000000c1d0821d236acd6991b74d69d00000000001e476c0000000000000000, vaegir_face_middle_2],
-  ["knight_2_12", "Boyar Bracha", "Bracha", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_rich_outfit,        itm_lamellar_armor,               itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_noble_helmet,  itm_mail_mittens,      itm_great_bardiche,    itm_tab_shield_kite_cav_a],    knight_attrib_2,wp(170),knight_skills_2, 0x0000000c0f04024b2509d5d53944c6a300000000001d5b320000000000000000, vaegir_face_old_2],
-  ["knight_2_13", "Boyar Druli", "Druli", tf_hero, 0, reserved,  fac_kingdom_2, [itm_hunter,            itm_short_tunic,        itm_mail_hauberk,                   itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_lamellar_helmet,  itm_lamellar_gauntlets,          itm_great_bardiche,           itm_tab_shield_kite_cav_b],     knight_attrib_3,wp(190),knight_skills_3, 0x0000000c680432d3392230cb926d56ca00000000001da69b0000000000000000, vaegir_face_older_2],
-  ["knight_2_14", "Boyar Marmun", "Marmun", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_courtly_outfit,     itm_lamellar_armor,               itm_leather_boots,          itm_mail_boots,                      itm_vaegir_noble_helmet,  itm_lamellar_gauntlets,        itm_shortened_military_scythe,   itm_tab_shield_kite_cav_b],    knight_attrib_4,wp(220),knight_skills_4|knows_trainer_6, 0x0000000c27046000471bd2e93375b52c00000000001dd5220000000000000000, vaegir_face_older_2],
-  ["knight_2_15", "Boyar Gastya", "Gastya", tf_hero, 0, reserved,  fac_kingdom_2, [itm_hunter,            itm_rich_outfit,        itm_haubergeon,                     itm_leather_boots,          itm_mail_chausses,                   itm_vaegir_lamellar_helmet, itm_lamellar_gauntlets,   itm_bastard_sword_b,  itm_shortened_military_scythe, itm_tab_shield_kite_cav_b],       knight_attrib_5,wp(250),knight_skills_5, 0x0000000de50052123b6bb36de5d6eb7400000000001dd72c0000000000000000, vaegir_face_older_2],
-  ["knight_2_16", "Boyar Harish", "Harish", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_nomad_vest,      itm_vaegir_elite_armor,                   itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_noble_helmet,  itm_mail_mittens,          itm_great_bardiche,           itm_tab_shield_kite_c],   knight_attrib_1,wp(120),knight_skills_1, 0x000000085f00000539233512e287391d00000000001db7200000000000000000, vaegir_face_middle_2],
-  ["knight_2_17", "Boyar Taisa", "Taisa", tf_hero, 0, reserved,  fac_kingdom_2, [itm_steppe_horse,      itm_leather_jacket,     itm_mail_hauberk,                   itm_leather_boots,          itm_mail_boots,                      itm_vaegir_noble_helmet,   itm_scale_gauntlets,         itm_great_bardiche,    itm_tab_shield_kite_cav_a],     knight_attrib_2,wp(150),knight_skills_2, 0x0000000a070c4387374bd19addd2a4ab00000000001e32cc0000000000000000, vaegir_face_old_2],
-  ["knight_2_18", "Boyar Valishin", "Valishin", tf_hero, 0, reserved,  fac_kingdom_2, [itm_hunter,            itm_nomad_robe,             itm_nomad_vest,                     itm_woolen_hose,            itm_mail_chausses,                   itm_vaegir_lamellar_helmet,  itm_lamellar_gauntlets,      itm_great_bardiche,    itm_tab_shield_kite_cav_a],    knight_attrib_3,wp(180),knight_skills_3, 0x0000000b670012c23d9b6d4a92ada53500000000001cc1180000000000000000, vaegir_face_older_2],
-  ["knight_2_19", "Boyar Rudin", "Rudin", tf_hero, 0, reserved,  fac_kingdom_2, [itm_saddle_horse,      itm_rich_outfit,        itm_vaegir_elite_armor,                     itm_leather_boots,          itm_mail_chausses,                   itm_vaegir_noble_helmet, itm_scale_gauntlets,         itm_fighting_pick,  itm_shortened_military_scythe, itm_tab_shield_kite_d],    knight_attrib_4,wp(210),knight_skills_4|knows_trainer_4, 0x0000000e070050853b0a6e4994ae272a00000000001db4e10000000000000000, vaegir_face_older_2],
-  ["knight_2_20", "Boyar Kumipa", "Kumipa", tf_hero, 0, reserved,  fac_kingdom_2, [itm_warhorse_steppe,          itm_fur_coat,        itm_lamellar_armor,               itm_woolen_hose,            itm_mail_boots,                      itm_vaegir_lamellar_helmet,  itm_lamellar_gauntlets,      itm_great_bardiche,   itm_tab_shield_kite_cav_b],      knight_attrib_5,wp(240),knight_skills_5|knows_trainer_5, 0x0000000f800021c63b0a6e4994ae272a00000000001db4e10000000000000000, vaegir_face_older_2],
-
-#khergit civilian clothes: itm_leather_vest, itm_nomad_vest, itm_nomad_robe, itm_lamellar_vest,itm_tribal_warrior_outfit
-  ["knight_3_1", "Alagur Noyan", "Alagur", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_leather_vest,  itm_studded_leather_coat,itm_nomad_boots,  itm_mail_boots, itm_khergit_guard_helmet, itm_lamellar_gauntlets, itm_leather_gloves,  itm_sword_khergit_3, itm_tab_shield_small_round_c, itm_khergit_bow, itm_arrows],  knight_attrib_1,wp(130),knight_skills_1|knows_trainer_3|knows_power_draw_4, 0x000000043000318b54b246b7094dc39c00000000001d31270000000000000000, khergit_face_middle_2],
-  ["knight_3_2", "Tonju Noyan",  "Tonju", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_nomad_vest,   itm_lamellar_armor, itm_hide_boots,  itm_mail_boots, itm_khergit_cavalry_helmet, itm_lamellar_gauntlets, itm_leather_gloves, itm_khergit_sword_two_handed_b,  itm_tab_shield_small_round_b, itm_khergit_bow, itm_arrows], knight_attrib_2,wp(160),knight_skills_2|knows_power_draw_4, 0x0000000c280461004929b334ad632aa200000000001e05120000000000000000, khergit_face_old_2],
-  ["knight_3_3", "Belir Noyan",  "Belir", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_nomad_robe, itm_lamellar_armor,itm_nomad_boots,  itm_splinted_leather_greaves,  itm_khergit_guard_helmet, itm_lamellar_gauntlets, itm_fighting_pick,  itm_tab_shield_small_round_c, itm_khergit_bow, itm_arrows],  knight_attrib_3,wp(190),knight_skills_3|knows_trainer_5|knows_power_draw_4, 0x0000000e880062c53b0a6e4994ae272a00000000001db4e10000000000000000, khergit_face_older_2],
-  ["knight_3_4", "Asugan Noyan", "Asugan", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_lamellar_vest_khergit,  itm_khergit_elite_armor, itm_hide_boots,  itm_splinted_greaves,   itm_khergit_cavalry_helmet, itm_lamellar_gauntlets, itm_khergit_sword_two_handed_b, itm_lance,  itm_tab_shield_small_round_c],  knight_attrib_4,wp(220),knight_skills_4|knows_power_draw_4, 0x0000000c23085386391b5ac72a96d95c00000000001e37230000000000000000, khergit_face_older_2],
-  ["knight_3_5", "Brula Noyan",  "Brula", tf_hero, 0, reserved,  fac_kingdom_3, [itm_warhorse_steppe, itm_ragged_outfit,  itm_lamellar_vest_khergit, itm_hide_boots,  itm_mail_boots, itm_khergit_guard_helmet, itm_lamellar_gauntlets, itm_sword_khergit_3, itm_lance, itm_tab_shield_small_round_c],  knight_attrib_5,wp(250),knight_skills_5|knows_power_draw_4, 0x0000000efe0051ca4b377b4964b6eb6500000000001f696c0000000000000000, khergit_face_older_2],
-  ["knight_3_6", "Imirza Noyan", "Imirza", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_tribal_warrior_outfit,itm_hide_boots, itm_splinted_leather_greaves,  itm_khergit_cavalry_helmet,  itm_lamellar_gauntlets, itm_sword_khergit_4,itm_lance,  itm_tab_shield_small_round_b], knight_attrib_1,wp(130),knight_skills_1|knows_power_draw_4, 0x00000006f600418b54b246b7094dc31a00000000001d37270000000000000000, khergit_face_middle_2],
-  ["knight_3_7", "Urumuda Noyan","Urumuda", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser,  itm_leather_vest,itm_leather_boots, itm_hide_boots, itm_skullcap, itm_khergit_guard_helmet, itm_lamellar_gauntlets,  itm_sword_khergit_3, itm_tab_shield_small_round_b], knight_attrib_2,wp(160),knight_skills_2|knows_power_draw_4, 0x0000000bdd00510a44be2d14d370c65c00000000001ed6df0000000000000000, khergit_face_old_2],
-  ["knight_3_8", "Kramuk Noyan", "Kramuk", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser,  itm_nomad_vest, itm_lamellar_armor, itm_woolen_hose, itm_splinted_greaves, itm_khergit_cavalry_helmet, itm_lamellar_gauntlets,   itm_great_bardiche,  itm_tab_shield_small_round_c],  knight_attrib_3,wp(190),knight_skills_3|knows_power_draw_4, 0x0000000abc00518b5af4ab4b9c8e596400000000001dc76d0000000000000000, khergit_face_older_2],
-  ["knight_3_9", "Chaurka Noyan","Chaurka", tf_hero, 0, reserved,  fac_kingdom_3, [itm_hunter,  itm_nomad_robe, itm_lamellar_vest_khergit,  itm_leather_boots, itm_splinted_leather_greaves,  itm_khergit_guard_helmet, itm_lamellar_gauntlets,  itm_khergit_sword_two_handed_b,  itm_tab_shield_small_round_c],  knight_attrib_4,wp(220),knight_skills_4|knows_power_draw_4, 0x0000000a180441c921a30ea68b54971500000000001e54db0000000000000000, khergit_face_older_2],
-  ["knight_3_10", "Sebula Noyan","Sebula", tf_hero, 0, reserved,  fac_kingdom_3, [itm_warhorse_steppe,  itm_lamellar_vest_khergit, itm_lamellar_armor, itm_hide_boots, itm_mail_chausses,  itm_khergit_guard_helmet, itm_lamellar_gauntlets,  itm_sword_khergit_4, itm_khergit_sword_two_handed_b,  itm_tab_shield_small_round_c], knight_attrib_5,wp(250),knight_skills_5|knows_trainer_6|knows_power_draw_4, 0x0000000a3b00418c5b36c686d920a76100000000001c436f0000000000000000, khergit_face_older_2],
-  ["knight_3_11", "Tulug Noyan", "Tulug", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_leather_vest, itm_studded_leather_coat, itm_nomad_boots, itm_mail_boots,  itm_khergit_cavalry_helmet,  itm_leather_gloves, itm_sword_khergit_4,  itm_tab_shield_small_round_b, itm_khergit_bow, itm_arrows],  knight_attrib_1,wp(150),knight_skills_1|knows_power_draw_4, 0x00000007d100534b44962d14d370c65c00000000001ed6df0000000000000000, khergit_face_middle_2],
-  ["knight_3_12", "Nasugei Noyan", "Nasugei", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_nomad_vest, itm_lamellar_armor, itm_hide_boots, itm_mail_boots,  itm_khergit_guard_helmet,  itm_leather_gloves, itm_sword_khergit_3,  itm_tab_shield_small_round_b], knight_attrib_2,wp(190),knight_skills_2|knows_power_draw_4, 0x0000000bf400610c5b33d3c9258edb6c00000000001eb96d0000000000000000, khergit_face_old_2],
-  ["knight_3_13", "Urubay Noyan","Urubay", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_nomad_robe,  itm_lamellar_vest_khergit, itm_nomad_boots, itm_splinted_leather_greaves,  itm_khergit_cavalry_helmet, itm_lamellar_gauntlets, itm_fighting_pick,  itm_tab_shield_small_round_c, itm_khergit_bow, itm_arrows],  knight_attrib_3,wp(200),knight_skills_3|knows_trainer_3|knows_power_draw_4, 0x0000000bfd0061c65b6eb33b25d2591d00000000001f58eb0000000000000000, khergit_face_older_2],
-  ["knight_3_14", "Hugu Noyan",  "Hugu", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser,  itm_lamellar_vest_khergit, itm_hide_boots, itm_splinted_greaves, itm_khergit_guard_helmet, itm_lamellar_gauntlets, itm_shortened_military_scythe,  itm_tab_shield_small_round_c, itm_khergit_bow, itm_arrows],  knight_attrib_4,wp(300),knight_skills_4|knows_trainer_6|knows_power_draw_4, 0x0000000b6900514144be2d14d370c65c00000000001ed6df0000000000000000, khergit_face_older_2],
-  ["knight_3_15", "Tansugai Noyan", "Tansugai", tf_hero, 0, reserved,  fac_kingdom_3, [itm_warhorse_steppe,   itm_ragged_outfit, itm_lamellar_vest_khergit, itm_hide_boots, itm_mail_boots,  itm_khergit_cavalry_helmet, itm_sword_khergit_4, itm_khergit_sword_two_handed_b, itm_tab_shield_small_round_c],  knight_attrib_5,wp(240),knight_skills_5|knows_trainer_4|knows_power_draw_4, 0x0000000c360c524b6454465b59b9d93500000000001ea4860000000000000000, khergit_face_older_2],
-  ["knight_3_16", "Tirida Noyan","Tirida", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser, itm_tribal_warrior_outfit,  itm_khergit_elite_armor,  itm_hide_boots,  itm_splinted_leather_greaves,  itm_khergit_guard_helmet, itm_leather_gloves,   itm_khergit_sword_two_handed_a,  itm_lance, itm_tab_shield_small_round_b, itm_khergit_bow, itm_arrows],  knight_attrib_1,wp(120),knight_skills_1|knows_power_draw_4, 0x0000000c350c418438ab85b75c61b8d300000000001d21530000000000000000, khergit_face_middle_2],
-  ["knight_3_17", "Ulusamai Noyan", "Ulusamai", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser,  itm_leather_vest, itm_lamellar_vest_khergit, itm_leather_boots, itm_mail_boots, itm_khergit_guard_helmet, itm_leather_gloves,   itm_great_bardiche, itm_tab_shield_small_round_c, itm_khergit_bow, itm_arrows],  knight_attrib_2,wp(150),knight_skills_2|knows_power_draw_4, 0x0000000c3c0821c647264ab6e68dc4d500000000001e42590000000000000000, khergit_face_old_2],
-  ["knight_3_18", "Karaban Noyan", "Karaban", tf_hero, 0, reserved,  fac_kingdom_3, [itm_courser,   itm_nomad_vest, itm_khergit_elite_armor, itm_hide_boots, itm_splinted_greaves,  itm_khergit_guard_helmet, itm_scale_gauntlets,   itm_war_axe, itm_tab_shield_small_round_c, itm_lance,  itm_khergit_bow, itm_arrows],   knight_attrib_3,wp(180),knight_skills_3|knows_trainer_4|knows_power_draw_4, 0x0000000c0810500347ae7acd0d3ad74a00000000001e289a0000000000000000, khergit_face_older_2],
-  ["knight_3_19", "Akadan Noyan","Akadan", tf_hero, 0, reserved,  fac_kingdom_3, [itm_hunter,   itm_nomad_robe, itm_lamellar_vest_khergit, itm_leather_boots, itm_splinted_leather_greaves,  itm_khergit_cavalry_helmet, itm_lamellar_gauntlets, itm_sword_khergit_4, itm_shortened_military_scythe, itm_tab_shield_small_round_c],  knight_attrib_4,wp(210),knight_skills_4|knows_trainer_5|knows_power_draw_4, 0x0000000c1500510528f50d52d20b152300000000001d66db0000000000000000, khergit_face_older_2],
-  ["knight_3_20", "Dundush Noyan","Dundush", tf_hero, 0, reserved,  fac_kingdom_3, [itm_warhorse_steppe, itm_lamellar_vest, itm_khergit_elite_armor, itm_hide_boots, itm_mail_chausses, itm_khergit_guard_helmet, itm_scale_gauntlets, itm_khergit_sword_two_handed_a, itm_tab_shield_small_round_c, itm_lance, itm_khergit_bow, itm_arrows],  knight_attrib_5,wp(240),knight_skills_5|knows_power_draw_4, 0x0000000f7800620d66b76edd5cd5eb6e00000000001f691e0000000000000000, khergit_face_older_2],
-
-  ["knight_4_1", "Jarl Aedin", "Aedin", tf_hero, 0, reserved,  fac_kingdom_4, [itm_rich_outfit,  itm_banded_armor,   itm_woolen_hose,  itm_mail_boots,  itm_nordic_huscarl_helmet, itm_mail_mittens, itm_great_axe, itm_tab_shield_round_d, itm_throwing_axes], knight_attrib_1,wp(130),knight_skills_1, 0x0000000c13002254340eb1d91159392d00000000001eb75a0000000000000000, nord_face_middle_2],
-  ["knight_4_2", "Jarl Irya", "Irya", tf_hero, 0, reserved,  fac_kingdom_4, [ itm_short_tunic,  itm_banded_armor, itm_blue_hose,  itm_splinted_greaves,  itm_nordic_warlord_helmet, itm_scale_gauntlets, itm_one_handed_battle_axe_c,  itm_tab_shield_round_d, itm_throwing_axes],  knight_attrib_2,wp(160),knight_skills_2|knows_trainer_3, 0x0000000c1610218368e29744e9a5985b00000000001db2a10000000000000000, nord_face_old_2],
-  ["knight_4_3", "Jarl Olaf", "Olaf", tf_hero, 0, reserved,  fac_kingdom_4, [itm_warhorse, itm_rich_outfit,  itm_heraldic_mail_with_tabard,   itm_nomad_boots,  itm_mail_chausses, itm_scale_gauntlets,   itm_nordic_warlord_helmet,   itm_great_axe, itm_tab_shield_round_e, itm_throwing_axes],  knight_attrib_3,wp(190),knight_skills_3, 0x0000000c03040289245a314b744b30a400000000001eb2a90000000000000000, nord_face_older_2],
-  ["knight_4_4", "Jarl Reamald", "Reamald", tf_hero, 0, reserved,  fac_kingdom_4, [itm_hunter,   itm_leather_vest,   itm_banded_armor,   itm_woolen_hose,  itm_mail_boots, itm_scale_gauntlets,  itm_nordic_huscarl_helmet, itm_fighting_pick, itm_tab_shield_round_e, itm_throwing_axes],  knight_attrib_4,wp(210),knight_skills_4, 0x0000000c3f1001ca3d6955b26a8939a300000000001e39b60000000000000000, nord_face_older_2],
-  ["knight_4_5", "Jarl Turya", "Turya", tf_hero, 0, reserved,  fac_kingdom_4, [  itm_fur_coat,   itm_heraldic_mail_with_surcoat,   itm_leather_boots,  itm_splinted_leather_greaves,  itm_scale_gauntlets, itm_nordic_huscarl_helmet, itm_bastard_sword_b, itm_tab_shield_round_e, itm_throwing_axes, itm_throwing_axes], knight_attrib_5,wp(250),knight_skills_5, 0x0000000ff508330546dc4a59422d450c00000000001e51340000000000000000, nord_face_older_2],
-  ["knight_4_6", "Jarl Gundur", "Gundur", tf_hero, 0, reserved,  fac_kingdom_4, [   itm_nomad_robe,   itm_banded_armor,  itm_nomad_boots,  itm_mail_chausses,   itm_nordic_warlord_helmet, itm_mail_mittens,   itm_war_axe, itm_tab_shield_round_d],   knight_attrib_1,wp(130),knight_skills_1, 0x00000005b00011813d9b6d4a92ada53500000000001cc1180000000000000000, nord_face_middle_2],
-  ["knight_4_7", "Jarl Harald", "Harald", tf_hero, 0, reserved,  fac_kingdom_4, [  itm_fur_coat,   itm_studded_leather_coat,   itm_nomad_boots,  itm_mail_boots,  itm_nordic_warlord_helmet, itm_mail_mittens,   itm_sword_viking_3, itm_shortened_military_scythe,  itm_tab_shield_round_d],   knight_attrib_2,wp(160),knight_skills_2|knows_trainer_4, 0x00000006690002873d9b6d4a92ada53500000000001cc1180000000000000000, nord_face_old_2],
-  ["knight_4_8", "Jarl Knudarr", "Knudarr", tf_hero, 0, reserved,  fac_kingdom_4, [ itm_rich_outfit,  itm_mail_and_plate,   itm_woolen_hose,  itm_mail_chausses,   itm_segmented_helmet, itm_scale_gauntlets, itm_war_axe,  itm_tab_shield_round_e, itm_throwing_axes],   knight_attrib_3,wp(190),knight_skills_3, 0x0000000f830051c53b026e4994ae272a00000000001db4e10000000000000000, nord_face_older_2],
-  ["knight_4_9", "Jarl Haeda", "Haeda", tf_hero, 0, reserved,  fac_kingdom_4, [itm_warhorse, itm_nomad_robe,   itm_haubergeon, itm_blue_hose,  itm_mail_boots,  itm_guard_helmet, itm_scale_gauntlets, itm_arrows, itm_long_bow,   itm_one_handed_battle_axe_c,  itm_tab_shield_round_e],  knight_attrib_4,wp(220),knight_skills_4|knows_trainer_5|knows_power_draw_4, 0x00000000080c54c1345bd21349b1b67300000000001c90c80000000000000000, nord_face_older_2],
-  ["knight_4_10", "Jarl Turegor", "Turegor", tf_hero, 0, reserved,  fac_kingdom_4, [itm_hunter,   itm_courtly_outfit,   itm_coat_of_plates,   itm_nomad_boots,  itm_splinted_greaves, itm_scale_gauntlets,  itm_winged_great_helmet,itm_great_axe, itm_tab_shield_round_e],  knight_attrib_5,wp(250),knight_skills_5|knows_trainer_6, 0x000000084b0002063d9b6d4a92ada53500000000001cc1180000000000000000, nord_face_older_2],
-  ["knight_4_11", "Jarl Logarson", "Logarson", tf_hero, 0, reserved,  fac_kingdom_4, [ itm_rich_outfit,  itm_banded_armor,   itm_woolen_hose,  itm_mail_boots,  itm_nordic_helmet,  itm_mail_mittens,  itm_great_bardiche, itm_tab_shield_round_d], knight_attrib_1,wp(140),knight_skills_1, 0x000000002d100005471d4ae69ccacb1d00000000001dca550000000000000000, nord_face_middle_2],
-  ["knight_4_12", "Jarl Aeric", "Aeric", tf_hero, 0, reserved,  fac_kingdom_4, [ itm_short_tunic,  itm_banded_armor, itm_blue_hose,  itm_splinted_greaves,  itm_nordic_huscarl_helmet,  itm_mail_mittens,  itm_one_handed_battle_axe_c,  itm_tab_shield_round_d],  knight_attrib_2,wp(200),knight_skills_2, 0x0000000b9500020824936cc51cb5bb2500000000001dd4d80000000000000000, nord_face_old_2],
-  ["knight_4_13", "Jarl Faarn", "Faarn", tf_hero, 0, reserved,  fac_kingdom_4, [itm_warhorse, itm_rich_outfit,  itm_heraldic_mail_with_tabard,   itm_nomad_boots,  itm_mail_chausses, itm_scale_gauntlets,   itm_nordic_warlord_helmet,   itm_war_axe, itm_tab_shield_round_e],  knight_attrib_3,wp(250),knight_skills_3|knows_trainer_3, 0x0000000a300012c439233512e287391d00000000001db7200000000000000000, nord_face_older_2],
-  ["knight_4_14", "Jarl Bulba", "Bulba", tf_hero, 0, reserved,  fac_kingdom_4, [  itm_leather_vest,   itm_banded_armor,   itm_woolen_hose,  itm_mail_boots,  itm_nordic_helmet, itm_scale_gauntlets, itm_fighting_pick, itm_tab_shield_round_e, itm_throwing_axes],  knight_attrib_4,wp(200),knight_skills_4, 0x0000000c0700414f2cb6aa36ea50a69d00000000001dc55c0000000000000000, nord_face_older_2],
-  ["knight_4_15", "Jarl Rayeck", "Rayeck", tf_hero, 0, reserved,  fac_kingdom_4, [itm_hunter,   itm_leather_jacket,   itm_heraldic_mail_with_tabard,   itm_leather_boots, itm_scale_gauntlets,  itm_splinted_leather_greaves,  itm_nordic_huscarl_helmet, itm_shortened_military_scythe, itm_tab_shield_round_e], knight_attrib_5,wp(290),knight_skills_5|knows_trainer_6, 0x0000000d920801831715d1aa9221372300000000001ec6630000000000000000, nord_face_older_2],
-  ["knight_4_16", "Jarl Dirigun", "Dirigun", tf_hero, 0, reserved,  fac_kingdom_4, [   itm_nomad_robe,   itm_banded_armor,  itm_nomad_boots,  itm_mail_chausses,   itm_nordic_huscarl_helmet, itm_mail_mittens,   itm_war_axe, itm_tab_shield_round_d, itm_throwing_axes],   knight_attrib_1,wp(120),knight_skills_1, 0x000000099700124239233512e287391d00000000001db7200000000000000000, nord_face_middle_2],
-  ["knight_4_17", "Jarl Marayirr", "Marayirr", tf_hero, 0, reserved,  fac_kingdom_4, [  itm_fur_coat,   itm_banded_armor,   itm_nomad_boots,  itm_mail_boots,  itm_nordic_warlord_helmet, itm_mail_mittens,   itm_sword_viking_3,  itm_tab_shield_round_d, itm_throwing_axes],   knight_attrib_2,wp(150),knight_skills_2|knows_trainer_4, 0x0000000c2f0442036d232a2324b5b81400000000001e55630000000000000000, nord_face_old_2],
-  ["knight_4_18", "Jarl Gearth", "Gearth", tf_hero, 0, reserved,  fac_kingdom_4, [ itm_rich_outfit,  itm_mail_and_plate,   itm_woolen_hose,  itm_mail_chausses,   itm_segmented_helmet, itm_scale_gauntlets, itm_sword_viking_3, itm_shortened_military_scythe,  itm_tab_shield_round_d],   knight_attrib_3,wp(180),knight_skills_3, 0x0000000c0d00118866e22e3d9735a72600000000001eacad0000000000000000, nord_face_older_2],
-  ["knight_4_19", "Jarl Surdun", "Surdun", tf_hero, 0, reserved,  fac_kingdom_4, [itm_warhorse, itm_nomad_robe,   itm_haubergeon, itm_blue_hose,  itm_mail_boots,  itm_guard_helmet, itm_scale_gauntlets,   itm_one_handed_battle_axe_c,  itm_tab_shield_round_e, itm_throwing_axes],  knight_attrib_4,wp(210),knight_skills_4|knows_trainer_5, 0x0000000c0308225124e26d4a6295965a00000000001d23e40000000000000000, nord_face_older_2],
-  ["knight_4_20", "Jarl Gerlad", "Gerlad", tf_hero, 0, reserved,  fac_kingdom_4, [itm_hunter,   itm_courtly_outfit,   itm_coat_of_plates,   itm_nomad_boots,  itm_splinted_greaves, itm_scale_gauntlets,  itm_winged_great_helmet,itm_great_axe, itm_tab_shield_round_e, itm_throwing_axes],  knight_attrib_5,wp(240),knight_skills_5, 0x0000000f630052813b6bb36de5d6eb7400000000001dd72c0000000000000000, nord_face_older_2],
-
-  ["knight_5_1", "Count Matheas", "Matheas", tf_hero, 0, reserved,  fac_kingdom_5, [itm_saddle_horse,   itm_tabard,   itm_heraldic_mail_with_surcoat,       itm_leather_boots,    itm_mail_boots,    itm_guard_helmet, itm_leather_gloves,     itm_fighting_pick,   itm_tab_shield_heater_c],     knight_attrib_1,wp(130),knight_skills_1|knows_trainer_3, 0x0000000a1b0c00483adcbaa5ac9a34a200000000001ca2d40000000000000000, rhodok_face_middle_2],
-  ["knight_5_2", "Count Gutlans", "Gutlans", tf_hero, 0, reserved,  fac_kingdom_5, [itm_courser,    itm_red_gambeson,       itm_heraldic_mail_with_tabard,    itm_leather_boots,    itm_mail_boots,    itm_nasal_helmet, itm_leather_gloves,      itm_military_pick,  itm_sword_two_handed_a,   itm_tab_shield_heater_c],     knight_attrib_2,wp(160),knight_skills_2|knows_trainer_4, 0x0000000c390c659229136db45a75251300000000001f16930000000000000000, rhodok_face_old_2],
-  ["knight_5_3", "Count Laruqen", "Laruqen", tf_hero, 0, reserved,  fac_kingdom_5, [itm_hunter,     itm_short_tunic,  itm_mail_and_plate,     itm_nomad_boots,      itm_splinted_leather_greaves,  itm_kettle_hat, itm_gauntlets, itm_shortened_military_scythe,  itm_tab_shield_heater_d],    knight_attrib_3,wp(190),knight_skills_3, 0x0000000c2f10415108b1aacba27558d300000000001d329c0000000000000000, rhodok_face_older_2],
-  ["knight_5_4", "Count Raichs", "Raichs", tf_hero, 0, reserved,  fac_kingdom_5, [itm_hunter,     itm_leather_jacket,     itm_brigandine_red,       itm_woolen_hose,      itm_splinted_greaves,    itm_flat_topped_helmet, itm_gauntlets, itm_bastard_sword_a,    itm_tab_shield_heater_d],    knight_attrib_4,wp(220),knight_skills_4, 0x0000000c3c005110345c59d56975ba1200000000001e24e40000000000000000, rhodok_face_older_2],
-  ["knight_5_5", "Count Reland", "Reland", tf_hero, 0, reserved,  fac_kingdom_5, [itm_hunter,     itm_rich_outfit,  itm_heraldic_mail_with_tabard,     itm_leather_boots,    itm_mail_boots,    itm_great_helmet, itm_gauntlets, itm_shortened_military_scythe,  itm_tab_shield_heater_d], knight_attrib_5,wp(250),knight_skills_5, 0x0000000c060400c454826e471092299a00000000001d952d0000000000000000, rhodok_face_older_2],
-  ["knight_5_6", "Count Tarchias", "Tarchias", tf_hero, 0, reserved,  fac_kingdom_5, [itm_sumpter_horse,    itm_ragged_outfit,      itm_heraldic_mail_with_tabard,       itm_woolen_hose,      itm_splinted_greaves, itm_gauntlets,   itm_skullcap,     itm_sword_two_handed_b,   itm_tab_shield_heater_c],    knight_attrib_1,wp(130),knight_skills_1, 0x000000001100000648d24d36cd964b1d00000000001e2dac0000000000000000, rhodok_face_middle_2],
-  ["knight_5_7", "Count Gharmall", "Gharmall", tf_hero, 0, reserved,  fac_kingdom_5, [itm_saddle_horse,     itm_coarse_tunic,       itm_heraldic_mail_with_surcoat,   itm_leather_boots,    itm_mail_chausses,  itm_gauntlets,      itm_nasal_helmet,       itm_bastard_sword_a,    itm_tab_shield_heater_c],     knight_attrib_2,wp(160),knight_skills_2, 0x0000000c3a0455c443d46e4c8b91291a00000000001ca51b0000000000000000, rhodok_face_old_2],
-  ["knight_5_8", "Count Talbar", "Talbar", tf_hero, 0, reserved,  fac_kingdom_5, [itm_saddle_horse, itm_courtly_outfit,     itm_heraldic_mail_with_tabard,    itm_woolen_hose,      itm_mail_boots,    itm_nasal_helmet,  itm_gauntlets,      itm_military_pick, itm_sword_two_handed_b,  itm_tab_shield_heater_c],    knight_attrib_3,wp(190),knight_skills_3|knows_trainer_3, 0x0000000c2c0844d42914d19b2369b4ea00000000001e331b0000000000000000, rhodok_face_older_2],
-  ["knight_5_9", "Count Rimusk", "Rimusk", tf_hero, 0, reserved,  fac_kingdom_5, [itm_warhorse,     itm_leather_jacket,     itm_heraldic_mail_with_tabard,   itm_leather_boots,    itm_splinted_leather_greaves,       itm_kettle_hat, itm_gauntlets,   itm_great_bardiche,   itm_tab_shield_heater_d],   knight_attrib_4,wp(220),knight_skills_4|knows_trainer_6, 0x00000000420430c32331b5551c4724a100000000001e39a40000000000000000, rhodok_face_older_2],
-  ["knight_5_10", "Count Falsevor", "Falsevor", tf_hero, 0, reserved,  fac_kingdom_5, [itm_warhorse,     itm_rich_outfit,  itm_heraldic_mail_with_tabard,     itm_blue_hose,  itm_mail_chausses,       itm_great_helmet, itm_gauntlets,       itm_bastard_sword_a,   itm_tab_shield_heater_d],  knight_attrib_5,wp(250),knight_skills_5|knows_trainer_4, 0x00000008e20011063d9b6d4a92ada53500000000001cc1180000000000000000, rhodok_face_older_2],
-  ["knight_5_11", "Count Etrosq", "Etrosq", tf_hero, 0, reserved,  fac_kingdom_5, [itm_saddle_horse,     itm_tabard,       itm_heraldic_mail_with_surcoat,       itm_leather_boots,    itm_mail_boots,    itm_skullcap,  itm_leather_gloves,    itm_fighting_pick,   itm_tab_shield_heater_c],     knight_attrib_1,wp(130),knight_skills_1, 0x0000000c170c14874752adb6eb3228d500000000001c955c0000000000000000, rhodok_face_middle_2],
-  ["knight_5_12", "Count Kurnias", "Kurnias", tf_hero, 0, reserved,  fac_kingdom_5, [itm_courser,    itm_red_gambeson,       itm_heraldic_mail_with_tabard,    itm_leather_boots,    itm_mail_boots,    itm_nasal_helmet,  itm_leather_gloves,      itm_military_pick,   itm_tab_shield_heater_c],     knight_attrib_2,wp(160),knight_skills_2|knows_trainer_5, 0x0000000c080c13d056ec8da85e3126ed00000000001d4ce60000000000000000, rhodok_face_old_2],
-  ["knight_5_13", "Count Tellrog", "Tellrog", tf_hero, 0, reserved,  fac_kingdom_5, [itm_hunter,     itm_short_tunic,  itm_mail_and_plate,     itm_nomad_boots,      itm_splinted_leather_greaves,  itm_winged_great_helmet, itm_gauntlets,       itm_sword_two_handed_a,  itm_tab_shield_heater_d],    knight_attrib_3,wp(190),knight_skills_3, 0x0000000cbf10100562a4954ae731588a00000000001d6b530000000000000000, rhodok_face_older_2],
-  ["knight_5_14", "Count Tribidan", "Tribidan", tf_hero, 0, reserved,  fac_kingdom_5, [itm_hunter,     itm_leather_jacket,     itm_brigandine_red,       itm_woolen_hose,      itm_splinted_greaves,    itm_flat_topped_helmet, itm_gauntlets, itm_bastard_sword_a,    itm_tab_shield_heater_d],    knight_attrib_4,wp(220),knight_skills_4, 0x0000000c330805823baa77556c4e331a00000000001cb9110000000000000000, rhodok_face_older_2],
-  ["knight_5_15", "Count Gerluchs", "Gerluchs", tf_hero, 0, reserved,  fac_kingdom_5, [itm_hunter,     itm_rich_outfit,  itm_heraldic_mail_with_tabard,     itm_leather_boots,    itm_mail_boots,    itm_great_helmet, itm_gauntlets,       itm_sword_two_handed_a,  itm_tab_shield_heater_d], knight_attrib_5,wp(250),knight_skills_5, 0x0000000d51000106370c4d4732b536de00000000001db9280000000000000000, rhodok_face_older_2],
-  ["knight_5_16", "Count Fudreim", "Fudreim", tf_hero, 0, reserved,  fac_kingdom_5, [itm_sumpter_horse,    itm_ragged_outfit,      itm_heraldic_mail_with_tabard,       itm_woolen_hose,      itm_splinted_greaves,    itm_guard_helmet, itm_leather_gloves,     itm_fighting_pick,   itm_tab_shield_heater_c],    knight_attrib_1,wp(120),knight_skills_1, 0x0000000c06046151435b5122a37756a400000000001c46e50000000000000000, rhodok_face_middle_2],
-  ["knight_5_17", "Count Nealcha", "Nealcha", tf_hero, 0, reserved,  fac_kingdom_5, [itm_saddle_horse,     itm_coarse_tunic,       itm_heraldic_mail_with_surcoat,   itm_leather_boots,    itm_mail_chausses,       itm_nasal_helmet,  itm_leather_gloves,      itm_bastard_sword_a,    itm_tab_shield_heater_c],     knight_attrib_2,wp(150),knight_skills_2, 0x0000000c081001d3465c89a6a452356300000000001cda550000000000000000, rhodok_face_old_2],
-  ["knight_5_18", "Count Fraichin", "Fraichin", tf_hero, 0, reserved,  fac_kingdom_5, [itm_saddle_horse, itm_courtly_outfit,     itm_heraldic_mail_with_tabard,    itm_woolen_hose,      itm_mail_boots,    itm_nasal_helmet, itm_gauntlets,       itm_military_pick,   itm_tab_shield_heater_d],    knight_attrib_3,wp(180),knight_skills_3, 0x0000000a3d0c13c3452aa967276dc95c00000000001dad350000000000000000, rhodok_face_older_2],
-  ["knight_5_19", "Count Trimbau", "Trimbau", tf_hero, 0, reserved,  fac_kingdom_5, [itm_warhorse,     itm_leather_jacket,     itm_heraldic_mail_with_tabard,   itm_leather_boots,    itm_splinted_leather_greaves,       itm_kettle_hat, itm_gauntlets,   itm_fighting_pick,  itm_sword_two_handed_a, itm_tab_shield_heater_d],   knight_attrib_4,wp(210),knight_skills_4|knows_trainer_5, 0x0000000038043194092ab4b2d9adb44c00000000001e072c0000000000000000, rhodok_face_older_2],
-  ["knight_5_20", "Count Reichsin", "Reichsin", tf_hero, 0, reserved,  fac_kingdom_5, [itm_warhorse,     itm_rich_outfit,  itm_heraldic_mail_with_tabard,     itm_blue_hose,  itm_mail_chausses,       itm_great_helmet, itm_gauntlets,       itm_bastard_sword_b,   itm_tab_shield_heater_d],  knight_attrib_5,wp(240),knight_skills_5|knows_trainer_6, 0x000000003600420515a865b45c64d64c00000000001d544b0000000000000000, rhodok_face_older_2],
-
-  ["knight_6_1", "Emir Uqais", "Uqais", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a,   itm_mamluke_mail,          itm_sarranid_boots_c,    itm_mail_boots,    itm_sarranid_warrior_cap, itm_leather_gloves,    itm_heavy_lance, itm_sarranid_cavalry_sword,   itm_tab_shield_small_round_c],     knight_attrib_1,wp(130),knight_skills_1|knows_trainer_3, 0x00000000600c2084486195383349eae500000000001d16a30000000000000000, rhodok_face_middle_2],
-  ["knight_6_2", "Emir Hamezan", "Hamezan", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_b,    itm_sarranid_elite_armor,       itm_sarranid_boots_c,    itm_mail_boots,    itm_sarranid_warrior_cap, itm_leather_gloves,   itm_lance,   itm_military_pick,  itm_sword_two_handed_a,   itm_tab_shield_small_round_c],     knight_attrib_2,wp(160),knight_skills_2|knows_trainer_4, 0x00000001380825d444cb68b92b8d3b1d00000000001dd71e0000000000000000, rhodok_face_old_2],
-  ["knight_6_3", "Emir Atis", "Atis", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a,     itm_mamluke_mail,       itm_nomad_boots,      itm_sarranid_warrior_cap,  itm_shortened_military_scythe, itm_lamellar_gauntlets,  itm_tab_shield_small_round_c],    knight_attrib_3,wp(190),knight_skills_3, 0x000000002208428579723147247ad4e500000000001f14d40000000000000000, rhodok_face_older_2],
-  ["knight_6_4", "Emir Nuwas", "Nuwas", tf_hero, 0, reserved,  fac_kingdom_6, [itm_hunter,     itm_sarranid_mail_shirt,            itm_sarranid_boots_c,          itm_sarranid_mail_coif,  itm_sarranid_cavalry_sword, itm_lamellar_gauntlets, itm_lance,   itm_tab_shield_small_round_c],    knight_attrib_4,wp(220),knight_skills_4, 0x00000009bf084285050caa7d285be51a00000000001d11010000000000000000, rhodok_face_older_2],
-  ["knight_6_5", "Emir Mundhalir", "Mundhalir", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_b,     itm_sarranid_cavalry_robe,       itm_sarranid_boots_c,    itm_sarranid_veiled_helmet,  itm_shortened_military_scythe,  itm_tab_shield_small_round_c], knight_attrib_5,wp(250),knight_skills_5, 0x000000002a084003330175aae175da9c00000000001e02150000000000000000, rhodok_face_older_2],
-  ["knight_6_6", "Emir Ghanawa", "Ghanawa", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a,    itm_sarranid_elite_armor,            itm_sarranid_boots_c,      itm_splinted_greaves,    itm_sarranid_helmet1, itm_lance,      itm_sarranid_cavalry_sword,   itm_tab_shield_small_round_c],    knight_attrib_1,wp(130),knight_skills_1, 0x00000001830043834733294c89b128e200000000001259510000000000000000, rhodok_face_middle_2],
-  ["knight_6_7", "Emir Nuam", "Nuam", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_b,     itm_sarranid_mail_shirt,          itm_sarranid_boots_c,          itm_sarranid_mail_coif,       itm_sarranid_cavalry_sword,  itm_lamellar_gauntlets,  itm_tab_shield_small_round_c],     knight_attrib_2,wp(160),knight_skills_2, 0x0000000cbf10434020504bbbda9135d500000000001f62380000000000000000, rhodok_face_old_2],
-  ["knight_6_8", "Emir Dhiyul", "Dhiyul", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a, itm_mamluke_mail,         itm_sarranid_boots_c,      itm_mail_boots,    itm_sarranid_helmet1,        itm_military_pick, itm_lance,  itm_sarranid_cavalry_sword,  itm_tab_shield_small_round_c],    knight_attrib_3,wp(190),knight_skills_3|knows_trainer_3, 0x0000000190044003336dcd3ca2cacae300000000001f47640000000000000000, rhodok_face_older_2],
-  ["knight_6_9", "Emir Lakhem", "Lakhem", tf_hero, 0, reserved,  fac_kingdom_6, [itm_warhorse_sarranid,     itm_sarranid_mail_shirt,        itm_sarranid_boots_c,    itm_sarranid_helmet1, itm_lamellar_gauntlets,   itm_lance, itm_tab_shield_small_round_c],   knight_attrib_4,wp(220),knight_skills_4|knows_trainer_6, 0x0000000dde0040c4549dd5ca6f4dd56500000000001e291b0000000000000000, rhodok_face_older_2],
-  ["knight_6_10", "Emir Ghulassen", "Ghulassen", tf_hero, 0, reserved,  fac_kingdom_6, [itm_warhorse_sarranid,     itm_sarranid_cavalry_robe,       itm_sarranid_boots_c,  itm_sarranid_boots_c,       itm_sarranid_helmet1, itm_lamellar_gauntlets,   itm_lance,     itm_sarranid_cavalry_sword,   itm_tab_shield_small_round_c],  knight_attrib_5,wp(250),knight_skills_5|knows_trainer_4, 0x00000001a60441c66ce99256b4ad4b3300000000001d392c0000000000000000, rhodok_face_older_2],
-  ["knight_6_11", "Emir Azadun", "Azadun", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a,     itm_sarranid_mail_shirt,              itm_sarranid_boots_c,    itm_sarranid_boots_c,    itm_sarranid_mail_coif,  itm_leather_gloves,    itm_fighting_pick,   itm_tab_shield_small_round_c],     knight_attrib_1,wp(130),knight_skills_1, 0x0000000fff08134726c28af8dc96e4da00000000001e541d0000000000000000, rhodok_face_middle_2],
-  ["knight_6_12", "Emir Quryas", "Quryas", tf_hero, 0, reserved,  fac_kingdom_6, [itm_courser,    itm_mamluke_mail,           itm_sarranid_boots_c,    itm_mail_boots,    itm_sarranid_helmet1, itm_lance,    itm_military_pick,   itm_tab_shield_small_round_c],     knight_attrib_2,wp(160),knight_skills_2|knows_trainer_5, 0x0000000035104084635b74ba5491a7a400000000001e46d60000000000000000, rhodok_face_old_2],
-  ["knight_6_13", "Emir Amdar", "Amdar", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_b,     itm_sarranid_mail_shirt,       itm_sarranid_boots_c,      itm_sarranid_boots_c,  itm_sarranid_helmet1,   itm_lamellar_gauntlets,     itm_sword_two_handed_a,  itm_tab_shield_small_round_c],    knight_attrib_3,wp(190),knight_skills_3, 0x00000000001021435b734d4ad94eba9400000000001eb8eb0000000000000000, rhodok_face_older_2],
-  ["knight_6_14", "Emir Hiwan", "Hiwan", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_b,     itm_sarranid_elite_armor,       itm_sarranid_boots_c,      itm_sarranid_boots_c,    itm_sarranid_mail_coif, itm_lance,  itm_sarranid_cavalry_sword,    itm_tab_shield_small_round_c],    knight_attrib_4,wp(220),knight_skills_4, 0x000000000c0c45c63a5b921ac22db8e200000000001cca530000000000000000, rhodok_face_older_2],
-  ["knight_6_15", "Emir Muhnir", "Muhnir", tf_hero, 0, reserved,  fac_kingdom_6, [itm_hunter,     itm_sarranid_mail_shirt,       itm_sarranid_boots_c,    itm_mail_boots,    itm_sarranid_helmet1,  itm_sword_two_handed_a,  itm_tab_shield_small_round_c], knight_attrib_5,wp(250),knight_skills_5, 0x000000001b0c4185369a6938cecde95600000000001f25210000000000000000, rhodok_face_older_2],
-  
-  ["knight_6_16", "Emir Ayyam", "Ayyam", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a,    itm_mamluke_mail,             itm_sarranid_boots_c,      itm_sarranid_boots_c,    itm_sarranid_mail_coif, itm_leather_gloves,  itm_lance,    itm_fighting_pick,   itm_tab_shield_small_round_c],    knight_attrib_1,wp(120),knight_skills_1, 0x00000007770841c80a01e1c5eb51ffff00000000001f12d80000000000000000, rhodok_face_middle_2],
-  ["knight_6_17", "Emir Raddoun", "Raddoun", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_b,     itm_sarranid_mail_shirt,          itm_sarranid_boots_c,    itm_sarranid_boots_c,       itm_sarranid_mail_coif,  itm_leather_gloves,      itm_sarranid_cavalry_sword,    itm_tab_shield_small_round_c],     knight_attrib_2,wp(150),knight_skills_2, 0x000000007f0462c32419f47a1aba8bcf00000000001e7e090000000000000000, rhodok_face_old_2],
-  ["knight_6_18", "Emir Tilimsan", "Tilimsan", tf_hero, 0, reserved,  fac_kingdom_6, [itm_arabian_horse_a,  itm_sarranid_elite_armor,     itm_sarranid_boots_c,      itm_mail_boots,    itm_sarranid_helmet1,  itm_lance,       itm_military_pick,   itm_tab_shield_small_round_c],    knight_attrib_3,wp(180),knight_skills_3, 0x000000003410410070d975caac91aca500000000001c27530000000000000000, rhodok_face_older_2],
-  ["knight_6_19", "Emir Dhashwal", "Dhashwal", tf_hero, 0, reserved,  fac_kingdom_6, [itm_warhorse_sarranid,     itm_sarranid_mail_shirt,        itm_sarranid_boots_c,    itm_sarranid_boots_c,       itm_sarranid_mail_coif, itm_lamellar_gauntlets,   itm_fighting_pick,  itm_sword_two_handed_a, itm_tab_shield_small_round_c],   knight_attrib_4,wp(210),knight_skills_4|knows_trainer_5, 0x000000018a08618016ac36bc8b6e4a9900000000001dd45d0000000000000000, rhodok_face_older_2],
-  ["knight_6_20", "Emir Biliya", "Biliya", tf_hero, 0, reserved,  fac_kingdom_6, [itm_warhorse_sarranid,     itm_sarranid_cavalry_robe,       itm_sarranid_boots_c,  itm_sarranid_boots_c,       itm_sarranid_veiled_helmet,   itm_lance,      itm_sarranid_cavalry_sword,   itm_tab_shield_small_round_c],  knight_attrib_5,wp(240),knight_skills_5|knows_trainer_6, 0x00000001bd0040c0281a899ac956b94b00000000001ec8910000000000000000, rhodok_face_older_2],
-  
-
-
-  
-  ["kingdom_1_pretender",  "Lady Isolla of Suno",       "Isolla",  tf_hero|tf_female|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_1,[itm_charger,   itm_rich_outfit,  itm_blue_hose,      itm_iron_greaves,         itm_mail_shirt,      itm_sword_medieval_c_small,      itm_tab_shield_small_round_c,       itm_bascinet],          lord_attrib,wp(220),knight_skills_5, 0x00000000ef00000237dc71b90c31631200000000001e371b0000000000000000],
-#claims pre-salic descent
-
-  ["kingdom_2_pretender",  "Prince Valdym the Bastard", "Valdym",  tf_hero|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_2,[itm_hunter,    itm_courtly_outfit,      itm_leather_boots,              itm_mail_chausses,              itm_lamellar_armor,       itm_military_pick,      itm_tab_shield_heater_b,      itm_flat_topped_helmet],    lord_attrib,wp(220),knight_skills_5, 0x00000000200412142452ed631b30365c00000000001c94e80000000000000000, vaegir_face_middle_2],
-#had his patrimony falsified
-
-  ["kingdom_3_pretender",  "Dustum Khan",               "Dustum",  tf_hero|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_3,[itm_courser,   itm_nomad_robe,             itm_leather_boots,              itm_splinted_greaves,           itm_khergit_guard_armor,         itm_sword_khergit_2,              itm_tab_shield_small_round_c,       itm_segmented_helmet],      lord_attrib,wp(220),knight_skills_5, 0x000000065504310b30d556b51238f66100000000001c256d0000000000000000, khergit_face_middle_2],
-#of the family
-
-  ["kingdom_4_pretender",  "Lethwin Far-Seeker",   "Lethwin",  tf_hero|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_4,[itm_hunter,    itm_tabard,    itm_leather_boots,              itm_mail_boots,                 itm_brigandine_red,           itm_sword_medieval_c,           itm_tab_shield_heater_cav_a,    itm_kettle_hat],            lord_attrib,wp(220),knight_skills_5, 0x00000004340c01841d89949529a6776a00000000001c910a0000000000000000, nord_face_young_2],
-#dispossessed and wronged
-
-  ["kingdom_5_pretender",  "Lord Kastor of Veluca",  "Kastor",  tf_hero|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_5,[itm_warhorse,  itm_nobleman_outfit,             itm_leather_boots,              itm_splinted_leather_greaves,   itm_mail_hauberk,           itm_sword_medieval_c,         itm_tab_shield_heater_d,        itm_spiked_helmet],         lord_attrib,wp(220),knight_skills_5, 0x0000000bed1031051da9abc49ecce25e00000000001e98680000000000000000, rhodok_face_old_2],
-#republican
-
-  ["kingdom_6_pretender",  "Arwa the Pearled One",       "Arwa",  tf_hero|tf_female|tf_unmoveable_in_party_window, 0,reserved,  fac_kingdom_6,[itm_arabian_horse_b, itm_sarranid_mail_shirt, itm_sarranid_boots_c, itm_sarranid_cavalry_sword,      itm_tab_shield_small_round_c],          lord_attrib,wp(220),knight_skills_5, 0x000000050b003004072d51c293a9a70b00000000001dd6a90000000000000000],
-
-##  ["kingdom_1_lord_a", "Kingdom 1 Lord A", "Kingdom 1 Lord A", tf_hero, 0,reserved,  fac_kingdom_1,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_b", "Kingdom 1 Lord B", "Kingdom 1 Lord B", tf_hero, 0,reserved,  fac_kingdom_2,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_c", "Kingdom 1 Lord C", "Kingdom 1 Lord C", tf_hero, 0,reserved,  fac_kingdom_3,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_d", "Kingdom 1 Lord D", "Kingdom 1 Lord D", tf_hero, 0,reserved,  fac_kingdom_1,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_e", "Kingdom 1 Lord E", "Kingdom 1 Lord E", tf_hero, 0,reserved,  fac_kingdom_1,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_f", "Kingdom 1 Lord F", "Kingdom 1 Lord F", tf_hero, 0,reserved,  fac_kingdom_1,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_g", "Kingdom 1 Lord G", "Kingdom 1 Lord G", tf_hero, 0,reserved,  fac_kingdom_1,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_h", "Kingdom 1 Lord H", "Kingdom 1 Lord H", tf_hero, 0,reserved,  fac_kingdom_2,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_i", "Kingdom 1 Lord I", "Kingdom 1 Lord I", tf_hero, 0,reserved,  fac_kingdom_2,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_j", "Kingdom 1 Lord J", "Kingdom 1 Lord J", tf_hero, 0,reserved,  fac_kingdom_2,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_k", "Kingdom 1 Lord K", "Kingdom 1 Lord K", tf_hero, 0,reserved,  fac_kingdom_2,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_l", "Kingdom 1 Lord L", "Kingdom 1 Lord L", tf_hero, 0,reserved,  fac_kingdom_3,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_m", "Kingdom 1 Lord M", "Kingdom 1 Lord M", tf_hero, 0,reserved,  fac_kingdom_3,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-##  ["kingdom_1_lord_n", "Kingdom 1 Lord N", "Kingdom 1 Lord N", tf_hero, 0,reserved,  fac_kingdom_3,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x00000000000c710201fa51b7286db721],
-
-
-
-#  ["town_1_ruler_a", "King Harlaus",  "King Harlaus",  tf_hero, scn_town_1_castle|entry(9),reserved,  fac_swadians,[itm_saddle_horse,itm_courtly_outfit,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000010908101e36db44b75b6dd],
-#  ["town_2_ruler_a", "Duke Taugard",  "Duke Taugard",  tf_hero, scn_town_2_castle|entry(9),reserved,  fac_swadians,[itm_saddle_horse,itm_courtly_outfit,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000000310401e06db86375f6da],
-#  ["town_3_ruler_a", "Count Grimar",  "Count Grimar",  tf_hero, scn_town_3_castle|entry(9),reserved, fac_swadians,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000004430301e46136eb75bc0a],
-#  ["town_4_ruler_a", "Count Haxalye", "Count Haxalye", tf_hero, scn_town_4_castle|entry(9),reserved,  fac_swadians,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000010918701e77136e905bc0e
-#  ["town_5_ruler_a", "Count Belicha", "Count Belicha", tf_hero, scn_town_5_castle|entry(9),reserved, fac_swadians,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x00000000000421c801e7713729c5b8ce],
-#  ["town_6_ruler_a", "Count Nourbis", "Count Nourbis", tf_hero, scn_town_6_castle|entry(9),reserved,  fac_swadians,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x00000000000c640501e371b72bcdb724],
-#  ["town_7_ruler_a", "Count Rhudolg", "Count Rhudolg", tf_hero, scn_town_7_castle|entry(9),reserved,  fac_swadians,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x00000000000c710201fa51b7286db721],
- 
-#  ["town_8_ruler_b", "King Yaroglek", "King_yaroglek", tf_hero, scn_town_8_castle|entry(9),reserved,  fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000000128801f294ca6d66d555],
-#  ["town_9_ruler_b", "Count Aolbrug", "Count_Aolbrug", tf_hero, scn_town_9_castle|entry(9),reserved,  fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000004234401f26a271c8d38ea],
-#  ["town_10_ruler_b","Count Rasevas", "Count_Rasevas", tf_hero, scn_town_10_castle|entry(9),reserved, fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x00000000001032c201f38e269372471c],
-#  ["town_11_ruler_b","Count Leomir",  "Count_Leomir",  tf_hero, scn_town_11_castle|entry(9),reserved,  fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x00000000000c538001f55148936d3895],
-#  ["town_12_ruler_b","Count Haelbrad","Count_Haelbrad",tf_hero, scn_town_12_castle|entry(9),reserved,  fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x00000000000410c701f38598ac8aaaab],
-#  ["town_13_ruler_b","Count Mira",    "Count_Mira",    tf_hero, scn_town_13_castle|entry(9),reserved, fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000004204401f390c515555594],
-#  ["town_14_ruler_b","Count Camechaw","Count_Camechaw",tf_hero, scn_town_14_castle|entry(9),reserved,  fac_vaegirs,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000008318101f390c515555594],
-
-##  ["kingdom_2_lord_a", "Kingdom 2 Lord A", "Kingdom 2 Lord A", tf_hero, 0,reserved,  fac_kingdom_10,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_b", "Kingdom 2 Lord B", "Kingdom 2 Lord B", tf_hero, 0,reserved,  fac_kingdom_11,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_c", "Kingdom 2 Lord C", "Kingdom 2 Lord C", tf_hero, 0,reserved,  fac_kingdom_12,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_d", "Kingdom 2 Lord D", "Kingdom 2 Lord D", tf_hero, 0,reserved,  fac_kingdom_10,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_e", "Kingdom 2 Lord E", "Kingdom 2 Lord E", tf_hero, 0,reserved,  fac_kingdom_10,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_f", "Kingdom 2 Lord F", "Kingdom 2 Lord F", tf_hero, 0,reserved,  fac_kingdom_10,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_g", "Kingdom 2 Lord G", "Kingdom 2 Lord G", tf_hero, 0,reserved,  fac_kingdom_10,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_h", "Kingdom 2 Lord H", "Kingdom 2 Lord H", tf_hero, 0,reserved,  fac_kingdom_11,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_i", "Kingdom 2 Lord I", "Kingdom 2 Lord I", tf_hero, 0,reserved,  fac_kingdom_11,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_j", "Kingdom 2 Lord J", "Kingdom 2 Lord J", tf_hero, 0,reserved,  fac_kingdom_11,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_k", "Kingdom 2 Lord K", "Kingdom 2 Lord K", tf_hero, 0,reserved,  fac_kingdom_10,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_l", "Kingdom 2 Lord L", "Kingdom 2 Lord L", tf_hero, 0,reserved,  fac_kingdom_12,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_m", "Kingdom 2 Lord M", "Kingdom 2 Lord M", tf_hero, 0,reserved,  fac_kingdom_12,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-##  ["kingdom_2_lord_n", "Kingdom 2 Lord N", "Kingdom 2 Lord N", tf_hero, 0,reserved,  fac_kingdom_12,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots,itm_coat_of_plates],lord_attrib|level(38),wp(220),knows_common, 0x000000000008318101f390c515555594],
-
-
-
-#Royal family members
-
-  ["knight_1_1_wife","Error - knight_1_1_wife should not appear in game","knight_1_1_wife",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_commoners, [itm_lady_dress_ruby ,   itm_turret_hat_ruby,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000055910200107632d675a92b92d00000000001e45620000000000000000],
-
-  #Swadian ladies - eight mothers, eight daughters, four sisters
-  ["kingdom_1_lady_1","Lady Anna","Anna",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [          itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000055910200107632d675a92b92d00000000001e45620000000000000000],
-  ["kingdom_1_lady_2","Lady Nelda","Nelda",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054f08100232636aa90d6e194b00000000001e43130000000000000000],
-  ["knight_1_lady_3","Lady Bela","Bela",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1,  [       itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000018f0410064854c742db74b52200000000001d448b0000000000000000],
-  ["knight_1_lady_4","Lady Elina","Elina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1,  [       itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000204200629b131e90d6a8ae400000000001e28dd0000000000000000],
-  ["kingdom_l_lady_5","Lady Constanis","Constanis",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_1_lady_6","Lady Vera","Vera",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2,   0x000000000d0820011693b142ca6a271a00000000001db6920000000000000000],
-  ["kingdom_1_lady_7","Lady Auberina","Auberina",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_1_lady_8","Lady Tibal","Tibal",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [        itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000001900000542ac4e76d5d0d35300000000001e26a40000000000000000],
-  ["kingdom_1_lady_9","Lady Magar","Magar",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_1_lady_10","Lady Thedosa","Thedosa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2,   0x000000003a00200646a129464baaa6db00000000001de7a00000000000000000],
-  ["kingdom_1_lady_11","Lady Melisar","Melisar",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_1_lady_12","Lady Irena","Irena",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2,  0x000000003f04100148d245d6526d456b00000000001e3b350000000000000000],
-  ["kingdom_l_lady_13","Lady Philenna","Philenna",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [     itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_1_lady_14","Lady Sonadel","Sonadel",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000003a0c3003358a56d51c8e399400000000000944dc0000000000000000],
-  ["kingdom_1_lady_15","Lady Boadila","Boadila",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_1_lady_16","Lady Elys","Elys",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000003b080003531e8932e432bb5a000000000008db6a0000000000000000],
-  ["kingdom_1_lady_17","Lady Johana","Johana",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000446e4b4c2cc5234d200000000001ea3120000000000000000],
-  ["kingdom_1_lady_18","Lady Bernatys","Bernatys",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000000083006465800000901161200000000001e38cc0000000000000000],
-  ["kingdom_1_lady_19","Lady Enricata","Enricata",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1],
-  ["kingdom_1_lady_20","Lady Gaeta","Gaeta",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_1, [itm_lady_dress_green,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_2],
-  
-  #Vaegir ladies
-  ["kingdom_2_lady_1","Lady Junitha","Junitha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007c0101002588caf17142ab93d00000000001ddfa40000000000000000],
-  ["kingdom_2_lady_2","Lady Katia","Katia",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008c00c20032aa5ae36b4259b9300000000001da6a50000000000000000],
-  ["kingdom_2_lady_3","Lady Seomis","Seomis",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [   itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000007080004782a6cc4ecae4d1e00000000001eb6e30000000000000000],
-  ["kingdom_2_lady_4","Lady Drina","Drina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [    itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054008200638db99d89eccbd3500000000001ec91d0000000000000000],
-  ["kingdom_2_lady_5","Lady Nesha","Nesha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007c0101002588caf17142ab93d00000000001ddfa40000000000000000],
-  ["kingdom_2_lady_6","Lady Tabath","Tabath",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [     itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008c00c20032aa5ae36b4259b9300000000001da6a50000000000000000],
-  ["kingdom_2_lady_7","Lady Pelaeka","Pelaeka",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000007080004782a6cc4ecae4d1e00000000001eb6e30000000000000000],
-  ["kingdom_2_lady_8","Lady Haris","Haris",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [    itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054008200638db99d89eccbd3500000000001ec91d0000000000000000],
-  ["kingdom_2_lady_9","Lady Vayen","Vayen",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007c0101002588caf17142ab93d00000000001ddfa40000000000000000],
-  ["kingdom_2_lady_10","Lady Joaka","Joaka",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008c00c20032aa5ae36b4259b9300000000001da6a50000000000000000],
-  ["kingdom_2_lady_11","Lady Tejina","Tejina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [    itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000007080004782a6cc4ecae4d1e00000000001eb6e30000000000000000],
-  ["kingdom_2_lady_12","Lady Olekseia","Olekseia",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [      itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054008200638db99d89eccbd3500000000001ec91d0000000000000000],
-  ["kingdom_2_lady_13","Lady Myntha","Myntha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007c0101002588caf17142ab93d00000000001ddfa40000000000000000],
-  ["kingdom_2_lady_14","Lady Akilina","Akilina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [     itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008c00c20032aa5ae36b4259b9300000000001da6a50000000000000000],
-  ["kingdom_2_lady_15","Lady Sepana","Sepana",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000007080004782a6cc4ecae4d1e00000000001eb6e30000000000000000],
-  ["kingdom_2_lady_16","Lady Iarina","Iarina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [       itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054008200638db99d89eccbd3500000000001ec91d0000000000000000],
-  ["kingdom_2_lady_17","Lady Sihavan","Sihavan",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007c0101002588caf17142ab93d00000000001ddfa40000000000000000],
-  ["kingdom_2_lady_18","Lady Erenchina","Erenchina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2, [  itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008c00c20032aa5ae36b4259b9300000000001da6a50000000000000000],
-  ["kingdom_2_lady_19","Lady Tamar","Tamar",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000007080004782a6cc4ecae4d1e00000000001eb6e30000000000000000],
-  ["kingdom_2_lady_20","Lady Valka","Valka",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_2,  [itm_green_dress,   itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054008200638db99d89eccbd3500000000001ec91d0000000000000000],
-
-
-  ["kingdom_3_lady_1","Lady Borge","Borge",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, khergit_woman_face_1],
-  ["kingdom_3_lady_2","Lady Tuan","Tuan",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_green_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008ec0820062ce4d246b38e632e00000000001d52910000000000000000],
-  ["kingdom_3_lady_3","Lady Mahraz","Mahraz",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [itm_red_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, khergit_woman_face_2],
-  ["kingdom_3_lady_4","Lady Ayasu","Ayasu",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_red_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000002a0c200348a28f2a54aa391c00000000001e46d10000000000000000],
-  ["kingdom_3_lady_5","Lady Ravin","Ravin",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_green_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000056e082002471c91c8aa2a130b00000000001d48a40000000000000000],
-  ["kingdom_3_lady_6","Lady Ruha","Ruha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_green_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000056e082002471c91c8aa2a130b00000000001d48a40000000000000000],
-  ["kingdom_3_lady_7","Lady Chedina","Chedina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000320c30023ce23a145a8f27a300000000001ea6dc0000000000000000],
-  ["kingdom_3_lady_8","Lady Kefra","Kefra",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000320c30023ce23a145a8f27a300000000001ea6dc0000000000000000],
-  ["kingdom_3_lady_9","Lady Nirvaz","Nirvaz",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001940c3006019c925165d1129b00000000001d13240000000000000000],
-  ["kingdom_3_lady_10","Lady Dulua","Dulua",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008ec0820062ce4d246b38e632e00000000001d52910000000000000000],
-  ["kingdom_3_lady_11","Lady Selik","Selik",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000019b083005389591941379b8d100000000001e63150000000000000000],
-  ["kingdom_3_lady_12","Lady Thalatha","Thalatha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000002a0c200348a28f2a54aa391c00000000001e46d10000000000000000],
-  ["kingdom_3_lady_13","Lady Yasreen","Yasreen",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000056e082002471c91c8aa2a130b00000000001d48a40000000000000000],
-  ["kingdom_3_lady_14","Lady Nadha","Nadha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, khergit_woman_face_1],
-  ["kingdom_3_lady_15","Lady Zenur","Zenur",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, khergit_woman_face_2],
-  ["kingdom_3_lady_16","Lady Arjis","Zenur",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001ad003001628c54b05d2e48b200000000001d56e60000000000000000],
-  ["kingdom_3_lady_17","Lady Atjahan", "Atjahan",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001a700300265cb6db15d6db6da00000000001f82180000000000000000],
-  ["kingdom_3_lady_18","Lady Qutala","Qutala",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3, [      itm_brown_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000008ec0820062ce4d246b38e632e00000000001d52910000000000000000],
-  ["kingdom_3_lady_19","Lady Hindal","Hindal",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000320c30023ce23a145a8f27a300000000001ea6dc0000000000000000],
-  ["kingdom_3_lady_20","Lady Mechet","Mechet",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_3,  [    itm_brown_dress ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000002a0c200348a28f2a54aa391c00000000001e46d10000000000000000],
-  
-  
-  
-  ["kingdom_4_lady_1","Lady Jadeth","Jadeth",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054b100003274d65d2d239eb1300000000001d49080000000000000000],
-  ["kingdom_4_lady_2","Lady Miar","Miar",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000058610000664d3693664f0c54b00000000001d332d0000000000000000],
-  ["kingdom_4_lady_3","Lady Dria","Dria",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress, itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000469a4d5cda4b1349c00000000001cd6600000000000000000],
-  ["kingdom_4_lady_4","Lady Glunde","Glunde",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000000021564d196e2aa279400000000001dc4ed0000000000000000],
-  ["kingdom_4_lady_5","Lady Loeka","Loeka",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054b100003274d65d2d239eb1300000000001d49080000000000000000],
-  ["kingdom_4_lady_6","Lady Bryn","Bryn",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000058610000664d3693664f0c54b00000000001d332d0000000000000000],
-  ["kingdom_4_lady_7","Lady Eir","Eir",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000469a4d5cda4b1349c00000000001cd6600000000000000000],
-  ["knight_4_2b_daughter_1","Lady Thera","Thera",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000000021564d196e2aa279400000000001dc4ed0000000000000000],
-  ["kingdom_4_lady_9","Lady Hild","Hild",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,  itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054b100003274d65d2d239eb1300000000001d49080000000000000000],
-  ["knight_4_2c_wife_1","Lady Endegrid","Endegrid",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000058610000664d3693664f0c54b00000000001d332d0000000000000000],
-  ["kingdom_4_lady_11","Lady Herjasa","Herjasa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000469a4d5cda4b1349c00000000001cd6600000000000000000],
-  ["knight_4_2c_daughter","Lady Svipul","Svipul",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000000021564d196e2aa279400000000001dc4ed0000000000000000],
-  ["knight_4_1b_wife","Lady Ingunn","Ingunn",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054b100003274d65d2d239eb1300000000001d49080000000000000000],
-  ["kingdom_4_lady_14","Lady Kaeteli","Kaeteli",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000058610000664d3693664f0c54b00000000001d332d0000000000000000],
-  ["knight_4_1b_daughter","Lady Eilif","Eilif",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000469a4d5cda4b1349c00000000001cd6600000000000000000],
-  ["knight_4_2b_daughter_2","Lady Gudrun","Gudrun",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000000021564d196e2aa279400000000001dc4ed0000000000000000],
-  ["kingdom_4_lady_17","Lady Bergit","Bergit",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054b100003274d65d2d239eb1300000000001d49080000000000000000],
-  ["knight_4_2c_wife_2","Lady Aesa","Aesa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4, [      itm_court_dress ,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000058610000664d3693664f0c54b00000000001d332d0000000000000000],
-  ["knight_4_1c_daughter","Lady Alfrun","Alfrun",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000469a4d5cda4b1349c00000000001cd6600000000000000000],
-  ["kingdom_4_lady_20","Lady Afrid","Afrid",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_4,  [    itm_peasant_dress,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000000021564d196e2aa279400000000001dc4ed0000000000000000],
-
-
-  ["kingdom_5_lady_1","Lady Brina","Brina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,     itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007e900200416ed96e88b8d595a00000000001cb8ac0000000000000000],
-  ["kingdom_5_lady_2","Lady Aliena","Aliena",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057008200222d432cf6d4a2ae300000000001d37a10000000000000000],
-  ["kingdom_5_lady_3","Lady Aneth","Aneth",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001b9002002364dd8aa5475d76400000000001db8d30000000000000000],
-  ["kingdom_5_lady_4","Lady Reada","Reada",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057a0000014123dae69e8e48e200000000001e08db0000000000000000],
-  ["kingdom_5_5_wife","Lady Saraten","Saraten",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1],
-  ["kingdom_5_2b_wife_1","Lady Baotheia","Baotheia",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [itm_lady_dress_green,     itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000bf0400035913aa236b4d975a00000000001eb69c0000000000000000],
-  ["kingdom_5_1c_daughter_1","Lady Eleandra","Eleandra",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001b9002002364dd8aa5475d76400000000001db8d30000000000000000],
-  ["kingdom_5_2c_daughter_1","Lady Meraced","Meraced",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,     itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057a0000014123dae69e8e48e200000000001e08db0000000000000000],
-  ["kingdom_5_1c_wife_1","Lady Adelisa","Adelisa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007e900200416ed96e88b8d595a00000000001cb8ac0000000000000000],
-  ["kingdom_5_2c_wife_1","Lady Calantina","Calantina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057008200222d432cf6d4a2ae300000000001d37a10000000000000000],
-  ["kingdom_5_1c_daughter_2","Lady Forbesa","Forbesa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001b9002002364dd8aa5475d76400000000001db8d30000000000000000],
-  ["kingdom_5_2c_daughter_2","Lady Claudora","Claudora",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057a0000014123dae69e8e48e200000000001e08db0000000000000000],
-  ["kingdom_5_1b_wife","Lady Anais","Anais",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007e900200416ed96e88b8d595a00000000001cb8ac0000000000000000],
-  ["kingdom_5_2b_wife_2","Lady Miraeia","Miraeia",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057008200222d432cf6d4a2ae300000000001d37a10000000000000000],
-  ["kingdom_5_1c_daughter_3","Lady Agasia","Agasia",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001b9002002364dd8aa5475d76400000000001db8d30000000000000000],
-  ["kingdom_5_lady_16","Lady Geneiava","Geneiava",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057a0000014123dae69e8e48e200000000001e08db0000000000000000],
-  ["kingdom_5_1c_wife_2","Lady Gwenael","Gwenael",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000007e900200416ed96e88b8d595a00000000001cb8ac0000000000000000],
-  ["kingdom_5_2c_wife_2","Lady Ysueth","Ysueth",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5, [      itm_lady_dress_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057008200222d432cf6d4a2ae300000000001d37a10000000000000000],
-  ["kingdom_5_1c_daughter_4","Lady Ellian","Ellian",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000001b9002002364dd8aa5475d76400000000001db8d30000000000000000],
-  ["kingdom_5_lady_20","Lady Timethi","Timethi",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_5,  [ itm_lady_dress_ruby ,  itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000057a0000014123dae69e8e48e200000000001e08db0000000000000000],
-  
-#Sarranid ladies
-  ["kingdom_6_lady_1","Lady Rayma","Rayma",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,  itm_sarranid_head_cloth,        itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000055910200107632d675a92b92d00000000001e45620000000000000000],
-  ["kingdom_6_lady_2","Lady Thanaikha","Thanaikha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000054f08100232636aa90d6e194b00000000001e43130000000000000000],
-  ["kingdom_6_lady_3","Lady Sulaha","Sulaha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6,  [itm_sarranid_lady_dress,       itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000018f0410064854c742db74b52200000000001d448b0000000000000000],
-  ["kingdom_6_lady_4","Lady Shatha","Shatha",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6,  [itm_sarranid_lady_dress,       itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000204200629b131e90d6a8ae400000000001e28dd0000000000000000],
-  ["kingdom_6_lady_5","Lady Bawthan","Bawthan",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_6_lady_6","Lady Mahayl","Mahayl",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2,   0x000000000d0820011693b142ca6a271a00000000001db6920000000000000000],
-  ["kingdom_6_lady_7","Lady Isna","Isna",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_6_lady_8","Lady Siyafan","Siyafan",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,        itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000001900000542ac4e76d5d0d35300000000001e26a40000000000000000],
-  ["kingdom_6_lady_9","Lady Ifar","Ifar",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_6_lady_10","Lady Yasmin","Yasmin",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2,   0x000000003a00200646a129464baaa6db00000000001de7a00000000000000000],
-  ["kingdom_6_lady_11","Lady Dula","Dula",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_6_lady_12","Lady Ruwa","Ruwa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2,  0x000000003f04100148d245d6526d456b00000000001e3b350000000000000000],
-  ["kingdom_6_lady_13","Lady Luqa","Luqa",tf_hero|tf_randomize_face|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,     itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_6_lady_14","Lady Zandina","Zandina",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000003a0c3003358a56d51c8e399400000000000944dc0000000000000000],
-  ["kingdom_6_lady_15","Lady Lulya","Lulya",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,       itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1, swadian_woman_face_2],
-  ["kingdom_6_lady_16","Lady Zahara","Zahara",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000003b080003531e8932e432bb5a000000000008db6a0000000000000000],
-  ["kingdom_6_lady_17","Lady Safiya","Safiya",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x00000000000c000446e4b4c2cc5234d200000000001ea3120000000000000000],
-  ["kingdom_6_lady_18","Lady Khalisa","Khalisa",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x0000000000083006465800000901161200000000001e38cc0000000000000000],
-  ["kingdom_6_lady_19","Lady Janab","Janab",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress_b,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_1],
-  ["kingdom_6_lady_20","Lady Sur","Sur",tf_hero|tf_female|tf_unmoveable_in_party_window,0,reserved,fac_kingdom_6, [itm_sarranid_lady_dress,      itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, swadian_woman_face_2],
-
-
-
-  
-#  ["kingdom_11_lord_daughter","kingdom_11_lord_daughter","kingdom_11_lord_daughter",tf_hero|tf_female,0,reserved,fac_kingdom_10,  [ itm_lady_dress_blue ,   itm_turret_hat_blue,    itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000008300701c08d34a450ce43],
-#  ["kingdom_13_lord_daughter","kingdom_13_lord_daughter","kingdom_13_lord_daughter",tf_hero|tf_female,0,reserved,fac_kingdom_10,  [ itm_lady_dress_green,   itm_turret_hat_green,   itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000008000401db10a45b41d6d8],
-##  ["kingdom_1_lady_a","kingdom_1_lady_a","kingdom_1_lady_a",tf_hero|tf_female,0,reserved,fac_kingdom_1, [   itm_lady_dress_blue ,   itm_turret_hat_blue,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000008500201d8ad93708e4694],
-##  ["kingdom_1_lady_b","kingdom_1_lady_b","kingdom_1_lady_b",tf_hero|tf_female,0,reserved,fac_kingdom_1, [   itm_lady_dress_ruby ,   itm_turret_hat_ruby,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000004000101c3ae68e0e944ac],
-##  ["kingdom_2_lady_a","Kingdom 2 Lady a","Kingdom 2 Lady a",tf_hero|tf_female,0,reserved,fac_kingdom_2, [               itm_lady_dress_green,   itm_turret_hat_green,   itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000008100501d8ad93708e4694],
-##  ["kingdom_2_lady_b","Kingdom 2 Lady b","Kingdom 2 Lady b",tf_hero|tf_female,0,reserved,fac_kingdom_2, [               itm_lady_dress_blue ,   itm_turret_hat_blue,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000004000401d8ad93708e4694],
-##  ["kingdom_3_lady_a","Kingdom 3 Lady a","Kingdom 3 Lady a",tf_hero|tf_female,0,reserved,fac_kingdom_3, [               itm_lady_dress_ruby ,   itm_turret_hat_ruby,    itm_leather_boots],     def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000010500301d8ad93708e4694],
-##
-##  ["kingdom_3_lady_b","Kingdom 3 Lady b","Kingdom 3 Lady b",tf_hero|tf_female,0,reserved,fac_kingdom_3,  [                         itm_lady_dress_ruby ,   itm_turret_hat_ruby,    itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000000100601d8b08d76d14a24],
-##  ["kingdom_4_lady_a","Kingdom 4 Lady a","Kingdom 4 Lady a",tf_hero|tf_female,0,reserved,fac_kingdom_4,  [                         itm_lady_dress_green,   itm_turret_hat_green,   itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000010500601d8ad93708e4694],
-##  ["kingdom_4_lady_b","Kingdom 4 Lady b","Kingdom 4 Lady b",tf_hero|tf_female,0,reserved,fac_kingdom_4,  [                         itm_lady_dress_blue ,   itm_turret_hat_blue,    itm_leather_boots], def_attrib|level(2),wp(50),knows_common|knows_riding_2, 0x000000000008500201d8ad93708e4694],
-
-  ["heroes_end", "{!}heroes end", "{!}heroes end", tf_hero, 0,reserved,  fac_neutral,[itm_saddle_horse,itm_leather_jacket,itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, 0x000000000008318101f390c515555594],
-#Merchants                                                                              AT                      SILAH                   ZIRH                        BOT                         Head_wear
-##  ["merchant_1", "merchant_1_F", "merchant_1_F",tf_hero|tf_female,  0,0, fac_kingdom_1,[itm_courser,            itm_fighting_axe,       itm_leather_jerkin,         itm_leather_boots,          itm_straw_hat],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008200201e54c137a940c91],
-##  ["merchant_2", "merchant_2", "merchant_2", tf_hero,               0,0, fac_kingdom_2,[itm_saddle_horse,       itm_arming_sword,       itm_light_leather,          itm_woolen_hose,                            ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000000000601db6db6db6db6db],
-##  ["merchant_3", "merchant_3", "merchant_3", tf_hero,               0,0, fac_kingdom_3,[itm_courser,            itm_nordic_sword,       itm_leather_jerkin,         itm_woolen_hose,                            ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008100701db6db6db6db6db],
-##  ["merchant_4", "merchant_4_F", "merchant_4_F",tf_hero|tf_female,  0,0, fac_kingdom_4,[itm_saddle_horse,       itm_falchion,           itm_light_leather,          itm_blue_hose,                              ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000010500401e54c137a945c91],
-##  ["merchant_5", "merchant_5", "merchant_5", tf_hero,               0,0, fac_kingdom_5,[itm_saddle_horse,       itm_sword,              itm_ragged_outfit,          itm_hide_boots,                             ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008038001e54c135a945c91],
-##  ["merchant_6", "merchant_6", "merchant_6", tf_hero,               0,0, fac_kingdom_1,[itm_saddle_horse,      itm_scimitar,           itm_leather_jerkin,         itm_leather_boots,                          ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000000248e01e54c1b5a945c91],
-##  ["merchant_7", "merchant_7_F", "merchant_7_F",tf_hero|tf_female,  0,0, fac_kingdom_2,[itm_hunter,            itm_arming_sword,       itm_padded_leather,         itm_blue_hose,                              ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000004200601c98ad39c97557a],
-##  ["merchant_8", "merchant_8", "merchant_8", tf_hero,               0,0, fac_kingdom_3,[itm_saddle_horse,      itm_nordic_sword,       itm_light_leather,          itm_leather_boots,          itm_woolen_hood],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x00000000001095ce01d6aad3a497557a],
-##  ["merchant_9", "merchant_9", "merchant_9", tf_hero,               0,0, fac_kingdom_4,[itm_saddle_horse,      itm_sword,              itm_padded_leather,         itm_hide_boots,                             ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000010519601ec26ae99898697],
-##  ["merchant_10","merchant_10","merchant_10",tf_hero,               0,0, fac_merchants,[itm_hunter,             itm_bastard_sword,      itm_light_leather,          itm_woolen_hose,                            ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x00000000000884c401f6837d3294e28a],
-##  ["merchant_11","merchant_11","merchant_11",tf_hero,               0,0, fac_merchants,[itm_saddle_horse,       itm_sword,              itm_leather_jacket,         itm_woolen_hose,                            ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x00000000000c450501e289dd2c692694],
-##  ["merchant_12","merchant_12","merchant_12",tf_hero,               0,0, fac_merchants,[itm_hunter,             itm_falchion,           itm_leather_jerkin,         itm_hide_boots,                             ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x00000000000c660a01e5af3cb2763401],
-##  ["merchant_13","merchant_13","merchant_13",tf_hero,               0,0, fac_merchants,[itm_sumpter_horse,      itm_nordic_sword,       itm_padded_leather,         itm_leather_boots,                          ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x00000000001001d601ec912a89e4d534],
-##  ["merchant_14","merchant_14","merchant_14",tf_hero,               0,0, fac_merchants,[itm_courser,            itm_bastard_sword,      itm_light_leather,          itm_hide_boots,                             ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000004335601ea2c04a8b6a394],
-##  ["merchant_15","merchant_15","merchant_15",tf_hero,               0,0, fac_merchants,[itm_saddle_horse,       itm_sword,              itm_padded_leather,         itm_woolen_hose,            itm_fur_hat],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008358e01dbf27b6436089d],
-##  ["merchant_16","merchant_16_F","merchant_16_F",tf_hero|tf_female, 0,0, fac_merchants,[itm_hunter,             itm_bastard_sword,      itm_light_leather,          itm_hide_boots,                             ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x00000000000c300101db0b9921494add],
-##  ["merchant_17","merchant_17","merchant_17",tf_hero,               0,0, fac_merchants,[itm_saddle_horse,       itm_sword,              itm_leather_jacket,         itm_blue_hose,                              ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008740f01e945c360976a0a],
-##  ["merchant_18","merchant_18","merchant_18",tf_hero,               0,0, fac_merchants,[itm_saddle_horse,       itm_nordic_sword,       itm_padded_leather,         itm_leather_boots,                          ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008020c01fc2db3b4c97685],
-##  ["merchant_19","merchant_19","merchant_19",tf_hero,               0,0, fac_merchants,[itm_saddle_horse,       itm_falchion,           itm_leather_jerkin,         itm_woolen_hose,                            ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000008118301f02af91892725b],
-##  ["merchant_20","merchant_20_F","merchant_20_F",tf_hero|tf_female, 0,0, fac_merchants,[itm_courser,            itm_arming_sword,       itm_padded_leather,         itm_leather_boots,                          ],              def_attrib|level(15),wp(100),knows_inventory_management_10, 0x000000000010500401f6837d27688212],
-
-  
-#Seneschals
-  ["town_1_seneschal", "{!}Town 1 Seneschal", "{!}Town 1 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c218501ef4f5d2ccb0026],
-  ["town_2_seneschal", "{!}Town 2 Seneschal", "{!}Town 2 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_padded_leather,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000c03cc01cc34a9a467fdfd],
-  ["town_3_seneschal", "{!}Town 3 Seneschal", "{!}Town 3 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c500e01dbb2115a55f3cd],
-  ["town_4_seneschal", "{!}Town 4 Seneschal", "{!}Town 4 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000008035201e6eebaf3f3eb2b],
-  ["town_5_seneschal", "{!}Town 5 Seneschal", "{!}Town 5 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_jerkin,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000000249101e7898999ac54c6],
-  ["town_6_seneschal", "{!}Town 6 Seneschal", "{!}Town 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_red_gambeson,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common, 0x000000000010360b01cef8b57553d34e],
-  ["town_7_seneschal", "{!}Town 7 Seneschal", "{!}Town7 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_jerkin,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000000018101f9487aa831dce4],
-  ["town_8_seneschal", "{!}Town 8 Seneschal", "{!}Town 8 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_red_gambeson,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common, 0x000000000004715201ea236c60a2bcae],
-  ["town_9_seneschal", "{!}Town 9 Seneschal", "{!}Town 9 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["town_10_seneschal", "{!}Town 10 Seneschal", "{!}Town 10 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_jerkin,     itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000010230c01ef41badb50465e],
-  ["town_11_seneschal", "{!}Town 11 Seneschal", "{!}Town 11 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_jacket,     itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common, 0x000000000008061301fb89acfb95332f],
-  ["town_12_seneschal", "{!}Town 12 Seneschal", "{!}Town 12 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c13ce01dc4723ab936c82],
-  ["town_13_seneschal", "{!}Town 13 Seneschal", "{!}Town 13 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_jerkin,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000008548e01d952a9b25d6d5a],
-  ["town_14_seneschal", "{!}Town 14 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_15_seneschal", "{!}Town 15 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_16_seneschal", "{!}Town 16 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_17_seneschal", "{!}Town17 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_18_seneschal", "{!}Town 18 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_19_seneschal", "{!}Town 19 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_20_seneschal", "{!}Town 20 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_21_seneschal", "{!}Town 21 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-  ["town_22_seneschal", "{!}Town 22 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000000004728b01c293c694944b05],
-
-  ["castle_1_seneschal", "{!}Castle 1 Seneschal", "{!}Castle 1 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_coarse_tunic,          itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x000000000010360b01cef8b57553d34e],
-  ["castle_2_seneschal", "{!}Castle 2 Seneschal", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_nomad_armor,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000008061301fb89acfb95332f],
-  ["castle_3_seneschal", "{!}Castle 3 Seneschal", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008548e01d952a9b25d6d5a],
-  ["castle_4_seneschal", "{!}Castle 4 Seneschal", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_linen_tunic,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000004715201ea236c60a2bcae],
-  ["castle_5_seneschal", "{!}Castle 5 Seneschal", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jerkin,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c500e01dbb2115a55f3cd],
-  ["castle_6_seneschal", "{!}Castle 6 Seneschal", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_coarse_tunic,          itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c03cc01cc34a9a467fdfd],
-  ["castle_7_seneschal", "{!}Castle 7 Seneschal", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_blue_gambeson,         itm_blue_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000c13ce01dc4723ab936c82],
-  ["castle_8_seneschal", "{!}Castle 8 Seneschal", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c218501ef4f5d2ccb0026],
-  ["castle_9_seneschal", "{!}Castle 9 Seneschal", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jacket,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008035201e6eebaf3f3eb2b],
-  ["castle_10_seneschal", "{!}Castle 10 Seneschal", "{!}Castle 10 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_11_seneschal", "{!}Castle 11 Seneschal", "{!}Castle 11 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_12_seneschal", "{!}Castle 2 Seneschal", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_nomad_armor,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000008061301fb89acfb95332f],
-  ["castle_13_seneschal", "{!}Castle 3 Seneschal", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008548e01d952a9b25d6d5a],
-  ["castle_14_seneschal", "{!}Castle 4 Seneschal", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_linen_tunic,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000004715201ea236c60a2bcae],
-  ["castle_15_seneschal", "{!}Castle 5 Seneschal", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jerkin,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c500e01dbb2115a55f3cd],
-  ["castle_16_seneschal", "{!}Castle 6 Seneschal", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_coarse_tunic,          itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c03cc01cc34a9a467fdfd],
-  ["castle_17_seneschal", "{!}Castle 7 Seneschal", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_blue_gambeson,         itm_blue_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000c13ce01dc4723ab936c82],
-  ["castle_18_seneschal", "{!}Castle 8 Seneschal", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c218501ef4f5d2ccb0026],
-  ["castle_19_seneschal", "{!}Castle 9 Seneschal", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jacket,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008035201e6eebaf3f3eb2b],
-  ["castle_20_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_21_seneschal", "{!}Castle 11 Seneschal", "{!}Castle 11 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_22_seneschal", "{!}Castle 2 Seneschal", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_nomad_armor,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000008061301fb89acfb95332f],
-  ["castle_23_seneschal", "{!}Castle 3 Seneschal", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008548e01d952a9b25d6d5a],
-  ["castle_24_seneschal", "{!}Castle 4 Seneschal", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_linen_tunic,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000004715201ea236c60a2bcae],
-  ["castle_25_seneschal", "{!}Castle 5 Seneschal", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jerkin,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c500e01dbb2115a55f3cd],
-  ["castle_26_seneschal", "{!}Castle 6 Seneschal", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_coarse_tunic,          itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c03cc01cc34a9a467fdfd],
-  ["castle_27_seneschal", "{!}Castle 7 Seneschal", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_blue_gambeson,         itm_blue_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000c13ce01dc4723ab936c82],
-  ["castle_28_seneschal", "{!}Castle 8 Seneschal", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c218501ef4f5d2ccb0026],
-  ["castle_29_seneschal", "{!}Castle 9 Seneschal", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jacket,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008035201e6eebaf3f3eb2b],
-  ["castle_30_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_31_seneschal", "{!}Castle 11 Seneschal", "{!}Castle 11 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_32_seneschal", "{!}Castle 2 Seneschal", "{!}Castle 2 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_nomad_armor,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000008061301fb89acfb95332f],
-  ["castle_33_seneschal", "{!}Castle 3 Seneschal", "{!}Castle 3 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008548e01d952a9b25d6d5a],
-  ["castle_34_seneschal", "{!}Castle 4 Seneschal", "{!}Castle 4 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_linen_tunic,           itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000004715201ea236c60a2bcae],
-  ["castle_35_seneschal", "{!}Castle 5 Seneschal", "{!}Castle 5 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jerkin,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c500e01dbb2115a55f3cd],
-  ["castle_36_seneschal", "{!}Castle 6 Seneschal", "{!}Castle 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_coarse_tunic,          itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000000000c03cc01cc34a9a467fdfd],
-  ["castle_37_seneschal", "{!}Castle 7 Seneschal", "{!}Castle 7 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_blue_gambeson,         itm_blue_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000c13ce01dc4723ab936c82],
-  ["castle_38_seneschal", "{!}Castle 8 Seneschal", "{!}Castle 8 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,        itm_hide_boots],    def_attrib|level(2),wp(20),knows_common, 0x00000000000c218501ef4f5d2ccb0026],
-  ["castle_39_seneschal", "{!}Castle 9 Seneschal", "{!}Castle 9 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_leather_jacket,        itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000000008035201e6eebaf3f3eb2b],
-  ["castle_40_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_41_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_42_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_43_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_44_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_45_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_46_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_47_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-  ["castle_48_seneschal", "{!}Castle 20 Seneschal", "{!}Castle 20 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[itm_padded_leather,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000000000440c601e1cd45cfb38550],
-
-#Arena Masters
-  ["town_1_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_1_arena|entry(52),reserved,   fac_commoners,[itm_coarse_tunic,      itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_2_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_2_arena|entry(52),reserved,   fac_commoners,[itm_linen_tunic,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_3_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_3_arena|entry(52),reserved,   fac_commoners,[itm_nomad_armor,       itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_4_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_4_arena|entry(52),reserved,   fac_commoners,[itm_coarse_tunic,      itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_5_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_5_arena|entry(52),reserved,   fac_commoners,[itm_linen_tunic,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_6_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_6_arena|entry(52),reserved,   fac_commoners,[itm_leather_jerkin,    itm_leather_boots], def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_7_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_7_arena|entry(52),reserved,   fac_commoners,[itm_padded_leather,    itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_8_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_8_arena|entry(52),reserved,   fac_commoners,[itm_linen_tunic,       itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_9_arena_master", "Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_9_arena|entry(52),reserved,   fac_commoners,[itm_padded_leather,    itm_leather_boots], def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_10_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_10_arena|entry(52),reserved,  fac_commoners,[itm_nomad_armor,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_11_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_11_arena|entry(52),reserved,  fac_commoners,[itm_coarse_tunic,      itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_12_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_12_arena|entry(52),reserved,  fac_commoners,[itm_leather_jerkin,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_13_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_13_arena|entry(52),reserved,  fac_commoners,[itm_coarse_tunic,      itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_14_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_14_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_15_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_15_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_16_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_16_arena|entry(52),reserved,  fac_commoners,[itm_fur_coat,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_17_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_17_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_18_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_18_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_19_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_19_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_20_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_20_arena|entry(52),reserved,  fac_commoners,[itm_fur_coat,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_21_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_21_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-  ["town_22_arena_master","Tournament Master","{!}Tournament Master",tf_hero|tf_randomize_face, scn_town_22_arena|entry(52),reserved,  fac_commoners,[itm_padded_leather,    itm_hide_boots],    def_attrib|level(2),wp(20),knows_common,man_face_middle_1, man_face_older_2],
-
-
-
-# Underground 
-
-##  ["town_1_crook","Town 1 Crook","Town 1 Crook",tf_hero,                0,0, fac_neutral,[itm_linen_tunic,        itm_leather_boots       ],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x000000000004428401f46e44a27144e3],
-##  ["town_2_crook","Town 2 Crook","Town 2 Crook",tf_hero|tf_female,      0,0, fac_neutral,[itm_lady_dress_ruby,    itm_turret_hat_ruby     ],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x000000000004300101c36db6db6db6db],
-##  ["town_3_crook","Town 3 Crook","Town 3 Crook",tf_hero,                0,0, fac_neutral,[itm_leather_apron,      itm_hide_boots          ],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x00000000000c530701f17944a25164e1],
-##  ["town_4_crook","Town 4 Crook","Town 4 Crook",tf_hero,                0,0, fac_neutral,[itm_coarse_tunic,       itm_hide_boots          ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x00000000000c840501f36db6db7134db],
-##  ["town_5_crook","Town 5 Crook","Town 5 Crook",tf_hero,                0,0, fac_neutral,[itm_red_gambeson,       itm_blue_hose           ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x00000000000c000601f36db6db7134db],
-##  ["town_6_crook","Town 6 Crook","Town 6 Crook",tf_hero,                0,0, fac_neutral,[itm_coarse_tunic,       itm_hide_boots          ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x00000000000c10c801db6db6dd7598aa],
-##  ["town_7_crook","Town 7 Crook","Town 7 Crook",tf_hero|tf_female,      0,0, fac_neutral,[itm_woolen_dress,       itm_woolen_hood         ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x000000000010214101de2f64db6db58d],
-##  
-##  ["town_8_crook","Town 8 Crook","Town 8 Crook",tf_hero,                0,0, fac_neutral,[itm_leather_jacket,     itm_leather_boots       ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x000000000010318401c96db4db6db58d],
-##  ["town_9_crook","Town 9 Crook","Town 9 Crook",tf_hero,                0,0, fac_neutral,[itm_linen_tunic,        itm_hide_boots          ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x000000000008520501f16db4db6db58d],
-##  ["town_10_crook","Town 10 Crook","Town 10 Crook",tf_hero,             0,0, fac_neutral,[itm_coarse_tunic,      itm_nomad_boots         ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x000000000008600701f35144db6db8a2],
-##  ["town_11_crook","Town 11 Crook","Town 11 Crook",tf_hero|tf_female,   0,0, fac_neutral,[itm_blue_dress,        itm_wimple_with_veil    ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x000000000008408101f386c4db4dd514],
-##  ["town_12_crook","Town 12 Crook","Town 12 Crook",tf_hero,             0,0, fac_neutral,[itm_coarse_tunic,      itm_hide_boots          ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x00000000000870c501f386c4f34dbaa1],
-##  ["town_13_crook","Town 13 Crook","Town 13 Crook",tf_hero,             0,0, fac_neutral,[itm_blue_gambeson,     itm_nomad_boots         ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x00000000000c114901f245caf34dbaa1],
-##  ["town_14_crook","Town 14 Crook","Town 14 Crook",tf_hero|tf_female,   0,0, fac_neutral,[itm_woolen_dress,      itm_turret_hat_ruby     ],def_attrib|level(5),wp(20),knows_inventory_management_10, 0x00000000001021c001f545a49b6eb2bc],
-
-# Armor Merchants
-  #arena_masters_end = zendar_armorer
-
-  ["town_1_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,           itm_leather_boots   ],def_attrib|level(2),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_2_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|tf_female|tf_is_merchant, 0, 0, fac_commoners,[itm_woolen_dress,          itm_straw_hat       ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_3_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_arena_tunic_red,        itm_hide_boots      ],def_attrib|level(2),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_4_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_red_gambeson,         itm_leather_boots   ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_5_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,          itm_nomad_boots     ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_6_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,       itm_nomad_boots     ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_7_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jerkin,       itm_blue_hose       ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_8_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_padded_leather,       itm_leather_boots   ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_9_armorer","Armorer",  "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_blue_gambeson,        itm_nomad_boots     ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_10_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jerkin,       itm_hide_boots      ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_11_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,        itm_leather_boots   ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_12_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_red_gambeson,         itm_nomad_boots     ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_13_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jacket,       itm_hide_boots      ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_14_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|tf_female|tf_is_merchant, 0, 0, fac_commoners,[itm_woolen_dress,         itm_headcloth       ],def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_15_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_blue_gambeson,        itm_leather_boots   ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_16_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,         itm_nomad_boots     ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_17_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,       itm_hide_boots      ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_18_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|tf_female|tf_is_merchant, 0, 0, fac_commoners,[itm_woolen_dress,         itm_headcloth       ],def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_19_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_blue_gambeson,        itm_leather_boots   ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_20_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,         itm_nomad_boots     ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_21_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,       itm_hide_boots      ],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_22_armorer","Armorer", "{!}Armorer",  tf_hero|tf_randomize_face|tf_female|tf_is_merchant, 0, 0, fac_commoners,[itm_sarranid_common_dress,         itm_sarranid_head_cloth       ],def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-
-# Weapon merchants
-
-  ["town_1_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|tf_female|tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,      itm_hide_boots,itm_straw_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_2_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_shirt,     itm_nomad_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_3_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_fur_coat,   itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_4_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_shirt,            itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_5_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jerkin,   itm_wrapping_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_6_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,      itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_7_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_shirt,            itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_8_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|tf_female|tf_is_merchant, 0, 0, fac_commoners,[itm_woolen_dress,     itm_wrapping_boots,itm_straw_hat],def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_9_weaponsmith", "Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jerkin,   itm_leather_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_10_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,     itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_11_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jacket,  itm_woolen_hose],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_12_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_shirt,           itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_13_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_arena_tunic_red,     itm_wrapping_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_14_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_arena_tunic_blue,     itm_wrapping_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_15_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jacket,  itm_woolen_hose],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_16_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_shirt,           itm_hide_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_17_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_arena_tunic_green,     itm_wrapping_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_18_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,     itm_wrapping_boots],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_19_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_leather_jacket,  itm_sarranid_boots_a],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_20_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_shirt,           itm_sarranid_boots_a],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_21_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_arena_tunic_green,     itm_sarranid_boots_a],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-  ["town_22_weaponsmith","Weaponsmith","{!}Weaponsmith",tf_hero|tf_randomize_face|          tf_is_merchant, 0, 0, fac_commoners,[itm_linen_tunic,     itm_sarranid_boots_a],def_attrib|level(5),wp(20),knows_inventory_management_10, mercenary_face_1, mercenary_face_2],
-
-#Tavern keepers
-
-  ["town_1_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_1_tavern|entry(9),0,   fac_commoners,[itm_leather_apron,       itm_wrapping_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_2_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_2_tavern|entry(9),0,   fac_commoners,[itm_leather_apron,       itm_leather_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_3_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_3_tavern|entry(9),0,   fac_commoners,[itm_woolen_dress,        itm_hide_boots],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_4_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_4_tavern|entry(9),0,   fac_commoners,[itm_leather_apron,       itm_leather_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_5_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_5_tavern|entry(9),0,   fac_commoners,[itm_leather_apron,       itm_hide_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_6_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_6_tavern|entry(9),0,   fac_commoners,[itm_woolen_dress,        itm_hide_boots],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_7_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_7_tavern|entry(9),0,   fac_commoners,[itm_woolen_dress,        itm_leather_boots,      itm_headcloth],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_8_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_8_tavern|entry(9),0,   fac_commoners,[itm_leather_apron,      itm_leather_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_9_tavernkeeper", "Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_9_tavern|entry(9),0,   fac_commoners,[itm_woolen_dress,        itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_10_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_10_tavern|entry(9),0,  fac_commoners,[itm_woolen_dress,        itm_hide_boots],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_11_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_11_tavern|entry(9),0,  fac_commoners,[itm_woolen_dress,        itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_12_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_12_tavern|entry(9),0,  fac_commoners,[itm_leather_apron,       itm_hide_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_13_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_13_tavern|entry(9),0,  fac_commoners,[itm_woolen_dress,        itm_hide_boots,     itm_headcloth],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_14_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_14_tavern|entry(9),0,  fac_commoners,[itm_shirt,               itm_leather_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_15_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_15_tavern|entry(9),0,  fac_commoners,[itm_woolen_dress,        itm_nomad_boots],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_16_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_16_tavern|entry(9),0,  fac_commoners,[itm_leather_apron,       itm_hide_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_17_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_17_tavern|entry(9),0,  fac_commoners,[itm_woolen_dress,        itm_hide_boots,     itm_headcloth],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_18_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_18_tavern|entry(9),0,  fac_commoners,[itm_shirt,               itm_leather_boots],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_19_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_19_tavern|entry(9),0,  fac_commoners,[itm_sarranid_dress_a,        itm_sarranid_boots_a],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_20_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_20_tavern|entry(9),0,  fac_commoners,[itm_sarranid_cloth_robe,       itm_sarranid_boots_a],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-  ["town_21_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face|tf_female, scn_town_21_tavern|entry(9),0,  fac_commoners,[itm_sarranid_common_dress,        itm_sarranid_boots_a,     itm_headcloth],def_attrib|level(2),wp(20),knows_common, woman_face_1, woman_face_2],
-  ["town_22_tavernkeeper","Tavern_Keeper","{!}Tavern_Keeper",tf_hero|tf_randomize_face,           scn_town_22_tavern|entry(9),0,  fac_commoners,[itm_sarranid_cloth_robe_b,               itm_sarranid_boots_a],def_attrib|level(2),wp(20),knows_common, mercenary_face_1, mercenary_face_2],
-
-#Goods Merchants
-
-  ["town_1_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_1_store|entry(9),0, fac_commoners,     [itm_coarse_tunic,  itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_2_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_2_store|entry(9),0, fac_commoners,     [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_3_merchant", "Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_3_store|entry(9),0, fac_commoners,     [itm_dress,         itm_leather_boots,  itm_straw_hat   ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_4_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_4_store|entry(9),0, fac_commoners,     [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_5_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_5_store|entry(9),0, fac_commoners,     [itm_nomad_armor,   itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_6_merchant", "Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_6_store|entry(9),0, fac_commoners,     [itm_woolen_dress,  itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_7_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_7_store|entry(9),0, fac_commoners,     [itm_leather_jerkin,itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_8_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_8_store|entry(9),0, fac_commoners,     [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_9_merchant", "Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_9_store|entry(9),0, fac_commoners,     [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_10_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_10_store|entry(9),0, fac_commoners,    [itm_leather_jerkin,itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_11_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_11_store|entry(9),0, fac_commoners,    [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_12_merchant","Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_12_store|entry(9),0, fac_commoners,    [itm_woolen_dress,  itm_leather_boots,  itm_female_hood ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_13_merchant","Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_13_store|entry(9),0, fac_commoners,    [itm_dress,         itm_leather_boots,  itm_straw_hat   ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_14_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_14_store|entry(9),0, fac_commoners,    [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_15_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_15_store|entry(9),0, fac_commoners,    [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_16_merchant","Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_16_store|entry(9),0, fac_commoners,    [itm_woolen_dress,  itm_leather_boots,  itm_female_hood ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_17_merchant","Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_17_store|entry(9),0, fac_commoners,    [itm_dress,         itm_leather_boots,  itm_straw_hat   ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_18_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_18_store|entry(9),0, fac_commoners,    [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_19_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_19_store|entry(9),0, fac_commoners,    [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_20_merchant","Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_20_store|entry(9),0, fac_commoners,    [itm_sarranid_common_dress_b,  itm_sarranid_boots_a, itm_sarranid_felt_head_cloth_b  ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_21_merchant","Merchant","{!}Merchant",tf_female|tf_hero|tf_randomize_face|tf_is_merchant, scn_town_21_store|entry(9),0, fac_commoners,    [itm_sarranid_dress_a,         itm_sarranid_boots_a,  itm_sarranid_felt_head_cloth  ],def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_22_merchant","Merchant","{!}Merchant",          tf_hero|tf_randomize_face|tf_is_merchant, scn_town_22_store|entry(9),0, fac_commoners,    [itm_leather_apron, itm_leather_boots                   ],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-
-  ["salt_mine_merchant","Barezan","Barezan",                tf_hero|tf_is_merchant, scn_salt_mine|entry(1),0, fac_commoners,        [itm_leather_apron, itm_leather_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, 0x00000000000c528601ea69b6e46dbdb6],
-
-# Horse Merchants
-
-  ["town_1_horse_merchant","Horse Merchant","{!}Town 1 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant|tf_female,    0, 0, fac_commoners,[itm_blue_dress,           itm_blue_hose,      itm_female_hood],   def_attrib|level(2),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_2_horse_merchant","Horse Merchant","{!}Town 2 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_linen_tunic,          itm_nomad_boots,],                      def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_3_horse_merchant","Horse Merchant","{!}Town 3 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_nomad_armor,          itm_hide_boots],                        def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_4_horse_merchant","Horse Merchant","{!}Town 4 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_leather_jerkin,       itm_nomad_boots],                       def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_5_horse_merchant","Horse Merchant","{!}Town 5 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant|tf_female,    0, 0, fac_commoners,[itm_dress,                itm_woolen_hose,    itm_woolen_hood],   def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_6_horse_merchant","Horse Merchant","{!}Town 6 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_coarse_tunic,         itm_hide_boots],                        def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_7_horse_merchant","Horse Merchant","{!}Town 7 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_coarse_tunic,         itm_leather_boots],                     def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_8_horse_merchant","Horse Merchant","{!}Town 8 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_coarse_tunic,         itm_hide_boots],                        def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_9_horse_merchant","Horse Merchant","{!}Town 9 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,              0, 0, fac_commoners,[itm_leather_jerkin,       itm_woolen_hose],                       def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_10_horse_merchant","Horse Merchant","{!}Town 10 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant|tf_female,  0, 0, fac_commoners,[itm_blue_dress,          itm_blue_hose,      itm_straw_hat],     def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_11_horse_merchant","Horse Merchant","{!}Town 11 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_nomad_armor,         itm_leather_boots],                     def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_12_horse_merchant","Horse Merchant","{!}Town 12 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_leather_jacket,      itm_hide_boots],                        def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_13_horse_merchant","Horse Merchant","{!}Town 13 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_coarse_tunic,        itm_nomad_boots],                       def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_14_horse_merchant","Horse Merchant","{!}Town 14 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant|tf_female,  0, 0, fac_commoners,[itm_peasant_dress,       itm_blue_hose,      itm_headcloth],     def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_15_horse_merchant","Horse Merchant","{!}Town 15 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_nomad_armor,         itm_leather_boots],                     def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_16_horse_merchant","Horse Merchant","{!}Town 16 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_leather_jacket,      itm_hide_boots],                        def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_17_horse_merchant","Horse Merchant","{!}Town 17 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_coarse_tunic,        itm_nomad_boots],                       def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_18_horse_merchant","Horse Merchant","{!}Town 18 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant|tf_female,  0, 0, fac_commoners,[itm_peasant_dress,       itm_blue_hose,      itm_headcloth],     def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-  ["town_19_horse_merchant","Horse Merchant","{!}Town 15 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_nomad_armor,         itm_sarranid_boots_a],                     def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_20_horse_merchant","Horse Merchant","{!}Town 16 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_sarranid_cloth_robe,      itm_sarranid_boots_a],                        def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_21_horse_merchant","Horse Merchant","{!}Town 17 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant,            0, 0, fac_commoners,[itm_sarranid_cloth_robe_b,        itm_sarranid_boots_a],                       def_attrib|level(5),wp(20),knows_inventory_management_10, man_face_young_1, man_face_older_2],
-  ["town_22_horse_merchant","Horse Merchant","{!}Town 18 Horse Merchant",tf_hero|tf_randomize_face|tf_is_merchant|tf_female,  0, 0, fac_commoners,[itm_sarranid_common_dress_b,       itm_blue_hose,      itm_sarranid_felt_head_cloth_b],     def_attrib|level(5),wp(20),knows_inventory_management_10, woman_face_1, woman_face_2],
-
-
-#Town Mayors    #itm_courtly_outfit itm_gambeson itm_blue_gambeson itm_red_gambeson itm_nobleman_outfit itm_rich_outfit
-  ["town_1_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_courtly_outfit, itm_leather_boots], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],
-  ["town_2_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_gambeson,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_3_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_blue_gambeson,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_4_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_fur_coat,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_5_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_nobleman_outfit,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_6_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_red_gambeson,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_7_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_rich_outfit,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_8_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_red_gambeson,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_9_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[     itm_courtly_outfit,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_10_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_leather_jerkin,     itm_blue_hose],     def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_11_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_leather_jacket,     itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_12_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_red_gambeson,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_13_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_nobleman_outfit,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_14_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_15_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_leather_jacket,     itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_16_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_fur_coat,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_17_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_nobleman_outfit,    itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_18_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_blue_gambeson,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_19_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe,     itm_sarranid_boots_a],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_20_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe,       itm_sarranid_boots_a], def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_21_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe,    itm_sarranid_boots_a],   def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-  ["town_22_mayor", "Guild_Master", "{!}Guild_Master", tf_hero|tf_randomize_face, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe,      itm_sarranid_boots_a],     def_attrib|level(2),wp(20),knows_common,  man_face_middle_1, mercenary_face_2],
-
-
-#Village stores
-  ["village_1_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,            man_face_old_1, man_face_older_2],
-  ["village_2_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_3_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_4_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,        man_face_old_1, man_face_older_2],
-  ["village_5_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                      man_face_old_1, man_face_older_2],
-  ["village_6_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_7_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_8_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,        man_face_old_1, man_face_older_2],
-  ["village_9_elder", "Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,         man_face_old_1, man_face_older_2],
-  ["village_10_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_11_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_12_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_13_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_14_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_15_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,            man_face_old_1, man_face_older_2],
-  ["village_16_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_leather_warrior_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_17_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_18_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_leather_warrior_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_19_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots, itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,            man_face_old_1, man_face_older_2],
-  ["village_20_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_leather_warrior_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_21_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_22_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_23_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,            man_face_old_1, man_face_older_2],
-  ["village_24_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_25_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                      man_face_old_1, man_face_older_2],
-  ["village_26_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_27_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,        man_face_old_1, man_face_older_2],
-  ["village_28_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_29_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_30_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_31_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_32_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_33_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_34_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_35_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_36_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_37_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_38_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_39_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_40_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_41_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_42_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_43_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_44_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_45_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_46_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_47_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_48_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_49_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_50_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_51_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_52_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_53_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,            man_face_old_1, man_face_older_2],
-  ["village_54_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_55_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_56_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_57_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_58_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_59_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_60_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_61_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_62_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_63_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_64_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_65_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_66_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_67_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_68_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_69_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_70_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_71_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_72_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_73_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_74_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_75_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_76_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_77_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_wrapping_boots, itm_felt_hat],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_78_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_79_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_80_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10, man_face_old_1, man_face_older_2],
-  ["village_81_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_82_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_83_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_84_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_85_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_86_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_87_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_88_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_fur_coat, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_89_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_90_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_91_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_92_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_93_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_94_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_95_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe_b, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_96_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_97_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_98_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_99_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_100_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_101_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe_b, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_102_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_103_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe, itm_wrapping_boots, itm_leather_cap],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_104_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_nomad_boots,itm_fur_hat],def_attrib|level(2),wp(20),knows_inventory_management_10,             man_face_old_1, man_face_older_2],
-  ["village_105_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe_b, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_106_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_coarse_tunic, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_107_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-  ["village_108_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe_b, itm_hide_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                          man_face_old_1, man_face_older_2],
-  ["village_109_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_sarranid_cloth_robe_b, itm_nomad_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                         man_face_old_1, man_face_older_2],
-  ["village_110_elder","Village_Elder", "{!}village_1_elder",tf_hero|tf_randomize_face|tf_is_merchant, 0,0, fac_commoners,[itm_robe, itm_wrapping_boots],def_attrib|level(2),wp(20),knows_inventory_management_10,                              man_face_old_1, man_face_older_2],
-# Place extra merchants before this point
-  ["merchants_end","merchants_end","merchants_end",tf_hero, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0],
-
-  #Used for player enterprises
-  ["town_1_master_craftsman", "{!}Town 1 Craftsman", "{!}Town 1 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_apron,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000003a0c629346edb2335a82b6e300000000000d634a0000000000000000],
-  ["town_2_master_craftsman", "{!}Town 2 Craftsman", "{!}Town 2 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_padded_leather,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x0000000f010811c92d3295e46a96c72300000000001f5a980000000000000000],
-  ["town_3_master_craftsman", "{!}Town 3 Craftsman", "{!}Town 3 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x000000001b083203151d2ad5648e52b400000000001b172e0000000000000000],
-  ["town_4_master_craftsman", "{!}Town 4 Craftsman", "{!}Town 4 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_apron,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000001a10114f091b2c259cd4c92300000000000228dd0000000000000000],
-  ["town_5_master_craftsman", "{!}Town 5 Craftsman", "{!}Town 5 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_jerkin,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000000d1044c578598cd92b5256db00000000001f23340000000000000000],
-  ["town_6_master_craftsman", "{!}Town 6 Craftsman", "{!}Town 6 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_apron,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common, 0x000000001f046285493eaf1b048abcdb00000000001a8aad0000000000000000],
-  ["town_7_master_craftsman", "{!}Town 7 Craftsman", "{!}Town 7 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_jerkin,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x000000002b0052c34c549225619356d400000000001cc6e60000000000000000],
-  ["town_8_master_craftsman", "{!}Town 8 Craftsman", "{!}Town 8 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_leather_apron,       itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common, 0x0000000fdb0c20465b6e51e8a12c82d400000000001e148c0000000000000000],
-  ["town_9_master_craftsman", "{!}Town 9 Craftsman", "{!}Town 9 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[     itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000009f7005246071db236e296a45300000000001a8b0a0000000000000000],
-  ["town_10_master_craftsman", "{!}Town 10 Craftsman", "{!}Town 10 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_jerkin,     itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x00000009f71012c2456a921aa379321a000000000012c6d90000000000000000],
-  ["town_11_master_craftsman", "{!}Town 11 Craftsman", "{!}Town 11 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_apron,     itm_nomad_boots],   def_attrib|level(2),wp(20),knows_common, 0x00000009f308514428db71b9ad70b72400000000001dc9140000000000000000],
-  ["town_12_master_craftsman", "{!}Town 12 Seneschal", "{!}Town 12 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_coarse_tunic,       itm_leather_boots], def_attrib|level(2),wp(20),knows_common, 0x00000009e90825863853a5b91cd71a5b00000000000598db0000000000000000],
-  ["town_13_master_craftsman", "{!}Town 13 Seneschal", "{!}Town 13 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_jerkin,     itm_woolen_hose],   def_attrib|level(2),wp(20),knows_common, 0x00000009fa0c708f274c8eb4c64e271300000000001eb69a0000000000000000],
-  ["town_14_master_craftsman", "{!}Town 14 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_apron,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x00000007590c3206155c8b475a4e439a00000000001f489a0000000000000000],
-  ["town_15_master_craftsman", "{!}Town 15 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_apron,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x00000007440022d04b2c6cb7d3723d5a00000000001dc90a0000000000000000],
-  ["town_16_master_craftsman", "{!}Town 16 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_apron,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x00000007680c3586054b8e372e4db65c00000000001db7230000000000000000],
-  ["town_17_master_craftsman", "{!}Town 17 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_apron,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x0000000766046186591b564cec85d2e200000000001e4cea0000000000000000],
-  ["town_18_master_craftsman", "{!}Town 18 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_leather_apron,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x0000000e7e0075523a6aa9b6da61e8dd00000000001d96d30000000000000000],
-  ["town_19_master_craftsman", "{!}Town 19 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000002408314852a432e88aaa42e100000000001e284e0000000000000000],
-  ["town_20_master_craftsman", "{!}Town 20 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe_b,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x000000001104449136e44cbd1c9352bc000000000005e8d10000000000000000],
-  ["town_21_master_craftsman", "{!}Town 21 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x00000000131032d3351c6e43226ec96c000000000005b5240000000000000000],
-  ["town_22_master_craftsman", "{!}Town 22 Seneschal", "{!}Town 14 Seneschal", tf_hero|tf_is_merchant, 0,reserved,  fac_neutral,[ itm_sarranid_cloth_robe_b,      itm_blue_hose],     def_attrib|level(2),wp(20),knows_common, 0x00000000200c658a5723b1a3148dc455000000000015ab920000000000000000],
-  
-  
-  
-# Chests
-  ["zendar_chest","{!}Zendar Chest","{!}Zendar Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,
-   [],def_attrib|level(18),wp(60),knows_common, 0],
-  ["tutorial_chest_1","{!}Melee Weapons Chest","{!}Melee Weapons Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_tutorial_sword, itm_tutorial_axe, itm_tutorial_spear, itm_tutorial_club, itm_tutorial_battle_axe],def_attrib|level(18),wp(60),knows_common, 0],
-  ["tutorial_chest_2","{!}Ranged Weapons Chest","{!}Ranged Weapons Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_tutorial_short_bow, itm_tutorial_arrows, itm_tutorial_crossbow, itm_tutorial_bolts, itm_tutorial_throwing_daggers],def_attrib|level(18),wp(60),knows_common, 0],
-  ["bonus_chest_1","{!}Bonus Chest","{!}Bonus Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_strange_armor,itm_strange_short_sword],def_attrib|level(18),wp(60),knows_common, 0],
-  ["bonus_chest_2","{!}Bonus Chest","{!}Bonus Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_strange_boots,itm_strange_sword],def_attrib|level(18),wp(60),knows_common, 0],
-  ["bonus_chest_3","{!}Bonus Chest","{!}Bonus Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_strange_helmet,itm_strange_great_sword],def_attrib|level(18),wp(60),knows_common, 0],
-
-  ["household_possessions","{!}household_possessions","{!}household_possessions",tf_hero|tf_inactive|tf_is_merchant, 0,reserved,  fac_neutral,[],def_attrib|level(18),wp(60),knows_inventory_management_10, 0],  
-  
-# These are used as arrays in the scripts.
-  ["temp_array_a","{!}temp_array_a","{!}temp_array_a",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[],def_attrib|level(18),wp(60),knows_common, 0],
-  ["temp_array_b","{!}temp_array_b","{!}temp_array_b",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[],def_attrib|level(18),wp(60),knows_common, 0],
-  ["temp_array_c","{!}temp_array_c","{!}temp_array_c",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[],def_attrib|level(18),wp(60),knows_common, 0],
-
-  ["stack_selection_amounts","{!}stack_selection_amounts","{!}stack_selection_amounts",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-  ["stack_selection_ids","{!}stack_selection_ids","{!}stack_selection_ids",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-
-  ["notification_menu_types","{!}notification_menu_types","{!}notification_menu_types",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-  ["notification_menu_var1","{!}notification_menu_var1","{!}notification_menu_var1",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-  ["notification_menu_var2","{!}notification_menu_var2","{!}notification_menu_var2",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-
-  ["banner_background_color_array","{!}banner_background_color_array","{!}banner_background_color_array",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-
-  ["multiplayer_data","{!}multiplayer_data","{!}multiplayer_data",tf_hero|tf_inactive,0,reserved,fac_neutral,[],def_attrib,0,knows_common,0],
-
-##  ["black_khergit_guard","Black Khergit Guard","Black Khergit Guard",tf_mounted|tf_guarantee_ranged|tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_helmet|tf_guarantee_armor|tf_guarantee_horse,0,0,fac_black_khergits,
-##   [itm_arrows,itm_nomad_sabre,itm_scimitar,itm_winged_mace,itm_lance,itm_khergit_bow,itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_khergit_guard_boots,itm_khergit_guard_armor,itm_nomad_shield,itm_steppe_horse,itm_warhorse],
-##   def_attrib|level(28),wp(140),knows_riding_6|knows_ironflesh_4|knows_horse_archery_6|knows_power_draw_6,khergit_face1, khergit_face2],
-
-
-# Add Extra Quest NPCs below this point  
-
-  ["local_merchant","Local Merchant","Local Merchants",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["tax_rebel","Peasant Rebel","Peasant Rebels",tf_guarantee_armor,0,reserved,fac_commoners,
-   [itm_cleaver,itm_knife,itm_pitch_fork,itm_sickle,itm_club,itm_stones,itm_leather_cap,itm_felt_hat,itm_felt_hat,itm_linen_tunic,itm_coarse_tunic,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,vaegir_face1, vaegir_face2],
-  ["trainee_peasant","Peasant","Peasants",tf_guarantee_armor,0,reserved,fac_commoners,
-   [itm_cleaver,itm_knife,itm_pitch_fork,itm_sickle,itm_club,itm_stones,itm_leather_cap,itm_felt_hat,itm_felt_hat,itm_linen_tunic,itm_coarse_tunic,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,vaegir_face1, vaegir_face2],
-  ["fugitive","Nervous Man","Nervous Men",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_short_tunic,itm_linen_tunic,itm_coarse_tunic, itm_tabard, itm_leather_vest, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_wrapping_boots, itm_fur_hat, itm_leather_cap, itm_sword_medieval_b, itm_throwing_daggers],
-   def_attrib|str_24|agi_25|level(26),wp(180),knows_common|knows_power_throw_6|knows_power_strike_6|knows_ironflesh_9,man_face_middle_1, man_face_old_2],
-   
-  ["belligerent_drunk","Belligerent Drunk","Belligerent Drunks",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_short_tunic,itm_linen_tunic,itm_coarse_tunic, itm_tabard, itm_leather_vest, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_wrapping_boots, itm_fur_hat, itm_leather_cap, itm_sword_viking_1],
-   def_attrib|str_20|agi_8|level(15),wp(120),knows_common|knows_power_strike_2|knows_ironflesh_9,    bandit_face1, bandit_face2],
-
-  ["hired_assassin","Hired Assassin","Hired Assassin",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners, #they look like belligerent drunks
-   [itm_short_tunic,itm_linen_tunic,itm_coarse_tunic, itm_tabard, itm_leather_vest, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_wrapping_boots, itm_fur_hat, itm_leather_cap, itm_sword_viking_1],
-   def_attrib|str_20|agi_16|level(20),wp(180),knows_common|knows_power_strike_5|knows_ironflesh_3,    bandit_face1, bandit_face2],
-
-  ["fight_promoter","Rough-Looking Character","Rough-Looking Character",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_commoners,
-   [itm_short_tunic,itm_linen_tunic,itm_coarse_tunic, itm_tabard, itm_leather_vest, itm_woolen_hose, itm_nomad_boots, itm_blue_hose, itm_wrapping_boots, itm_fur_hat, itm_leather_cap, itm_sword_viking_1],
-   def_attrib|str_20|agi_16|level(20),wp(180),knows_common|knows_power_strike_5|knows_ironflesh_3,    bandit_face1, bandit_face2],
-
-   
-   
-  ["spy","Ordinary Townsman","Ordinary Townsmen", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse,0,0,fac_neutral,
-   [itm_sword_viking_1,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves],
-   def_attrib|agi_11|level(20),wp(130),knows_common,man_face_middle_1, man_face_older_2],
-   
-  ["spy_partner","Unremarkable Townsman","Unremarkable Townsmen", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse,0,0,fac_neutral,
-   [itm_sword_medieval_b,itm_leather_jerkin,itm_leather_boots,itm_courser,itm_leather_gloves],
-   def_attrib|agi_11|level(10),wp(130),knows_common,vaegir_face1, vaegir_face2],
-
-   ["nurse_for_lady","Nurse","Nurse",tf_female|tf_guarantee_armor,0,reserved,fac_commoners,
-   [itm_robe, itm_black_hood, itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,woman_face_1, woman_face_2],   
-   ["temporary_minister","Minister","Minister",tf_guarantee_armor|tf_guarantee_boots,0,reserved,fac_commoners,
-   [itm_rich_outfit, itm_wrapping_boots],
-   def_attrib|level(4),wp(60),knows_common,man_face_middle_1, man_face_older_2],   
-   
-   
-##  ["conspirator","Conspirator","Conspirators", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse,0,0,fac_neutral,
-##   [itm_sword,itm_leather_jerkin,itm_leather_boots,itm_hunter,itm_leather_gloves],
-##   def_attrib|agi_11|level(10),wp(130),knows_common,vaegir_face1, vaegir_face2],
-##  ["conspirator_leader","Conspirator","Conspirators", tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_gloves|tf_guarantee_horse,0,0,fac_neutral,
-##   [itm_sword,itm_leather_jerkin,itm_leather_boots,itm_hunter,itm_leather_gloves],
-##   def_attrib|agi_11|level(10),wp(130),knows_common,vaegir_face1, vaegir_face2],
-##  ["peasant_rebel","Peasant Rebel","Peasant Rebels",tf_guarantee_armor,0,reserved,fac_peasant_rebels,
-##   [itm_cleaver,itm_knife,itm_pitch_fork,itm_sickle,itm_club,itm_stones,itm_leather_cap,itm_felt_hat,itm_felt_hat,itm_linen_tunic,itm_coarse_tunic,itm_nomad_boots,itm_wrapping_boots],
-##   def_attrib|level(4),wp(60),knows_common,vaegir_face1, vaegir_face2],
-##  ["noble_refugee","Noble Refugee","Noble Refugees",tf_guarantee_boots|tf_guarantee_armor,0,0,fac_noble_refugees,
-##   [itm_sword,itm_leather_jacket,itm_hide_boots, itm_saddle_horse, itm_leather_jacket, itm_leather_cap],
-##   def_attrib|level(9),wp(100),knows_common,swadian_face1, swadian_face2],
-##  ["noble_refugee_woman","Noble Refugee Woman","Noble Refugee Women",tf_female|tf_guarantee_armor|tf_guarantee_boots,0,0,fac_noble_refugees,
-##   [itm_knife,itm_dagger,itm_hunting_crossbow,itm_dress,itm_robe,itm_woolen_dress, itm_headcloth, itm_woolen_hood, itm_wrapping_boots],
-##   def_attrib|level(3),wp(45),knows_common,refugee_face1,refugee_face2],
-
-
-  ["quick_battle_6_player", "{!}quick_battle_6_player", "{!}quick_battle_6_player", tf_hero, 0, reserved,  fac_player_faction, [itm_padded_cloth,itm_nomad_boots, itm_splinted_leather_greaves, itm_skullcap, itm_sword_medieval_b,  itm_crossbow, itm_bolts, itm_plate_covered_round_shield],    knight_attrib_1,wp(130),knight_skills_1, 0x000000000008010b01f041a9249f65fd],
-
-#Multiplayer ai troops
-  ["swadian_crossbowman_multiplayer_ai","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_bolts,itm_crossbow,itm_sword_medieval_a,itm_tab_shield_heater_b,
-    itm_leather_jerkin,itm_leather_armor,itm_ankle_boots,itm_footman_helmet],
-   def_attrib|level(19),wp_melee(90)|wp_crossbow(100),knows_common|knows_ironflesh_4|knows_athletics_6|knows_shield_5|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_infantry_multiplayer_ai","Swadian Infantry","Swadian Infantry",tf_guarantee_all_wo_ranged,0,0,fac_kingdom_1,
-   [itm_pike,itm_bastard_sword_a,itm_tab_shield_heater_c,
-    itm_studded_leather_coat,itm_ankle_boots,itm_flat_topped_helmet],
-   def_attrib|level(19),wp_melee(105),knows_common|knows_ironflesh_5|knows_shield_4|knows_power_strike_5|knows_athletics_4,swadian_face_middle_1, swadian_face_old_2],
-  ["swadian_man_at_arms_multiplayer_ai","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_all_wo_ranged,0,0,fac_kingdom_1,
-   [itm_lance,itm_bastard_sword_a,itm_tab_shield_heater_cav_a,
-    itm_mail_with_surcoat,itm_hide_boots,itm_norman_helmet,itm_hunter],
-   def_attrib|level(19),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_4|knows_shield_4|knows_power_strike_4|knows_athletics_1,swadian_face_young_1, swadian_face_old_2],
-  ["vaegir_archer_multiplayer_ai","Vaegir Archer","Vaegir Archers",tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_arrows,itm_scimitar,itm_nomad_bow,
-    itm_leather_vest,itm_nomad_boots,itm_spiked_helmet,itm_nomad_cap],
-   def_attrib|str_12|level(19),wp_melee(70)|wp_archery(110),knows_ironflesh_4|knows_power_draw_5|knows_athletics_6|knows_shield_2,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_spearman_multiplayer_ai","Vaegir Spearman","Vaegir Spearmen",tf_guarantee_all_wo_ranged,0,0,fac_kingdom_2,
-   [itm_padded_leather,itm_nomad_boots,itm_spiked_helmet,itm_nomad_cap, itm_spear, itm_tab_shield_kite_b, itm_mace_1, itm_javelin],
-   def_attrib|str_12|level(19),wp_melee(90),knows_ironflesh_4|knows_athletics_6|knows_power_throw_3|knows_power_strike_3|knows_shield_2,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_horseman_multiplayer_ai","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_all_wo_ranged,0,0,fac_kingdom_2,
-   [itm_battle_axe,itm_scimitar,itm_lance,itm_tab_shield_kite_cav_a,
-     itm_studded_leather_coat,itm_lamellar_vest,itm_nomad_boots,itm_spiked_helmet,itm_saddle_horse],
-   def_attrib|level(19),wp(100),knows_riding_4|knows_ironflesh_4|knows_power_strike_4|knows_shield_3,vaegir_face_young_1, vaegir_face_older_2],
-  ["khergit_dismounted_lancer_multiplayer_ai","Khergit Dismounted Lancer","Khergit Dismounted Lancer",tf_guarantee_all_wo_ranged,0,0,fac_kingdom_3,
-   [itm_sword_khergit_4,itm_spiked_mace,itm_one_handed_war_axe_b,itm_one_handed_war_axe_a,itm_hafted_blade_a,itm_hafted_blade_b,itm_heavy_lance,itm_lance,
-    itm_khergit_cavalry_helmet,itm_khergit_war_helmet,itm_lamellar_vest_khergit,itm_tribal_warrior_outfit,itm_khergit_leather_boots,itm_splinted_leather_greaves,itm_leather_gloves,itm_mail_mittens,itm_tab_shield_small_round_b,itm_tab_shield_small_round_c],
-   def_attrib|level(19),wp(100),knows_riding_4|knows_power_strike_1|knows_power_draw_4|knows_power_throw_2|knows_ironflesh_1|knows_horse_archery_1,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_veteran_horse_archer_multiplayer_ai","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_3,itm_khergit_bow,itm_khergit_arrows,itm_tab_shield_small_round_b,
-    itm_khergit_cavalry_helmet,itm_tribal_warrior_outfit,itm_khergit_leather_boots,itm_steppe_horse],
-   def_attrib|level(19),wp(90)|wp_archery(100),knows_riding_6|knows_power_draw_5|knows_shield_2|knows_horse_archery_5,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_lancer_multiplayer_ai","Khergit Lancer","Khergit Lancers",tf_guarantee_all_wo_ranged,0,0,fac_kingdom_3,
-   [itm_sword_khergit_4,itm_spiked_mace,itm_one_handed_war_axe_b,itm_one_handed_war_axe_a,itm_hafted_blade_a,itm_hafted_blade_b,itm_heavy_lance,itm_lance,
-    itm_khergit_guard_helmet,itm_khergit_cavalry_helmet,itm_khergit_war_helmet,itm_lamellar_vest_khergit,itm_lamellar_armor,itm_khergit_leather_boots,itm_splinted_leather_greaves,itm_leather_gloves,itm_mail_mittens,itm_scale_gauntlets,itm_tab_shield_small_round_b,itm_tab_shield_small_round_c,itm_courser],
-   def_attrib|level(19),wp(100),knows_riding_7|knows_power_strike_2|knows_power_draw_4|knows_power_throw_2|knows_ironflesh_1|knows_horse_archery_1,khergit_face_middle_1, khergit_face_older_2],
-  ["nord_veteran_multiplayer_ai","Nord Footman","Nord Footmen",tf_guarantee_all_wo_ranged,0,0,fac_kingdom_4,
-   [itm_sword_viking_2,itm_one_handed_battle_axe_b,itm_two_handed_axe,itm_tab_shield_round_d,itm_throwing_axes,
-    itm_nordic_helmet,itm_nordic_fighter_helmet,itm_mail_hauberk,itm_splinted_leather_greaves,itm_leather_boots,itm_leather_gloves],
-   def_attrib|level(19),wp(130),knows_ironflesh_3|knows_power_strike_5|knows_power_throw_3|knows_athletics_5|knows_shield_3,nord_face_young_1, nord_face_older_2],
-  ["nord_scout_multiplayer_ai","Nord Scout","Nord Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_javelin,itm_sword_viking_1,itm_two_handed_axe,itm_spear,itm_tab_shield_round_a,
-    itm_skullcap,itm_nordic_archer_helmet,itm_leather_jerkin,itm_leather_boots,itm_saddle_horse],
-   def_attrib|level(19),wp(100),knows_riding_5|knows_ironflesh_2|knows_power_strike_2|knows_shield_1|knows_horse_archery_2|knows_power_throw_3,nord_face_young_1, nord_face_older_2],
-  ["nord_archer_multiplayer_ai","Nord Archer","Nord Archers",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_arrows,itm_two_handed_axe,itm_sword_viking_2,itm_short_bow,
-    itm_leather_jerkin,itm_blue_tunic,itm_leather_boots,itm_nasal_helmet,itm_leather_cap],
-   def_attrib|str_11|level(19),wp_melee(80)|wp_archery(110),knows_ironflesh_4|knows_power_strike_2|knows_shield_1|knows_power_draw_5|knows_athletics_6,nord_face_young_1, nord_face_old_2],
-  ["rhodok_veteran_crossbowman_multiplayer_ai","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_fighting_pick,itm_club_with_spike_head,itm_maul,itm_tab_shield_pavise_c,itm_heavy_crossbow,itm_bolts,
-    itm_leather_cap,itm_padded_leather,itm_nomad_boots],
-   def_attrib|level(19),wp_melee(100)|wp_crossbow(120),knows_common|knows_ironflesh_4|knows_shield_5|knows_power_strike_3|knows_athletics_6,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_veteran_spearman_multiplayer_ai","Rhodok Spearman","Rhodok Spearmen",tf_guarantee_all_wo_ranged,0,0,fac_kingdom_5,
-   [itm_ashwood_pike,itm_war_spear,itm_pike,itm_club_with_spike_head,itm_sledgehammer,itm_tab_shield_pavise_c,itm_sword_medieval_a,
-    itm_leather_cap,itm_byrnie,itm_ragged_outfit,itm_nomad_boots],
-   def_attrib|level(19),wp(115),knows_common|knows_ironflesh_5|knows_shield_3|knows_power_strike_4|knows_athletics_3,rhodok_face_young_1, rhodok_face_older_2],
-  ["rhodok_scout_multiplayer_ai","Rhodok Scout","Rhodok Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_5,
-   #TODO: Change weapons, copied from Nord Scout
-   [itm_sword_medieval_a,itm_tab_shield_heater_cav_a,itm_light_lance,itm_skullcap,itm_aketon_green,
-    itm_ragged_outfit,itm_nomad_boots,itm_ankle_boots,itm_saddle_horse],
-   def_attrib|level(19),wp(100),knows_riding_5|knows_ironflesh_2|knows_power_strike_2|knows_shield_1|knows_horse_archery_2|knows_power_throw_3,rhodok_face_young_1, rhodok_face_older_2],
-  ["sarranid_infantry_multiplayer_ai","Sarranid Infantry","Sarranid Infantries",tf_guarantee_shield|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet,0,0,fac_kingdom_6,
-   [itm_sarranid_mail_shirt,itm_sarranid_horseman_helmet,itm_sarranid_boots_b,itm_sarranid_boots_c,itm_splinted_leather_greaves,itm_arabian_sword_b,itm_mace_3,itm_spear,itm_tab_shield_kite_c],
-   def_attrib|level(20),wp_melee(105),knows_common|knows_riding_3|knows_ironflesh_2|knows_shield_3,swadian_face_middle_1, swadian_face_old_2],
-  ["sarranid_archer_multiplayer_ai","Sarranid Archer","Sarranid Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_6,
-   [itm_arrows,itm_nomad_bow,itm_arabian_sword_a,itm_archers_vest,itm_sarranid_boots_b,itm_sarranid_helmet1,itm_turban,itm_desert_turban],
-   def_attrib|level(19),wp_melee(90)|wp_archery(100),knows_common|knows_riding_2|knows_ironflesh_1,swadian_face_young_1, swadian_face_old_2],
-  ["sarranid_horseman_multiplayer_ai","Sarranid Horseman","Sarranid Horsemen",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_6,
-   [itm_lance,itm_arabian_sword_b,itm_scimitar_b,itm_mace_4,itm_tab_shield_small_round_b,
-    itm_sarranid_mail_shirt,itm_sarranid_boots_b,itm_sarranid_boots_c,itm_sarranid_horseman_helmet,itm_courser,itm_hunter],
-   def_attrib|level(20),wp_melee(100),knows_common|knows_riding_4|knows_ironflesh_2|knows_shield_2|knows_power_strike_3,swadian_face_young_1, swadian_face_old_2],
-
-   
-   
-#Multiplayer troops (they must have the base items only, nothing else)
-  ["swadian_crossbowman_multiplayer","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_bolts,itm_crossbow,itm_sword_medieval_b_small,itm_tab_shield_heater_a,itm_red_shirt,itm_ankle_boots],
-   str_14 | agi_15 |def_attrib_multiplayer|level(19),wpe(90,60,180,90),knows_common_multiplayer|knows_ironflesh_2|knows_athletics_4|knows_shield_5|knows_power_strike_2|knows_riding_1,swadian_face_young_1, swadian_face_old_2],
-  ["swadian_infantry_multiplayer","Swadian Infantry","Swadian Infantry",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_sword_medieval_a,itm_tab_shield_heater_a,itm_red_tunic,itm_ankle_boots],
-   str_15 | agi_15 |def_attrib_multiplayer|level(20),wpex(105,130,110,40,60,110),knows_common_multiplayer|knows_ironflesh_5|knows_shield_4|knows_power_strike_4|knows_power_throw_2|knows_athletics_6|knows_riding_1,swadian_face_middle_1, swadian_face_old_2],
-  ["swadian_man_at_arms_multiplayer","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_lance,itm_sword_medieval_a,itm_tab_shield_heater_a,
-    itm_red_tunic,itm_ankle_boots,itm_saddle_horse],
-   str_14 | agi_16 |def_attrib_multiplayer|level(20),wp_melee(110),knows_common_multiplayer|knows_riding_5|knows_ironflesh_3|knows_shield_2|knows_power_throw_2|knows_power_strike_3|knows_athletics_3,swadian_face_young_1, swadian_face_old_2],
-#  ["swadian_mounted_crossbowman_multiplayer","Swadian Mounted Crossbowman","Swadian Mounted Crossbowmen",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_1,
-#   [itm_bolts,itm_light_crossbow,itm_tab_shield_heater_cav_a,itm_bastard_sword_a,
-#    itm_red_shirt,itm_hide_boots,itm_saddle_horse],
-#   def_attrib_multiplayer|level(20),wp_melee(100)|wp_crossbow(120),knows_common_multiplayer|knows_riding_4|knows_shield_3|knows_ironflesh_3|knows_horse_archery_2|knows_power_strike_3|knows_athletics_2|knows_shield_2,swadian_face_young_1, swadian_face_old_2],
-  ["vaegir_archer_multiplayer","Vaegir Archer","Vaegir Archers",tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_arrows,itm_mace_1,itm_nomad_bow,
-    itm_linen_tunic,itm_hide_boots],
-   str_14 | agi_14 |def_attrib_multiplayer|str_12|level(19),wpe(80,150,60,80),knows_common_multiplayer|knows_ironflesh_2|knows_power_draw_7|knows_athletics_3|knows_shield_2|knows_riding_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_spearman_multiplayer","Vaegir Spearman","Vaegir spearman",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_spear, itm_tab_shield_kite_a, itm_mace_1,
-    itm_linen_tunic,itm_hide_boots],
-   str_15 | agi_15 |def_attrib_multiplayer|str_12|level(19),wpex(110,100,130,30,50,120),knows_common_multiplayer|knows_ironflesh_4|knows_shield_2|knows_power_throw_3|knows_power_strike_4|knows_athletics_6|knows_riding_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["vaegir_horseman_multiplayer","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_scimitar,itm_lance,itm_tab_shield_kite_cav_a,
-    itm_linen_tunic,itm_hide_boots,itm_saddle_horse],
-   str_16 | agi_15 |def_attrib_multiplayer|level(19),wpe(110,90,60,110),knows_common_multiplayer|knows_riding_5|knows_ironflesh_4|knows_power_strike_3|knows_shield_3|knows_power_throw_4|knows_horse_archery_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["khergit_veteran_horse_archer_multiplayer","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_1,itm_nomad_bow,itm_arrows,
-    itm_khergit_armor,itm_leather_steppe_cap_a,itm_hide_boots,itm_steppe_horse],
-   str_15 | agi_18 |def_attrib_multiplayer|level(21),wpe(70,142,60,100),knows_common_multiplayer|knows_riding_2|knows_power_draw_5|knows_horse_archery_3|knows_athletics_3|knows_shield_1,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_infantry_multiplayer","Khergit Infantry","Khergit Infantries",tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_1,itm_spear,itm_tab_shield_small_round_a,
-    itm_steppe_armor,itm_hide_boots,itm_leather_gloves],
-   str_14 | agi_15 |def_attrib_multiplayer|level(19),wp(110),knows_common_multiplayer|knows_ironflesh_3|knows_power_throw_3|knows_shield_4|knows_power_strike_3|knows_athletics_6|knows_riding_1,khergit_face_middle_1, khergit_face_older_2],
-  ["khergit_lancer_multiplayer","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_1,itm_lance,itm_tab_shield_small_round_a,
-    itm_khergit_armor,itm_leather_steppe_cap_a,itm_hide_boots,itm_steppe_horse],
-   str_15 | agi_14 |def_attrib_multiplayer|level(21),wp(115),knows_common_multiplayer|knows_riding_6|knows_ironflesh_3|knows_power_throw_3|knows_shield_4|knows_power_strike_3|knows_athletics_4,khergit_face_middle_1, khergit_face_older_2],
-  ["nord_archer_multiplayer","Nord Archer","Nord Archers",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_arrows,itm_sword_viking_2_small,itm_short_bow,
-    itm_blue_tunic,itm_leather_boots],
-   str_15 | agi_14 |def_attrib_multiplayer|str_11|level(15),wpe(90,150,60,80),knows_common_multiplayer|knows_ironflesh_2|knows_power_strike_2|knows_shield_3|knows_power_draw_5|knows_athletics_3|knows_riding_1,nord_face_young_1, nord_face_old_2],
-  ["nord_veteran_multiplayer","Nord Huscarl","Nord Huscarls",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_sword_viking_1,itm_one_handed_war_axe_a,itm_tab_shield_round_a,
-    itm_blue_tunic,itm_leather_boots],
-   str_17 | agi_15 |def_attrib_multiplayer|level(24),wpex(110,135,100,40,60,140),knows_common_multiplayer|knows_ironflesh_4|knows_power_strike_5|knows_power_throw_4|knows_athletics_6|knows_shield_3|knows_riding_1,nord_face_young_1, nord_face_older_2],
-  ["nord_scout_multiplayer","Nord Scout","Nord Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_javelin,itm_sword_viking_1,itm_spear,itm_tab_shield_small_round_a,
-    itm_blue_tunic,itm_leather_boots,itm_saddle_horse],
-   str_16 | agi_15 |def_attrib_multiplayer|level(19),wp(105),knows_common_multiplayer|knows_riding_6|knows_ironflesh_2|knows_power_strike_2|knows_shield_1|knows_horse_archery_3|knows_power_throw_3|knows_athletics_3,vaegir_face_young_1, vaegir_face_older_2],
-  ["rhodok_veteran_crossbowman_multiplayer","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_crossbow,itm_bolts,itm_fighting_pick,itm_tab_shield_pavise_a,
-    itm_tunic_with_green_cape,itm_ankle_boots],
-   str_16 | agi_15 |def_attrib_multiplayer|level(20),wpe(100,60,180,90),knows_common_multiplayer|knows_ironflesh_2|knows_shield_2|knows_power_strike_2|knows_athletics_4|knows_riding_1,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_sergeant_multiplayer","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_fighting_pick,itm_tab_shield_pavise_a,itm_spear,
-    itm_green_tunic,itm_ankle_boots],
-   str_16 | agi_14 |def_attrib_multiplayer|level(20),wpex(110,100,140,30,50,110),knows_common_multiplayer|knows_ironflesh_4|knows_shield_5|knows_power_strike_4|knows_power_throw_1|knows_athletics_6|knows_riding_1,rhodok_face_middle_1, rhodok_face_older_2],
-  ["rhodok_horseman_multiplayer","Rhodok Horseman","Rhodok Horsemen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_sword_medieval_a,itm_tab_shield_heater_cav_a, itm_light_lance, 
-    itm_green_tunic,itm_ankle_boots,itm_saddle_horse],
-   str_15 | agi_15 |def_attrib_multiplayer|level(20),wp(100),knows_common_multiplayer|knows_riding_4|knows_ironflesh_3|knows_shield_3|knows_power_strike_3|knows_power_throw_1|knows_athletics_3,rhodok_face_middle_1, rhodok_face_older_2],
-  ["sarranid_archer_multiplayer","Sarranid Archer","Sarranid Archers",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_arrows,itm_arabian_sword_a,itm_nomad_bow,
-    itm_sarranid_cloth_robe, itm_sarranid_boots_b],
-   str_15 | agi_16 |def_attrib_multiplayer|str_12|level(19),wpe(80,150,60,80),knows_common_multiplayer|knows_ironflesh_4|knows_power_draw_5|knows_athletics_3|knows_shield_2|knows_riding_1|knows_weapon_master_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["sarranid_footman_multiplayer","Sarranid Footman","Sarranid footman",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_bamboo_spear, itm_tab_shield_kite_a, itm_arabian_sword_a,
-    itm_sarranid_cloth_robe, itm_sarranid_boots_b],
-   str_14 | agi_15 |def_attrib_multiplayer|str_12|level(19),wpex(110,100,130,30,50,120),knows_common_multiplayer|knows_ironflesh_4|knows_shield_2|knows_power_throw_3|knows_power_strike_4|knows_athletics_6|knows_riding_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["sarranid_mamluke_multiplayer","Sarranid Mamluke","Sarranid Mamluke",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_arabian_sword_a,itm_lance,itm_tab_shield_small_round_a,
-    itm_sarranid_cloth_robe, itm_sarranid_boots_b,itm_saddle_horse],
-   str_15 | agi_14 |def_attrib_multiplayer|level(19),wpe(110,90,60,110),knows_common_multiplayer|knows_riding_5|knows_ironflesh_3|knows_power_strike_2|knows_shield_3|knows_power_throw_2|knows_weapon_master_1,vaegir_face_young_1, vaegir_face_older_2],
-
-
-   ["multiplayer_end","{!}multiplayer_end","{!}multiplayer_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-   
-   #Player history array
-  ["log_array_entry_type",            "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_entry_time",            "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_actor",                 "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_center_object",         "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_center_object_lord",    "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_center_object_faction", "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_troop_object",          "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_troop_object_faction",  "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-  ["log_array_faction_object",        "{!}Local Merchant","{!}Local Merchant",tf_guarantee_boots|tf_guarantee_armor, 0,0, fac_commoners,[itm_leather_apron,itm_leather_boots,itm_butchering_knife],def_attrib|level(5),wp(40),knows_power_strike_1, merchant_face_1, merchant_face_2],
-
-  ["quick_battle_troop_1","Rodrigo de Braganca","Rodrigo de Braganca", tf_hero,0,0,fac_kingdom_1,
-   [itm_long_hafted_knobbed_mace, itm_wooden_shield, itm_iron_staff, itm_throwing_daggers,
-    itm_felt_hat, itm_fur_coat, itm_light_leather_boots, itm_leather_gloves],
-   str_9|agi_15|int_12|cha_12|level(15),wpex(109,33,132,15,32,100),knows_riding_3|knows_athletics_5|knows_shield_3|knows_weapon_master_3|knows_power_throw_3|knows_power_strike_2|knows_ironflesh_3,0x0000000e240070cd598bb02b9556428c00000000001eabce0000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_2","Usiatra","Usiatra", tf_hero|tf_female,0,0,fac_kingdom_1,
-   [itm_nomad_bow, itm_barbed_arrows, itm_scimitar, itm_tab_shield_small_round_c, itm_sumpter_horse,
-    itm_leather_armor, itm_splinted_greaves],
-   str_12|agi_14|int_11|cha_18|level(22),wpex(182,113,112,159,82,115),knows_horse_archery_2|knows_riding_3|knows_athletics_4|knows_shield_2|knows_weapon_master_4|knows_power_draw_2|knows_power_throw_1|knows_power_strike_3|knows_ironflesh_4,0x000000007f004000719b69422165b71300000000001d5d1d0000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_3","Hegen","Hegen", tf_hero,0,0,fac_kingdom_1,
-   [itm_heavy_lance, itm_sword_two_handed_b, itm_sword_medieval_c, itm_tab_shield_heater_c, itm_warhorse,
-    itm_guard_helmet, itm_coat_of_plates, itm_mail_mittens, itm_mail_boots],
-   str_18|agi_16|int_12|cha_11|level(24),wpex(90,152,102,31,33,34),knows_riding_5|knows_athletics_5|knows_shield_3|knows_weapon_master_5|knows_power_strike_6|knows_ironflesh_6,0x000000018000324428db8a431491472400000000001e44a90000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_4","Konrad","Konrad", tf_hero,0,0,fac_kingdom_1,
-   [itm_sword_two_handed_a, itm_mace_4, itm_tab_shield_kite_d,
-    itm_bascinet_3, itm_scale_armor, itm_mail_mittens, itm_mail_boots],
-   str_18|agi_15|int_12|cha_12|level(24),wpex(130,150,130,30,50,90),knows_riding_2|knows_athletics_5|knows_shield_4|knows_weapon_master_5|knows_power_throw_3|knows_power_strike_6|knows_ironflesh_6,0x000000081700205434db6df4636db8e400000000001db6e30000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_5","Sverre","Sverre", tf_hero,0,0,fac_kingdom_1,
-   [itm_long_axe, itm_sword_viking_1, itm_light_throwing_axes, itm_tab_shield_round_d,
-    itm_nordic_fighter_helmet, itm_byrnie, itm_leather_gloves, itm_leather_boots],
-   str_15|agi_15|int_12|cha_12|level(21),wpex(110,130,110,80,15,110),knows_riding_1|knows_athletics_5|knows_shield_4|knows_weapon_master_5|knows_power_draw_2|knows_power_throw_4|knows_power_strike_5|knows_ironflesh_5,0x000000048a00024723134e24cb51c91b00000000001dc6aa0000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_6","Borislav","Borislav", tf_hero,0,0,fac_kingdom_1,
-   [itm_strong_bow, itm_barbed_arrows, itm_barbed_arrows, itm_shortened_spear,
-    itm_leather_warrior_cap, itm_leather_jerkin, itm_leather_gloves, itm_ankle_boots],
-   str_12|agi_15|int_15|cha_9|level(18),wpex(70,70,100,140,15,100),knows_horse_archery_2|knows_riding_2|knows_athletics_5|knows_weapon_master_3|knows_power_draw_4|knows_power_throw_3|knows_power_strike_2|knows_ironflesh_2,0x000000089e00444415136e36e34dc8e400000000001d46d90000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_7","Stavros","Stavros", tf_hero,0,0,fac_kingdom_1,
-   [itm_heavy_crossbow, itm_bolts, itm_sword_medieval_b_small, itm_tab_shield_pavise_c,
-    itm_nasal_helmet, itm_padded_leather, itm_leather_gloves, itm_leather_boots],
-   str_12|agi_15|int_15|cha_12|level(21),wpex(100,70,70,30,140,80),knows_horse_archery_2|knows_riding_2|knows_athletics_5|knows_shield_3|knows_weapon_master_5|knows_power_throw_2|knows_power_strike_4|knows_ironflesh_4,0x0000000e1400659226e34dcaa46e36db00000000001e391b0000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_8","Gamara","Gamara", tf_hero|tf_female,0,0,fac_kingdom_1,
-   [itm_throwing_spears, itm_throwing_spears, itm_scimitar, itm_leather_covered_round_shield,
-    itm_desert_turban, itm_skirmisher_armor, itm_leather_gloves, itm_sarranid_boots_b],
-   str_12|agi_15|int_12|cha_12|level(18),wpex(100,40,100,85,15,130),knows_horse_archery_2|knows_riding_2|knows_athletics_5|knows_shield_2|knows_weapon_master_4|knows_power_draw_2|knows_power_throw_4|knows_power_strike_2|knows_ironflesh_2,0x000000015400300118d36636db6dc8e400000000001db6db0000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_9","Aethrod","Aethrod", tf_hero,0,0,fac_kingdom_1,
-   [itm_nomad_bow, itm_barbed_arrows, itm_barbed_arrows, itm_scimitar_b,
-    itm_splinted_greaves, itm_lamellar_vest],
-   str_16|agi_21|int_12|cha_14|level(26),wpex(182,113,112,159,82,115),knows_horse_archery_2|knows_riding_2|knows_athletics_7|knows_shield_2|knows_weapon_master_4|knows_power_draw_7|knows_power_throw_3|knows_power_strike_3|knows_ironflesh_4,0x000000000000210536db6db6db6db6db00000000001db6db0000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_10","Zaira","Zaira", tf_hero|tf_female,0,0,fac_kingdom_1,
-   [itm_sarranid_cavalry_sword, itm_strong_bow, itm_bodkin_arrows, itm_bodkin_arrows, itm_arabian_horse_b,
-    itm_sarranid_felt_head_cloth_b, itm_sarranid_common_dress, itm_sarranid_boots_b],
-   str_13|agi_18|int_15|cha_9|level(18),wpex(126,19,23,149,41,26),knows_horse_archery_6|knows_riding_6|knows_weapon_master_2|knows_power_draw_4|knows_power_throw_1|knows_power_strike_4|knows_ironflesh_1,0x0000000502003001471a6a24dc6594cb00000000001da4840000000000000000, swadian_face_old_2],
-  ["quick_battle_troop_11","Argo Sendnar","Argo Sendnar", tf_hero,0,0,fac_kingdom_1,
-   [itm_morningstar, itm_tab_shield_round_d, itm_war_spear, itm_courser,
-    itm_leather_gloves, itm_fur_hat, itm_leather_boots, itm_leather_jacket],
-   str_15|agi_12|int_14|cha_20|level(28),wpex(101,35,136,15,17,19),knows_riding_4|knows_athletics_2|knows_shield_4|knows_weapon_master_4|knows_power_strike_5|knows_ironflesh_5,0x0000000e800015125adb702de3459a9c00000000001ea6d00000000000000000, swadian_face_old_2],
-  ["quick_battle_troops_end","{!}quick_battle_troops_end","{!}quick_battle_troops_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-
-  ["tutorial_fighter_1","Novice Fighter","Fighters",tf_hero,0,0,fac_kingdom_2,
-   [itm_linen_tunic,itm_nomad_boots],
-   def_attrib|level(1),wp_melee(10),knows_athletics_1|knows_ironflesh_2|knows_shield_2,0x000000088c1073144252b1929a85569300000000000496a50000000000000000, vaegir_face_older_2],
-  ["tutorial_fighter_2","Novice Fighter","Fighters",tf_hero,0,0,fac_kingdom_2,
-   [itm_green_tunic,itm_nomad_boots],
-   def_attrib|level(1),wp_melee(10),knows_athletics_1|knows_ironflesh_2|knows_shield_2,0x000000088b08049056ab56566135c46500000000001dda1b0000000000000000, vaegir_face_older_2],
-  ["tutorial_fighter_3","Regular Fighter","Fighters",tf_hero,0,0,fac_kingdom_2,
-   [itm_green_tunic,itm_nomad_boots],
-   def_attrib|level(9),wp_melee(50),knows_athletics_1|knows_ironflesh_2|knows_shield_2,0x00000008bc00400654914a3b0d0de74d00000000001d584e0000000000000000, vaegir_face_older_2],
-  ["tutorial_fighter_4","Veteran Fighter","Fighters",tf_hero,0,0,fac_kingdom_2,
-   [itm_linen_tunic,itm_nomad_boots],
-   def_attrib|level(16),wp_melee(110),knows_athletics_1|knows_ironflesh_3|knows_power_strike_2|knows_shield_2,0x000000089910324a495175324949671800000000001cd8ab0000000000000000, vaegir_face_older_2],
-  ["tutorial_archer_1","Archer","Archers",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor,0,0,fac_kingdom_2,
-   [itm_leather_jerkin,itm_leather_vest,itm_nomad_boots,itm_vaegir_spiked_helmet,itm_vaegir_fur_helmet,itm_vaegir_fur_cap,itm_nomad_cap],
-   def_attrib|str_12|level(19),wp_melee(70)|wp_archery(110),knows_ironflesh_1|knows_power_draw_2|knows_athletics_2|knows_power_throw_1,vaegir_face_young_1, vaegir_face_older_2],
-  ["tutorial_master_archer","Archery Trainer","Archery Trainer",tf_hero,0,0,fac_kingdom_2,
-   [itm_linen_tunic,itm_nomad_boots],
-   def_attrib|str_12|level(19),wp_melee(70)|wp_archery(110),knows_ironflesh_1|knows_power_draw_2|knows_athletics_2|knows_power_throw_1,0x0000000ea508540642f34d461d2d54a300000000001d5d9a0000000000000000, vaegir_face_older_2],
-  ["tutorial_rider_1","Rider","{!}Vaegir Knights",tf_mounted|tf_guarantee_boots|tf_guarantee_gloves|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_green_tunic,itm_hunter, itm_saddle_horse,itm_leather_gloves],
-   def_attrib|level(24),wp(130),knows_riding_4|knows_shield_2|knows_ironflesh_3|knows_power_strike_2,vaegir_face_middle_1, vaegir_face_older_2],
-  ["tutorial_rider_2","Horse archer","{!}Khergit Horse Archers",tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_horse,0,0,fac_kingdom_3,
-   [itm_tribal_warrior_outfit,itm_nomad_robe,itm_hide_boots,itm_tab_shield_small_round_a,itm_steppe_horse],
-   def_attrib|level(14),wp(80)|wp_archery(110),knows_riding_5|knows_power_draw_3|knows_ironflesh_1|knows_horse_archery_4|knows_power_throw_1,khergit_face_young_1, khergit_face_older_2],
-  ["tutorial_master_horseman","Riding Trainer","Riding Trainer",tf_hero,0,0,fac_kingdom_2,
-   [itm_leather_vest,itm_nomad_boots],
-   def_attrib|str_12|level(19),wp_melee(70)|wp_archery(110),knows_ironflesh_1|knows_power_draw_2|knows_athletics_2|knows_power_throw_1,0x0000000ea0084140478a692894ba185500000000001d4af30000000000000000, vaegir_face_older_2],
-   
-  ["swadian_merchant", "Merchant of Praven", "{!}Prominent", tf_hero|tf_randomize_face, 0, reserved, fac_kingdom_4, [itm_sword_two_handed_a, itm_courtly_outfit, itm_leather_boots], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],
-  ["vaegir_merchant", "Merchant of Reyvadin", "{!}Prominent", tf_hero|tf_randomize_face, 0, reserved, fac_kingdom_5, [itm_sword_two_handed_a, itm_nobleman_outfit, itm_woolen_hose], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],
-  ["khergit_merchant", "Merchant of Tulga", "{!}Prominent", tf_hero|tf_randomize_face, 0, reserved, fac_kingdom_1, [itm_sword_two_handed_a, itm_red_gambeson, itm_nomad_boots], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],
-  ["nord_merchant", "Merchant of Sargoth", "{!}Prominent", tf_hero|tf_randomize_face, 0, reserved, fac_kingdom_2, [itm_sword_two_handed_a, itm_red_gambeson, itm_nomad_boots], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],
-  ["rhodok_merchant", "Merchant of Jelkala", "{!}Prominent", tf_hero|tf_randomize_face, 0, reserved, fac_kingdom_3, [itm_sword_two_handed_a, itm_leather_jerkin, itm_blue_hose], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],
-  ["sarranid_merchant", "Merchant of Shariz", "{!}Prominent", tf_hero|tf_randomize_face, 0, reserved, fac_kingdom_6, [itm_sword_two_handed_a, itm_sarranid_cloth_robe, itm_sarranid_boots_a], def_attrib|level(2),wp(20),knows_common, man_face_middle_1, mercenary_face_2],       
-  ["startup_merchants_end","startup_merchants_end","startup_merchants_end",tf_hero, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0],
- 
-  ["sea_raider_leader","Sea Raider Captain","Sea Raider Captains",tf_hero|tf_guarantee_all_wo_ranged,0,0,fac_outlaws,
-   [itm_arrows,itm_sword_viking_1,itm_sword_viking_2,itm_fighting_axe,itm_battle_axe,itm_spear,itm_nordic_shield,itm_nordic_shield,itm_nordic_shield,itm_wooden_shield,itm_long_bow,itm_javelin,itm_throwing_axes,
-    itm_nordic_helmet,itm_nordic_helmet,itm_nasal_helmet,itm_mail_shirt,itm_byrnie,itm_mail_hauberk,itm_leather_boots, itm_nomad_boots],
-   def_attrib|level(24),wp(110),knows_ironflesh_2|knows_power_strike_2|knows_power_draw_3|knows_power_throw_2|knows_riding_1|knows_athletics_2,nord_face_young_1, nord_face_old_2],
-
-  ["looter_leader","Robber","Looters",tf_hero,0,0,fac_outlaws,
-   [itm_hatchet,itm_club,itm_butchering_knife,itm_falchion,itm_rawhide_coat,itm_stones,itm_nomad_armor,itm_nomad_armor,itm_woolen_cap,itm_woolen_cap,itm_nomad_boots,itm_wrapping_boots],
-   def_attrib|level(4),wp(20),knows_common,0x00000001b80032473ac49738206626b200000000001da7660000000000000000, bandit_face2],
-   
-  ["bandit_leaders_end","bandit_leaders_end","bandit_leaders_end",tf_hero, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0],   
-  
-  ["relative_of_merchant", "Merchant's Brother", "{!}Prominent",tf_hero,0,0,fac_kingdom_2,
-   [itm_linen_tunic,itm_nomad_boots],
-   def_attrib|level(1),wp_melee(10),knows_athletics_1|knows_ironflesh_2|knows_shield_2, 0x00000000320410022d2595495491afa400000000001d9ae30000000000000000, mercenary_face_2],   
-   
-  ["relative_of_merchants_end","relative_of_merchants_end","relative_of_merchants_end",tf_hero, 0,0, fac_commoners,[],def_attrib|level(2),wp(20),knows_inventory_management_10,0],     
-
-  ["swadian_crossbowman_multiplayer_coop_tier_1","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_hunting_crossbow,itm_bolts,itm_fighting_pick,itm_tab_shield_heater_a,itm_arming_cap,itm_padded_cloth,itm_ankle_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_infantry_multiplayer_coop_tier_1","Swadian Infantry","Swadian Infantry",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_spiked_club,itm_tab_shield_heater_b,itm_felt_hat,itm_leather_apron,itm_wrapping_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_man_at_arms_multiplayer_coop_tier_1","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_light_lance,itm_sword_medieval_b_small,itm_tab_shield_heater_a,itm_leather_cap,itm_leather_gloves,itm_padded_cloth,itm_wrapping_boots,itm_warhorse],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_archer_multiplayer_coop_tier_1","Vaegir Archer","Vaegir Archers",tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_arrows,itm_axe,itm_hunting_bow,itm_linen_tunic,itm_nomad_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_spearman_multiplayer_coop_tier_1","Vaegir Spearman","Vaegir spearman",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_tab_shield_kite_a, itm_axe,itm_rawhide_coat,itm_hide_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_horseman_multiplayer_coop_tier_1","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_spear,itm_tab_shield_kite_cav_a,itm_linen_tunic,itm_hide_boots,itm_hunter],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_veteran_horse_archer_multiplayer_coop_tier_1","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_1,itm_nomad_bow,itm_arrows,itm_steppe_armor,itm_hide_boots,itm_steppe_horse],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_infantry_multiplayer_coop_tier_1","Khergit Infantry","Khergit Infantries",tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_1,itm_tab_shield_small_round_a,itm_steppe_armor,itm_hide_boots,itm_leather_gloves],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_lancer_multiplayer_coop_tier_1","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_spear,itm_tab_shield_small_round_a,itm_steppe_armor,itm_steppe_cap,itm_hide_boots,itm_leather_gloves,itm_courser],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_archer_multiplayer_coop_tier_1","Nord Archer","Nord Archers",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_arrows,itm_sword_viking_2_small,itm_short_bow,itm_blue_tunic,itm_leather_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_veteran_multiplayer_coop_tier_1","Nord Huscarl","Nord Huscarls",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_sword_viking_1,itm_one_handed_war_axe_a,itm_tab_shield_round_a,itm_blue_tunic,itm_leather_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_scout_multiplayer_coop_tier_1","Nord Scout","Nord Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_javelin,itm_war_spear,itm_tab_shield_small_round_a,itm_blue_tunic,itm_leather_boots,itm_saddle_horse],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_veteran_crossbowman_multiplayer_coop_tier_1","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_crossbow,itm_bolts,itm_fighting_pick,itm_tab_shield_pavise_a,itm_tunic_with_green_cape,itm_ankle_boots],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_sergeant_multiplayer_coop_tier_1","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_military_cleaver_b,itm_tab_shield_pavise_a,itm_darts,itm_green_tunic,itm_ankle_boots,itm_leather_cap],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_horseman_multiplayer_coop_tier_1","Rhodok Horseman","Rhodok Horsemen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_tab_shield_heater_cav_a, itm_light_lance, itm_green_tunic,itm_ankle_boots,itm_padded_coif,itm_saddle_horse],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_archer_multiplayer_coop_tier_1","Sarranid Archer","Sarranid Archers",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_arrows,itm_sarranid_mace_1,itm_short_bow,itm_sarranid_cloth_robe, itm_sarranid_boots_b],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_footman_multiplayer_coop_tier_1","Sarranid Footman","Sarranid footman",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_tab_shield_kite_a, itm_sarranid_axe_a,itm_sarranid_cloth_robe, itm_sarranid_boots_b],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_mamluke_multiplayer_coop_tier_1","Sarranid Mamluke","Sarranid Mamluke",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_lance,itm_tab_shield_small_round_a,itm_sarranid_cloth_robe, itm_sarranid_boots_b,itm_arabian_horse_a],
-    level(4)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-
-  ["swadian_crossbowman_multiplayer_coop_tier_2","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_spiked_club,itm_crossbow,itm_bolts,itm_tab_shield_heater_b,itm_arming_cap,itm_red_gambeson,itm_ankle_boots],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_infantry_multiplayer_coop_tier_2","Swadian Infantry","Swadian Infantry",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_sword_medieval_b,itm_tab_shield_heater_c,itm_spear,itm_mail_coif,itm_leather_gloves,itm_mail_with_tunic_red,itm_ankle_boots],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_man_at_arms_multiplayer_coop_tier_2","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_lance,itm_sword_medieval_a,itm_tab_shield_heater_b,itm_helmet_with_neckguard,itm_leather_gloves,itm_haubergeon,itm_leather_boots,itm_warhorse],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_archer_multiplayer_coop_tier_2","Vaegir Archer","Vaegir Archers",tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_barbed_arrows,itm_axe,itm_nomad_bow,itm_leather_vest,itm_nomad_boots,itm_vaegir_fur_helmet],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_spearman_multiplayer_coop_tier_2","Vaegir Spearman","Vaegir spearman",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_javelin,itm_scimitar,itm_tab_shield_kite_b,itm_leather_jerkin,itm_nomad_boots,itm_vaegir_lamellar_helmet,itm_leather_gloves],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_horseman_multiplayer_coop_tier_2","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_war_spear,itm_tab_shield_kite_cav_b,itm_javelin,itm_studded_leather_coat,itm_leather_gloves,itm_nomad_boots,itm_vaegir_lamellar_helmet,itm_hunter],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_veteran_horse_archer_multiplayer_coop_tier_2","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_2,itm_khergit_bow,itm_barbed_arrows,itm_steppe_armor,itm_leather_steppe_cap_a,itm_nomad_boots,itm_steppe_horse],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_infantry_multiplayer_coop_tier_2","Khergit Infantry","Khergit Infantries",tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_2,itm_tab_shield_small_round_b,itm_javelin,itm_tribal_warrior_outfit,itm_nomad_boots,itm_leather_gloves],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_lancer_multiplayer_coop_tier_2","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_war_spear,itm_tab_shield_small_round_b,itm_javelin,itm_tribal_warrior_outfit,itm_leather_steppe_cap_b,itm_nomad_boots,itm_courser],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_archer_multiplayer_coop_tier_2","Nord Archer","Nord Archers",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_arrows,itm_sword_viking_2,itm_long_bow,itm_leather_jerkin,itm_leather_boots,itm_nordic_archer_helmet],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_veteran_multiplayer_coop_tier_2","Nord Huscarl","Nord Huscarls",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_one_handed_war_axe_a,itm_tab_shield_round_b,itm_throwing_axes,itm_leather_jerkin,itm_leather_boots,itm_nordic_footman_helmet,itm_leather_gloves],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_scout_multiplayer_coop_tier_2","Nord Scout","Nord Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_javelin,itm_lance,itm_tab_shield_small_round_a,itm_leather_jerkin,itm_leather_boots,itm_leather_gloves,itm_nordic_footman_helmet,itm_saddle_horse],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_veteran_crossbowman_multiplayer_coop_tier_2","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_heavy_crossbow,itm_bolts,itm_club_with_spike_head,itm_tab_shield_pavise_b,itm_leather_armor,itm_leather_boots,itm_leather_gloves,itm_leather_cap],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_sergeant_multiplayer_coop_tier_2","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_military_cleaver_b,itm_tab_shield_pavise_b,itm_war_darts,itm_padded_cloth,itm_leather_boots,itm_leather_gloves,itm_footman_helmet],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_horseman_multiplayer_coop_tier_2","Rhodok Horseman","Rhodok Horsemen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_tab_shield_heater_cav_b, itm_heavy_lance,itm_javelin,itm_padded_cloth,itm_leather_boots,itm_leather_gloves,itm_footman_helmet,itm_saddle_horse],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_archer_multiplayer_coop_tier_2","Sarranid Archer","Sarranid Archers",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_barbed_arrows,itm_sarranid_mace_1,itm_nomad_bow,itm_archers_vest,itm_desert_turban,itm_leather_gloves,itm_sarranid_boots_b],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_footman_multiplayer_coop_tier_2","Sarranid Footman","Sarranid footman",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_tab_shield_kite_b, itm_sarranid_axe_b,itm_javelin,itm_archers_vest,itm_sarranid_warrior_cap,itm_leather_gloves,itm_sarranid_boots_b],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_mamluke_multiplayer_coop_tier_2","Sarranid Mamluke","Sarranid Mamluke",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_heavy_lance,itm_tab_shield_small_round_b,itm_javelin,itm_archers_vest, itm_sarranid_warrior_cap,itm_leather_gloves,itm_sarranid_boots_b,itm_arabian_horse_a],
-    level(5)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-
-  ["swadian_crossbowman_multiplayer_coop_tier_3","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_sword_medieval_b,itm_heavy_crossbow,itm_steel_bolts,itm_tab_shield_heater_c,itm_segmented_helmet,itm_leather_jerkin,itm_leather_boots],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_infantry_multiplayer_coop_tier_3","Swadian Infantry","Swadian Infantry",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_bastard_sword_a,itm_awlpike,itm_tab_shield_heater_c,itm_bascinet,itm_mail_mittens,itm_mail_with_surcoat,itm_mail_chausses],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_man_at_arms_multiplayer_coop_tier_3","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_heavy_lance,itm_bastard_sword_b,itm_tab_shield_heater_cav_a,itm_flat_topped_helmet,itm_mail_mittens,itm_mail_with_surcoat,itm_mail_chausses,itm_warhorse],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_archer_multiplayer_coop_tier_3","Vaegir Archer","Vaegir Archers",tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_barbed_arrows,itm_scimitar_b,itm_strong_bow,itm_leather_jerkin,itm_splinted_leather_greaves,itm_vaegir_spiked_helmet,itm_leather_gloves],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_spearman_multiplayer_coop_tier_3","Vaegir Spearman","Vaegir spearman",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_scimitar_b, itm_tab_shield_kite_b,itm_javelin,itm_lamellar_armor,itm_splinted_leather_greaves,itm_vaegir_lamellar_helmet,itm_leather_gloves],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_horseman_multiplayer_coop_tier_3","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_heavy_lance,itm_tab_shield_kite_cav_b, itm_javelin,itm_lamellar_armor,itm_splinted_leather_greaves,itm_vaegir_lamellar_helmet,itm_hunter,itm_mail_mittens],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_veteran_horse_archer_multiplayer_coop_tier_3","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_sword_khergit_3,itm_strong_bow,itm_khergit_arrows,itm_tribal_warrior_outfit,itm_leather_steppe_cap_c,itm_khergit_leather_boots,itm_steppe_horse],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_infantry_multiplayer_coop_tier_3","Khergit Infantry","Khergit Infantries",tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_hafted_blade_a,itm_javelin,itm_leather_steppe_cap_c,itm_lamellar_armor,itm_splinted_leather_greaves,itm_mail_mittens],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_lancer_multiplayer_coop_tier_3","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_heavy_lance,itm_tab_shield_small_round_a,itm_lamellar_armor,itm_leather_steppe_cap_c,itm_splinted_leather_greaves,itm_courser],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_archer_multiplayer_coop_tier_3","Nord Archer","Nord Archers",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_barbed_arrows,itm_sword_viking_3,itm_long_bow,itm_leather_jerkin,itm_leather_boots,itm_nordic_veteran_archer_helmet,itm_leather_gloves],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_veteran_multiplayer_coop_tier_3","Nord Huscarl","Nord Huscarls",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_one_handed_war_axe_b,itm_tab_shield_round_d,itm_heavy_throwing_axes,itm_mail_shirt,itm_splinted_leather_greaves,itm_nordic_huscarl_helmet],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_scout_multiplayer_coop_tier_3","Nord Scout","Nord Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_throwing_spears,itm_heavy_lance,itm_tab_shield_small_round_b,itm_mail_shirt,itm_splinted_leather_greaves,itm_nordic_fighter_helmet,itm_saddle_horse],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_veteran_crossbowman_multiplayer_coop_tier_3","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_sniper_crossbow,itm_steel_bolts,itm_military_cleaver_c,itm_tab_shield_pavise_c,itm_padded_cloth,itm_leather_boots,itm_footman_helmet,itm_leather_gloves],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_sergeant_multiplayer_coop_tier_3","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_tab_shield_pavise_c,itm_military_cleaver_c,itm_javelin,itm_ragged_outfit,itm_splinted_greaves,itm_kettle_hat,itm_mail_mittens],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_horseman_multiplayer_coop_tier_3","Rhodok Horseman","Rhodok Horsemen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_javelin,itm_tab_shield_heater_cav_b, itm_heavy_lance, itm_ragged_outfit,itm_splinted_greaves,itm_bascinet_2,itm_mail_mittens,itm_saddle_horse],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_archer_multiplayer_coop_tier_3","Sarranid Archer","Sarranid Archers",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_khergit_arrows,itm_sarranid_mace_1,itm_nomad_bow,itm_archers_vest,itm_sarranid_mail_coif,itm_leather_gloves,itm_sarranid_boots_c],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_footman_multiplayer_coop_tier_3","Sarranid Footman","Sarranid footman",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_jarid, itm_tab_shield_kite_c, itm_sarranid_axe_b,itm_sarranid_mail_shirt,itm_sarranid_mail_coif,itm_mail_mittens,itm_sarranid_boots_c],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_mamluke_multiplayer_coop_tier_3","Sarranid Mamluke","Sarranid Mamluke",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_heavy_lance,itm_tab_shield_small_round_b,itm_jarid,itm_sarranid_cavalry_robe,itm_sarranid_horseman_helmet,itm_mail_mittens,itm_sarranid_boots_c,itm_arabian_horse_a],
-    level(6)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-
-  ["swadian_crossbowman_multiplayer_coop_tier_4","Swadian Crossbowman","Swadian Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_sword_medieval_b,itm_sniper_crossbow,itm_steel_bolts,itm_tab_shield_heater_c,itm_helmet_with_neckguard,itm_leather_gloves,itm_haubergeon,itm_mail_chausses],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_infantry_multiplayer_coop_tier_4","Swadian Infantry","Swadian Infantry",tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_bastard_sword_b,itm_awlpike_long,itm_tab_shield_heater_d,itm_guard_helmet,itm_gauntlets,itm_coat_of_plates,itm_iron_greaves],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["swadian_man_at_arms_multiplayer_coop_tier_4","Swadian Man at Arms","Swadian Men at Arms",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_1,
-   [itm_great_lance,itm_morningstar,itm_tab_shield_heater_cav_b,itm_great_helmet,itm_gauntlets,itm_coat_of_plates_red,itm_plate_boots,itm_warhorse],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_archer_multiplayer_coop_tier_4","Vaegir Archer","Vaegir Archers",tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_barbed_arrows,itm_bardiche,itm_war_bow,itm_lamellar_vest,itm_splinted_leather_greaves,itm_vaegir_lamellar_helmet,itm_leather_gloves],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_spearman_multiplayer_coop_tier_4","Vaegir Spearman","Vaegir spearman",tf_guarantee_ranged|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged|tf_guarantee_shield,0,0,fac_kingdom_2,
-   [itm_bardiche,itm_javelin,itm_vaegir_elite_armor,itm_splinted_greaves,itm_vaegir_war_helmet,itm_mail_mittens],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["vaegir_horseman_multiplayer_coop_tier_4","Vaegir Horseman","Vaegir Horsemen",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_2,
-   [itm_heavy_lance,itm_tab_shield_kite_cav_b,itm_javelin,itm_vaegir_elite_armor,itm_splinted_greaves,itm_hunter,itm_vaegir_war_helmet,itm_scale_gauntlets],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_veteran_horse_archer_multiplayer_coop_tier_4","Khergit Horse Archer","Khergit Horse Archers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_hafted_blade_b,itm_strong_bow,itm_khergit_arrows,itm_lamellar_vest_khergit,itm_khergit_guard_helmet,itm_splinted_leather_greaves,itm_steppe_horse],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_infantry_multiplayer_coop_tier_4","Khergit Infantry","Khergit Infantries",tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_hafted_blade_b,itm_tab_shield_small_round_a,itm_jarid,itm_khergit_elite_armor,itm_khergit_guard_boots,itm_khergit_war_helmet,itm_lamellar_gauntlets],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["khergit_lancer_multiplayer_coop_tier_4","Khergit Lancer","Khergit Lancers",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_3,
-   [itm_great_lance,itm_tab_shield_small_round_c,itm_khergit_elite_armor,itm_khergit_war_helmet,itm_khergit_guard_boots,itm_lamellar_gauntlets,itm_courser],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_archer_multiplayer_coop_tier_4","Nord Archer","Nord Archers",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_khergit_arrows,itm_sword_viking_3,itm_long_bow,itm_byrnie,itm_splinted_leather_greaves,itm_nordic_footman_helmet,itm_leather_gloves],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_veteran_multiplayer_coop_tier_4","Nord Huscarl","Nord Huscarls",tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_great_axe,itm_tab_shield_round_e,itm_heavy_throwing_axes,itm_banded_armor,itm_mail_boots,itm_nordic_warlord_helmet],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["nord_scout_multiplayer_coop_tier_4","Nord Scout","Nord Scouts",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_4,
-   [itm_throwing_spears,itm_great_lance,itm_tab_shield_small_round_c,itm_mail_hauberk,itm_splinted_leather_greaves,itm_nordic_huscarl_helmet,itm_saddle_horse],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_veteran_crossbowman_multiplayer_coop_tier_4","Rhodok Crossbowman","Rhodok Crossbowmen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_sniper_crossbow,itm_steel_bolts,itm_sledgehammer,itm_tab_shield_pavise_d,itm_mail_with_tunic_green,itm_kettle_hat,itm_splinted_greaves,itm_leather_gloves],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_sergeant_multiplayer_coop_tier_4","Rhodok Sergeant","Rhodok Sergeants",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_two_handed_cleaver,itm_tab_shield_pavise_d,itm_javelin,itm_surcoat_over_mail,itm_iron_greaves,itm_gauntlets,itm_full_helm,],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["rhodok_horseman_multiplayer_coop_tier_4","Rhodok Horseman","Rhodok Horsemen",tf_guarantee_all,0,0,fac_kingdom_5,
-   [itm_javelin,itm_tab_shield_heater_cav_b, itm_great_lance, itm_surcoat_over_mail,itm_iron_greaves,itm_gauntlets,itm_full_helm,itm_saddle_horse],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_archer_multiplayer_coop_tier_4","Sarranid Archer","Sarranid Archers",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_khergit_arrows,itm_sarranid_two_handed_mace_1,itm_strong_bow,itm_sarranid_mail_shirt,itm_sarranid_mail_coif,itm_leather_gloves,itm_sarranid_boots_d],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_footman_multiplayer_coop_tier_4","Sarranid Footman","Sarranid footman",tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_bamboo_spear, itm_tab_shield_kite_c, itm_arabian_sword_a,itm_sarranid_elite_armor,itm_sarranid_veiled_helmet,itm_scale_gauntlets, itm_sarranid_boots_d],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-  ["sarranid_mamluke_multiplayer_coop_tier_4","Sarranid Mamluke","Sarranid Mamluke",tf_mounted|tf_guarantee_all,0,0,fac_kingdom_6,
-   [itm_arabian_sword_a,itm_lance,itm_tab_shield_small_round_c,itm_mamluke_mail,itm_sarranid_veiled_helmet,itm_scale_gauntlets, itm_sarranid_boots_d,itm_arabian_horse_a],
-    level(7)|str_20, wp(300), knows_power_draw_10|knows_power_throw_10|knows_riding_10, 0, 0],
-
-   ["coop_faction_troop_templates_end","{!}multiplayer_end","{!}multiplayer_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-   #tier 1
-  ["npc1_1","Borcha","Borcha",tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_khergit_armor,itm_nomad_boots,itm_knife, itm_courser],
-   str_16|agi_17|int_6|cha_30|level(25),wpex(250,80,140,160,90,250),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_ironflesh_1|knows_power_strike_7|knows_pathfinding_3|knows_athletics_5|knows_tracking_1|knows_riding_6|knows_power_throw_7|knows_power_draw_5, #skills 2/3 player at that level
-   0x00000004bf086143259d061a9046e23500000000001db52c0000000000000000],
-  ["npc2_1","Marnid","Marnid", tf_hero|tf_unmoveable_in_party_window, 0,reserved, fac_commoners,[itm_linen_tunic,itm_hide_boots,itm_club, itm_saddle_horse],
-   str_14|agi_17|int_6|cha_30|level(25),wpex(240,130,170,150,170,90),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_trade_2|knows_weapon_master_1|knows_ironflesh_1|knows_wound_treatment_1|knows_athletics_5|knows_first_aid_1|knows_leadership_1|knows_riding_4|knows_power_strike_7|knows_power_draw_3|knows_power_throw_3,
-   0x000000019d004001570b893712c8d28d00000000001dc8990000000000000000],
-  ["npc3_1","Ymira","Ymira",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_dress,itm_woolen_hose,itm_knife, itm_hunter],
-   str_24|agi_13|int_6|cha_30|level(25),wpex(190,80,240,180,180,80),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_wound_treatment_1|knows_trade_1|knows_first_aid_3|knows_surgery_1|knows_athletics_6|knows_riding_8|knows_power_strike_5|knows_power_draw_3|knows_power_throw_3,
-   0x0000000083040001583b6db8dec5925b00000000001d80980000000000000000],
-  ["npc4_1","Rolf","Rolf",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_leather_jerkin,itm_nomad_boots, itm_sword_medieval_a, itm_hunter],
-   str_20|agi_13|int_6|cha_30|level(25),wpex(210,230,200,90,100,95),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_weapon_master_2|knows_power_strike_9|knows_riding_8|knows_athletics_7|knows_power_throw_3|knows_first_aid_1|knows_surgery_1|knows_tactics_2|knows_leadership_2|knows_power_draw_2,
-   0x000000057f1074002c75c6a8a58ad72e00000000001e1a890000000000000000],
-  ["npc5_1","Baheshtur","Baheshtur",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_nomad_vest,itm_nomad_boots, itm_sword_khergit_1, itm_steppe_horse],
-   str_18|agi_13|int_6|cha_30|level(25),wpex(160,80,130,250,50,230),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_riding_7|knows_horse_archery_9|knows_power_draw_8|knows_leadership_2|knows_weapon_master_1|knows_power_strike_5|knows_power_throw_8|knows_athletics_5,
-   0x000000088910318b5c6f972328324a6200000000001cd3310000000000000000],
-  ["npc6_1","Firentis","Firentis",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_tabard,itm_nomad_boots, itm_sword_medieval_a, itm_sumpter_horse],
-   str_20|agi_19|int_6|cha_30|level(25),wpex(240,210,180,90,100,80),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_riding_7|knows_weapon_master_2|knows_athletics_8|knows_trainer_1|knows_leadership_1|knows_power_strike_7|knows_power_draw_2|knows_power_throw_3,
-  0x00000002050052036a1895d0748f3ca30000000000000f0b0000000000000000],
-  ["npc7_1","Deshavi","Deshavi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_ragged_outfit,itm_wrapping_boots, itm_hunting_bow, itm_arrows, itm_quarter_staff, itm_arabian_horse_b],
-   str_16|agi_13|int_6|cha_30|level(25),wpex(90,80,230,280,110,130),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_tracking_2|knows_athletics_8|knows_spotting_1|knows_pathfinding_1|knows_power_draw_10|knows_riding_4|knows_power_strike_6|knows_power_throw_5,
-   0x00000001fc08400533a15297634d44f400000000001e02db0000000000000000],
-  ["npc8_1","Matheld","Matheld",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_tribal_warrior_outfit,itm_nomad_boots, itm_sword_viking_1, itm_courser],
-   str_18|agi_15|int_6|cha_30|level(25),wpex(190,250,80,120,80,250),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_weapon_master_3|knows_athletics_10|knows_leadership_3|knows_tactics_1|knows_riding_4|knows_power_strike_10|knows_power_draw_2|knows_power_throw_8,
-   0x00000005800c000637db8314e331e76e00000000001c46db0000000000000000],
-  ["npc9_1","Alayen","Alayen",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_tabard,itm_nomad_boots, itm_sword_medieval_b_small, itm_courser],
-   str_22|agi_19|int_6|cha_30|level(25),wpex(80,230,130,220,70,160),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_weapon_master_1|knows_riding_4|knows_athletics_6|knows_leadership_1|knows_tactics_1|knows_power_strike_4|knows_power_draw_7|knows_power_throw_5,
-   0x000000030100300f499d5b391b6db8d300000000001dc2e10000000000000000],
-  ["npc10_1","Bunduk","Bunduk",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_padded_leather,itm_nomad_boots, itm_crossbow, itm_bolts, itm_pickaxe, itm_saddle_horse],
-   str_24|agi_19|int_6|cha_30|level(25),wpex(170,80,80,160,290,150),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_weapon_master_3|knows_tactics_1|knows_leadership_1|knows_ironflesh_3|knows_trainer_2|knows_first_aid_2|knows_riding_4|knows_power_strike_5|knows_power_draw_5|knows_power_throw_5|knows_athletics_7,
-   0x0000000a3f081006572c91c71c8d46cb00000000001e468a0000000000000000],
-  ["npc11_1","Katrin","Katrin",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_leather_apron, itm_falchion, itm_wrapping_boots, itm_sumpter_horse],
-   str_16|agi_17|int_6|cha_30|level(25),wpex(140,230,130,80,210,170),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_weapon_master_1|knows_first_aid_1|knows_wound_treatment_2|knows_ironflesh_3|knows_inventory_management_5|knows_riding_4|knows_power_strike_5|knows_power_draw_2|knows_power_throw_7|knows_athletics_5,
-   0x0000000d7f0400035915aa226b4d975200000000001ea49e0000000000000000],
-  ["npc12_1","Jeremus","Jeremus",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_pilgrim_disguise,itm_nomad_boots, itm_staff, itm_sumpter_horse],
-   str_16|agi_17|int_6|cha_30|level(25),wpex(120,110,290,80,110,120),   knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_ironflesh_1|knows_power_strike_7|knows_surgery_4|knows_wound_treatment_3|knows_first_aid_3|knows_riding_4|knows_power_draw_2|knows_power_throw_3|knows_athletics_7,
-   0x000000078000500e4f8ba62a9cd5d36d00000000001e36250000000000000000],
-  ["npc13_1","Nizar","Nizar",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_nomad_robe,itm_nomad_boots, itm_scimitar, itm_courser],
-   str_14|agi_17|int_6|cha_30|level(25),wpex(250,80,140,210,110,140),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_riding_9|knows_leadership_2|knows_athletics_5|knows_ironflesh_2|knows_power_strike_6|knows_weapon_master_1|knows_power_draw_7|knows_power_throw_4,
-   0x00000004bf0475c85f4e9592de4e574c00000000001e369c0000000000000000],
-  ["npc14_1","Lezalit","Lezalit",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_nobleman_outfit,itm_nomad_boots, itm_sword_medieval_b_small, itm_courser],
-   str_18|agi_19|int_6|cha_30|level(25),wpex(280,170,170,170,170,180),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_trainer_4|knows_weapon_master_3|knows_leadership_2|knows_power_strike_1|knows_riding_7|knows_power_strike_7|knows_power_draw_6|knows_power_throw_6|knows_athletics_8,
-   0x00000001a410259144d5d1d6eb55e96a00000000001db0db0000000000000000],
-  ["npc15_1","Artimenner","Artimenner",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_rich_outfit,itm_nomad_boots, itm_sword_medieval_b_small, itm_hunter],
-   str_18|agi_13|int_6|cha_30|level(25),wpex(190,290,130,210,90,90),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_tactics_2|knows_engineer_4|knows_trade_3|knows_tracking_1|knows_spotting_1|knows_riding_6|knows_power_strike_7|knows_power_draw_7|knows_power_throw_3|knows_athletics_5,
-   0x0000000f2e1021862b4b9123594eab5300000000001d55360000000000000000],
-  ["npc16_1","Klethi","Klethi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_peasant_dress,itm_nomad_boots, itm_dagger, itm_throwing_knives, itm_saddle_horse],
-   str_14|agi_17|int_6|cha_30|level(25),wpex(260,10,100,160,30,300),knows_tracking_10|knows_engineer_10|knows_first_aid_10|knows_surgery_10|knows_wound_treatment_10|knows_tactics_10|knows_trainer_10|knows_looting_10|
-   knows_power_throw_10|knows_athletics_10|knows_power_strike_8|knows_riding_4|knows_power_draw_5,
-   0x00000000000c100739ce9c805d2f381300000000001cc7ad0000000000000000],
-   
-    #tier 2
-  ["npc1_2","Borcha","Borcha",tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_leather_steppe_cap_c,itm_leather_gloves,itm_nomad_robe,itm_hide_boots,itm_sword_medieval_b_small, itm_courser],
-   str_16|agi_17|int_12|cha_7|level(14),wp(60),knows_tracker_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_pathfinding_3|knows_athletics_2|knows_tracking_1|knows_riding_2, #skills 2/3 player at that level
-   0x00000004bf086143259d061a9046e23500000000001db52c0000000000000000],
-  ["npc2_2","Marnid","Marnid", tf_hero|tf_unmoveable_in_party_window, 0,reserved, fac_commoners,[itm_nasal_helmet,itm_padded_leather,itm_leather_boots,itm_mace_2,itm_tab_shield_small_round_a, itm_saddle_horse],
-   str_14|agi_17|int_11|cha_6|level(14),wp(40),knows_merchant_npc|
-   knows_trade_2|knows_weapon_master_1|knows_ironflesh_1|knows_wound_treatment_1|knows_athletics_2|knows_first_aid_1|knows_leadership_1,
-   0x000000019d004001570b893712c8d28d00000000001dc8990000000000000000],
-  ["npc3_2","Ymira","Ymira",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_head_wrappings,itm_leather_jerkin,itm_wrapping_boots,itm_sword_medieval_b_small, itm_hunter],
-   str_24|agi_13|int_11|cha_6|level(14),wp(20),knows_merchant_npc|
-   knows_wound_treatment_1|knows_trade_1|knows_first_aid_3|knows_surgery_1|knows_athletics_1|knows_riding_1,
-   0x0000000083040001583b6db8dec5925b00000000001d80980000000000000000],
-  ["npc4_2","Rolf","Rolf",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_kettle_hat,itm_leather_gloves,itm_studded_leather_coat,itm_leather_boots,itm_sword_medieval_c,itm_tab_shield_heater_c, itm_hunter],
-   str_20|agi_13|int_13|cha_10|level(27),wp(110),knows_warrior_npc|
-   knows_weapon_master_2|knows_power_strike_2|knows_riding_2|knows_athletics_2|knows_power_throw_2|knows_first_aid_1|knows_surgery_1|knows_tactics_2|knows_leadership_2,
-   0x000000057f1074002c75c6a8a58ad72e00000000001e1a890000000000000000],
-  ["npc5_2","Baheshtur","Baheshtur",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_khergit_2, itm_tab_shield_small_round_b, itm_leather_steppe_cap_b, itm_tribal_warrior_outfit, itm_khergit_leather_boots, itm_steppe_horse],
-   str_18|agi_13|int_12|cha_7|level(23),wp(90),knows_warrior_npc|
-   knows_riding_2|knows_horse_archery_3|knows_power_draw_3|knows_leadership_2|knows_weapon_master_1,
-   0x000000088910318b5c6f972328324a6200000000001cd3310000000000000000],
-  ["npc6_2","Firentis","Firentis",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_bastard_sword_a, itm_mail_coif, itm_mail_with_tunic_red, itm_ankle_boots, itm_sumpter_horse],
-   str_20|agi_19|int_10|cha_5|level(25),wp(105),knows_warrior_npc|
-   knows_riding_2|knows_weapon_master_2|knows_power_strike_2|knows_athletics_3|knows_trainer_1|knows_leadership_1,
-  0x00000002050052036a1895d0748f3ca30000000000000f0b0000000000000000],
-  ["npc7_2","Deshavi","Deshavi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_voulge, itm_short_bow, itm_barbed_arrows, itm_nordic_fighter_helmet, itm_leather_gloves, itm_studded_leather_coat, itm_leather_boots, itm_arabian_horse_b],
-   str_16|agi_13|int_10|cha_6|level(17),wp(80),knows_tracker_npc|
-   knows_tracking_2|knows_athletics_2|knows_spotting_1|knows_pathfinding_1|knows_power_draw_2,
-   0x00000001fc08400533a15297634d44f400000000001e02db0000000000000000],
-  ["npc8_2","Matheld","Matheld",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_viking_2, itm_nordic_helmet, itm_byrnie, itm_leather_boots, itm_courser],
-   str_18|agi_15|int_9|cha_10|level(26),wp(90),knows_warrior_npc|
-   knows_weapon_master_3|knows_power_strike_2|knows_athletics_2|knows_leadership_3|knows_tactics_1,
-   0x00000005800c000637db8314e331e76e00000000001c46db0000000000000000],
-  ["npc9_2","Alayen","Alayen",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_medieval_c, itm_vaegir_fur_cap, itm_leather_vest, itm_nomad_boots, itm_courser],
-   str_22|agi_19|int_7|cha_8|level(17),wp(100),knows_warrior_npc|
-   knows_weapon_master_1|knows_riding_1|knows_athletics_1|knows_leadership_1|knows_tactics_1|knows_power_strike_1,
-   0x000000030100300f499d5b391b6db8d300000000001dc2e10000000000000000],
-  ["npc10_2","Bunduk","Bunduk",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_military_sickle_a, itm_heavy_crossbow, itm_bolts, itm_mail_coif, itm_leather_gloves, itm_aketon_green, itm_leather_boots, itm_saddle_horse],
-   str_24|agi_19|int_9|cha_11|level(27),wp(105),knows_warrior_npc|
-   knows_weapon_master_3|knows_tactics_1|knows_leadership_1|knows_ironflesh_3|knows_trainer_2|knows_first_aid_2,
-   0x0000000a3f081006572c91c71c8d46cb00000000001e468a0000000000000000],
-  ["npc11_2","Katrin","Katrin",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sarranid_axe_a, itm_arming_cap, itm_leather_gloves, itm_padded_cloth, itm_ankle_boots, itm_sumpter_horse],
-   str_16|agi_17|int_10|cha_10|level(26),wp(70),knows_merchant_npc|
-   knows_weapon_master_1|knows_first_aid_1|knows_wound_treatment_2|knows_ironflesh_3|knows_inventory_management_5,
-   0x0000000d7f0400035915aa226b4d975200000000001ea49e0000000000000000],
-  ["npc12_2","Jeremus","Jeremus",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_iron_staff, itm_padded_coif, itm_leather_gloves, itm_pilgrim_disguise, itm_leather_boots, itm_sumpter_horse],
-   str_16|agi_17|int_13|cha_7|level(20),wp(30),   knows_merchant_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_surgery_4|knows_wound_treatment_3|knows_first_aid_3,
-   0x000000078000500e4f8ba62a9cd5d36d00000000001e36250000000000000000],
-  ["npc13_2","Nizar","Nizar",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_scimitar, itm_tab_shield_small_round_b, itm_sarranid_warrior_cap, itm_sarranid_leather_armor, itm_sarranid_boots_b, itm_courser],
-   str_14|agi_17|int_12|cha_8|level(19),wp(80),knows_warrior_npc|
-   knows_riding_2|knows_leadership_2|knows_athletics_2|knows_ironflesh_2|knows_power_strike_1|knows_weapon_master_1,
-   0x00000004bf0475c85f4e9592de4e574c00000000001e369c0000000000000000],
-  ["npc14_2","Lezalit","Lezalit",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_medieval_b, itm_tab_shield_heater_c, itm_mail_coif, itm_studded_leather_coat, itm_leather_boots, itm_courser],
-   str_18|agi_19|int_11|cha_8|level(23),wp(100),knows_warrior_npc|
-   knows_trainer_4|knows_weapon_master_3|knows_leadership_2|knows_power_strike_1,
-   0x00000001a410259144d5d1d6eb55e96a00000000001db0db0000000000000000],
-  ["npc15_2","Artimenner","Artimenner",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_long_axe, itm_helmet_with_neckguard, itm_leather_gloves, itm_red_gambeson, itm_leather_boots, itm_hunter],
-   str_18|agi_13|int_12|cha_8|level(25),wp(80),knows_warrior_npc|
-   knows_tactics_2|knows_engineer_4|knows_trade_3|knows_tracking_1|knows_spotting_1,
-   0x0000000f2e1021862b4b9123594eab5300000000001d55360000000000000000],
-  ["npc16_2","Klethi","Klethi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_viking_2_small, itm_light_throwing_axes, itm_helmet_with_neckguard, itm_leather_gloves, itm_leather_jerkin, itm_ankle_boots, itm_saddle_horse],
-   str_14|agi_17|int_8|cha_7|level(17),wp(80),knows_tracker_npc|
-   knows_power_throw_3|knows_athletics_2|knows_power_strike_1,
-   0x00000000000c100739ce9c805d2f381300000000001cc7ad0000000000000000],
-
-  #tier 3
-  ["npc1_3","Borcha","Borcha",tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_khergit_war_helmet,itm_lamellar_gauntlets,itm_lamellar_vest_khergit,itm_khergit_leather_boots,itm_sword_medieval_c_small, itm_courser],
-   str_16|agi_17|int_12|cha_7|level(14),wp(60),knows_tracker_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_pathfinding_3|knows_athletics_2|knows_tracking_1|knows_riding_2, #skills 2/3 player at that level
-   0x00000004bf086143259d061a9046e23500000000001db52c0000000000000000],
-  ["npc2_3","Marnid","Marnid", tf_hero|tf_unmoveable_in_party_window, 0,reserved, fac_commoners,[itm_nordic_veteran_archer_helmet,itm_leather_gloves,itm_byrnie,itm_leather_boots,itm_mace_3,itm_tab_shield_small_round_b, itm_saddle_horse],
-   str_14|agi_17|int_11|cha_6|level(14),wp(40),knows_merchant_npc|
-   knows_trade_2|knows_weapon_master_1|knows_ironflesh_1|knows_wound_treatment_1|knows_athletics_2|knows_first_aid_1|knows_leadership_1,
-   0x000000019d004001570b893712c8d28d00000000001dc8990000000000000000],
-  ["npc3_3","Ymira","Ymira",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_skullcap,itm_leather_gloves,itm_mail_shirt,itm_wrapping_boots,itm_sword_medieval_c_small, itm_hunter],
-   str_24|agi_13|int_11|cha_6|level(14),wp(20),knows_merchant_npc|
-   knows_wound_treatment_1|knows_trade_1|knows_first_aid_3|knows_surgery_1|knows_athletics_1|knows_riding_1,
-   0x0000000083040001583b6db8dec5925b00000000001d80980000000000000000],
-  ["npc4_3","Rolf","Rolf",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_bascinet_2,itm_leather_gloves,itm_surcoat_over_mail,itm_mail_chausses,itm_sword_medieval_c_long,itm_tab_shield_heater_c, itm_hunter],
-   str_20|agi_13|int_13|cha_10|level(27),wp(110),knows_warrior_npc|
-   knows_weapon_master_2|knows_power_strike_2|knows_riding_2|knows_athletics_2|knows_power_throw_2|knows_first_aid_1|knows_surgery_1|knows_tactics_2|knows_leadership_2,
-   0x000000057f1074002c75c6a8a58ad72e00000000001e1a890000000000000000],
-  ["npc5_3","Baheshtur","Baheshtur",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_scimitar, itm_tab_shield_small_round_c, itm_khergit_cavalry_helmet, itm_leather_gloves, itm_lamellar_vest, itm_khergit_leather_boots, itm_steppe_horse],
-   str_18|agi_13|int_12|cha_7|level(23),wp(90),knows_warrior_npc|
-   knows_riding_2|knows_horse_archery_3|knows_power_draw_3|knows_leadership_2|knows_weapon_master_1,
-   0x000000088910318b5c6f972328324a6200000000001cd3310000000000000000],
-  ["npc6_3","Firentis","Firentis",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_bastard_sword_b, itm_flat_topped_helmet, itm_mail_mittens, itm_haubergeon, itm_mail_chausses, itm_sumpter_horse],
-   str_20|agi_19|int_10|cha_5|level(25),wp(105),knows_warrior_npc|
-   knows_riding_2|knows_weapon_master_2|knows_power_strike_2|knows_athletics_3|knows_trainer_1|knows_leadership_1,
-  0x00000002050052036a1895d0748f3ca30000000000000f0b0000000000000000],
-  ["npc7_3","Deshavi","Deshavi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_long_bardiche, itm_strong_bow, itm_barbed_arrows, itm_nordic_helmet, itm_leather_gloves, itm_mail_hauberk, itm_splinted_leather_greaves, itm_arabian_horse_b],
-   str_16|agi_13|int_10|cha_6|level(17),wp(80),knows_tracker_npc|
-   knows_tracking_2|knows_athletics_2|knows_spotting_1|knows_pathfinding_1|knows_power_draw_2,
-   0x00000001fc08400533a15297634d44f400000000001e02db0000000000000000],
-  ["npc8_3","Matheld","Matheld",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_battle_axe, itm_nordic_huscarl_helmet, itm_leather_gloves, itm_mail_hauberk, itm_mail_chausses, itm_courser],
-   str_18|agi_15|int_9|cha_10|level(26),wp(90),knows_warrior_npc|
-   knows_weapon_master_3|knows_power_strike_2|knows_athletics_2|knows_leadership_3|knows_tactics_1,
-   0x00000005800c000637db8314e331e76e00000000001c46db0000000000000000],
-  ["npc9_3","Alayen","Alayen",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_medieval_c_long, itm_vaegir_lamellar_helmet, itm_leather_gloves, itm_lamellar_vest, itm_leather_boots, itm_courser],
-   str_22|agi_19|int_7|cha_8|level(17),wp(100),knows_warrior_npc|
-   knows_weapon_master_1|knows_riding_1|knows_athletics_1|knows_leadership_1|knows_tactics_1|knows_power_strike_1,
-   0x000000030100300f499d5b391b6db8d300000000001dc2e10000000000000000],
-  ["npc10_3","Bunduk","Bunduk",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_military_pick, itm_heavy_crossbow, itm_steel_bolts, itm_kettle_hat, itm_leather_gloves, itm_mail_with_tunic_green, itm_leather_boots, itm_saddle_horse],
-   str_24|agi_19|int_9|cha_11|level(27),wp(105),knows_warrior_npc|
-   knows_weapon_master_3|knows_tactics_1|knows_leadership_1|knows_ironflesh_3|knows_trainer_2|knows_first_aid_2,
-   0x0000000a3f081006572c91c71c8d46cb00000000001e468a0000000000000000],
-  ["npc11_3","Katrin","Katrin",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sarranid_axe_b, itm_arming_cap, itm_leather_gloves, itm_mail_with_surcoat, itm_mail_chausses, itm_sumpter_horse],
-   str_16|agi_17|int_10|cha_10|level(26),wp(70),knows_merchant_npc|
-   knows_weapon_master_1|knows_first_aid_1|knows_wound_treatment_2|knows_ironflesh_3|knows_inventory_management_5,
-   0x0000000d7f0400035915aa226b4d975200000000001ea49e0000000000000000],
-  ["npc12_3","Jeremus","Jeremus",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_iron_staff, itm_mail_coif, itm_mail_mittens, itm_pilgrim_disguise, itm_mail_chausses, itm_sumpter_horse],
-   str_16|agi_17|int_13|cha_7|level(20),wp(30),   knows_merchant_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_surgery_4|knows_wound_treatment_3|knows_first_aid_3,
-   0x000000078000500e4f8ba62a9cd5d36d00000000001e36250000000000000000],
-  ["npc13_3","Nizar","Nizar",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_scimitar, itm_tab_shield_small_round_c, itm_sarranid_mail_coif, itm_arabian_armor_b, itm_sarranid_boots_c, itm_courser],
-   str_14|agi_17|int_12|cha_8|level(19),wp(80),knows_warrior_npc|
-   knows_riding_2|knows_leadership_2|knows_athletics_2|knows_ironflesh_2|knows_power_strike_1|knows_weapon_master_1,
-   0x00000004bf0475c85f4e9592de4e574c00000000001e369c0000000000000000],
-  ["npc14_3","Lezalit","Lezalit",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_medieval_c, itm_tab_shield_heater_c, itm_bascinet_2, itm_leather_gloves, itm_surcoat_over_mail, itm_mail_chausses, itm_courser],
-   str_18|agi_19|int_11|cha_8|level(23),wp(100),knows_warrior_npc|
-   knows_trainer_4|knows_weapon_master_3|knows_leadership_2|knows_power_strike_1,
-   0x00000001a410259144d5d1d6eb55e96a00000000001db0db0000000000000000],
-  ["npc15_3","Artimenner","Artimenner",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_long_axe_b, itm_guard_helmet, itm_mail_mittens, itm_haubergeon, itm_mail_chausses, itm_hunter],
-   str_18|agi_13|int_12|cha_8|level(25),wp(80),knows_warrior_npc|
-   knows_tactics_2|knows_engineer_4|knows_trade_3|knows_tracking_1|knows_spotting_1,
-   0x0000000f2e1021862b4b9123594eab5300000000001d55360000000000000000],
-  ["npc16_3","Klethi","Klethi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_viking_2_small, itm_throwing_axes, itm_vaegir_fur_helmet, itm_leather_gloves, itm_lamellar_vest, itm_leather_boots, itm_saddle_horse],
-   str_14|agi_17|int_8|cha_7|level(17),wp(80),knows_tracker_npc|
-   knows_power_throw_3|knows_athletics_2|knows_power_strike_1,
-   0x00000000000c100739ce9c805d2f381300000000001cc7ad0000000000000000],
-
-   #tier 4
-  ["npc1_4","Borcha","Borcha",tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_khergit_guard_helmet,itm_lamellar_gauntlets,itm_khergit_guard_armor,itm_khergit_guard_boots,itm_sword_viking_3_small, itm_courser],
-   str_16|agi_17|int_12|cha_7|level(14),wp(60),knows_tracker_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_pathfinding_3|knows_athletics_2|knows_tracking_1|knows_riding_2, #skills 2/3 player at that level
-   0x00000004bf086143259d061a9046e23500000000001db52c0000000000000000],
-  ["npc2_4","Marnid","Marnid", tf_hero|tf_unmoveable_in_party_window, 0,reserved, fac_commoners,[itm_nordic_helmet,itm_mail_mittens,itm_mail_hauberk,itm_mail_chausses,itm_mace_4,itm_tab_shield_small_round_c, itm_saddle_horse],
-   str_14|agi_17|int_11|cha_6|level(14),wp(40),knows_merchant_npc|
-   knows_trade_2|knows_weapon_master_1|knows_ironflesh_1|knows_wound_treatment_1|knows_athletics_2|knows_first_aid_1|knows_leadership_1,
-   0x000000019d004001570b893712c8d28d00000000001dc8990000000000000000],
-  ["npc3_4","Ymira","Ymira",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved, fac_commoners,[itm_guard_helmet,itm_gauntlets,itm_plate_armor,itm_plate_boots,itm_sword_viking_3_small, itm_hunter],
-   str_24|agi_13|int_11|cha_6|level(14),wp(20),knows_merchant_npc|
-   knows_wound_treatment_1|knows_trade_1|knows_first_aid_3|knows_surgery_1|knows_athletics_1|knows_riding_1,
-   0x0000000083040001583b6db8dec5925b00000000001d80980000000000000000],
-  ["npc4_4","Rolf","Rolf",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_full_helm,itm_scale_gauntlets,itm_heraldic_mail_with_tabard,itm_iron_greaves,itm_sword_medieval_d_long,itm_tab_shield_heater_d, itm_hunter],
-   str_20|agi_13|int_13|cha_10|level(27),wp(110),knows_warrior_npc|
-   knows_weapon_master_2|knows_power_strike_2|knows_riding_2|knows_athletics_2|knows_power_throw_2|knows_first_aid_1|knows_surgery_1|knows_tactics_2|knows_leadership_2,
-   0x000000057f1074002c75c6a8a58ad72e00000000001e1a890000000000000000],
-  ["npc5_4","Baheshtur","Baheshtur",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_scimitar_b, itm_tab_shield_small_round_c, itm_khergit_guard_helmet, itm_scale_gauntlets, itm_lamellar_armor, itm_iron_greaves, itm_steppe_horse],
-   str_18|agi_13|int_12|cha_7|level(23),wp(90),knows_warrior_npc|
-   knows_riding_2|knows_horse_archery_3|knows_power_draw_3|knows_leadership_2|knows_weapon_master_1,
-   0x000000088910318b5c6f972328324a6200000000001cd3310000000000000000],
-  ["npc6_4","Firentis","Firentis",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_two_handed_b, itm_bascinet, itm_gauntlets, itm_cuir_bouilli, itm_plate_boots, itm_sumpter_horse],
-   str_20|agi_19|int_10|cha_5|level(25),wp(105),knows_warrior_npc|
-   knows_riding_2|knows_weapon_master_2|knows_power_strike_2|knows_athletics_3|knows_trainer_1|knows_leadership_1,
-  0x00000002050052036a1895d0748f3ca30000000000000f0b0000000000000000],
-  ["npc7_4","Deshavi","Deshavi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_great_long_bardiche, itm_war_bow, itm_khergit_arrows, itm_nordic_huscarl_helmet, itm_scale_gauntlets, itm_heraldic_mail_with_tabard, itm_iron_greaves, itm_arabian_horse_b],
-   str_16|agi_13|int_10|cha_6|level(17),wp(80),knows_tracker_npc|
-   knows_tracking_2|knows_athletics_2|knows_spotting_1|knows_pathfinding_1|knows_power_draw_2,
-   0x00000001fc08400533a15297634d44f400000000001e02db0000000000000000],
-  ["npc8_4","Matheld","Matheld",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_great_axe, itm_nordic_warlord_helmet, itm_mail_mittens, itm_banded_armor, itm_mail_chausses, itm_courser],
-   str_18|agi_15|int_9|cha_10|level(26),wp(90),knows_warrior_npc|
-   knows_weapon_master_3|knows_power_strike_2|knows_athletics_2|knows_leadership_3|knows_tactics_1,
-   0x00000005800c000637db8314e331e76e00000000001c46db0000000000000000],
-  ["npc9_4","Alayen","Alayen",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_bastard_sword_b, itm_vaegir_war_helmet, itm_lamellar_gauntlets, itm_banded_armor, itm_iron_greaves, itm_courser],
-   str_22|agi_19|int_7|cha_8|level(17),wp(100),knows_warrior_npc|
-   knows_weapon_master_1|knows_riding_1|knows_athletics_1|knows_leadership_1|knows_tactics_1|knows_power_strike_1,
-   0x000000030100300f499d5b391b6db8d300000000001dc2e10000000000000000],
-  ["npc10_4","Bunduk","Bunduk",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_military_pick, itm_sniper_crossbow, itm_steel_bolts, itm_full_helm, itm_mail_mittens, itm_surcoat_over_mail, itm_splinted_leather_greaves, itm_saddle_horse],
-   str_24|agi_19|int_9|cha_11|level(27),wp(105),knows_warrior_npc|
-   knows_weapon_master_3|knows_tactics_1|knows_leadership_1|knows_ironflesh_3|knows_trainer_2|knows_first_aid_2,
-   0x0000000a3f081006572c91c71c8d46cb00000000001e468a0000000000000000],
-  ["npc11_4","Katrin","Katrin",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sarranid_two_handed_axe_a, itm_great_helmet, itm_gauntlets, itm_brigandine_red, itm_plate_boots, itm_sumpter_horse],
-   str_16|agi_17|int_10|cha_10|level(26),wp(70),knows_merchant_npc|
-   knows_weapon_master_1|knows_first_aid_1|knows_wound_treatment_2|knows_ironflesh_3|knows_inventory_management_5,
-   0x0000000d7f0400035915aa226b4d975200000000001ea49e0000000000000000],
-  ["npc12_4","Jeremus","Jeremus",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_iron_staff, itm_kettle_hat, itm_gauntlets, itm_surcoat_over_mail, itm_plate_boots, itm_sumpter_horse],
-   str_16|agi_17|int_13|cha_7|level(20),wp(30),   knows_merchant_npc|
-   knows_ironflesh_1|knows_power_strike_1|knows_surgery_4|knows_wound_treatment_3|knows_first_aid_3,
-   0x000000078000500e4f8ba62a9cd5d36d00000000001e36250000000000000000],
-  ["npc13_4","Nizar","Nizar",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_scimitar_b, itm_tab_shield_small_round_c, itm_sarranid_veiled_helmet, itm_scale_gauntlets, itm_mamluke_mail, itm_sarranid_boots_d, itm_courser],
-   str_14|agi_17|int_12|cha_8|level(19),wp(80),knows_warrior_npc|
-   knows_riding_2|knows_leadership_2|knows_athletics_2|knows_ironflesh_2|knows_power_strike_1|knows_weapon_master_1,
-   0x00000004bf0475c85f4e9592de4e574c00000000001e369c0000000000000000],
-  ["npc14_4","Lezalit","Lezalit",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_medieval_d_long, itm_tab_shield_heater_d, itm_great_helmet, itm_gauntlets, itm_heraldic_mail_with_surcoat, itm_plate_boots, itm_courser],
-   str_18|agi_19|int_11|cha_8|level(23),wp(100),knows_warrior_npc|
-   knows_trainer_4|knows_weapon_master_3|knows_leadership_2|knows_power_strike_1,
-   0x00000001a410259144d5d1d6eb55e96a00000000001db0db0000000000000000],
-  ["npc15_4","Artimenner","Artimenner",tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_long_axe_c, itm_full_helm, itm_scale_gauntlets, itm_heraldic_mail_with_surcoat, itm_iron_greaves, itm_hunter],
-   str_18|agi_13|int_12|cha_8|level(25),wp(80),knows_warrior_npc|
-   knows_tactics_2|knows_engineer_4|knows_trade_3|knows_tracking_1|knows_spotting_1,
-   0x0000000f2e1021862b4b9123594eab5300000000001d55360000000000000000],
-  ["npc16_4","Klethi","Klethi",tf_female|tf_hero|tf_unmoveable_in_party_window, 0, reserved,  fac_commoners,[itm_sword_viking_3_small, itm_heavy_throwing_axes, itm_vaegir_lamellar_helmet, itm_lamellar_gauntlets, itm_lamellar_armor, itm_khergit_guard_boots, itm_saddle_horse],
-   str_14|agi_17|int_8|cha_7|level(17),wp(80),knows_tracker_npc|
-   knows_power_throw_3|knows_athletics_2|knows_power_strike_1,
-   0x00000000000c100739ce9c805d2f381300000000001cc7ad0000000000000000],
-
-   ["coop_companion_equipment_ui_0","{!}multiplayer_end","{!}multiplayer_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-   ["coop_companion_equipment_ui_0_f","{!}multiplayer_end","{!}multiplayer_end", tf_female, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-   ["coop_companion_equipment_ui_1","{!}multiplayer_end","{!}multiplayer_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-   ["coop_companion_equipment_ui_1_f","{!}multiplayer_end","{!}multiplayer_end", tf_female, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-   ["coop_companion_equipment_sets_end","{!}multiplayer_end","{!}multiplayer_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
-
-  
+  ['player', 'Player', 'Player', 268435472, 0, 0, 9, [], 67372036, 21925792397383449625, 0, 40439920008348154656398634986469926438527516719953006873983443795968, 0, 0, 0, 0],
+  ['temp_troop', 'Temp Troop', 'Temp Troop', 16, 0, 0, 1, [], 67372295, 0, 79228162514267152343311057170, 0, 0, 0, 0, 0],
+  ['game', 'Game', 'Game', 16, 0, 0, 1, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['unarmed_troop', 'Unarmed Troop', 'Unarmed Troops', 16, 0, 0, 1, [182, 456], 67372303, 0, 10889035741549258993342252338360080138514, 0, 0, 0, 0, 0],
+  ['random_town_sequence', 'Random Town Sequence', 'Random Town Sequence', 16, 0, 0, 1, [], 67372295, 0, 79228162514267152343311057170, 0, 0, 0, 0, 0],
+  ['tournament_participants', 'Tournament Participants', 'Tournament Participants', 16, 0, 0, 1, [], 67372295, 0, 79228162514267152343311057170, 0, 0, 0, 0, 0],
+  ['tutorial_maceman', 'Maceman', 'Maceman', 3145728, 0, 0, 1, [164, 257, 199], 4294968838, 73846709517864201275, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['tutorial_archer', 'Archer', 'Archer', 70254592, 0, 0, 1, [168, 166, 245, 199], 21474838022, 122343777136677078131, 21778071483019289824170239776176662905106, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['tutorial_swordsman', 'Swordsman', 'Swordsman', 3145728, 0, 0, 1, [161, 251, 199], 21474838022, 110789780188330807392, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['novice_fighter', 'Novice Fighter', 'Novice Fighters', 3145728, 0, 0, 1, [199], 21474838022, 78473054250023846978, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['regular_fighter', 'Regular Fighter', 'Regular Fighters', 3145728, 0, 0, 1, [199], 47244642312, 120017670115253381223, 23694541773480698785851746499838818803253522, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['veteran_fighter', 'Veteran Fighter', 'Veteran Fighters', 3145728, 0, 0, 1, [199], 73014446602, 144243672728081651829, 69689828745471817531798073865676695451730194, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['champion_fighter', 'Champion Fighter', 'Champion Fighters', 3145728, 0, 0, 1, [199], 94489283340, 163890672324976992416, 93384370518932154679883654430191023506325778, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_1', 'Novice Fighter', 'Novice Fighters', 3145728, 0, 0, 1, [199], 21474838022, 71565644020374895680, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_2', 'Novice Fighter', 'Novice Fighters', 3145728, 0, 0, 1, [199], 30064772615, 90020279296556357702, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_3', 'Regular Fighter', 'Regular Fighters', 3145728, 0, 0, 1, [199], 38654707464, 105025158364131315804, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_4', 'Regular Fighter', 'Regular Fighters', 3145728, 0, 0, 1, [199], 47244642312, 116552133713621773410, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_5', 'Regular Fighter', 'Regular Fighters', 3145728, 0, 0, 1, [199], 55834576905, 121179597748621661298, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_6', 'Veteran Fighter', 'Veteran Fighters', 3145728, 0, 0, 1, [199], 64424511754, 148854239452277618799, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_7', 'Veteran Fighter', 'Veteran Fighters', 3145728, 0, 0, 1, [199], 73014446602, 156932578992261828735, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_8', 'Veteran Fighter', 'Veteran Fighters', 3145728, 0, 0, 1, [199], 81604381195, 151201755078563340436, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_9', 'Champion Fighter', 'Champion Fighters', 3145728, 0, 0, 1, [199], 90194316044, 168507987835422395541, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['arena_training_fighter_10', 'Champion Fighter', 'Champion Fighters', 3145728, 0, 0, 1, [199], 98784250892, 180051842899212664989, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['cattle', 'Cattle', 'Cattle', 0, 0, 0, 3, [], 4362339591, 73861352825549816895, 0, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['farmer', 'Farmer', 'Farmers', 2097152, 0, 0, 1, [336, 337, 387, 335, 323, 451, 297, 296, 296, 245, 248, 201, 195, 336, 337, 387, 335, 323, 451, 297, 296, 296, 245, 248, 201, 195], 17247241479, 75019903832904769610, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 323414179522632286157317401328437135145152580963102441269510210060288, 0, 26, 0],
+  ['townsman', 'Townsman', 'Townsmen', 3145728, 0, 0, 1, [336, 337, 323, 397, 339, 451, 297, 245, 248, 249, 201, 195, 336, 337, 323, 397, 339, 451, 297, 245, 248, 249, 201, 195], 17247241479, 76164949533571222601, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 26, 0],
+  ['watchman', 'Watchman', 'Watchmen', 36700160, 0, 0, 1, [186, 331, 332, 367, 390, 462, 463, 425, 426, 256, 257, 297, 294, 306, 201, 195, 186, 331, 332, 367, 390, 462, 463, 425, 426, 256, 257, 297, 294, 306, 201, 195], 38722077959, 88859480906763684951, 20361637766165935324490748657938, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 27, 30],
+  ['caravan_guard', 'Caravan Guard', 'Caravan Guards', 53478400, 0, 0, 1, [400, 332, 367, 348, 426, 427, 257, 251, 199, 294, 307, 306, 176, 400, 332, 367, 348, 426, 427, 257, 251, 199, 294, 307, 306, 176], 60196914439, 114237291202797998170, 22300745198591708054834216077495933845111058, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 28, 31],
+  ['mercenary_swordsman', 'Mercenary Swordsman', 'Mercenary Swordsmen', 57672704, 0, 0, 1, [353, 368, 369, 438, 267, 265, 199, 310, 305, 314, 311, 353, 368, 369, 438, 267, 265, 199, 310, 305, 314, 311], 85966718215, 133857227396834498667, 47389083546938659089061899134225340539339026, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 29, 0],
+  ['hired_blade', 'Hired Blade', 'Hired Blades', 66061312, 0, 0, 1, [354, 370, 440, 265, 203, 207, 316, 318, 315, 191, 354, 370, 440, 265, 203, 207, 316, 318, 315, 191], 107441554695, 153506475482103814291, 72477421895312230785894375008386178000879890, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['mercenary_crossbowman', 'Mercenary Crossbowman', 'Mercenary Crossbowmen', 70254592, 0, 0, 1, [186, 331, 332, 367, 390, 464, 442, 426, 256, 257, 297, 294, 306, 201, 195, 186, 331, 332, 367, 390, 464, 442, 426, 256, 257, 297, 294, 306, 201, 195], 81671750919, 131941508687977, 22896938966622394127484155068690, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['mercenary_horseman', 'Mercenary Horseman', 'Mercenary Horsemen', 57672704, 0, 0, 1, [404, 353, 368, 438, 266, 265, 199, 308, 305, 311, 176, 178, 179, 404, 353, 368, 438, 266, 265, 199, 308, 305, 311, 176, 178, 179], 85966718215, 126937463060982520944, 47389083546918535135783275992476580375953682, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 32, 0],
+  ['mercenary_cavalry', 'Mercenary Cavalry', 'Mercenary Cavalry', 57672704, 0, 0, 1, [404, 353, 368, 438, 267, 273, 199, 310, 305, 314, 311, 176, 178, 179, 404, 353, 368, 438, 267, 273, 199, 310, 305, 314, 311, 176, 178, 179], 107441554695, 153488443477426574461, 71083625320377604633268628327589411727343890, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['red_mercenary', 'Red Mercenary', 'Red Mercenaries', 112197632, 0, 0, 1, [467, 536, 540, 535, 113, 114, 568, 523, 522, 524, 525, 467, 536, 540, 535, 113, 114, 568, 523, 522, 524, 525], 38722077967, 94631978511271811156, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 40, 38],
+  ['white_mercenary', 'White Mercenary', 'White Mercenaries', 112197632, 0, 0, 1, [467, 572, 540, 409, 112, 127, 567, 569, 573, 570, 571, 467, 572, 540, 409, 112, 127, 567, 569, 573, 570, 571], 38722077967, 99247051033042569298, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 55, 53],
+  ['mercenaries_end', 'mercenaries end', 'mercenaries end', 0, 0, 0, 1, [], 17247241479, 76162691133468646473, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['red_recruit', 'Red Malcontent', 'Red Malcontents', 108003328, 0, 0, 3, [467, 527, 520, 451, 118, 113, 157, 568, 511, 514, 517, 515, 519, 467, 527, 520, 451, 118, 113, 157, 568, 511, 514, 517, 515, 519], 17247241487, 72711821128162672704, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 37, 0],
+  ['red_infantry1', 'Red Punk', 'Red Punks', 112197632, 0, 0, 3, [467, 536, 540, 535, 113, 114, 568, 523, 522, 524, 525, 467, 536, 540, 535, 113, 114, 568, 523, 522, 524, 525], 38722077967, 88877512893156896844, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 40, 38],
+  ['red_ranged1', 'Red Harrier', 'Red Harriers', 112197632, 0, 0, 3, [501, 506, 526, 535, 113, 155, 568, 523, 522, 524, 525, 501, 506, 526, 535, 113, 155, 568, 523, 522, 524, 525], 60196917007, 110776274885945684058, 20361637766165935324490748657938, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 41, 39],
+  ['red_mounted1', 'Red Horsethief', 'Red Horsethieves', 128975872, 0, 0, 3, [502, 508, 528, 495, 534, 113, 115, 88, 568, 523, 522, 524, 525, 176, 502, 508, 528, 495, 534, 113, 115, 88, 568, 523, 522, 524, 525, 176], 81671750935, 106174716463754072154, 1505335087771022977227288477970, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 42, 0],
+  ['red_infantry2', 'Red Rioter', 'Red Rioters', 112197632, 0, 0, 3, [501, 537, 539, 534, 99, 156, 568, 575, 530, 531, 532, 533, 501, 537, 539, 534, 99, 156, 568, 575, 530, 531, 532, 533], 60196914447, 107318630775552835679, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 43, 39],
+  ['red_ranged2', 'Red Gangster', 'Red Gangsters', 112197632, 0, 0, 3, [502, 507, 536, 534, 103, 109, 568, 575, 530, 531, 532, 533, 502, 507, 536, 534, 103, 109, 568, 575, 530, 531, 532, 533], 81671755023, 114258682217642436720, 40644047369817605748437999943954, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 44, 42],
+  ['red_mounted2', 'Red Terrorist', 'Red Terrorists', 128975872, 0, 0, 3, [500, 508, 538, 534, 144, 142, 143, 568, 575, 530, 531, 532, 533, 178, 500, 508, 538, 534, 144, 142, 143, 568, 575, 530, 531, 532, 533, 178], 103146587423, 129243296165989046388, 2772985687999252378723991683346, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 45, 0],
+  ['red_infantry3', 'Red Suicide Bomber', 'Red Suicide Bombers', 112197632, 0, 0, 3, [550, 547, 546, 116, 110, 132, 157, 568, 541, 542, 543, 544, 545, 550, 547, 546, 116, 110, 132, 157, 568, 541, 542, 543, 544, 545], 81671750935, 124637225357732324451, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 46, 0],
+  ['red_ranged3', 'Red Assassin', 'Red Assassins', 116391936, 0, 0, 3, [498, 505, 547, 546, 116, 110, 154, 157, 568, 541, 542, 543, 544, 545, 498, 505, 547, 546, 116, 110, 154, 157, 568, 541, 542, 543, 544, 545], 103146593551, 125791293650847777909, 60926456973469276172385251229970, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 46, 45],
+  ['red_mounted3', 'Red Renegade', 'Red Renegades', 133170176, 0, 0, 3, [500, 506, 548, 549, 546, 116, 110, 148, 157, 568, 541, 542, 543, 544, 545, 180, 500, 506, 548, 549, 546, 116, 110, 148, 157, 568, 541, 542, 543, 544, 545, 180], 124621423903, 144268443650250367100, 4040636288227481780220694888722, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 46, 0],
+  ['red_elite', 'Red Maniac', 'Red Maniacs', 116391936, 0, 0, 3, [454, 555, 535, 116, 147, 133, 551, 552, 553, 554, 454, 555, 535, 116, 147, 133, 551, 552, 553, 554], 141801293087, 264277103263432806606, 4040636288227481780220694888722, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 0, 0],
+  ['red_messenger', 'Red Messenger', 'Red Messengers', 133170176, 0, 0, 3, [502, 508, 528, 495, 534, 113, 115, 88, 568, 523, 522, 524, 525, 176, 502, 508, 528, 495, 534, 113, 115, 88, 568, 523, 522, 524, 525, 176], 107441554695, 137341900801590809723, 396140812571322250917673173266, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 0, 0],
+  ['red_deserter', 'Red Deserter', 'Red Deserters', 116391936, 0, 0, 18, [550, 547, 546, 116, 110, 132, 157, 568, 541, 542, 543, 544, 545, 550, 547, 546, 116, 110, 132, 157, 568, 541, 542, 543, 544, 545], 60196914439, 108474932181055136857, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 0, 0],
+  ['red_prison_guard', 'Prison Guard', 'Prison Guards', 116391936, 0, 0, 3, [502, 507, 536, 534, 103, 109, 568, 575, 530, 531, 532, 533, 502, 507, 536, 534, 103, 109, 568, 575, 530, 531, 532, 533], 107441554703, 139633110415907603579, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 0, 0],
+  ['red_castle_guard', 'Castle Guard', 'Castle Guards', 116391936, 0, 0, 3, [502, 507, 536, 534, 103, 109, 568, 575, 530, 531, 532, 533, 502, 507, 536, 534, 103, 109, 568, 575, 530, 531, 532, 533], 107441554703, 129273709771106679931, 79228162514264900543497371922, 842498353524855928754818105081422733038293681551251931290585268224, 842498353524855928754818105081422733038293681551251931290585268224, 0, 0, 0],
+  ['white_recruit', 'White Lawyer', 'White Lawyers', 108003328, 0, 0, 3, [467, 521, 520, 451, 119, 112, 157, 567, 512, 513, 516, 515, 518, 467, 521, 520, 451, 119, 112, 157, 567, 512, 513, 516, 515, 518], 17247241487, 79631598644209195070, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 52, 0],
+  ['white_infantry1', 'White Deputy', 'White Deputies', 112197632, 0, 0, 3, [467, 572, 540, 409, 112, 127, 567, 569, 573, 570, 571, 467, 572, 540, 409, 112, 127, 567, 569, 573, 570, 571], 38722077967, 90023670196864110680, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 55, 53],
+  ['white_ranged1', 'White Gunslinger', 'White Gunslingers', 112197632, 0, 0, 3, [501, 506, 572, 409, 112, 148, 567, 569, 573, 570, 571, 501, 506, 572, 409, 112, 148, 567, 569, 573, 570, 571], 60196917007, 114246296200877800542, 20361637766165935324490748657938, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 56, 54],
+  ['white_mounted1', 'White Sheriff', 'White Sheriffs', 128975872, 0, 0, 3, [504, 508, 572, 496, 416, 112, 107, 89, 567, 569, 573, 570, 571, 504, 508, 572, 496, 416, 112, 107, 89, 567, 569, 573, 570, 571], 81671750935, 94633107717251748947, 1505335087771022977227288477970, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 57, 0],
+  ['white_infantry2', 'White Police', 'White Police', 112197632, 0, 0, 3, [501, 579, 584, 577, 94, 84, 567, 575, 574, 573, 576, 519, 501, 579, 584, 577, 94, 84, 567, 575, 574, 573, 576, 519], 60196914447, 116543132002251020389, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 58, 54],
+  ['white_ranged2', 'White Crowd Control', 'White Crowd Control', 112197632, 0, 0, 3, [503, 509, 579, 577, 116, 115, 567, 575, 574, 573, 576, 519, 503, 509, 579, 577, 116, 115, 567, 575, 574, 573, 576, 519], 81671755023, 115413870906632677484, 40644047369817605748437999943954, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 59, 57],
+  ['white_mounted2', 'White SWAT Team', 'White SWAT Team', 128975872, 0, 0, 3, [500, 510, 584, 578, 150, 149, 133, 567, 575, 574, 573, 576, 519, 500, 510, 584, 578, 150, 149, 133, 567, 575, 574, 573, 576, 519], 103146587423, 131560397074768959603, 2772985687999252378723991683346, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 60, 0],
+  ['white_infantry3', 'White Bomb Squad', 'White Bomb Squad', 112197632, 0, 0, 3, [497, 547, 546, 117, 91, 154, 567, 541, 542, 543, 544, 545, 497, 547, 546, 117, 91, 154, 567, 541, 542, 543, 544, 545], 81671750935, 122337012937900791912, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 61, 0],
+  ['white_ranged3', 'White Soldier', 'White Soldiers', 116391936, 0, 0, 3, [499, 505, 547, 546, 117, 91, 153, 567, 541, 542, 543, 544, 545, 499, 505, 547, 546, 117, 91, 153, 567, 541, 542, 543, 544, 545], 103146593551, 135016918594540920939, 60926456973469276172385251229970, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 61, 60],
+  ['white_mounted3', 'White Machinegunner', 'White Machinegunners', 133170176, 0, 0, 3, [500, 506, 548, 549, 546, 117, 91, 155, 567, 541, 542, 543, 544, 545, 180, 500, 506, 548, 549, 546, 117, 91, 155, 567, 541, 542, 543, 544, 545, 180], 124621423903, 150021813060647383166, 4040636288227481780220694888722, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 61, 0],
+  ['white_elite', 'White Sniper', 'White Snipers', 116391936, 0, 0, 3, [585, 586, 584, 520, 117, 145, 91, 580, 581, 582, 583, 585, 586, 584, 520, 117, 145, 91, 580, 581, 582, 583], 141801293087, 231967156912744791243, 4040636288227481780220694888722, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 0, 0],
+  ['white_messenger', 'White Messenger', 'White Messengers', 133170176, 0, 0, 3, [504, 508, 572, 496, 416, 112, 107, 89, 567, 569, 573, 570, 571, 504, 508, 572, 496, 416, 112, 107, 89, 567, 569, 573, 570, 571], 107441554695, 146555156231948983408, 396140812571322250917673173266, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 0, 0],
+  ['white_deserter', 'White Deserter', 'White Deserters', 116391936, 0, 0, 18, [497, 547, 546, 117, 91, 154, 157, 567, 541, 542, 543, 544, 545, 497, 547, 546, 117, 91, 154, 157, 567, 541, 542, 543, 544, 545], 60196914439, 106171329973315524710, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 0, 0],
+  ['white_prison_guard', 'Prison Guard', 'Prison Guards', 116391936, 0, 0, 3, [503, 509, 579, 577, 116, 115, 567, 575, 574, 573, 576, 519, 503, 509, 579, 577, 116, 115, 567, 575, 574, 573, 576, 519], 107441554703, 139642122015354239093, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 0, 0],
+  ['white_castle_guard', 'Castle Guard', 'Castle Guards', 116391936, 0, 0, 3, [503, 509, 579, 577, 116, 115, 567, 575, 574, 573, 576, 519, 503, 509, 579, 577, 116, 115, 567, 575, 574, 573, 576, 519], 107441554703, 145397719030951950463, 79228162514264900543497371922, 6634828667624851795593442419879950685395032476171211642853912477696, 6634828667624851795593442419879950685395032476171211642853912477696, 0, 0, 0],
+  ['looter', 'Looter', 'Looters', 67108864, 0, 0, 2, [113, 111, 467, 188, 344, 323, 338, 340, 217, 451, 214, 214, 295, 295, 201, 195, 113, 111, 467, 188, 344, 323, 338, 340, 217, 451, 214, 214, 295, 295, 201, 195], 17247241479, 30000755336097584151, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 69, 70],
+  ['bandit', 'Bandit', 'Bandits', 69206016, 0, 0, 2, [114, 115, 467, 501, 509, 182, 325, 372, 456, 340, 410, 217, 297, 257, 214, 201, 195, 176, 114, 115, 467, 501, 509, 182, 325, 372, 456, 340, 410, 217, 297, 257, 214, 201, 195, 176], 43017045255, 86540111685081962570, 5444517870814243577928258619451788755218, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 68, 28],
+  ['brigand', 'Brigand', 'Brigands', 87031808, 0, 0, 2, [116, 117, 467, 501, 188, 182, 325, 372, 340, 409, 415, 458, 297, 257, 201, 176, 116, 117, 467, 501, 188, 182, 325, 372, 340, 409, 415, 458, 297, 257, 201, 176], 68786849031, 124631605733404805228, 16333553612284274408756246057268371521810, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['mountain_bandit', 'Mountain Bandit', 'Mountain Bandits', 70254592, 0, 0, 2, [101, 106, 502, 467, 501, 188, 182, 372, 400, 324, 327, 340, 456, 450, 411, 415, 296, 283, 304, 215, 214, 217, 258, 199, 201, 409, 410, 176, 101, 106, 502, 467, 501, 188, 182, 372, 400, 324, 327, 340, 456, 450, 411, 415, 296, 283, 304, 215, 214, 217, 258, 199, 201, 409, 410, 176], 47312012551, 103873390252611711075, 10889035741549258993342252338360080138514, 115527635401746353874542020437955458489342333007529689585489618665472, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['forest_bandit', 'Forest Bandit', 'Forest Bandits', 70254592, 0, 0, 2, [104, 105, 502, 467, 501, 188, 182, 347, 344, 397, 456, 455, 288, 484, 244, 260, 257, 259, 199, 202, 104, 105, 502, 467, 501, 188, 182, 347, 344, 397, 456, 455, 288, 484, 244, 260, 257, 259, 199, 202], 47312012551, 122312253034485354589, 16333553612284274408756246057268371521810, 107839786675327149611988294282401302429624697383150174391175993098240, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['sea_raider', 'Sea Raider', 'Sea Raiders', 103809024, 0, 0, 2, [108, 100, 502, 501, 188, 182, 372, 373, 346, 349, 400, 410, 410, 410, 409, 458, 450, 454, 313, 313, 307, 257, 264, 257, 202, 201, 108, 100, 502, 501, 188, 182, 372, 373, 346, 349, 400, 410, 410, 410, 409, 458, 450, 454, 313, 313, 307, 257, 264, 257, 202, 201], 68786849031, 135024808692130382973, 47579641672355914244665861832680145348984832, 107839786675327149611988294282401302429624697383150174391175993098240, 335419705259313928739110467539828803241279636127429043050166471360512, 0, 0, 0],
+  ['steppe_bandit', 'Steppe Bandit', 'Steppe Bandits', 87032832, 0, 0, 2, [102, 140, 502, 501, 188, 182, 377, 324, 400, 403, 457, 457, 456, 449, 300, 301, 302, 215, 214, 252, 251, 199, 201, 414, 414, 176, 177, 177, 102, 140, 502, 501, 188, 182, 377, 324, 400, 403, 457, 457, 456, 449, 300, 301, 302, 215, 214, 252, 251, 199, 201, 414, 414, 176, 177, 177], 51606979847, 128102768354302992484, 16333553612536814176770463070397839441920, 102047689424085363404995593573629260549936913697993686613030724435968, 303194244876257220023323910565738981576154289422209059370600125956096, 0, 0, 0],
+  ['black_khergit_horseman', 'Black Khergit Horseman', 'Black Khergit Horsemen', 87032832, 0, 0, 16, [126, 141, 502, 501, 188, 182, 378, 341, 341, 324, 400, 404, 459, 459, 457, 457, 293, 292, 479, 479, 267, 272, 199, 413, 413, 176, 177, 126, 141, 502, 501, 188, 182, 378, 341, 341, 324, 400, 404, 459, 459, 457, 457, 293, 292, 479, 479, 267, 272, 199, 413, 413, 176, 177], 90261685511, 118879388635908646002, 66918569149204327010621411016677888813432832, 102047689424085363404995593573629260549936913697993686613030724435968, 303194244876257220023323910565738981576154289422209059370600125956096, 0, 0, 0],
+  ['manhunter', 'Fingerman', 'Fingermen', 69206016, 0, 0, 17, [157, 502, 467, 501, 188, 325, 323, 295, 217, 248, 214, 410, 201, 195, 175, 157, 502, 467, 501, 188, 325, 323, 295, 217, 248, 214, 410, 201, 195, 175], 43017045255, 64627836689030639680, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 75, 0],
+  ['slave_driver', 'Slave Driver', 'Slave Drivers', 69206016, 0, 0, 22, [502, 467, 501, 509, 325, 323, 295, 217, 248, 214, 410, 201, 195, 175, 113, 116, 114, 117, 502, 467, 501, 509, 325, 323, 295, 217, 248, 214, 410, 201, 195, 175, 113, 116, 114, 117], 60196914439, 102701300952127859796, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 76, 0],
+  ['slave_hunter', 'Slave Hunter', 'Slave Hunters', 69206016, 0, 0, 22, [502, 467, 501, 509, 324, 323, 295, 217, 248, 214, 410, 201, 195, 175, 113, 116, 114, 117, 502, 467, 501, 509, 324, 323, 295, 217, 248, 214, 410, 201, 195, 175, 113, 116, 114, 117], 77376783623, 118854612225842313317, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 77, 0],
+  ['slave_crusher', 'Slave Crusher', 'Slave Crushers', 85984256, 0, 0, 22, [502, 467, 501, 509, 327, 324, 251, 410, 201, 202, 176, 113, 116, 114, 117, 502, 467, 501, 509, 327, 324, 251, 410, 201, 202, 176, 113, 116, 114, 117], 94556652807, 128108398967327407227, 2787593149816407120854479048981588685619474, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 78, 0],
+  ['slaver_chief', 'Slaver Chief', 'Slaver Chiefs', 91227136, 0, 0, 22, [502, 467, 501, 509, 327, 324, 267, 412, 201, 202, 179, 113, 116, 114, 117, 502, 467, 501, 509, 327, 324, 267, 412, 201, 202, 179, 113, 116, 114, 117], 111736521991, 165022174241382074500, 4181389724724729523525489969697298367643922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['follower_woman', 'Camp Follower', 'Camp Follower', 2097153, 0, 0, 1, [186, 463, 456, 464, 410, 415, 344, 345, 348, 332, 323, 240, 243, 304, 195, 186, 463, 456, 464, 410, 415, 344, 345, 348, 332, 323, 240, 243, 304, 195], 21542208775, 92329513196420419667, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 80, 0],
+  ['hunter_woman', 'Huntress', 'Huntresses', 2097153, 0, 0, 1, [186, 182, 463, 456, 464, 410, 415, 344, 345, 348, 332, 323, 240, 243, 304, 195, 186, 182, 463, 456, 464, 410, 415, 344, 345, 348, 332, 323, 240, 243, 304, 195], 43017045255, 113087734191962020960, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 81, 0],
+  ['fighter_woman', 'Camp Defender', 'Camp Defenders', 3145729, 0, 0, 1, [186, 182, 463, 456, 464, 411, 415, 344, 348, 257, 251, 304, 195, 186, 182, 463, 456, 464, 411, 415, 344, 348, 257, 251, 304, 195], 68786849031, 132716694081149977716, 22300745198533396127223717525027085497663762, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 82, 0],
+  ['sword_sister', 'Sword Sister', 'Sword Sisters', 61867009, 0, 0, 1, [186, 368, 379, 413, 448, 464, 276, 275, 203, 207, 316, 311, 178, 191, 186, 368, 379, 413, 448, 464, 276, 275, 203, 207, 316, 311, 178, 191], 94556652807, 184633116400226039960, 44601490397106010194891995896600025297322258, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['refugee', 'Refugee', 'Refugees', 2097153, 0, 0, 1, [337, 387, 335, 344, 323, 240, 247, 243, 289, 290, 195, 337, 387, 335, 344, 323, 240, 247, 243, 289, 290, 195], 4362339591, 56556263543595387962, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 79, 0],
+  ['peasant_woman', 'Peasant Woman', 'Peasant Women', 2097153, 0, 0, 1, [337, 387, 335, 344, 323, 240, 243, 289, 290, 195, 337, 387, 335, 344, 323, 240, 243, 289, 290, 195], 4362339591, 49620705825939039282, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 79, 0],
+  ['caravan_master', 'Caravan Master', 'Caravan Masters', 19923968, 0, 0, 1, [370, 219, 199, 176, 176, 176, 176, 216, 297, 370, 219, 199, 176, 176, 176, 176, 216, 297], 38722077959, 136160828499690628197, 66902235595592265565419726140196002191114514, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['kidnapped_girl', 'Kidnapped Girl', 'Kidnapped Girls', 268468241, 0, 0, 1, [240, 202, 240, 202], 8657306887, 61161189775268433979, 237684487542793575730585272594, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_walker_1', 'Townsman', 'Townsmen', 3145728, 0, 0, 1, [246, 245, 219, 248, 250, 251, 41, 249, 244, 44, 43, 196, 201, 197, 199, 200, 202, 291, 297, 287, 296], 17247241479, 84246666771134740547, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 323414179522632286157317401328437135145152580963102441269510210060288, 0, 0, 0],
+  ['town_walker_2', 'Townswoman', 'Townswomen', 3145729, 0, 0, 1, [241, 240, 243, 242, 196, 197, 285, 286, 299], 8657306887, 46165326707340388392, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['village_walker_1', 'Villager', 'Villagers', 3145728, 0, 0, 1, [246, 245, 248, 251, 249, 244, 196, 201, 197, 199, 200, 202, 291, 297, 287, 296], 17247241479, 71558889723668801609, 79228162514264900543497371922, 6724590433320233934322779735076119692987884466761552101376, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_walker_2', 'Villager', 'Villagers', 3145729, 0, 0, 1, [241, 240, 243, 242, 196, 197, 285, 286, 299], 8657306887, 46161949011914838060, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['spy_walker_1', 'Townsman', 'Townsmen', 7340032, 0, 0, 1, [246, 245, 248, 250, 251, 247, 249, 244, 196, 201, 197, 199, 200, 202, 291, 297, 287, 296], 17247241479, 76171700541411366980, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 323414179522632286157317401328437135145152580963102441269510210060288, 0, 0, 0],
+  ['spy_walker_2', 'Townswoman', 'Townswomen', 7340033, 0, 0, 1, [241, 240, 243, 242, 196, 197, 285, 286, 299], 8657306887, 50780386019920361516, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['tournament_master', 'Tournament Master', 'Tournament Master', 16, 0, 0, 1, [214, 201], 8657306887, 24245155010175850517, 79228162514264900543497371922, 9979614892729099289767177, 0, 0, 0, 0],
+  ['trainer', 'Trainer', 'Trainer', 16, 0, 0, 1, [257, 199], 8657306887, 35773245251550995476, 79228162514264900543497371922, 5066047909797356602745983, 0, 0, 0, 0],
+  ['constable_hareck', 'Constable Hareck', 'Constable Hareck', 16, 327730, 0, 1, [216, 199], 21542208775, 31163815435276673055, 79228162514264900543497371922, 14817605574355283850222911, 0, 0, 0, 0],
+  ['ramun_the_slave_trader', 'Ramun, the slave trader', 'Ramun, the slave trader', 16, 0, 0, 1, [216, 199], 21542208775, 31159311835653495829, 79228162514264900543497371922, 426837437658463196488790557402428567818405574611448375126739457671168, 0, 0, 0, 0],
+  ['guide', 'Quick Jimmy', 'Quick Jimmy', 16, 0, 0, 1, [248, 199], 8657306887, 23089986103802876958, 2814749767106560, 14740922456770362232158435, 0, 0, 0, 0],
+  ['xerina', 'Xerina', 'Xerina', 17, 327731, 0, 1, [257, 199], 167571099407, 376242337266430967098, 118494486938748339303658025730829430309257216, 45077003311007298755870118775960466915512219807276300945675197087744, 0, 0, 0, 0],
+  ['dranton', 'Dranton', 'Dranton', 16, 131123, 0, 1, [251, 199], 180456001295, 400472842378303320419, 163095977335804356528003520829844979420495872, 276976340749299787129192816741943418316750136383049101080288678641664, 0, 0, 0, 0],
+  ['kradus', 'Kradus', 'Kradus', 16, 196659, 0, 1, [260, 199], 184750968591, 341605099725657491750, 163095977335804356528003520829844979420495872, 413989333579821530648720601680882584399032676656686131563606050865152, 0, 0, 0, 0],
+  ['tutorial_trainer', 'Training Ground Master', 'Training Ground Master', 16, 131106, 0, 1, [247, 201], 8657306887, 24241772912408815642, 79228162514264900543497371922, 9979614892729099289767177, 0, 0, 0, 0],
+  ['galeas', 'Galeas', 'Galeas', 16, 0, 0, 1, [216, 199], 21542208775, 23084353302508359703, 79228162514264900543497371922, 5371728893979710073843980, 0, 0, 0, 0],
+  ['farmer_from_bandit_village', 'Farmer', 'Farmers', 2097152, 0, 0, 1, [245, 248, 244, 201, 195], 17247241479, 71561154714397637699, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['trainer_1', 'Trainer', 'Trainer', 16, 393261, 0, 1, [257, 199], 8657306887, 32316739143208034325, 79228162514264900543497371922, 351855026866884991470835434513202110918023542260082197335386559086592, 0, 0, 0, 0],
+  ['trainer_2', 'Trainer', 'Trainer', 16, 393262, 0, 1, [258, 199], 8657306887, 30008638828032587796, 79228162514264900543497371922, 386919091895602637442185992637495929368492980088195766977473250590720, 0, 0, 0, 0],
+  ['trainer_3', 'Trainer', 'Trainer', 16, 393263, 0, 1, [260, 199], 8657306887, 31157051239741544471, 79228162514264900543497371922, 385234120123982147491039595398073714183062398494238708765048923226112, 0, 0, 0, 0],
+  ['trainer_4', 'Trainer', 'Trainer', 16, 393264, 0, 1, [257, 199], 8657306887, 26540860521099325471, 79228162514264900543497371922, 387551011838953992244157480176071097956556397061995177047531865505792, 0, 0, 0, 0],
+  ['trainer_5', 'Trainer', 'Trainer', 16, 393265, 0, 1, [251, 199], 8657306887, 32304352039830322197, 79228162514264900543497371922, 389974758480314267095097263532350545912395108351933346801406988779520, 0, 0, 0, 0],
+  ['ransom_broker_1', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [251, 199], 21542208775, 30007515135732640791, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_2', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [250, 199], 21542208775, 23092229104303371286, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_3', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [251, 199], 21542208775, 35766489860693585942, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_4', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [246, 199], 21542208775, 35774373359065787415, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_5', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [253, 199], 21542208775, 32314479640370505753, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_6', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [254, 199], 21542208775, 27697164126702824477, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_7', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [255, 199], 21542208775, 25390190810936406047, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_8', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [219, 199], 21542208775, 26546494417610505236, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_9', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [251, 199], 21542208775, 28850084531799086111, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['ransom_broker_10', 'Ransom Broker', 'Ransom Broker', 32784, 0, 0, 1, [216, 199], 21542208775, 31161558132539283485, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_1', 'Traveller', 'Traveller', 32784, 0, 0, 1, [219, 199], 21542208775, 34618069750254692382, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_2', 'Traveller', 'Traveller', 32784, 0, 0, 1, [250, 199], 21542208775, 28850093319291696153, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_3', 'Traveller', 'Traveller', 32784, 0, 0, 1, [251, 199], 21542208775, 32304350934959422489, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_4', 'Traveller', 'Traveller', 32784, 0, 0, 1, [254, 199], 21542208775, 30003008231127933980, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_5', 'Traveller', 'Traveller', 32784, 0, 0, 1, [246, 199], 21542208775, 33469658441264954393, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_6', 'Traveller', 'Traveller', 32784, 0, 0, 1, [219, 199], 21542208775, 27703921728379973653, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_7', 'Traveller', 'Traveller', 32784, 0, 0, 1, [216, 199], 21542208775, 26549875416941751318, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_8', 'Traveller', 'Traveller', 32784, 0, 0, 1, [250, 199], 21542208775, 23080970109518373913, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_9', 'Traveller', 'Traveller', 32784, 0, 0, 1, [219, 199], 21542208775, 27702800215783271447, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_traveler_10', 'Traveller', 'Traveller', 32784, 0, 0, 1, [216, 199], 21542208775, 23085482508469430295, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_bookseller_1', 'Mailorder Catalog Salesman', 'Mailorder Catalog Salesmen', 36880, 0, 0, 1, [517, 519, 514, 67, 69, 63, 64, 61, 70, 71], 21542208775, 33469655150246261780, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_bookseller_2', 'Military Surplus Salesman', 'Military Surplus Salesmen', 36880, 0, 0, 1, [544, 545, 542, 68, 65, 60, 62, 66, 73, 72], 21542208775, 23082098210601193497, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tavern_minstrel_1', 'Minstrel', 'Minstrel', 32784, 0, 0, 1, [216, 199], 21542208775, 24233898205835720731, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['npc1', 'Borcha', 'Borcha', 268435472, 0, 0, 1, [215, 201, 337], 13003130632, 86536743877753244733, 23694541773765999399065667944925373065592832, 127957881680890010899395637999360795430321201897998173497267931054080, 0, 0, 0, 0],
+  ['npc2', 'Marnid', 'Marnid', 268435472, 0, 0, 1, [245, 199, 323], 4396353287, 50778133129195472945, 22300745198857835452719629987771783856521235, 43494079311560391138849378319291730613098076162509420429716230242304, 0, 0, 0, 0],
+  ['npc3', 'Ymira', 'Ymira', 268435473, 0, 0, 1, [240, 196, 337], 4396353798, 27699413730705044504, 1505335087771023277600121290755, 13797555721578860249632003135000533265417826805790021264171593629696, 0, 0, 0, 0],
+  ['npc4', 'Rolf', 'Rolf', 268435472, 0, 0, 1, [257, 201, 367], 43118299402, 137334026107901573235, 25262562920883752452567151503011535906668576, 148181162801792538112495763089034864090221165073539702834059823546368, 0, 0, 0, 0],
+  ['npc5', 'Baheshtur', 'Baheshtur', 268435472, 0, 0, 1, [258, 201, 377], 21593065737, 116560022718136810586, 25104671902954435113258585071862479415410720, 230114018928774569339550314716040245657511501491641890956023659757568, 0, 0, 0, 0],
+  ['npc6', 'Firentis', 'Firentis', 268435472, 0, 0, 1, [250, 201, 367], 25854348298, 121177354735243620473, 25088338349020231959274196546067472490430480, 54446586582996467198982335514890703757781577275655623595285305884672, 0, 0, 0, 0],
+  ['npc7', 'Deshavi', 'Deshavi', 268435473, 0, 0, 1, [259, 195, 455, 182, 397], 8691255560, 101557393256728327263, 22311634234599147027225466569407005884153856, 53502038053428002505760266159116780750364110668035257009651773865984, 0, 0, 0, 0],
+  ['npc8', 'Matheld', 'Matheld', 268435473, 0, 0, 1, [261, 201, 372], 30233135625, 106173593866687586397, 25088338349344750512932329277866953765027888, 148284643222032714053238712595913675967894979040388394764896210780160, 0, 0, 0, 0],
+  ['npc9', 'Alayen', 'Alayen', 268435472, 0, 0, 1, [250, 201, 369], 8724613131, 130409730683544130667, 26482134924250458386240369475442076496691216, 80985229522108153567862831702519949964997774655689802690709604532224, 0, 0, 0, 0],
+  ['npc10', 'Bunduk', 'Bunduk', 268435472, 0, 0, 1, [260, 201, 464, 186, 330], 38839846924, 124634988947870699630, 69689828746403461494803899660171179515183120, 276237457806548964374453094157795577663460899944530556383770944995328, 0, 0, 0, 0],
+  ['npc11', 'Katrin', 'Katrin', 268435473, 0, 0, 1, [249, 340, 195], 34528168712, 94636481013541323859, 66902235595916546434590610075409005554958339, 363855613240438055158954299783062617692723995110931299223661088604160, 0, 0, 0, 0],
+  ['npc12', 'Jeremus', 'Jeremus', 268435472, 0, 0, 1, [189, 201, 396], 17298163464, 43858351193618154528, 23694541773438945544206729194265876881211395, 202199728648503213563555962948444858184959777006644730979944329379840, 0, 0, 0, 0],
+  ['npc13', 'Nizar', 'Nizar', 268435472, 0, 0, 1, [262, 201, 341, 178], 13019907847, 92328391721406788698, 71083625321314160742349747062282694764265504, 127956269151362748523255658468605457329755990120653828405812717944832, 0, 0, 0, 0],
+  ['npc14', 'Lezalit', 'Lezalit', 268435472, 0, 0, 1, [213, 201, 369], 21609777161, 121184094732921450598, 26482134924250379158079034649803695757197344, 44237804887598527456641444405140461474882914435967932742019600875520, 0, 0, 0, 0],
+  ['npc15', 'Artimenner', 'Artimenner', 268435472, 0, 0, 1, [476, 201, 369], 30199777545, 107321993078876751968, 25088338349017696658073465696449999461679107, 409250201313391200228339120673663520617420488119076543954739166969856, 0, 0, 0, 0],
+  ['npc16', 'Klethi', 'Klethi', 268435473, 0, 0, 1, [242, 201, 339, 452], 8707902215, 100405595452992479321, 23955878631561121682680492595956116216610816, 4962270037809277169565070424691756848045995925252588620493094912, 0, 0, 0, 0],
+  ['npc17', 'Smitty', 'Smitty', 268435472, 0, 0, 1, [522, 524, 525, 498, 586], 43101260812, 263098273958821317846, 25088338349020231959273901398162314612441088, 33594621056169039256420643950867137761007001935019670086917264769024, 0, 0, 0, 0],
+  ['npc18', 'Shiner', 'Shiner', 268435472, 0, 0, 1, [175, 569, 570, 571, 191, 501, 540, 509, 572], 43101260812, 264261329653506212047, 2787593149816565577179507577938250750230535, 431253914843958422508880554544942242583111990866342163139463607222272, 0, 0, 0, 0],
+  ['kingdom_heroes_including_player_begin', 'kingdom heroes including player begin', 'kingdom heroes including player begin', 16, 0, 0, 11, [], 163545617428, 274651171408404783347, 237684487547405261749012661362, 20030102044786278653314685, 0, 0, 0, 0],
+  ['kingdom_3_lord', 'V', 'Kingdom 3 Lord', 16, 0, 0, 11, [566, 557, 558, 559, 563, 561, 560, 562, 564, 565, 556, 75, 566, 557, 558, 559, 563, 561, 560, 562, 564, 565, 556], 252974095, 282733982656809385199, 101808188832305413333600740311040, 202094287720760395806242984971850838801044330730606823174004306608128, 0, 0, 0, 0],
+  ['kingdom_6_lord', 'Roland Deschain', 'Kingdom 6 Lord', 16, 0, 0, 12, [595, 588, 589, 590, 592, 593, 594, 591, 587, 74, 595, 588, 589, 590, 592, 593, 594, 591, 587], 336531220, 287342298667812114677, 101808188832305413333600740311040, 53814683911895065129678863274497930512135910367546384727322740654080, 0, 0, 0, 0],
+  ['knight_3_1', 'Evey Hammond', 'knight 3 1', 17, 0, 0, 11, [548, 547, 501, 586, 502, 507, 497, 144, 523, 544, 545, 191, 177, 548, 547, 501, 586, 502, 507, 497, 144, 523, 544, 545, 191, 177], 252645135, 259674447559775199467, 81446551066139478572059945074688, 202094287720760395806242984971850838801044330730606823174004306608128, 0, 0, 0, 0],
+  ['knight_3_2', 'Eldred Jonas', 'knight 3 2', 16, 0, 0, 11, [176, 516, 518, 501, 506, 337, 191, 448, 112, 176, 516, 518, 501, 506, 337, 191, 448, 112], 150693810963, 285033087843745107194, 119888283513590585418792145958599647370937200, 424619166493213762649458148255034348288168566159377279226952212807680, 0, 0, 0, 0],
+  ['knight_3_3', 'Roy Depape', 'knight 3 3', 16, 0, 0, 11, [176, 515, 519, 501, 506, 337, 191, 514, 448, 143, 176, 515, 519, 501, 506, 337, 191, 514, 448, 143], 176514077716, 298898570518586471678, 143582825287030719385436590269949126325044112, 198513669922099034915830138386238944225808913112508847252413379248128, 0, 0, 0, 0],
+  ['knight_3_4', 'Clay Reynolds', 'knight 3 4', 16, 0, 0, 11, [176, 255, 519, 501, 506, 338, 191, 448, 113, 176, 255, 519, 501, 506, 338, 191, 448, 113], 94758243855, 153509859766017596558, 48804658193270183518858813024551210508615984, 202094293356420794614942133405442942088515929820301377588412492546048, 0, 0, 0, 0],
+  ['knight_3_5', 'Lord Brula', 'knight 3 5', 16, 0, 0, 11, [181, 259, 268, 199, 206, 482, 193, 379, 448], 176514077716, 327729490542291338498, 143582825287030719385436590269949126325044112, 404188706855722926802420170685757916587529860694659120522149152948224, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_6', 'Lord Imirza', 'knight 3 6', 16, 0, 0, 11, [176, 261, 199, 204, 483, 193, 380, 447], 94758243855, 156961872185351345302, 48804658193270183518858813024551210508615984, 187666609078935674226239605043590625297071973186737034538305187741696, 202094444874442320793322603989415366550014997837681912566461587521536, 0, 0, 0],
+  ['knight_3_7', 'Lord Urumuda', 'knight 3 7', 16, 0, 0, 11, [178, 251, 202, 199, 304, 482, 193, 379, 447], 111971799056, 198482840873357973689, 72499199966710317485503257335900689462723152, 319833560023846348733602052934945697640402046361471524849877711323136, 303194244876257220023323910565738981576154289422209059370600125956096, 0, 0, 0],
+  ['knight_3_8', 'Lord Kramuk', 'knight 3 8', 16, 0, 0, 11, [176, 258, 272, 196, 205, 483, 193, 365, 448], 129185354002, 227355458790010066115, 96193741740150451452147701647250168416830048, 289398308541924103467886845558468803066426547591972837473782891282432, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_9', 'Lord Chaurka', 'knight 3 9', 16, 0, 0, 11, [179, 262, 268, 202, 204, 482, 193, 333, 448], 150693810963, 274646665624800181472, 119888283513590585418792145958599647370937200, 272128712889604192705879418954002602524681886581254434499637624700928, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_10', 'Lord Sebula', 'knight 3 0', 16, 0, 0, 11, [180, 268, 272, 199, 203, 482, 193, 380, 366, 448], 176514077716, 311573964868277234964, 143582825287030719385438361157380202441999248, 275812997211954951707977479853768471660238144298316235365629359554560, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_11', 'Lord Tulug', 'knight 3 1', 16, 0, 0, 11, [176, 251, 263, 201, 206, 483, 191, 380, 447, 459, 182], 94758243855, 190410131943147599010, 48804658193270183518858813024551210508615984, 210730029477104973393821612265767731081282373844602690198353993531392, 202094444874442320793322603989415366550014997837681912566461587521536, 0, 0, 0],
+  ['knight_3_12', 'Lord Nasugei', 'knight 3 2', 16, 0, 0, 11, [176, 258, 272, 199, 206, 482, 191, 379, 447], 111971799056, 230825477931704454341, 72499199966710317485503257335900689462723152, 322255768456336782817811995295133027912782031936761861159807413649408, 303194244876257220023323910565738981576154289422209059370600125956096, 0, 0, 0],
+  ['knight_3_13', 'Lord Urubay', 'knight 3 3', 16, 0, 0, 11, [176, 262, 268, 201, 204, 483, 193, 332, 448, 459, 182], 129185354002, 250439797809590007002, 96193741740150451452148587090965706475307616, 323203580248900359177169682166357192582218684605326395421165503905792, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_14', 'Lord Hugu', 'knight 3 4', 16, 0, 0, 11, [178, 268, 268, 199, 205, 482, 193, 366, 448, 459, 182], 150693810963, 375052257729863537982, 119888283513590585418793916846030723487892336, 307617334535534310522911003734608345767831868180637377389899536138240, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_15', 'Lord Tansugai', 'knight 3 5', 16, 0, 0, 11, [181, 259, 268, 199, 206, 483, 380, 366, 448], 176514077716, 312715605370677241081, 143582825287030719385437770861569843736347536, 329211292511744053417615073969915481049911192166677080837543902052352, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_16', 'Lord Tirida', 'knight 3 6', 16, 0, 0, 11, [176, 261, 268, 199, 204, 482, 191, 380, 447, 459, 182], 94758243855, 161567896815188182139, 48804658193270183518858813024551210508615984, 329105953258853022534428866974938797458435719059242103582600531542016, 202094444874442320793322603989415366550014997837681912566461587521536, 0, 0, 0],
+  ['knight_3_17', 'Lord Ulusamai', 'knight 3 7', 16, 0, 0, 11, [178, 251, 268, 202, 206, 482, 191, 365, 448, 459, 182], 111971799056, 192726100344203021477, 72499199966710317485503257335900689462723152, 329841442788601937868535208016689821325586433300992881886497505017856, 303194244876257220023323910565738981576154289422209059370600125956096, 0, 0, 0],
+  ['knight_3_18', 'Lord Karaban', 'knight 3 8', 16, 0, 0, 11, [176, 258, 268, 199, 205, 482, 193, 350, 448, 459, 182], 129185354002, 238863266331796635848, 96193741740150451452148882238870885828133472, 324368568933017892547871298924499280493410874470461743981400581734400, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_19', 'Lord Akadan', 'knight 3 9', 16, 0, 0, 11, [179, 262, 268, 202, 204, 483, 193, 380, 366, 448], 150693810963, 252750153228497436899, 119888283513590585418793621698125544135066480, 325731048325218740580849578645911056819487961454396489634787734061056, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_20', 'Lord Dundush', 'knight 3 0', 16, 0, 0, 11, [180, 268, 272, 199, 203, 482, 193, 380, 448, 459, 182], 176514077716, 309263579755034451184, 143582825287030719385436590269949126325044112, 417036832571535721384678993696960575983590689196619663790825074065408, 431253991545222759047992232229082227275930725429276778655842274639872, 0, 0, 0],
+  ['knight_3_21', 'Lord Klargus', 'knight 3 1', 16, 0, 0, 11, [176, 212, 278, 201, 205, 318, 370, 193, 440], 94758243855, 171937454751639294103, 48782880121787243457198042493391115401560368, 330052167490473955313126373825379528241039819958688568187886650785792, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_3_22', 'Lord Plais', 'knight 3 2', 16, 0, 0, 11, [177, 253, 278, 197, 206, 307, 193, 332, 438], 111971799056, 201951717599907844256, 72477421895227377423841601361025056297189968, 325102335417227911066771745357292568331197593105436924961671708934144, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_3_23', 'Lord Mirchaud', 'knight 3 3', 16, 0, 0, 11, [178, 254, 267, 196, 203, 316, 194, 351, 441], 129185354002, 238884665062524666061, 96171963668667511390486045672374535251296864, 324157901043985470039028048800747167935632834190734021094963039698944, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_24', 'Lord Stamar', 'knight 3 4', 16, 0, 0, 11, [178, 255, 278, 201, 207, 316, 194, 353, 441], 150693810963, 273523000995024702685, 119866505442107645357130489983724014205404016, 323841989075714101024446824462482429849119236822103186670953697378304, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_25', 'Lord Ryis', 'knight 3 5', 16, 0, 0, 11, [180, 213, 275, 202, 204, 319, 194, 354, 352, 439], 176514077716, 301204422347533328639, 143561047215547779323774934295073493159510928, 328893714512968732567946668148509814657824950747612653980147838353408, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_26', 'Lord Meltor', 'knight 3 6', 16, 0, 0, 11, [176, 476, 278, 201, 206, 316, 194, 332, 438], 94758243855, 167321261831841009797, 48782880121787243457197157049675577343082800, 327945775727593473087661347927587461458469527832441235030940466544640, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_3_27', 'Lord Beranz', 'knight 3 7', 16, 0, 0, 11, [176, 259, 278, 201, 205, 316, 194, 370, 352, 438], 111971799056, 193891419944087891117, 72477421895227377423841601361025056297189968, 329421863205104416689837759738454683075572912204305247448345174081536, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_3_28', 'Lord Rafard', 'knight 3 8', 16, 0, 0, 11, [176, 246, 279, 202, 203, 307, 193, 353, 440], 129185354002, 243492960177440890060, 96171963668667511390487816559805611368252000, 330160616431787906482763481632937661491021327678693938866853588762624, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_29', 'Lord Regas', 'knight 3 9', 16, 0, 0, 11, [179, 476, 267, 196, 203, 318, 194, 375, 352, 439], 150693810963, 249294769694670297318, 119866505442107645357130489983724014205404016, 333211484713075463034184072648858029956533030741591681240165729173504, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_30', 'Lord Grainwad', 'knight 3 0', 16, 0, 0, 11, [179, 250, 278, 202, 206, 314, 194, 354, 351, 441], 176514077716, 373888062951859220782, 143561047215547779323776410034599389923640208, 326678762503736179105285189701755497273508796831297214878244201824256, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_31', 'Lord Devlian', 'knight 3 1', 16, 0, 0, 11, [176, 212, 278, 201, 205, 318, 194, 370, 438], 94758243855, 159259824009279320198, 48782880121787243457197157049675577343082800, 251173139218930263549598552869233358866643478038327250846982107824128, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_3_32', 'Lord Rafarch', 'knight 3 2', 16, 0, 0, 11, [177, 253, 278, 197, 206, 307, 193, 332, 441], 111971799056, 228502728806996595920, 72477421895227377423842781952645773708493392, 323629716082442865803980705397848097823688640687927288607872328400896, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_3_33', 'Lord Rochabarth', 'knight 3 3', 16, 0, 0, 11, [178, 254, 267, 196, 203, 319, 194, 352, 440], 129185354002, 272328410192293355748, 96171963668667511390486045672374535251296864, 325731030253771609620851258017547893725389462605340878020955552612352, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_34', 'Lord Delinard', 'knight 3 4', 16, 0, 0, 11, [178, 255, 278, 201, 207, 316, 194, 353, 441], 150693810963, 290841606584152618247, 119866505442107645357130489983724014205404016, 325104061280038528804690029953041000393192288215125566419367534526464, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_35', 'Lord Haringoth', 'knight 3 5', 16, 0, 0, 11, [180, 213, 275, 202, 204, 314, 194, 354, 439], 176514077716, 303535042858802519312, 143561047215547779323775819738789031217988496, 342791562423173487750420679035661196857055914705016077375607664541696, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_36', 'Lord Despin', 'knight 3 6', 16, 0, 0, 11, [176, 476, 278, 201, 206, 318, 194, 332, 352, 440], 94758243855, 147726104251186944134, 48782880121787243457197157049675577343082800, 219049595615825652788821939769956238877462107904401973383996481994752, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_3_37', 'Lord Montewar', 'knight 3 7', 16, 0, 0, 11, [176, 259, 278, 201, 205, 318, 194, 370, 352, 440], 111971799056, 181178877510639850649, 72477421895227377423841601361025056297189968, 331631801637456757079464911712232112364147649856674255737640785543168, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_3_38', 'Lord Clais', 'knight 3 8', 16, 0, 0, 11, [176, 246, 278, 202, 203, 319, 194, 353, 352, 439], 129185354002, 237730591256854319311, 96171963668667511390487226263995252662600288, 329316500810277387347639399838834849698373542163385487282658896510976, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_39', 'Lord Deglan', 'knight 3 9', 16, 0, 0, 11, [179, 476, 267, 196, 203, 316, 194, 370, 439], 150693810963, 241214162977812587742, 119866505442107645357132260871155090322359152, 324789851060850343234693473532588658857983264496967703825371417804800, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_40', 'Lord Tredian', 'knight 3 0', 16, 0, 0, 11, [179, 250, 278, 202, 206, 319, 194, 354, 351, 441], 176514077716, 283922959373572492552, 143561047215547779323776410034599389923640208, 324575779601175854740328002520750228748251412956661612224377392201728, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_3_41', 'Lord Vuldrat', 'knight 3 1', 16, 0, 0, 11, [176, 219, 256, 201, 204, 304, 192, 375, 432], 94758243855, 154640266582824196229, 48782880121787243457198042493391115401560368, 144172555837746981981854653201376038413437044444060806836483168141312, 208834330698816597269759721319400101286798397120378433100340814413824, 0, 0, 0],
+  ['knight_3_42', 'Lord Naldera', 'knight 3 2', 16, 0, 0, 11, [176, 476, 272, 196, 203, 307, 192, 366, 434], 111971799056, 196197242072222312624, 72477421895227377423841601361025056297189968, 327942511321584812285171558245706698789049403356388943367733552087040, 343634064034569796243094796754498254654984119233081295505858865659904, 0, 0, 0],
+  ['knight_3_43', 'Lord Meriga', 'knight 3 3', 16, 0, 0, 11, [179, 246, 267, 196, 203, 313, 193, 365, 435], 129185354002, 244636868985228560578, 96171963668667511390486045672374535251296864, 325526955544024818462734269382011196109643879589358852506920098463744, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_44', 'Lord Khavel', 'knight 3 4', 16, 0, 0, 11, [176, 212, 272, 202, 206, 482, 193, 354, 435], 150693810963, 268882038308382939357, 119866505442107645357130489983724014205404016, 328472410321178622647794219587417278515747010528642433751491895361536, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_45', 'Lord Doru', 'knight 3 5', 16, 0, 0, 11, [179, 476, 265, 202, 203, 309, 193, 354, 433], 176514077716, 301201045745154924801, 143561047215547779323774934295073493159510928, 382599711927716094290261330841445269448867297282065329164866602139648, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_46', 'Lord Belgaru', 'knight 3 6', 16, 0, 0, 11, [176, 258, 256, 196, 203, 482, 192, 375, 432], 94758243855, 175391712360862459030, 48782880121787243457198042493391115401560368, 269704885122913542655715561926774604756102409757302823430088726413312, 208834330698816597269759721319400101286798397120378433100340814413824, 0, 0, 0],
+  ['knight_3_47', 'Lord Ralcha', 'Ralcha', 16, 0, 0, 11, [177, 216, 267, 202, 206, 313, 193, 365, 434], 111971799056, 186968260315243007143, 72477421895227377423842781952645773708493392, 323947193319907975146560728704585921838249756073331488429408140656640, 343634064034569796243094796754498254654984119233081295505858865659904, 0, 0, 0],
+  ['knight_3_48', 'Lord Vlan', 'knight 3 8', 16, 0, 0, 11, [179, 262, 258, 196, 203, 307, 193, 366, 433], 129185354002, 231991897045355143372, 96171963668667511390487521411900432015426144, 323521168621719314175894002210266470967279570690032352730940709011456, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_49', 'Lord Mleza', 'knight 3 9', 16, 0, 0, 11, [176, 476, 265, 202, 203, 310, 193, 365, 433], 150693810963, 270060873090178729209, 119866505442107645357130489983724014205404016, 325838007407721702573230592357768434402130059868820673985950081089536, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_50', 'Lord Nelag', 'knight 3 0', 16, 0, 0, 11, [180, 219, 272, 196, 206, 318, 193, 333, 435], 176514077716, 330029726057256736005, 143561047215547779323776705182504569276466064, 417458056033478343723012937900137569677472295639076315155620987666432, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_51', 'Lord Crahask', 'knight 3 1', 16, 0, 0, 11, [176, 216, 256, 201, 204, 482, 193, 375, 434], 94758243855, 175393963074039989397, 48782880121787243457197157049675577343082800, 326576761821797934105254801735063327094431745590177578890074089586688, 208834330698816597269759721319400101286798397120378433100340814413824, 0, 0, 0],
+  ['knight_3_52', 'Lord Bracha', 'knight 3 2', 16, 0, 0, 11, [176, 476, 272, 196, 203, 307, 192, 365, 434], 111971799056, 225038331490806720708, 72477421895227377423841601361025056297189968, 325100693570960254607819133426178285971918265992555887470394103300096, 343634064034569796243094796754498254654984119233081295505858865659904, 0, 0, 0],
+  ['knight_3_53', 'Lord Druli', 'knight 3 3', 16, 0, 0, 11, [179, 246, 267, 196, 203, 313, 193, 365, 435], 129185354002, 219272624471196002494, 96171963668667511390486045672374535251296864, 334473565516666536017480162707091759666555850951651079329537490681856, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_54', 'Lord Marmun', 'knight 3 4', 16, 0, 0, 11, [176, 212, 272, 202, 206, 316, 193, 366, 435], 150693810963, 282733979346466469098, 119866505442107645357132260871155090322359152, 327628339153234557818132139958223383242973128401528554913486587559936, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_55', 'Lord Gastya', 'knight 3 5', 16, 0, 0, 11, [179, 476, 265, 202, 203, 309, 193, 354, 366, 435], 176514077716, 297762526513159469308, 143561047215547779323774934295073493159510928, 374595953348422365045631071651996895571499175754333700058132279984128, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_56', 'Lord Harish', 'knight 3 6', 16, 0, 0, 11, [176, 258, 256, 196, 203, 313, 192, 365, 432], 94758243855, 143100894225785560184, 48782880121787243457197157049675577343082800, 225684241078504567895091564183708677781217740144090501148795524349952, 208834330698816597269759721319400101286798397120378433100340814413824, 0, 0, 0],
+  ['knight_3_57', 'Lord Taisa', 'Ralcha', 16, 0, 0, 11, [177, 216, 267, 202, 206, 316, 193, 365, 434], 111971799056, 192714840248841034914, 72477421895227377423841601361025056297189968, 270341697740471819572563437813236053431826997412465244260417954381824, 343634064034569796243094796754498254654984119233081295505858865659904, 0, 0, 0],
+  ['knight_3_58', 'Lord Valishin', 'knight 3 8', 16, 0, 0, 11, [179, 262, 258, 196, 203, 307, 193, 365, 434], 129185354002, 223875288984897903802, 96171963668667511390486045672374535251296864, 307406609524671563887231190889191511425679378421012567618993984110592, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_59', 'Lord Rudin', 'knight 3 9', 16, 0, 0, 11, [176, 476, 265, 202, 203, 316, 193, 332, 366, 433], 150693810963, 268893285180615391450, 119866505442107645357131670575344731616707440, 378176568773134603821589203760814229569278068698331589844525874413568, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_3_50', 'Lord Kumipa', 'knight 3 0', 16, 0, 0, 11, [180, 219, 272, 196, 206, 318, 193, 365, 435], 176514077716, 279313513056048499971, 143561047215547779323776410034599389923640208, 417879227614104195834295599374665955027357518167451000886300097118208, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['knight_6_1', 'Eddie Dean', 'knight 6 1', 16, 0, 0, 12, [496, 572, 501, 586, 502, 507, 497, 144, 567, 524, 525, 191, 177, 496, 572, 501, 586, 502, 507, 497, 144, 567, 524, 525, 191, 177], 94758243855, 167328011738007354503, 48804658193270183518859698468266748567093552, 47074671535324687056060739036228964320045828044238368790453233385472, 0, 0, 0, 0],
+  ['knight_6_2', 'Conrad Heyer', 'knight 6 2', 16, 0, 0, 12, [176, 516, 518, 501, 506, 322, 191, 448, 112, 176, 516, 518, 501, 506, 322, 191, 448, 112], 111971799056, 213493321926887789744, 72499199966710317485503257335900689462723152, 40439920033456561597945358041813084131358182384362428651839581847552, 0, 0, 0, 0],
+  ['knight_6_3', 'Brian Etheridge', 'knight 6 3', 16, 0, 0, 12, [176, 515, 519, 501, 506, 337, 191, 514, 448, 143, 176, 515, 519, 501, 506, 337, 191, 514, 448, 143], 129185354002, 228513985601686669522, 96193741740150451452149177386776065180959328, 44020563755352740120319191111988197636917252224764330626132037599232, 0, 0, 0, 0],
+  ['knight_6_4', 'Roger Dascombe', 'knight 6 4', 16, 0, 0, 12, [176, 517, 519, 501, 506, 526, 191, 448, 113, 176, 517, 519, 501, 506, 526, 191, 448, 113], 150693810963, 276950250229595360494, 119888283513590585418792145958599647370937200, 40439945813513388831043255115400245245244153316736239065629326311424, 0, 0, 0, 0],
+  ['knight_6_5', 'Lord Alurb', 'knight 6 5', 16, 0, 0, 12, [181, 259, 268, 199, 206, 482, 193, 379, 448], 176514077716, 290817979189526001914, 143582825287030719385436590269949126325044112, 43072883217832675413846971164247770352654822856504061710598628442112, 0, 0, 0, 0],
+  ['knight_6_6', 'Lord Azrimi', 'knight 6 6', 16, 0, 0, 12, [176, 261, 199, 204, 483, 193, 380, 447], 94758243855, 163880523826198626447, 48804658193270183518858813024551210508615984, 40657314269315717558195383060362548819837055381101059049270936600576, 0, 0, 0, 0],
+  ['knight_6_7', 'Lord Adumuru', 'knight 6 7', 16, 0, 0, 12, [178, 251, 202, 199, 304, 482, 193, 379, 447], 111971799056, 205418363398060678306, 72499199966710317485503257335900689462723152, 40440081153755583477497112477897258333388068056182336697083449311232, 0, 0, 0, 0],
+  ['knight_6_8', 'Lord Kumark', 'knight 6 8', 16, 0, 0, 12, [176, 258, 272, 196, 205, 483, 193, 365, 448], 129185354002, 222748265375033674963, 96193741740150451452147701647250168416830048, 45498285011887990524541756360775161428899737818758252717734505742336, 0, 0, 0, 0],
+  ['knight_6_9', 'Lord Akruach', 'knight 6 9', 16, 0, 0, 12, [179, 262, 268, 202, 204, 482, 193, 333, 448], 150693810963, 282733989248513597684, 119888283513590585418792145958599647370937200, 45184068012061962208566924331682195178008351120998823104899677421568, 0, 0, 0, 0],
+  ['knight_6_10', 'Lord Alubes', 'knight 6 0', 16, 0, 0, 12, [180, 268, 272, 199, 203, 482, 193, 380, 366, 448], 176514077716, 316200261187527787802, 143582825287030719385438361157380202441999248, 42335703980247601472495513040416596160813516263147071873399520231424, 0, 0, 0, 0],
+  ['knight_6_11', 'Lord Gulut', 'knight 6 1', 16, 0, 0, 12, [176, 251, 263, 201, 206, 483, 191, 380, 447, 459, 182], 94758243855, 173117419863604897950, 48804658193270183518858813024551210508615984, 40755935284136219756243146364613843073524871199151685960034301247488, 0, 0, 0, 0],
+  ['knight_6_12', 'Lord Iegusan', 'knight 6 2', 16, 0, 0, 12, [176, 258, 272, 199, 206, 482, 191, 379, 447], 111971799056, 236577686236344551631, 72499199966710317485503257335900689462723152, 43811717575722492146783190313360642850745594388820755316295245758464, 0, 0, 0, 0],
+  ['knight_6_13', 'Lord Yaburu', 'knight 6 3', 16, 0, 0, 12, [176, 262, 268, 201, 204, 483, 193, 332, 448, 459, 182], 129185354002, 258510232926140180693, 96193741740150451452148587090965706475307616, 40759336707730852908126077080566617821181179436037893182879751471104, 0, 0, 0, 0],
+  ['knight_6_14', 'Lord Uguh', 'knight 6 4', 16, 0, 0, 12, [178, 268, 268, 199, 205, 482, 193, 366, 448, 459, 182], 150693810963, 377381750148618859835, 119888283513590585418793916846030723487892336, 42021404255493965728062803500369384433702952864913858804890814382080, 0, 0, 0, 0],
+  ['knight_6_15', 'Lord Iagusnat', 'knight 6 5', 16, 0, 0, 12, [181, 259, 268, 199, 206, 483, 380, 366, 448], 176514077716, 310424385867182512370, 143582825287030719385437770861569843736347536, 46763751100279316544113208827307190022076445887226020053359613968384, 0, 0, 0, 0],
+  ['knight_6_16', 'Lord Adirit', 'knight 6 6', 16, 0, 0, 12, [176, 261, 268, 199, 204, 482, 191, 380, 447, 459, 182], 94758243855, 162712935909126432893, 48804658193270183518858813024551210508615984, 44968453433312986863479806824148506164008119041233364413723950710784, 0, 0, 0, 0],
+  ['knight_6_17', 'Lord Iamasulu', 'knight 6 7', 16, 0, 0, 12, [178, 251, 268, 202, 206, 482, 191, 365, 448, 459, 182], 111971799056, 199646988393824563362, 72499199966710317485503257335900689462723152, 44232918145859836327083130798305821025849038735823258961450207543296, 0, 0, 0, 0],
+  ['knight_6_18', 'Lord Nabarak', 'knight 6 8', 16, 0, 0, 12, [176, 258, 268, 199, 205, 482, 193, 350, 448, 459, 182], 129185354002, 235417987346354862281, 96193741740150451452148882238870885828133472, 44659152391055503794845671562535056987841697089110584234494604083200, 0, 0, 0, 0],
+  ['knight_6_19', 'Lord Nadaka', 'knight 6 9', 16, 0, 0, 12, [179, 262, 268, 202, 204, 483, 193, 380, 366, 448], 150693810963, 256202134828236380393, 119888283513590585418793621698125544135066480, 41285839927491700143932257138100377027209764195934839770963989495808, 0, 0, 0, 0],
+  ['knight_6_20', 'Lord Hsudnud', 'knight 6 0', 16, 0, 0, 12, [180, 268, 272, 199, 203, 482, 193, 380, 448, 459, 182], 176514077716, 315040599662661999861, 143582825287030719385436590269949126325044112, 46021578793011395501392523258938957016912330520703321812523934547968, 0, 0, 0, 0],
+  ['knight_6_21', 'Lord Aedin', 'knight 6 1', 16, 0, 0, 12, [476, 273, 196, 206, 313, 192, 364, 428, 454], 94758243855, 159266572810581058712, 48782880121787243457197157049675577343082800, 325520348711956758425820941970866607741629654063443830221245492756480, 220839931923923709611775653419995372878321772331631610005476127801344, 0, 0, 0],
+  ['knight_6_22', 'Lord Irya', 'knight 6 2', 16, 0, 0, 12, [246, 273, 197, 205, 313, 193, 359, 428, 454], 111971799056, 204275581601477477546, 72477421895227377423842486804740594355667536, 325842866294572784025900131964154083499007216840414351021912707039232, 335419705259313928739110467539828803241279636127429043050166471360512, 0, 0, 0],
+  ['knight_6_23', 'Lord Olaf', 'knight 6 3', 16, 0, 0, 12, [180, 476, 279, 201, 203, 193, 307, 364, 429, 454], 129185354002, 237732850745732195544, 96171963668667511390486045672374535251296864, 323836946460101052730405109634304558875920551794789456573082116292608, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_24', 'Lord Reamald', 'knight 6 4', 16, 0, 0, 12, [179, 251, 273, 196, 206, 193, 313, 332, 429, 454], 150693810963, 244669546504114102497, 119866505442107645357130489983724014205404016, 330160619275574464642144599433233383057555677982958121039787490017280, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_25', 'Lord Turya', 'knight 6 5', 16, 0, 0, 12, [219, 278, 202, 204, 193, 313, 354, 429, 454, 454], 176514077716, 302366349940048003339, 143561047215547779323774934295073493159510928, 430204084462134010595112077236882930332941648454893306468838682918912, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_26', 'Lord Gundur', 'knight 6 6', 16, 0, 0, 12, [262, 273, 201, 203, 313, 192, 350, 428], 94758243855, 162726473104896444551, 48782880121787243457197157049675577343082800, 153334724798622742689052591196693264093474934281153120180981945335808, 220839931923923709611775653419995372878321772331631610005476127801344, 0, 0, 0],
+  ['knight_6_27', 'Lord Harald', 'knight 6 7', 16, 0, 0, 12, [219, 263, 201, 206, 307, 192, 375, 366, 428], 111971799056, 206554412918195277985, 72477421895227377423842781952645773708493392, 172817474690897768755633377771755645494277487593823931687921153736704, 335419705259313928739110467539828803241279636127429043050166471360512, 0, 0, 0],
+  ['knight_6_28', 'Lord Knudarr', 'knight 6 8', 16, 0, 0, 12, [476, 487, 196, 203, 309, 193, 350, 429, 454], 129185354002, 226196895703043867860, 96171963668667511390486045672374535251296864, 418195241615858123842765465763632430103397882948702184980093998202880, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_29', 'Lord Haeda', 'knight 6 9', 16, 0, 0, 12, [180, 262, 265, 197, 206, 316, 193, 182, 458, 359, 429], 150693810963, 266572807699558534390, 119888283513590585418793621698125544135066480, 327206938569858683700917167158493213792568921519194003967939205660672, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_30', 'Lord Turegor', 'knight 6 0', 16, 0, 0, 12, [179, 212, 275, 201, 205, 193, 319, 364, 429], 176514077716, 295460056814234903830, 143561047215547779323776705182504569276466064, 223577998465396208879148048580467958278195955899684750976638592745472, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_31', 'Lord Logarson', 'knight 6 1', 16, 0, 0, 12, [476, 273, 196, 206, 313, 192, 365, 428], 94758243855, 165037948928283273362, 48782880121787243457197157049675577343082800, 340474694085800320731975759774108335411678175525923151460817715593216, 220839931923923709611775653419995372878321772331631610005476127801344, 0, 0, 0],
+  ['knight_6_32', 'Lord Aeric', 'knight 6 2', 16, 0, 0, 12, [246, 273, 197, 205, 313, 192, 359, 428], 111971799056, 260809310644597901523, 72477421895227377423841601361025056297189968, 312250948062261798890398402571037582840773210900517239379657278619648, 335419705259313928739110467539828803241279636127429043050166471360512, 0, 0, 0],
+  ['knight_6_33', 'Lord Faarn', 'knight 6 3', 16, 0, 0, 12, [180, 476, 279, 201, 203, 193, 307, 350, 429], 129185354002, 320805200623014520082, 96171963668667511390486931116090073309774432, 274654486828194887830304432704568870783095090380549615864951756292096, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_34', 'Lord Bulba', 'knight 6 4', 16, 0, 0, 12, [251, 273, 196, 206, 313, 193, 332, 429, 454], 150693810963, 230834487341786287312, 119866505442107645357130489983724014205404016, 324256650995447864455162280521448945208073559384154680041484947816448, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_35', 'Lord Rayeck', 'knight 6 5', 16, 0, 0, 12, [179, 216, 279, 202, 193, 204, 313, 366, 429], 176514077716, 378522262543529216308, 143561047215547779323776705182504569276466064, 365858194695486728800206162773989843229410748374023895434716898131968, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_36', 'Lord Dirigun', 'knight 6 6', 16, 0, 0, 12, [262, 273, 201, 203, 313, 192, 350, 428, 454], 94758243855, 147723851360448405629, 48782880121787243457197157049675577343082800, 258541705386882412665254475170314669621307506690959394062717690052608, 220839931923923709611775653419995372878321772331631610005476127801344, 0, 0, 0],
+  ['knight_6_37', 'Lord Marayirr', 'knight 6 7', 16, 0, 0, 12, [219, 273, 201, 206, 307, 192, 375, 428, 454], 111971799056, 195038693266040206490, 72477421895227377423842781952645773708493392, 328470789298205453139060203702957344350079072095673192043050065461248, 335419705259313928739110467539828803241279636127429043050166471360512, 0, 0, 0],
+  ['knight_6_38', 'Lord Gearth', 'knight 6 8', 16, 0, 0, 12, [476, 487, 196, 203, 309, 193, 375, 366, 428], 129185354002, 214667670746338362564, 96171963668667511390486045672374535251296864, 324888447971654205901366379988581594275026007145220051227016987410432, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_39', 'Lord Surdun', 'knight 6 9', 16, 0, 0, 12, [180, 262, 265, 197, 206, 316, 193, 359, 429, 454], 150693810963, 250429646030550318307, 119866505442107645357131965723249910969533296, 323838643035171141701681864273645962126197606086434616363009747976192, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_40', 'Lord Gerlad', 'knight 6 0', 16, 0, 0, 12, [179, 212, 275, 201, 205, 193, 319, 364, 429, 454], 176514077716, 313880913987251720465, 143561047215547779323774934295073493159510928, 414825249462569502992157323012931626693368074384704914892786904334336, 429779518594341168020445020344397510599009641606321046734029107232768, 0, 0, 0],
+  ['knight_6_41', 'Lord Matheas', 'knight 6 1', 16, 0, 0, 12, [176, 250, 278, 202, 206, 316, 191, 332, 438], 94758243855, 167341543441573224592, 48782880121787243457198042493391115401560368, 272447835513624028062086986973918112941389126230540683519606246080512, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_6_42', 'Lord Gutlans', 'knight 6 2', 16, 0, 0, 12, [178, 255, 279, 202, 206, 307, 191, 333, 352, 438], 111971799056, 196205128873430646944, 72477421895227377423842781952645773708493392, 329527260362793902278976400509311286128985575972295360240002069954560, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_6_43', 'Lord Laruqen', 'knight 6 3', 16, 0, 0, 12, [179, 246, 487, 201, 204, 310, 194, 366, 439], 129185354002, 223886531509554990287, 96171963668667511390486045672374535251296864, 328475724692090444098979225438509435014271992848911204671164254257152, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_44', 'Lord Raichs', 'knight 6 4', 16, 0, 0, 12, [179, 216, 271, 196, 205, 314, 194, 353, 439], 150693810963, 272364441216262307040, 119866505442107645357130489983724014205404016, 329838227769620203232394095342557016725343020088115579384648381235200, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_45', 'Lord Reland', 'knight 6 5', 16, 0, 0, 12, [179, 476, 279, 202, 206, 318, 194, 366, 439], 176514077716, 321980657719011730697, 143561047215547779323774934295073493159510928, 324152880492760448790963890737802313370439894318267502430777379913728, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_46', 'Lord Tarchias', 'knight 6 6', 16, 0, 0, 12, [175, 259, 279, 196, 205, 194, 304, 351, 438], 94758243855, 150036455276333386899, 48782880121787243457197157049675577343082800, 323943907928551180528793380428008779492829325234166194874805037039616, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_6_47', 'Lord Gharmall', 'knight 6 7', 16, 0, 0, 12, [176, 248, 278, 202, 203, 194, 307, 353, 438], 111971799056, 192732860145999206583, 72477421895227377423841601361025056297189968, 329629256248850199773970156862221146342968749770792623773870316322816, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_6_48', 'Lord Talbar', 'knight 6 8', 16, 0, 0, 12, [176, 212, 279, 196, 206, 307, 194, 333, 351, 438], 129185354002, 221605480279931303104, 96171963668667511390486931116090073309774432, 328156502451878724793264577993429751876010368535295664437369279348736, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_49', 'Lord Rimusk', 'knight 6 9', 16, 0, 0, 12, [180, 216, 279, 202, 204, 310, 194, 365, 439], 150693810963, 257358442856576176356, 119866505442107645357132260871155090322359152, 325522094958281259647678693273067763693994913830649638787048210956288, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_50', 'Lord Falsevor', 'knight 6 0', 16, 0, 0, 12, [180, 476, 279, 197, 203, 318, 194, 353, 439], 176514077716, 303517021827772978438, 143561047215547779323776114886694210570814352, 239480178611419007955387803890133578675788153138212573517932079874048, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_51', 'Lord Etrosq', 'knight 6 1', 16, 0, 0, 12, [176, 250, 278, 202, 206, 304, 191, 332, 438], 94758243855, 174239920078312320152, 48782880121787243457197157049675577343082800, 325946512215774909873581305499703130547925351285540663452829338304512, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_6_52', 'Lord Kurnias', 'knight 6 2', 16, 0, 0, 12, [178, 255, 279, 202, 206, 307, 191, 333, 438], 111971799056, 190437143645312422061, 72477421895227377423843077100550953061319248, 324366826692419471702851176705887810252395645242067869619221721776128, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_6_53', 'Lord Tellrog', 'knight 6 3', 16, 0, 0, 12, [179, 246, 487, 201, 204, 319, 194, 352, 439], 129185354002, 231958125523136354510, 96171963668667511390486045672374535251296864, 343640615477544318784613998619686227297864551803653289892897578024960, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_54', 'Lord Tribidan', 'knight 6 4', 16, 0, 0, 12, [179, 216, 271, 196, 205, 314, 194, 353, 439], 150693810963, 282738487341980295389, 119866505442107645357130489983724014205404016, 328893586742195186568633120289042930907829546742677730688087193812992, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_55', 'Lord Gerluchs', 'knight 6 5', 16, 0, 0, 12, [179, 476, 279, 202, 206, 318, 194, 352, 439], 176514077716, 288526790468076572924, 143561047215547779323774934295073493159510928, 359009603944061878485306930180889129413683630577669651336104113078272, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_56', 'Lord Fudreim', 'knight 6 6', 16, 0, 0, 12, [175, 259, 279, 196, 205, 316, 191, 332, 438], 94758243855, 148880145065081700491, 48782880121787243457197157049675577343082800, 324153035643463457195130855414223529896032534087173640348512752238592, 208939745402182868789803397659304953040627947331048917837049369722880, 0, 0, 0],
+  ['knight_6_57', 'Lord Nealcha', 'knight 6 7', 16, 0, 0, 12, [176, 248, 278, 202, 203, 307, 191, 353, 438], 111971799056, 175432272286114290842, 72477421895227377423841601361025056297189968, 324368443290517188635798640300563260310995493476558433216536040701952, 316779532070785427968471458007383475735176525021211207761463810719744, 0, 0, 0],
+  ['knight_6_58', 'Lord Fraichin', 'knight 6 8', 16, 0, 0, 12, [176, 212, 279, 196, 206, 307, 194, 333, 439], 129185354002, 225034949401635913913, 96171963668667511390486045672374535251296864, 276028484734513990533664919061018446304947214112976067082671657844736, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_59', 'Lord Trimbau', 'knight 6 9', 16, 0, 0, 12, [180, 216, 279, 202, 204, 310, 194, 332, 352, 439], 150693810963, 274648896498435326176, 119866505442107645357131965723249910969533296, 330157331028578737022008324891906215317501420776957211799985684742144, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['knight_6_60', 'Lord Reichsin', 'knight 6 0', 16, 0, 0, 12, [180, 476, 279, 197, 203, 318, 194, 354, 439], 176514077716, 280461932045495696656, 143561047215547779323776705182504569276466064, 365012533520006384214823051877551889074460360838346064801355156946944, 424619318739387987147139518355461998429725102711373497685878251716608, 0, 0, 0],
+  ['kingdom_3_pretender', 'Dustum Khan', 'Kingdom 3 Lord', 268435472, 0, 0, 11, [178, 262, 202, 205, 477, 378, 448, 309], 163545617428, 273497113005560941803, 237684487547405261749012661362, 41710256456961798762909186347210205134558708518917286743726826192896, 0, 0, 0, 0],
+  ['kingdom_6_pretender', 'Mutsud Nahk', 'Kingdom 6 Lord', 268435472, 0, 0, 12, [178, 262, 202, 205, 477, 378, 448, 309], 163545617428, 276962628535805256939, 237684487547405261749012661362, 45182397211616978051871069318428745950656838858599166810637798998016, 0, 0, 0, 0],
+  ['knight_3_1_wife', 'Lady Borge', 'knight 3 1 wife', 268435473, 0, 0, 11, [258, 202], 8657306887, 64622218178163954749, 237684487542793575730585272594, 44973285070284358901984866989532886057086610142342782806138439073792, 0, 0, 0, 0],
+  ['knight_6_1_wife', 'Lady Egrob', 'knight 6 1 wife', 268435473, 0, 0, 12, [258, 202], 8657306887, 58865488668830785595, 237684487542793575730585272594, 44864758933822290243287458859461906887922089558141252765015561207808, 0, 0, 0, 0],
+  ['knight_3_2_wife', 'Lady Tuan', 'knight 3 2 wife', 268435473, 0, 0, 11, [258, 202], 8657306887, 57713690855444897850, 237684487542793575730585272594, 40551814330783436755283856226721025332014011902545383626180938170368, 0, 0, 0, 0],
+  ['knight_6_2_wife', 'Lady Naut', 'knight 6 2 wife', 268435473, 0, 0, 12, [258, 202], 8657306887, 68087740301195665469, 237684487542793575730585272594, 42763475325910276457091868327232597907240620946745904328655893430272, 0, 0, 0, 0],
+  ['knight_3_1_daughter', 'Lady Chedina', 'knight 3 1 daughter', 268435473, 0, 0, 11, [262, 202], 8657306887, 58857611768601048123, 237684487542793575730585272594, 40971418018859488687566205028149578975326580623639416423581208281088, 0, 0, 0, 0],
+  ['knight_6_1_daughter', 'Lady Anidehc', 'knight 6 1 daughter', 268435473, 0, 0, 12, [262, 202], 8657306887, 62320875473270270003, 237684487542793575730585272594, 44027197101001583403774534142705234210144246203648146348713005023232, 0, 0, 0, 0],
+  ['knight_3_2_daughter', 'Lady Ayasu', 'knight 3 2 daughter', 268435473, 0, 0, 11, [262, 202], 8657306887, 62325377978751569971, 237684487542793575730585272594, 42973997045394617750994825678202467857631843327304194222383633006592, 0, 0, 0, 0],
+  ['knight_6_2_daughter', 'Lady Usaya', 'knight 6 2 daughter', 268435473, 0, 0, 12, [262, 202], 8657306887, 64631217685142764596, 237684487542793575730585272594, 40966584311566909550747227027004484879556172077760817531121821548544, 0, 0, 0, 0],
+  ['heroes_end', 'heroes end', 'heroes end', 16, 0, 0, 3, [176, 216, 201], 8657306887, 32304350941403959323, 79228162514264900543497371922, 9905182285178344064767380, 0, 0, 0, 0],
+  ['town_1_seneschal', 'Town 1 Seneschal', 'Town 1 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 31152556435135551517, 79228162514264900543497371922, 14665401485689426832719910, 0, 0, 0, 0],
+  ['town_2_seneschal', 'Town 2 Seneschal', 'Town 2 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 28856848724104602648, 79228162514264900543497371922, 14525040200151588279942653, 0, 0, 0, 0],
+  ['town_3_seneschal', 'Town 3 Seneschal', 'Town 3 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 25391316712995973146, 79228162514264900543497371922, 14885157542318555184624589, 0, 0, 0, 0],
+  ['town_4_seneschal', 'Town 4 Seneschal', 'Town 4 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 23091108699804035099, 79228162514264900543497371922, 9687086426439011922078507, 0, 0, 0, 0],
+  ['town_5_seneschal', 'Town 5 Seneschal', 'Town 5 Seneschal', 4112, 0, 0, 3, [257, 196], 8657306887, 28846713429149383707, 79228162514264900543497371922, 172680108503532852499654, 0, 0, 0, 0],
+  ['town_6_seneschal', 'Town 6 Seneschal', 'Town 6 Seneschal', 4112, 0, 0, 3, [255, 201], 8657306887, 31154801632508665881, 79228162514264900543497371922, 19598023948408735923426126, 0, 0, 0, 0],
+  ['town_7_seneschal', 'Town 7 Seneschal', 'Town 7 Seneschal', 4112, 0, 0, 3, [257, 196], 8657306887, 24237273711894354966, 79228162514264900543497371922, 7102138692933061303524, 0, 0, 0, 0],
+  ['town_8_seneschal', 'Town 8 Seneschal', 'Town 8 Seneschal', 4112, 0, 0, 3, [255, 201], 8657306887, 23092232408198573085, 79228162514264900543497371922, 5370843461998517764144302, 0, 0, 0, 0],
+  ['town_9_seneschal', 'Town 9 Seneschal', 'Town 9 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 29999626131213409310, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['town_10_seneschal', 'Town 10 Seneschal', 'Town 10 Seneschal', 4112, 0, 0, 3, [257, 197], 8657306887, 34613565053263172631, 79228162514264900543497371922, 19508317441065773163365982, 0, 0, 0, 0],
+  ['town_11_seneschal', 'Town 11 Seneschal', 'Town 11 Seneschal', 4112, 0, 0, 3, [216, 201], 8657306887, 24237272616679793687, 79228162514264900543497371922, 9700091386810840990954287, 0, 0, 0, 0],
+  ['town_12_seneschal', 'Town 12 Seneschal', 'Town 12 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 30007518434270666780, 79228162514264900543497371922, 14600634961889564965432450, 0, 0, 0, 0],
+  ['town_13_seneschal', 'Town 13 Seneschal', 'Town 13 Seneschal', 4112, 0, 0, 3, [257, 196], 8657306887, 30009758134081446933, 79228162514264900543497371922, 10070704912365103131487578, 0, 0, 0, 0],
+  ['town_14_seneschal', 'Town 14 Seneschal', 'Town 14 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 28847838222021060639, 79228162514264900543497371922, 5376617281758122506210053, 0, 0, 0, 0],
+  ['town_15_seneschal', 'Town 15 Seneschal', 'Town 14 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 31161564734971467799, 79228162514264900543497371922, 5376617281758122506210053, 0, 0, 0, 0],
+  ['town_16_seneschal', 'Town 16 Seneschal', 'Town 14 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 28845580930024232991, 79228162514264900543497371922, 5376617281758122506210053, 0, 0, 0, 0],
+  ['town_17_seneschal', 'Town 17 Seneschal', 'Town 14 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 27699412627980570645, 79228162514264900543497371922, 5376617281758122506210053, 0, 0, 0, 0],
+  ['town_18_seneschal', 'Town 18 Seneschal', 'Town 14 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 24240656902735811609, 79228162514264900543497371922, 5376617281758122506210053, 0, 0, 0, 0],
+  ['castle_1_seneschal', 'Castle 1 Seneschal', 'Castle 1 Seneschal', 4112, 0, 0, 3, [248, 199], 8657306887, 23093364904104581148, 79228162514264900543497371922, 19598023948408735923426126, 0, 0, 0, 0],
+  ['castle_2_seneschal', 'Castle 2 Seneschal', 'Castle 2 Seneschal', 4112, 0, 0, 3, [214, 196], 8657306887, 32314480742020173853, 79228162514264900543497371922, 9700091386810840990954287, 0, 0, 0, 0],
+  ['castle_3_seneschal', 'Castle 3 Seneschal', 'Castle 3 Seneschal', 4112, 0, 0, 3, [260, 202], 8657306887, 24242905404013568031, 79228162514264900543497371922, 10070704912365103131487578, 0, 0, 0, 0],
+  ['castle_4_seneschal', 'Castle 4 Seneschal', 'Castle 4 Seneschal', 4112, 0, 0, 3, [245, 196], 8657306887, 34618066451714561045, 79228162514264900543497371922, 5370843461998517764144302, 0, 0, 0, 0],
+  ['castle_5_seneschal', 'Castle 5 Seneschal', 'Castle 5 Seneschal', 4112, 0, 0, 3, [257, 199], 8657306887, 33457270240541956118, 79228162514264900543497371922, 14885157542318555184624589, 0, 0, 0, 0],
+  ['castle_6_seneschal', 'Castle 6 Seneschal', 'Castle 6 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 26547628013020795924, 79228162514264900543497371922, 14525040200151588279942653, 0, 0, 0, 0],
+  ['castle_7_seneschal', 'Castle 7 Seneschal', 'Castle 7 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 28846709027870104606, 79228162514264900543497371922, 14600634961889564965432450, 0, 0, 0, 0],
+  ['castle_8_seneschal', 'Castle 8 Seneschal', 'Castle 8 Seneschal', 4112, 0, 0, 3, [260, 199], 8657306887, 32312232245045777439, 79228162514264900543497371922, 14665401485689426832719910, 0, 0, 0, 0],
+  ['castle_9_seneschal', 'Castle 9 Seneschal', 'Castle 9 Seneschal', 4112, 0, 0, 3, [216, 202], 8657306887, 30007508529002347543, 79228162514264900543497371922, 9687086426439011922078507, 0, 0, 0, 0],
+  ['castle_10_seneschal', 'Castle 10 Seneschal', 'Castle 10 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 23083223002403339294, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['castle_11_seneschal', 'Castle 11 Seneschal', 'Castle 11 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 31154807131138445336, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['castle_12_seneschal', 'Castle 2 Seneschal', 'Castle 2 Seneschal', 4112, 0, 0, 3, [214, 196], 8657306887, 34615816851998929940, 79228162514264900543497371922, 9700091386810840990954287, 0, 0, 0, 0],
+  ['castle_13_seneschal', 'Castle 3 Seneschal', 'Castle 3 Seneschal', 4112, 0, 0, 3, [260, 202], 8657306887, 32306595041404546076, 79228162514264900543497371922, 10070704912365103131487578, 0, 0, 0, 0],
+  ['castle_14_seneschal', 'Castle 4 Seneschal', 'Castle 4 Seneschal', 4112, 0, 0, 3, [245, 196], 8657306887, 34621445253102592031, 79228162514264900543497371922, 5370843461998517764144302, 0, 0, 0, 0],
+  ['castle_15_seneschal', 'Castle 5 Seneschal', 'Castle 5 Seneschal', 4112, 0, 0, 3, [257, 199], 8657306887, 26544249212722246679, 79228162514264900543497371922, 14885157542318555184624589, 0, 0, 0, 0],
+  ['castle_16_seneschal', 'Castle 6 Seneschal', 'Castle 6 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 23085473711304766489, 79228162514264900543497371922, 14525040200151588279942653, 0, 0, 0, 0],
+  ['castle_17_seneschal', 'Castle 7 Seneschal', 'Castle 7 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 26548753920442788893, 79228162514264900543497371922, 14600634961889564965432450, 0, 0, 0, 0],
+  ['castle_18_seneschal', 'Castle 8 Seneschal', 'Castle 8 Seneschal', 4112, 0, 0, 3, [260, 199], 8657306887, 33460652345823098910, 79228162514264900543497371922, 14665401485689426832719910, 0, 0, 0, 0],
+  ['castle_19_seneschal', 'Castle 9 Seneschal', 'Castle 9 Seneschal', 4112, 0, 0, 3, [216, 202], 8657306887, 27696042617322109974, 79228162514264900543497371922, 9687086426439011922078507, 0, 0, 0, 0],
+  ['castle_20_seneschal', 'Castle 20 Seneschal', 'Castle 20 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 29999634935899512860, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['castle_21_seneschal', 'Castle 11 Seneschal', 'Castle 11 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 24242901013478007830, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['castle_22_seneschal', 'Castle 2 Seneschal', 'Castle 2 Seneschal', 4112, 0, 0, 3, [214, 196], 8657306887, 25395828018870510620, 79228162514264900543497371922, 9700091386810840990954287, 0, 0, 0, 0],
+  ['castle_23_seneschal', 'Castle 3 Seneschal', 'Castle 3 Seneschal', 4112, 0, 0, 3, [260, 202], 8657306887, 26552125022028200987, 79228162514264900543497371922, 10070704912365103131487578, 0, 0, 0, 0],
+  ['castle_24_seneschal', 'Castle 4 Seneschal', 'Castle 4 Seneschal', 4112, 0, 0, 3, [245, 196], 8657306887, 27692664920820706324, 79228162514264900543497371922, 5370843461998517764144302, 0, 0, 0, 0],
+  ['castle_25_seneschal', 'Castle 5 Seneschal', 'Castle 5 Seneschal', 4112, 0, 0, 3, [257, 199], 8657306887, 27700546218020075541, 79228162514264900543497371922, 14885157542318555184624589, 0, 0, 0, 0],
+  ['castle_26_seneschal', 'Castle 6 Seneschal', 'Castle 6 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 33458399446499877913, 79228162514264900543497371922, 14525040200151588279942653, 0, 0, 0, 0],
+  ['castle_27_seneschal', 'Castle 7 Seneschal', 'Castle 7 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 27701663319690602525, 79228162514264900543497371922, 14600634961889564965432450, 0, 0, 0, 0],
+  ['castle_28_seneschal', 'Castle 8 Seneschal', 'Castle 8 Seneschal', 4112, 0, 0, 3, [260, 199], 8657306887, 27698292228847849494, 79228162514264900543497371922, 14665401485689426832719910, 0, 0, 0, 0],
+  ['castle_29_seneschal', 'Castle 9 Seneschal', 'Castle 9 Seneschal', 4112, 0, 0, 3, [216, 202], 8657306887, 28846706828849992735, 79228162514264900543497371922, 9687086426439011922078507, 0, 0, 0, 0],
+  ['castle_30_seneschal', 'Castle 20 Seneschal', 'Castle 20 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 31163806638109910042, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['castle_31_seneschal', 'Castle 11 Seneschal', 'Castle 11 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 27697164126694429725, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['castle_32_seneschal', 'Castle 2 Seneschal', 'Castle 2 Seneschal', 4112, 0, 0, 3, [214, 196], 8657306887, 25394698816132768797, 79228162514264900543497371922, 9700091386810840990954287, 0, 0, 0, 0],
+  ['castle_33_seneschal', 'Castle 3 Seneschal', 'Castle 3 Seneschal', 4112, 0, 0, 3, [260, 202], 8657306887, 30000750940196468756, 79228162514264900543497371922, 10070704912365103131487578, 0, 0, 0, 0],
+  ['castle_34_seneschal', 'Castle 4 Seneschal', 'Castle 4 Seneschal', 4112, 0, 0, 3, [245, 196], 8657306887, 33459520942985211933, 79228162514264900543497371922, 5370843461998517764144302, 0, 0, 0, 0],
+  ['castle_35_seneschal', 'Castle 5 Seneschal', 'Castle 5 Seneschal', 4112, 0, 0, 3, [257, 199], 8657306887, 25390198516119264285, 79228162514264900543497371922, 14885157542318555184624589, 0, 0, 0, 0],
+  ['castle_36_seneschal', 'Castle 6 Seneschal', 'Castle 6 Seneschal', 4112, 0, 0, 3, [248, 202], 8657306887, 33459526439471706134, 79228162514264900543497371922, 14525040200151588279942653, 0, 0, 0, 0],
+  ['castle_37_seneschal', 'Castle 7 Seneschal', 'Castle 7 Seneschal', 4112, 0, 0, 3, [254, 197], 8657306887, 34613565051110448157, 79228162514264900543497371922, 14600634961889564965432450, 0, 0, 0, 0],
+  ['castle_38_seneschal', 'Castle 8 Seneschal', 'Castle 8 Seneschal', 4112, 0, 0, 3, [260, 199], 8657306887, 28853469923796603933, 79228162514264900543497371922, 14665401485689426832719910, 0, 0, 0, 0],
+  ['castle_39_seneschal', 'Castle 9 Seneschal', 'Castle 9 Seneschal', 4112, 0, 0, 3, [216, 202], 8657306887, 31162690632736076824, 79228162514264900543497371922, 9687086426439011922078507, 0, 0, 0, 0],
+  ['castle_40_seneschal', 'Castle 20 Seneschal', 'Castle 20 Seneschal', 4112, 0, 0, 3, [260, 196], 8657306887, 32313353741529020437, 79228162514264900543497371922, 5141587324303932002633040, 0, 0, 0, 0],
+  ['town_1_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3407997, 0, 1, [248, 199], 8657306887, 33464019051501089821, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_2_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3407998, 0, 1, [245, 201], 8657306887, 26548747323375122457, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_3_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3407999, 0, 1, [214, 199], 8657306887, 35769864259736982553, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_4_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408000, 0, 1, [248, 199], 8657306887, 32312227843777002526, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_5_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408001, 0, 1, [245, 201], 8657306887, 35772114958960059414, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_6_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408002, 0, 1, [257, 202], 8657306887, 25391322208408727578, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_7_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408003, 0, 1, [260, 201], 8657306887, 33462904144559890458, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_8_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408004, 0, 1, [245, 199], 8657306887, 34612442454040795159, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_9_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408005, 0, 1, [260, 202], 8657306887, 24240659103907605526, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_10_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408006, 0, 1, [214, 201], 8657306887, 25394703218474246171, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_11_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408007, 0, 1, [248, 199], 8657306887, 30001883427514642458, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_12_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408008, 0, 1, [257, 199], 8657306887, 33467396749072032793, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_13_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408009, 0, 1, [248, 201], 8657306887, 24246280909011047446, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_14_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408010, 0, 1, [260, 199], 8657306887, 31161560331560441886, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_15_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408011, 0, 1, [260, 199], 8657306887, 35772122649099009046, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_16_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408012, 0, 1, [219, 199], 8657306887, 33465154843790301206, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_17_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408013, 0, 1, [260, 199], 8657306887, 25392450316996213789, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_18_arena_master', 'Tournament Master', 'Tournament Master', 32784, 3408014, 0, 1, [260, 199], 8657306887, 33460649050512579610, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_1_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [245, 202], 8657306887, 31161561437520811032, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_2_armorer', 'Armorer', 'Armorer', 36881, 0, 0, 1, [243, 287], 8657306887, 32307731939653087259, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_3_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [42, 199], 8657306887, 25387946713073870874, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_4_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [255, 202], 21542208775, 32307724239848363033, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_5_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [245, 201], 21542208775, 32309972737906993176, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_6_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [219, 201], 21542208775, 31153684538357472276, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_7_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [257, 197], 21542208775, 32307725339368379412, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_8_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [260, 202], 21542208775, 27697169615666827293, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_9_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [254, 201], 21542208775, 27699421420850271262, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_10_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [257, 199], 21542208775, 28847839325826612248, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_11_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [219, 202], 21542208775, 24242904310938095644, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_12_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [255, 201], 21542208775, 30004128629181676575, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_13_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [216, 199], 21542208775, 34616944946642440217, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_14_armorer', 'Armorer', 'Armorer', 36881, 0, 0, 1, [243, 289], 21542208775, 31160436638194096148, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_15_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [254, 202], 21542208775, 35765362856990632981, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_16_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [219, 201], 21542208775, 32304345440623554586, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_17_armorer', 'Armorer', 'Armorer', 36880, 0, 0, 1, [219, 199], 21542208775, 27699414823774217236, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_18_armorer', 'Armorer', 'Armorer', 36881, 0, 0, 1, [243, 289], 21542208775, 28853468827506201628, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_1_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36881, 0, 0, 1, [245, 199, 287], 8657306887, 28854596921067595806, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_2_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [244, 201], 21542208775, 32305468041990265880, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_3_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [219, 199], 21542208775, 34610189551497411612, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_4_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [244, 199], 21542208775, 29998505728865753108, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_5_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [257, 195], 21542208775, 30000763025159650328, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_6_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [245, 199], 21542208775, 26545366319750992926, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_7_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [244, 199], 21542208775, 26543117821701813269, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_8_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36881, 0, 0, 1, [243, 195, 287], 21542208775, 33458392847274242074, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_9_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [257, 202], 21542208775, 28848957531305828378, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_10_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [245, 199], 21542208775, 28857968023717302299, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_11_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [216, 196], 21542208775, 23082104801228517403, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_12_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [244, 199], 21542208775, 30003012624884726810, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_13_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [42, 195], 21542208775, 32309974940156710941, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_14_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [43, 195], 21542208775, 35765362853763114015, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_15_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [216, 196], 21542208775, 28856845423422238747, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_16_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [244, 199], 21542208775, 25393578412713469975, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_17_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [44, 195], 21542208775, 32309978240836992023, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_18_weaponsmith', 'Weaponsmith', 'Weaponsmith', 36880, 0, 0, 1, [245, 195], 21542208775, 29998504629358327830, 2814749767106560, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_1_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589913, 0, 1, [249, 195], 8657306887, 32304347637495131163, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_2_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589914, 0, 1, [249, 202], 8657306887, 29999626137662157853, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_3_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589915, 0, 1, [243, 199], 8657306887, 35775502557510655004, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_4_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589916, 0, 1, [249, 202], 8657306887, 33460650145729246239, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_5_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589917, 0, 1, [249, 199], 8657306887, 33459527549720755227, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_6_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589918, 0, 1, [243, 199], 8657306887, 31163814331475324948, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_7_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589919, 0, 1, [243, 202, 289], 8657306887, 25386815315619380245, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_8_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589920, 0, 1, [249, 202], 8657306887, 25394701008718822422, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_9_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589921, 0, 1, [243, 201], 8657306887, 33462898641635135516, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_10_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589922, 0, 1, [243, 199], 8657306887, 25389068212793015326, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_11_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589923, 0, 1, [243, 201], 8657306887, 27701665519785505812, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_12_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589924, 0, 1, [249, 199], 8657306887, 32315606638714184730, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_13_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589925, 0, 1, [243, 199, 289], 8657306887, 35763112151317767195, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_14_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589926, 0, 1, [244, 202], 8657306887, 24237270412292029471, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_15_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589927, 0, 1, [243, 201], 8657306887, 28857970222741612575, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_16_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589928, 0, 1, [249, 199], 8657306887, 35764233655326634015, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_17_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32785, 589929, 0, 1, [243, 199, 289], 8657306887, 24246285305975430167, 79228162514264900543497371922, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_18_tavernkeeper', 'Tavern Keeper', 'Tavern Keeper', 32784, 589930, 0, 1, [244, 202], 8657306887, 30000763034832756766, 79228162514264900543497371922, 33849922949209616891772928, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_1_merchant', 'Merchant', 'Merchant', 36880, 589931, 0, 1, [248, 202], 8657306887, 26543120018567094301, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_2_merchant', 'Merchant', 'Merchant', 36880, 589932, 0, 1, [249, 202], 8657306887, 35765370553562590239, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_3_merchant', 'Merchant', 'Merchant', 36881, 589933, 0, 1, [240, 202, 287], 8657306887, 35769862063938103324, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_4_merchant', 'Merchant', 'Merchant', 36880, 589934, 0, 1, [249, 202], 8657306887, 33467397853956566044, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_5_merchant', 'Merchant', 'Merchant', 36880, 589935, 0, 1, [214, 202], 8657306887, 26549878716554568728, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_6_merchant', 'Merchant', 'Merchant', 36881, 589936, 0, 1, [243, 202], 8657306887, 28851217024477582360, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_7_merchant', 'Merchant', 'Merchant', 36880, 589937, 0, 1, [257, 202], 8657306887, 28847829434520066070, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_8_merchant', 'Merchant', 'Merchant', 36880, 589938, 0, 1, [249, 202], 8657306887, 34610197254509718556, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_9_merchant', 'Merchant', 'Merchant', 36880, 589939, 0, 1, [249, 202], 8657306887, 24236143415017891862, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_10_merchant', 'Merchant', 'Merchant', 36880, 589940, 0, 1, [257, 202], 8657306887, 28856841031824461849, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_11_merchant', 'Merchant', 'Merchant', 36880, 589941, 0, 1, [249, 202], 8657306887, 24235025203107747863, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_12_merchant', 'Merchant', 'Merchant', 36881, 589942, 0, 1, [243, 202, 299], 8657306887, 33457269146391700511, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_13_merchant', 'Merchant', 'Merchant', 36881, 589943, 0, 1, [240, 202, 287], 8657306887, 34620318248313318421, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_14_merchant', 'Merchant', 'Merchant', 36880, 589944, 0, 1, [249, 202], 8657306887, 27700547316455863319, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_15_merchant', 'Merchant', 'Merchant', 36880, 589945, 0, 1, [249, 202], 8657306887, 33465148249936515095, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_16_merchant', 'Merchant', 'Merchant', 36881, 589946, 0, 1, [243, 202, 299], 8657306887, 29999636028965550108, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_17_merchant', 'Merchant', 'Merchant', 36881, 589947, 0, 1, [240, 202, 287], 8657306887, 34611318744569379865, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_18_merchant', 'Merchant', 'Merchant', 36880, 589948, 0, 1, [249, 202], 8657306887, 23092241196772257817, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['salt_mine_merchant', 'Barezan', 'Barezan', 4112, 65557, 0, 1, [249, 202], 8657306887, 35773248551161723935, 2814749767106560, 14896815888715710909496758, 0, 0, 0, 0],
+  ['town_1_horse_merchant', 'Horse Merchant', 'Town 1 Horse Merchant', 36881, 0, 0, 1, [241, 197, 299], 8657306887, 28851210431704881177, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_2_horse_merchant', 'Horse Merchant', 'Town 2 Horse Merchant', 36880, 0, 0, 1, [245, 201], 21542208775, 27699420327786342423, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_3_horse_merchant', 'Horse Merchant', 'Town 3 Horse Merchant', 36880, 0, 0, 1, [214, 199], 21542208775, 34621445258471297048, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_4_horse_merchant', 'Horse Merchant', 'Town 4 Horse Merchant', 36880, 0, 0, 1, [257, 201], 21542208775, 30007507435928971292, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_5_horse_merchant', 'Horse Merchant', 'Town 5 Horse Merchant', 36881, 0, 0, 1, [240, 196, 290], 21542208775, 31160432231554512917, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_6_horse_merchant', 'Horse Merchant', 'Town 6 Horse Merchant', 36880, 0, 0, 1, [248, 199], 21542208775, 34611314355110703125, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_7_horse_merchant', 'Horse Merchant', 'Town 7 Horse Merchant', 36880, 0, 0, 1, [248, 202], 21542208775, 25386819719031443484, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_8_horse_merchant', 'Horse Merchant', 'Town 8 Horse Merchant', 36880, 0, 0, 1, [248, 199], 21542208775, 25398080918192675866, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_9_horse_merchant', 'Horse Merchant', 'Town 9 Horse Merchant', 36880, 0, 0, 1, [257, 196], 21542208775, 25395826912910146581, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_10_horse_merchant', 'Horse Merchant', 'Town 10 Horse Merchant', 36881, 0, 0, 1, [241, 197, 287], 21542208775, 25395831308819649564, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_11_horse_merchant', 'Horse Merchant', 'Town 11 Horse Merchant', 36880, 0, 0, 1, [214, 202], 21542208775, 31160427839951501339, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_12_horse_merchant', 'Horse Merchant', 'Town 12 Horse Merchant', 36880, 0, 0, 1, [216, 199], 21542208775, 26541997410762127388, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_13_horse_merchant', 'Horse Merchant', 'Town 13 Horse Merchant', 36880, 0, 0, 1, [248, 201], 21542208775, 33469649652691263518, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_14_horse_merchant', 'Horse Merchant', 'Town 14 Horse Merchant', 36881, 0, 0, 1, [242, 197, 289], 21542208775, 25399204611561118743, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_15_horse_merchant', 'Horse Merchant', 'Town 15 Horse Merchant', 36880, 0, 0, 1, [214, 202], 21542208775, 26551000222703570965, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_16_horse_merchant', 'Horse Merchant', 'Town 16 Horse Merchant', 36880, 0, 0, 1, [216, 199], 21542208775, 34613563958050715669, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_17_horse_merchant', 'Horse Merchant', 'Town 17 Horse Merchant', 36880, 0, 0, 1, [248, 201], 21542208775, 31154804942853656602, 2814749767106560, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['town_18_horse_merchant', 'Horse Merchant', 'Town 18 Horse Merchant', 36881, 0, 0, 1, [242, 197, 289], 21542208775, 24233900407004360735, 2814749767106560, 6277101735386680763835789423207700266025304654080926285824, 100994564883972860010410573385412030970083664225834201297165863616512, 0, 0, 0],
+  ['town_1_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [212, 202], 8657306887, 35765361759625433113, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_2_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [253, 196], 8657306887, 33464025649646691348, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_3_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [254, 202], 8657306887, 31151421743427514394, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_4_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [219, 197], 8657306887, 35766485460499593237, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_5_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [213, 196], 8657306887, 23082104806603512862, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_6_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [255, 201], 8657306887, 34622576652707718166, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_7_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [476, 196], 8657306887, 23091112002631782425, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_8_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [255, 201], 8657306887, 24238398516590825496, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_9_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [212, 202], 8657306887, 29998507935407299606, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_10_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [257, 197], 8657306887, 28852340729658235925, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_11_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [216, 201], 8657306887, 25392443718851653661, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_12_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [255, 202], 8657306887, 28853465526826984470, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_13_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [213, 196], 8657306887, 25390193013191371804, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_14_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [254, 197], 8657306887, 25394705408908615706, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_15_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [216, 201], 8657306887, 25390190814159727637, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_16_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [219, 202], 8657306887, 31160439931353988121, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_17_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [213, 196], 8657306887, 23093362699715763227, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['town_18_mayor', 'Guild Master', 'Guild Master', 32784, 0, 0, 3, [254, 197], 8657306887, 35775492657607898136, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 350374179250903155475137752373466748865365116526899773157531744993280, 0, 0, 0],
+  ['village_1_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 296], 8657306887, 31159306332721410078, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_2_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 24242899907534415898, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_3_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 35774368951358745622, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_4_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 297], 8657306887, 31161560331563596825, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_5_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195], 8657306887, 35770997850861756436, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_6_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 31155931933688488990, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_7_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 201], 8657306887, 28857972426062985236, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_8_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195, 296], 8657306887, 28848955336577541150, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_9_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 297], 8657306887, 34614700851989601300, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_10_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 23084353306805430301, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_11_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 24246284213978947609, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_12_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 35763117653172972565, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_13_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 29999629435112812564, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_14_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 29998506827301539865, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_15_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 296], 8657306887, 25396950617025444884, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_16_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 303], 8657306887, 24246277605105361949, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_17_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 201, 291], 8657306887, 24239526605857247260, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_18_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 303], 8657306887, 28855720630542161943, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_19_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 32305474637984197658, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_20_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 303], 8657306887, 27696041519961109532, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_21_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 27693787529715152924, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_22_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 201, 291], 8657306887, 27705049815498905623, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_23_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 296], 8657306887, 26547617018977215509, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_24_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 30007517325094310941, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_25_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 195], 8657306887, 34612440253945903127, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_26_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 28848964131590525982, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_27_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195, 296], 8657306887, 27700545127099431957, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_28_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 27694914519468894231, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_29_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 23086611705838456863, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_30_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 28847840430704840727, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_31_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 25391324407435129879, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_32_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 24241772905967412251, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_33_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 26540864924519780378, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_34_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 23080978899176287253, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_35_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 28846712332854784031, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_36_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 26540867118179578906, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_37_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 25398084211358858263, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_38_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 30004140727037088794, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_39_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 25396949513214644249, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_40_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 28855710724208490519, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_41_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 25386815318839553044, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_42_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 28857973523423983644, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_43_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 33465153746429309983, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_44_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 34614697551310381085, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_45_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 25386815314544584724, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_46_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 29998507925741526047, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_47_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 25389070417180776476, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_48_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 26545367421418500122, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_49_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 201], 8657306887, 30008642133006773270, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_50_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 34613566148477734936, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_51_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 31159311833499720732, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_52_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 27693782021417493525, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_53_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 296], 8657306887, 27698292219183126548, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_54_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 31159305240732264476, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_55_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195], 8657306887, 31157055635638481942, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_56_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 35767622357679635478, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_57_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195, 296], 8657306887, 33461772741723056156, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_58_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 195], 8657306887, 35772114951454356504, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_59_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 28853465527896535069, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_60_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 34620329244505434132, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_61_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 23085480310522008604, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_62_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 35774373349409452063, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_63_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 296], 8657306887, 27697169615664733212, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_64_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 30009765828515355676, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_65_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 195], 8657306887, 31163815429905872923, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_66_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 30007509636024919069, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_67_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195, 296], 8657306887, 23091104306054589467, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_68_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 31157061128906891285, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_69_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 23093363798151549974, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_70_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 28853469930239059990, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_71_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 35768747150559701015, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_72_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 33459516542791211038, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_73_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199, 296], 8657306887, 32314482943193015322, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_74_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 34622572251445220378, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_75_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195], 8657306887, 25387947810446408727, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_76_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 195, 297], 8657306887, 24238398514440206365, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_77_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 195, 296], 8657306887, 24238405112583715864, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_78_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 23087735406711561241, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_79_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 31151425032301859868, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_80_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195, 297], 8657306887, 25387947817961544735, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_81_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 35767621248496979995, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_82_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 35763108854925128734, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_83_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 195, 297], 8657306887, 30010885137793840156, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_84_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201, 291], 8657306887, 35769874153196252187, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_85_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 30009758140531235866, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_86_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 199], 8657306887, 25393569611249646619, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_87_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 32312227844847595550, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_88_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [219, 199], 8657306887, 30008642127638068246, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_89_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [248, 201], 8657306887, 23080972302101273630, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['village_90_elder', 'Village Elder', 'village 1 elder', 36880, 0, 0, 1, [247, 195], 8657306887, 33458391745621421082, 2814749767106560, 350479306679682907763991430065577978492358997186015326721108485341184, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['merchants_end', 'merchants end', 'merchants end', 16, 0, 0, 1, [], 8657306887, 23089988306046313503, 2814749767106560, 0, 0, 0, 0, 0],
+  ['zendar_chest', 'Zendar Chest', 'Zendar Chest', 48, 0, 0, 3, [], 77376783623, 86545755477197788224, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['tutorial_chest_1', 'Melee Weapons Chest', 'Melee Weapons Chest', 48, 0, 0, 3, [161, 162, 163, 164, 165], 77376783623, 80789016063659551809, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['tutorial_chest_2', 'Ranged Weapons Chest', 'Ranged Weapons Chest', 48, 0, 0, 3, [168, 166, 169, 167, 170], 77376783623, 69256426603532055615, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['temp_array_a', 'temp array a', 'temp array a', 48, 0, 0, 3, [], 77376783623, 81925051260105456706, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['temp_array_b', 'temp array b', 'temp array b', 48, 0, 0, 3, [], 77376783623, 84244407270444701767, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['temp_array_c', 'temp array c', 'temp array c', 48, 0, 0, 3, [], 77376783623, 76164950632014346309, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['stack_selection_amounts', 'stack selection amounts', 'stack selection amounts', 48, 0, 0, 3, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['stack_selection_ids', 'stack selection ids', 'stack selection ids', 48, 0, 0, 3, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['notification_menu_types', 'notification menu types', 'notification menu types', 48, 0, 0, 3, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['notification_menu_var1', 'notification menu var1', 'notification menu var1', 48, 0, 0, 3, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['notification_menu_var2', 'notification menu var2', 'notification menu var2', 48, 0, 0, 3, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['banner_background_color_array', 'banner background color array', 'banner background color array', 48, 0, 0, 3, [], 67372295, 0, 79228162514264900543497371922, 0, 0, 0, 0, 0],
+  ['local_merchant', 'Local Merchant', 'Local Merchants', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 50779270018850922545, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['tax_rebel', 'Peasant Rebel', 'Peasant Rebels', 2097152, 0, 0, 1, [336, 337, 387, 335, 323, 451, 297, 296, 296, 245, 248, 201, 195], 17247241479, 71560017812927883325, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['trainee_peasant', 'Peasant', 'Peasants', 2097152, 0, 0, 1, [336, 337, 387, 335, 323, 451, 297, 296, 296, 245, 248, 201, 195], 17247241479, 70401475609171665993, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['fugitive', 'Nervous Man', 'Nervous Men', 3145728, 0, 0, 1, [246, 245, 248, 250, 251, 196, 201, 197, 195, 291, 297, 368, 453], 111736528159, 219281594276312725687, 209592159951815232659939616467994128588734738, 215679573343929708790656354630479825124173275073312464315590434095104, 323414179522632286157317401328437135145152580963102441269510210060288, 0, 0, 0],
+  ['spy', 'Ordinary Townsman', 'Ordinary Townsmen', 28312576, 0, 0, 3, [372, 257, 202, 178, 191], 85966720775, 169650754255987040397, 79228162514264900543497371922, 215679573343929708790656354630479825124173275073312464315590434095104, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['spy_partner', 'Unremarkable Townsman', 'Unremarkable Townsmen', 28312576, 0, 0, 3, [368, 257, 202, 178, 191], 43017047815, 173103881574767801489, 79228162514264900543497371922, 107839786675327149611988294282401302429624697383150174391175993098240, 429779518619449574961991743399740668291840307270730468511885245284352, 0, 0, 0],
+  ['quick_battle_6_player', 'quick battle 6 player', 'quick battle 6 player', 16, 0, 0, 9, [256, 201, 204, 304, 368, 464, 186, 413], 94758243855, 163863626531479892113, 48782880121787243457197157049675577343082800, 9676331977268497016120829, 0, 0, 0, 0],
+  ['log_array_entry_type', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 54233516638318149673, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_entry_time', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 55399954451170117673, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_actor', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 51932178330380444719, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_center_object', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 46164200809585222700, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_center_object_lord', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 58846338450103252013, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_center_object_faction', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 58846331859474890797, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_troop_object', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 53087361529337139243, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_troop_object_faction', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 58845216953614772271, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
+  ['log_array_faction_object', 'Local Merchant', 'Local Merchant', 3145728, 0, 0, 1, [249, 202, 338], 21542208775, 60006017555325039658, 1393796574908163946345982392040522594123776, 107839786675327149611988294282401302429624697383150174391175993098240, 431253966191234845335985461676515657839701158653264731193924651057152, 0, 0, 0],
 ]
-
-
-#Troop upgrade declarations
-
-upgrade(troops,"farmer", "watchman")
-upgrade(troops,"townsman","watchman")
-upgrade2(troops,"watchman","caravan_guard","mercenary_crossbowman")
-upgrade2(troops,"caravan_guard","mercenary_swordsman","mercenary_horseman")
-upgrade(troops,"mercenary_swordsman","hired_blade")
-upgrade(troops,"mercenary_horseman","mercenary_cavalry")
-
-upgrade(troops,"swadian_recruit","swadian_militia")
-
-upgrade2(troops,"swadian_militia","swadian_footman","swadian_skirmisher")
-upgrade2(troops,"swadian_footman","swadian_man_at_arms","swadian_infantry")
-upgrade(troops,"swadian_infantry","swadian_sergeant")
-upgrade(troops,"swadian_skirmisher","swadian_crossbowman")
-
-upgrade(troops,"swadian_crossbowman","swadian_sharpshooter")
-
-upgrade(troops,"swadian_man_at_arms","swadian_knight")
-
-upgrade(troops,"vaegir_recruit","vaegir_footman")
-upgrade2(troops,"vaegir_footman","vaegir_veteran","vaegir_skirmisher")
-
-upgrade(troops,"vaegir_skirmisher","vaegir_archer")
-
-upgrade(troops,"vaegir_archer","vaegir_marksman")
-
-upgrade2(troops,"vaegir_veteran","vaegir_horseman","vaegir_infantry")
-
-upgrade(troops,"vaegir_infantry","vaegir_guard")
-upgrade(troops,"vaegir_horseman","vaegir_knight")
-
-upgrade(troops,"khergit_tribesman","khergit_skirmisher")
-upgrade(troops,"khergit_skirmisher","khergit_horseman")
-upgrade2(troops,"khergit_horseman","khergit_lancer","khergit_horse_archer")
-upgrade(troops,"khergit_horse_archer","khergit_veteran_horse_archer")
-
-upgrade2(troops,"nord_recruit","nord_footman","nord_huntsman")
-upgrade(troops,"nord_footman","nord_trained_footman")
-upgrade(troops,"nord_trained_footman","nord_warrior")
-upgrade(troops,"nord_warrior","nord_veteran")
-upgrade(troops,"nord_veteran","nord_champion")
-upgrade(troops,"nord_huntsman","nord_archer")
-upgrade(troops,"nord_archer","nord_veteran_archer")
-
-upgrade2(troops,"rhodok_tribesman","rhodok_spearman","rhodok_crossbowman")
-upgrade(troops,"rhodok_spearman","rhodok_trained_spearman")
-upgrade(troops,"rhodok_trained_spearman","rhodok_veteran_spearman")
-upgrade(troops,"rhodok_veteran_spearman","rhodok_sergeant")
-
-upgrade(troops,"rhodok_crossbowman","rhodok_trained_crossbowman")
-upgrade(troops,"rhodok_trained_crossbowman","rhodok_veteran_crossbowman") #new 1.126
-upgrade(troops,"rhodok_veteran_crossbowman","rhodok_sharpshooter")
-
-
-upgrade(troops,"sarranid_recruit","sarranid_footman")
-
-upgrade2(troops,"sarranid_footman","sarranid_veteran_footman","sarranid_skirmisher")
-upgrade2(troops,"sarranid_veteran_footman","sarranid_horseman","sarranid_infantry")
-upgrade(troops,"sarranid_infantry","sarranid_guard")
-upgrade(troops,"sarranid_skirmisher","sarranid_archer")
-
-upgrade(troops,"sarranid_archer","sarranid_master_archer")
-
-upgrade(troops,"sarranid_horseman","sarranid_mamluke")
-
-
-upgrade2(troops,"looter","mountain_bandit", "forest_bandit")
-
-#new tree connections
-upgrade(troops,"mountain_bandit","rhodok_tribesman")
-upgrade(troops,"forest_bandit","swadian_recruit")
-upgrade(troops,"steppe_bandit","khergit_tribesman")
-upgrade(troops,"taiga_bandit","vaegir_recruit")
-upgrade(troops,"sea_raider","nord_recruit")
-upgrade(troops,"desert_bandit","sarranid_recruit")
-#new tree connections ended
-
-upgrade2(troops,"bandit","brigand","mercenary_swordsman")
-upgrade(troops,"manhunter","slave_driver")
-
-#upgrade(troops,"forest_bandit","mercenary_crossbowman")
-
-upgrade(troops,"slave_driver","slave_hunter")
-upgrade(troops,"slave_hunter","slave_crusher")
-upgrade(troops,"slave_crusher","slaver_chief")
-
-upgrade(troops,"follower_woman","hunter_woman")
-upgrade(troops,"hunter_woman","fighter_woman")
-
-upgrade(troops,"fighter_woman","sword_sister")
-upgrade(troops,"refugee","follower_woman")
-upgrade(troops,"peasant_woman","follower_woman")

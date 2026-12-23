@@ -12,7 +12,9 @@ __pycache__/
 .pytest_cache/
 .mcp-trash/
 
-# Phase 0/2/3 构建输出与二进制备份（不进 Git 历史）
+# Phase 0/2/3/6/7 构建输出与二进制备份（不进 Git 历史）
 /build/RTW_Unified/
-/build/_phase2_backup/
+/build/RustTheWheel_Warband/
+/build/_phase*_backup/
 /build/_quarantine_phase0/
+/build/thinny_map_preview/

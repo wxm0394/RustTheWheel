@@ -1,0 +1,101 @@
+=== [1] TABLE DECLARED vs PARSED COUNTS ===
+  [OK ] strings.txt              declared=3353 actual=3353
+  [OK ] item_kinds1.txt          declared=963 actual=963
+  [OK ] troops.txt               declared=744 actual=744
+  [OK ] factions.txt             declared=40 actual=40
+  [OK ] quests.txt               declared=41 actual=41
+  [OK ] party_templates.txt      declared=53 actual=53
+  [OK ] scenes.txt               declared=438 actual=438
+  [OK ] mission_templates.txt    declared=43 actual=43
+  [OK ] menus.txt                declared=185 actual=185
+  [OK ] particle_systems.txt     declared=69 actual=69
+  [OK ] scene_props.txt          declared=1156 actual=1156
+  [OK ] presentations.txt        declared=43 actual=43
+  [OK ] tableau_materials.txt    declared=53 actual=53
+  [OK ] info_pages.txt           declared=6 actual=6
+  [OK ] skills.txt               declared=42 actual=42
+  [OK ] actions.txt              declared=670 actual=670
+  [OK ] meshes.txt               declared=601 actual=601
+  [OK ] quick_strings.txt        declared=549 actual=549
+  [OK ] scripts.txt              declared=451 actual=451
+  [OK ] sounds.txt               samples=399 defs_decl=198 defs_act=198
+  [OK ] music.txt                declared=65 actual=65
+  [OK ] parties.txt              declared=200 actual=200
+  [OK ] map_icons.txt            declared=200 actual=200
+  [OK ] variables.txt            vars=770 uses=770
+  [OK ] conversation.txt         declared=2134 actual=2134
+
+=== [2] MAP.TXT INTEGRITY CHECK ===
+  nv=29760, nf_decl=58794, nf_act=58794, bad_v=0, bad_f=0, oob_v=0
+  terrain codes used: [0, 1, 2, 3, 4, 5, 7, 10, 11, 12]
+
+=== [3] TROOPS.TXT BOUNDS CHECK ===
+  bad_fac=0 [], bad_itm=0 []
+
+=== [4] BYTECODE TAG OUT-OF-BOUNDS SCAN ===
+  [CRITICAL] Out-of-bounds tag refs found: 26
+    conversation.txt -> qstr (limit=549): 26 refs, examples=[549, 550, 551, 552, 553]
+
+=== [5] PRESENTATIONS & QUICK STRINGS & GAME_VARIABLES ===
+  RTW_Unified  presentations.txt: declared=43, parsed=43
+  BloodWB      presentations.txt: declared=42, parsed=43
+  RTW_Unified/game_variables.txt size: 55105 B
+  parties.txt column mismatch vs BloodWB: 0 (lines: BloodWB=402, RTW_Unified=402)
+  RTW_Unified/skins.txt lines=59, BloodWB=59
+
+=== [6] EXTENDED TXT & GLOBAL VAR BOUNDS ===
+  [OK ] triggers.txt             declared=27 actual=27
+  [OK ] simple_triggers.txt      declared=83 actual=83
+  [INFO] dialog_states.txt        lines=1219
+  [ERR] skins.txt: invalid literal for int() with base 10: 'skins_file'
+  [OK ] postfx.txt               declared=9 actual=9
+  conversation.txt dialog_state OOB (limit=1219): 226 [(2, 'dlga_start:close_window', 0, 2200), (3, 'dlga_member_chat:close_window', 13, 2200), (4, 'dlga_event_triggered:close_window', 5, 2200), (21, 'dlga_ramun_talk:ramun_sell_prisoners', 27, 2159), (24, 'dlga_ramun_talk:ramun_ask_about_capturing', 27, 2147484208)]
+  [OK] TAG_GLOBAL within bounds (limit=770, max_idx=40)
+
+=== [7] MAP.TXT DEEP GEOMETRY ===
+  verts=29760 bbox=(-235.00..235.00, -120.00..120.00, -0.60..8.50)
+  non_tri=0 degen=0 max_deg=6 verts_deg>12=0 non_manifold_edges=0
+  module.ini bounds: {'map_min_x': -235.0, 'map_max_x': 235.0, 'map_min_y': -120.0, 'map_max_y': 120.0}
+
+=== [8] BRF BINARY & RFVER AUDIT ===
+  total BRFs=24
+  banners_b.brf            bytes=   357891 rfver=None clean_end=False trailing=0 err=None [rtw_wb_size=357891] head=['mesh:58']
+  banners_g.brf            bytes=      160 rfver=None clean_end=False trailing=0 err=None head=['texture:1']
+  banners_h.brf            bytes=      160 rfver=None clean_end=False trailing=0 err=None head=['texture:1']
+  blackgauntlets.brf       bytes=    70751 rfver=None clean_end=False trailing=0 err=None head=['mesh:16']
+  blood.brf                bytes= 11474394 rfver=None clean_end=False trailing=0 err=None [rtw_wb_size=11474394] head=['mesh:544']
+  bloodyhands.brf          bytes=    77657 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  catgloves.brf            bytes=    87875 rfver=None clean_end=False trailing=0 err=None head=['mesh:16']
+  ghoulhands.brf           bytes=    77633 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  hornedgloves.brf         bytes=    77617 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  jokergloves.brf          bytes=    87891 rfver=None clean_end=False trailing=0 err=None head=['mesh:16']
+  map_flags_d.brf          bytes=   590883 rfver=None clean_end=False trailing=0 err=None head=['mesh:35']
+  marshalgloves.brf        bytes=    87971 rfver=None clean_end=False trailing=0 err=None head=['mesh:16']
+  mercurygauntlets.brf     bytes=    62665 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  my_materials.brf         bytes=    33444 rfver=None clean_end=False trailing=0 err=None [rtw_wb_size=33444] head=['material:326']
+  my_textures.brf          bytes=     6422 rfver=None clean_end=False trailing=0 err=None [rtw_wb_size=6422] head=['texture:327']
+  myfaces.brf              bytes=     1632 rfver=None clean_end=False trailing=0 err=None head=['texture:6']
+  mypictures.brf           bytes=      854 rfver=None clean_end=False trailing=0 err=None head=['texture:2']
+  necrogauntlets.brf       bytes=    70751 rfver=None clean_end=False trailing=0 err=None head=['mesh:16']
+  silverwolfgloves.brf     bytes=    77689 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  splatterhouse.brf        bytes=  1280768 rfver=None clean_end=False trailing=0 err=None [rtw_wb_size=1280768] head=['texture:13']
+  terminatorhands.brf      bytes=    62705 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  vgloves.brf              bytes=    87827 rfver=None clean_end=False trailing=0 err=None head=['mesh:16']
+  whitewolfgloves.brf      bytes=    77673 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+  wolfgloves.brf           bytes=    77625 rfver=None clean_end=False trailing=0 err=None head=['mesh:8']
+
+=== [9] DDS TEXTURE HEADER AUDIT ===
+  scanned=465, dds_issues=0
+
+=== [10] QSTR INDEX DISTRIBUTION BY FILE ===
+  scripts.txt              count=  211 min=  11 max= 257
+  menus.txt                count=  256 min=   6 max= 450
+  mission_templates.txt    count=    8 min= 258 max= 260
+  presentations.txt        count=   85 min=   0 max=  62
+  conversation.txt         count=  126 min= 179 max= 574
+  simple_triggers.txt      count=   28 min= 182 max= 475
+  triggers.txt             count=    1 min= 187 max= 187
+  tableau_materials.txt    count=    0
+  scene_props.txt          count=    0
+  item_kinds1.txt          count=    0
+  TOTAL qstr refs=715 global_min=0 global_max=574
