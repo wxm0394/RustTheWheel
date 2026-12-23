@@ -28,12 +28,152 @@ def load_core_grid(path):
     dx, dy = (x1 - x0) / (gw - 1), (y1 - y0) / (gh - 1)
     tg = [[RT_WATER] * gw for _ in range(gh)]
     zg = [[max(0.0, vs[y * gw + x][2]) for x in range(gw)] for y in range(gh)]
+    has_ford_7 = any(ps[0] == RT_FORD for ps in fs)
     for ps in fs:
         t, i0 = ps[0], ps[3]
         gx = max(0, min(gw - 1, int(round((vs[i0][0] - x0) / dx))))
         gy = max(0, min(gh - 1, int(round((vs[i0][1] - y0) / dy))))
-        tg[gy][gx] = RT_SEA if t == RT_FORD else (RT_PLAIN if t == RT_SEA else t)
+        if has_ford_7:
+            tg[gy][gx] = RT_SEA if t == RT_FORD else (RT_PLAIN if t == RT_SEA else t)
+        else:
+            # Post-phase6d map: Thinny sea lanes are already terrain=5 (RT_SEA); preserve them!
+            tg[gy][gx] = RT_SEA if t == RT_SEA else t
     return xs, ys, tg, zg
+
+def _point_in_tri_2d(px, py, ax, ay, bx, by, cx, cy):
+    d1 = (px - bx) * (ay - by) - (ax - bx) * (py - by)
+    d2 = (px - cx) * (by - cy) - (bx - cx) * (py - cy)
+    d3 = (px - ax) * (cy - ay) - (cx - ax) * (py - ay)
+    has_neg = (d1 < 0) or (d2 < 0) or (d3 < 0)
+    has_pos = (d1 > 0) or (d2 > 0) or (d3 > 0)
+    return not (has_neg and has_pos)
+
+
+def snap_parties_to_smoothed_mesh(parties_path, verts, faces, x0, x1, y0, y1):
+    """Snap any active/spawn party displaced into water/disconnected land after Phase 7C smoothing."""
+    from collections import defaultdict
+
+    if not parties_path.is_file():
+        return [], (x0, x1, y0, y1)
+
+    PASSABLE = {2, 3, 4, 5, 10, 11, 12, 13}
+    PURE_LAND = {2, 3, 4, 10, 11, 12, 13}
+    nf = len(faces)
+    ft = [f[0] for f in faces]
+
+    e2f = defaultdict(list)
+    for fi, (_, v0, v1, v2) in enumerate(faces):
+        for a, b in ((v0, v1), (v1, v2), (v2, v0)):
+            e2f[(min(a, b), max(a, b))].append(fi)
+    adj = [[] for _ in range(nf)]
+    for fs_adj in e2f.values():
+        if len(fs_adj) == 2:
+            adj[fs_adj[0]].append(fs_adj[1])
+            adj[fs_adj[1]].append(fs_adj[0])
+
+    comp = [-1] * nf
+    best_cid, best_sz, cid = -1, 0, 0
+    for fi in range(nf):
+        if ft[fi] in PASSABLE and comp[fi] == -1:
+            q = deque([fi])
+            comp[fi] = cid
+            sz = 0
+            while q:
+                u = q.popleft()
+                sz += 1
+                for v in adj[u]:
+                    if ft[v] in PASSABLE and comp[v] == -1:
+                        comp[v] = cid
+                        q.append(v)
+            if sz > best_sz:
+                best_sz, best_cid = sz, cid
+            cid += 1
+
+    # Spatial bucket index (4x4 world units) for fast point-in-triangle lookup + safe centroids
+    BUCKET = 4.0
+    tri_buckets = defaultdict(list)
+    safe_land_pts = []
+    safe_lane_pts = []
+    for fi, (t, v0, v1, v2) in enumerate(faces):
+        ax, ay, _ = verts[v0]
+        bx, by, _ = verts[v1]
+        cx, cy, _ = verts[v2]
+        if comp[fi] == best_cid:
+            mx, my = (ax + bx + cx) / 3.0, (ay + by + cy) / 3.0
+            if x0 + 2.0 <= mx <= x1 - 2.0 and y0 + 2.0 <= my <= y1 - 2.0:
+                if t in PURE_LAND:
+                    safe_land_pts.append((mx, my))
+                elif t == RT_SEA:
+                    safe_lane_pts.append((mx, my))
+        bx0, bx1 = int(min(ax, bx, cx) // BUCKET), int(max(ax, bx, cx) // BUCKET)
+        by0, by1 = int(min(ay, by, cy) // BUCKET), int(max(ay, by, cy) // BUCKET)
+        for gx in range(bx0, bx1 + 1):
+            for gy in range(by0, by1 + 1):
+                tri_buckets[(gx, gy)].append(fi)
+
+    def face_at(px, py):
+        for fi in tri_buckets.get((int(px // BUCKET), int(py // BUCKET)), ()):
+            _, v0, v1, v2 = faces[fi]
+            if _point_in_tri_2d(px, py, verts[v0][0], verts[v0][1], verts[v1][0], verts[v1][1], verts[v2][0], verts[v2][1]):
+                return fi
+        return -1
+
+    def nearest_pt(px, py, pts):
+        return min(pts, key=lambda p: (p[0] - px) ** 2 + (p[1] - py) ** 2)
+
+    lines = parties_path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    out = []
+    moved = []
+    min_px, max_px = 1e9, -1e9
+    min_py, max_py = 1e9, -1e9
+
+    for l in lines:
+        toks = l.split()
+        if len(toks) >= 20 and toks[3].startswith("p_"):
+            pid = toks[3]
+            flags = int(toks[5])
+            is_disabled = bool(flags & 0x100)
+            is_spawn = pid.endswith("_spawn_point") and pid != "p_spawn_points_end"
+            is_bridge = pid.startswith("p_bridge_")
+            skip_temp = (
+                pid.startswith("p_temp") or pid.startswith("p_main_party_backup")
+                or pid.startswith("p_encountered") or pid.startswith("p_collective")
+                or pid.startswith("p_player_casualties") or pid.startswith("p_enemy_casualties")
+                or pid.startswith("p_ally_casualties") or pid == "p_spawn_points_end"
+            )
+            px, py = float(toks[14]), float(toks[15])
+            if (not is_disabled or is_spawn) and not skip_temp:
+                fi = face_at(px, py)
+                if is_bridge:
+                    ok = fi >= 0 and ft[fi] in PASSABLE and comp[fi] == best_cid
+                    if not ok and (safe_lane_pts or safe_land_pts):
+                        nx, ny = nearest_pt(px, py, safe_lane_pts or safe_land_pts)
+                        for ci in (14, 16, 18):
+                            toks[ci] = f"{nx:.6f}"
+                            toks[ci + 1] = f"{ny:.6f}"
+                        moved.append((pid, (px, py), (nx, ny)))
+                        px, py = nx, ny
+                        l = " " + " ".join(toks) + " "
+                else:
+                    ok = fi >= 0 and ft[fi] in PURE_LAND and comp[fi] == best_cid
+                    if not ok and safe_land_pts:
+                        nx, ny = nearest_pt(px, py, safe_land_pts)
+                        for ci in (14, 16, 18):
+                            toks[ci] = f"{nx:.6f}"
+                            toks[ci + 1] = f"{ny:.6f}"
+                        moved.append((pid, (px, py), (nx, ny)))
+                        px, py = nx, ny
+                        l = " " + " ".join(toks) + " "
+                min_px, max_px = min(min_px, px), max(max_px, px)
+                min_py, max_py = min(min_py, py), max(max_py, py)
+        out.append(l)
+
+    if moved:
+        parties_path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    if min_px > max_px:
+        return moved, (x0, x1, y0, y1)
+    return moved, (min_px, max_px, min_py, max_py)
+
 
 def main():
     xs, ys, tg, zg = load_core_grid(SRC_MAP)
@@ -207,7 +347,7 @@ def main():
         faces.append((RT_WATER, rc0, r0, r1))
         faces.append((RT_WATER, rc0, r1, rc1))
 
-    # Write map.txt + tighten camera bounds in module.ini
+    # Write map.txt
     map_out = BUILD / "map.txt"
     with map_out.open("w", encoding="utf-8") as f:
         f.write(f"{len(verts)}\n")
@@ -217,10 +357,23 @@ def main():
         for t, i0, i1, i2 in faces:
             f.write(f"{t} 0 3 {i0} {i1} {i2}\n")
 
+    sea_f = sum(1 for f in faces if f[0] == RT_SEA)
+    assert sea_f > 0, "FATAL: 0 RT_SEA (terrain=5) faces after Phase 7C! Atlantic Thinny lanes were lost."
+
+    # P1-1: Re-verify & snap coastal/eroded parties onto largest connected passable land component
+    parties_p = BUILD / "parties.txt"
+    moved_parties, active_bounds = snap_parties_to_smoothed_mesh(parties_p, verts, faces, x0, x1, y0, y1)
+
+    # P1-2: Compute camera bounds covering ALL active parties (+8u padding) while staying inside core map
+    cam_min_x = min(-215, int(max(x0, active_bounds[0] - 8.0)))
+    cam_max_x = max(215, int(min(x1, active_bounds[1] + 8.0)))
+    cam_min_y = min(-102, int(max(y0, active_bounds[2] - 8.0)))
+    cam_max_y = max(102, int(min(y1, active_bounds[3] + 8.0)))
+
     ini_p = BUILD / "module.ini"
     targets = {
-        "map_min_x": "-215", "map_max_x": "215",
-        "map_min_y": "-102", "map_max_y": "102",
+        "map_min_x": str(cam_min_x), "map_max_x": str(cam_max_x),
+        "map_min_y": str(cam_min_y), "map_max_y": str(cam_max_y),
         "map_max_distance": "120.0",
         "auto_create_note_indices": "1",
     }
@@ -238,12 +391,19 @@ def main():
         if k not in seen: out_ini.append(f"{k} = {v}")
     ini_p.write_text("\n".join(out_ini) + "\n", encoding="utf-8")
 
-    # Sync both files to live Modules/RTW_Unified
-    shutil.copy2(map_out, LIVE / "map.txt")
-    shutil.copy2(ini_p, LIVE / "module.ini")
-    sea_f = sum(1 for f in faces if f[0] == RT_SEA)
-    print(f"OK Phase 7C! verts={len(verts):,d}, faces={len(faces):,d}, sea_lane_faces={sea_f}, horizon=±{HORIZON_X:.0f}x±{HORIZON_Y:.0f}")
-    print(f"Synced map.txt & module.ini -> {LIVE}")
+    # Sync map.txt, module.ini, and snapped parties.txt to live Modules/RTW_Unified if present
+    if LIVE.is_dir():
+        shutil.copy2(map_out, LIVE / "map.txt")
+        shutil.copy2(ini_p, LIVE / "module.ini")
+        if parties_p.is_file():
+            shutil.copy2(parties_p, LIVE / "parties.txt")
+    print(
+        f"OK Phase 7C! verts={len(verts):,d}, faces={len(faces):,d}, sea_lane_faces={sea_f}, "
+        f"snapped_parties={len(moved_parties)}, cam=[{cam_min_x}..{cam_max_x}]x[{cam_min_y}..{cam_max_y}], "
+        f"horizon=±{HORIZON_X:.0f}x±{HORIZON_Y:.0f}"
+    )
+    if LIVE.is_dir():
+        print(f"Synced map.txt, module.ini & parties.txt -> {LIVE}")
 
 if __name__ == "__main__":
     main()

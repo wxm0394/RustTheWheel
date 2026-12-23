@@ -416,8 +416,8 @@ def build_thinny_game_start_patch(op: dict[str, int], first_free_local: int, p_i
     def emit(opcode: int, *params: int) -> None:
         stmts.append(enc_stmt(opcode, *params))
 
-    # 1. Ensure Barter Faire (p_zendar = 18) is enabled (clear pf_disabled = 65536)
-    emit(op["party_set_flags"], tag(TAG_PARTY, 18), 65536, 0)
+    # 1. Ensure Barter Faire (p_zendar = 18) is enabled (clear pf_disabled = 0x00000100 = 256)
+    emit(op["party_set_flags"], tag(TAG_PARTY, 18), 256, 0)
 
     # 2. Assign ALL West towns/castles -> THE WHITE (20), ALL East towns/castles (incl. Fort Dublin) -> THE RED (17)
     for c_idx in p_info["west_centers"]:

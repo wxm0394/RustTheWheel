@@ -68,8 +68,13 @@ def fix_parties_txt() -> dict:
         if len(ot) >= 21 and ot[3].startswith("p_"):
             assert ot[3] == ct[3], f"Line {li}: party id mismatch {ot[3]} vs {ct[3]}"
             new_name = ct[4]
-            # Extract the new (x, y) written at shifted toks[13], toks[14] in Phase 6B output
-            nx, ny = float(ct[13]), float(ct[14])
+            # Auto-detect aligned (toks[14..19]) vs legacy shifted (toks[13..18]) layout so Phase 6C is idempotent
+            if len(ct) >= 20 and ct[14] == ct[16] == ct[18] and ct[15] == ct[17] == ct[19]:
+                nx, ny = float(ct[14]), float(ct[15])
+            elif len(ct) >= 19 and ct[13] == ct[15] == ct[17] and ct[14] == ct[16] == ct[18]:
+                nx, ny = float(ct[13]), float(ct[14])
+            else:
+                raise ValueError(f"Line {li} ({ot[3]}): cannot detect (x,y) triple in ct[13..19]: {ct[13:20]}")
             rebuilt = list(ot)
             rebuilt[4] = new_name
             rebuilt[14] = rebuilt[16] = rebuilt[18] = f"{nx:.6f}"

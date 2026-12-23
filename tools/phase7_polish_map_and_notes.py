@@ -40,11 +40,16 @@ def polish_map(src_p, dst_p):
     idx_s, idy_s = (ix1 - ix0) / (iw - 1), (iy1 - iy0) / (ih - 1)
     it = [[RT_WATER] * iw for _ in range(ih)]
     iz = [[max(0.0, vs[y * iw + x][2]) for x in range(iw)] for y in range(ih)]
+    has_ford_7 = any(ps[0] == RT_FORD for ps in fs)
     for ps in fs:
         t, i0 = ps[0], ps[3]
         gx = max(0, min(iw - 1, int(round((vs[i0][0] - ix0) / idx_s))))
         gy = max(0, min(ih - 1, int(round((vs[i0][1] - iy0) / idy_s))))
-        it[gy][gx] = RT_SEA if t == RT_FORD else (RT_PLAIN if t == RT_SEA else t)
+        if has_ford_7:
+            it[gy][gx] = RT_SEA if t == RT_FORD else (RT_PLAIN if t == RT_SEA else t)
+        else:
+            # Post-phase6d map: Thinny sea lanes are already terrain=5 (RT_SEA); preserve them!
+            it[gy][gx] = RT_SEA if t == RT_SEA else t
     odx, ody = (OX1 - OX0) / (OW - 1), (OY1 - OY0) / (OH - 1)
     tg = [[RT_WATER] * OW for _ in range(OH)]
     zg = [[0.0] * OW for _ in range(OH)]
