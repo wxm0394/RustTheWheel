@@ -430,6 +430,15 @@ def ensure_dummy_troops(troops_path: Path) -> tuple[list[str], int]:
     if "trp_cstm_items_arrays_end" not in existing_set:
         needed.append("trp_cstm_items_arrays_end")
 
+    # Self-repair any previously emitted 12-zero facekey line (Warband 1.174 expects 8 ints)
+    repaired_fk = False
+    for i, l in enumerate(lines):
+        if l.strip() == "0 0 0 0 0 0 0 0 0 0 0 0":
+            lines[i] = "  0 0 0 0 0 0 0 0 "
+            repaired_fk = True
+    if repaired_fk:
+        troops_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
     if not needed:
         return existing_ids, 0
 
@@ -446,7 +455,7 @@ def ensure_dummy_troops(troops_path: Path) -> tuple[list[str], int]:
             "  0 0 0 0 0",
             " 0 0 0 0 0 0 0",
             "0 0 0 0 0 0 ",
-            "  0 0 0 0 0 0 0 0 0 0 0 0 ",
+            "  0 0 0 0 0 0 0 0 ",
             "",
         ])
 
@@ -1832,17 +1841,36 @@ def inject_report_menu_options(menus_path: Path, op_map: dict[str, int], pres_ma
     else:
         raise RuntimeError("Could not locate mno_ list inside menu_reports")
 
-    # Idempotency check
+    # Idempotency + self-repair of stale presentation indices (e.g. off-by-1 bug)
+    want_tree_tag = str(tag(TAG_PRESENTATION, pres_map["prsnt_faction_troop_tree"]))
+    want_items_tag = str(tag(TAG_PRESENTATION, pres_map["prsnt_all_items"]))
+    repaired = False
+    for mno_name, want_tag in (
+        ("mno_view_faction_troop_tree", want_tree_tag),
+        ("mno_view_all_items_viewer", want_items_tag),
+    ):
+        pat_fix = re.compile(rf"({re.escape(mno_name)}\s+0\s+\S+\s+1\s+{start_op}\s+1\s+)(\d+)")
+        new_joined, nsub = pat_fix.subn(
+            lambda m: m.group(1) + want_tag if m.group(2) != want_tag else m.group(0),
+            joined,
+        )
+        if new_joined != joined:
+            joined = new_joined
+            repaired = True
+
     to_insert: list[str] = []
     if "mno_view_faction_troop_tree " not in joined:
         to_insert.append(
-            f" mno_view_faction_troop_tree  0  View_Faction_Troop_Tree.  1 {start_op} 1 {tag(TAG_PRESENTATION, pres_map['prsnt_faction_troop_tree'])}  . "
+            f" mno_view_faction_troop_tree  0  View_Faction_Troop_Tree.  1 {start_op} 1 {want_tree_tag}  . "
         )
     if "mno_view_all_items_viewer " not in joined:
         to_insert.append(
-            f" mno_view_all_items_viewer  0  View_All_Items.  1 {start_op} 1 {tag(TAG_PRESENTATION, pres_map['prsnt_all_items'])}  . "
+            f" mno_view_all_items_viewer  0  View_All_Items.  1 {start_op} 1 {want_items_tag}  . "
         )
     if not to_insert:
+        if repaired:
+            lines[opt_line_i] = joined
+            menus_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         return 0
 
     new_cnt = opt_cnt + len(to_insert)
@@ -1987,19 +2015,25 @@ def apply_phase8(target_dir: Path, gate_get_cheat: bool = True, backup_dir: Path
     tab_map = {t: i for i, t in enumerate(tab_ids)}
 
     # Ensure script & presentation IDs exist in map before emitting cross-calls
+    # IMPORTANT: always advance from len(list), NEVER len(dict), because upstream
+    # BloodWB tables may contain duplicate keys (e.g. prsnt_game_multiplayer_admin_panel).
     scr_p = target_dir / "scripts.txt"
     scr_ids = load_script_ids(scr_p)
     scr_map = {s: i for i, s in enumerate(scr_ids)}
     scripts_to_add = [s for s in SCRIPT_NAMES if s not in scr_map]
+    next_scr_idx = len(scr_ids)
     for s in scripts_to_add:
-        scr_map[s] = len(scr_map)
+        scr_map[s] = next_scr_idx
+        next_scr_idx += 1
 
     pres_p = target_dir / "presentations.txt"
     pres_ids = load_presentation_ids(pres_p)
     pres_map = {p: i for i, p in enumerate(pres_ids)}
     pres_to_add = [p for p in PRES_NAMES if p not in pres_map]
+    next_pres_idx = len(pres_ids)
     for p in pres_to_add:
-        pres_map[p] = len(pres_map)
+        pres_map[p] = next_pres_idx
+        next_pres_idx += 1
 
     syms = {
         "vars": var_map,
@@ -2030,18 +2064,32 @@ def apply_phase8(target_dir: Path, gate_get_cheat: bool = True, backup_dir: Path
             s_lines.append(body)
         scr_p.write_text("\n".join(s_lines) + "\n", encoding="utf-8")
 
-    # 7. Append presentations
+    # 7. Append or rebuild the 3 Phase 8 presentations in-place (keeps indices exact & self-heals)
+    p_lines = pres_p.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+    while p_lines and not p_lines[-1].strip():
+        p_lines.pop()
+    decl_p = int(p_lines[1].strip())
+    assert decl_p == len(pres_ids), f"presentations.txt declared={decl_p} != parsed={len(pres_ids)}"
     if pres_to_add:
-        p_lines = pres_p.read_text(encoding="utf-8-sig", errors="replace").splitlines()
-        while p_lines and not p_lines[-1].strip():
-            p_lines.pop()
-        decl_p = int(p_lines[1].strip())
-        assert decl_p == len(pres_ids), f"presentations.txt declared={decl_p} != parsed={len(pres_ids)}"
         p_lines[1] = str(decl_p + len(pres_to_add))
         p_lines.append("")
         for pname in pres_to_add:
             p_lines.extend(build_presentation_entry(pname, op_map, syms, gate_get_cheat))
         pres_p.write_text("\n".join(p_lines) + "\n", encoding="utf-8")
+    else:
+        # Strip existing Phase 8 tail presentations and re-emit with verified pres_map indices
+        first_p8_line = next(
+            (i for i, l in enumerate(p_lines) if l.strip().startswith(f"{PRES_NAMES[0]} ")),
+            -1,
+        )
+        if first_p8_line > 2 and pres_ids[-len(PRES_NAMES):] == PRES_NAMES:
+            base_lines = p_lines[:first_p8_line]
+            while base_lines and not base_lines[-1].strip():
+                base_lines.pop()
+            base_lines.append("")
+            for pname in PRES_NAMES:
+                base_lines.extend(build_presentation_entry(pname, op_map, syms, gate_get_cheat))
+            pres_p.write_text("\n".join(base_lines) + "\n", encoding="utf-8")
 
     # 8. Flush quick_strings.txt
     if added_qstrs:

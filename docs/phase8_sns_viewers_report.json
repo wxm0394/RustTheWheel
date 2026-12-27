@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "target_dir": "/agent_data/warband_migration/RustTheWheel/build/RTW_Unified",
+  "gate_get_cheat": true,
+  "added": {
+    "troops": 0,
+    "strings": 0,
+    "variables": 0,
+    "quick_strings": 0,
+    "scripts": 0,
+    "presentations": 0,
+    "menu_options": 0,
+    "zh_cn_s": 0,
+    "zh_cns": 0
+  },
+  "totals": {
+    "troops": 765,
+    "items_end_idx": 962,
+    "scripts": 462,
+    "presentations": 45,
+    "presentation_tokens": 35195,
+    "quick_strings": 619,
+    "variables": 789
+  },
+  "neutral_roots": {
+    "mercs": [
+      "trp_townsman"
+    ],
+    "farmers": [
+      "trp_manhunter",
+      "trp_farmer"
+    ],
+    "women": [
+      "trp_refugee",
+      "trp_peasant_woman"
+    ],
+    "undead": [
+      "trp_undead1"
+    ]
+  },
+  "check_A": "PASS"
+}
