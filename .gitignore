@@ -18,3 +18,4 @@ __pycache__/
 /build/_phase*_backup/
 /build/_quarantine_phase0/
 /build/thinny_map_preview/
+/scan_reports_rtw_unified/
