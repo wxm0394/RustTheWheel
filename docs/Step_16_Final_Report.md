@@ -1,4 +1,4 @@
-# Step 16: 操作码预检阶段完成
+# Step 16: Opcode Pre-Check Phase Complete
 
 ## Overview
 All 26 test cases (A-V) in `tools/test_scanner.py` are now passing. The migration plan behaviors have been fully verified and documented.
